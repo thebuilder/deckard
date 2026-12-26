@@ -75,26 +75,35 @@ describe("resolveBackground", () => {
   it("keeps a role the theme paints in motion and hands over its field", () => {
     expect(resolveBackground(withMotion, "hero")).toEqual({
       field: "aurora",
+      role: "hero",
       variant: "hero",
     })
     expect(resolveBackground(withMotion, "closing")).toEqual({
       field: "waves",
+      role: "closing",
       variant: "closing",
     })
   })
 
-  it("falls a role back to its built-in variant when the theme has no field for it", () => {
-    expect(resolveBackground(bothModes, "hero")).toEqual({ variant: "default" })
+  it("falls a role back to its built-in variant and keeps naming the role", () => {
+    expect(resolveBackground(bothModes, "hero")).toEqual({
+      role: "hero",
+      variant: "default",
+    })
     expect(resolveBackground(bothModes, "statement")).toEqual({
+      role: "statement",
       variant: "default",
     })
     expect(resolveBackground(bothModes, "breaker")).toEqual({
+      role: "breaker",
       variant: "spotlight",
     })
     expect(resolveBackground(bothModes, "closing")).toEqual({
+      role: "closing",
       variant: "accent",
     })
     expect(resolveBackground(withMotion, "breaker")).toEqual({
+      role: "breaker",
       variant: "spotlight",
     })
   })

@@ -169,7 +169,6 @@
   --slide-code-size: 1.9375rem;
   --slide-support-size: 1.75rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.18em;
 
   --slide-figure-size: 8.75rem;
   --slide-figure-unit-size: 3.5rem;
@@ -284,8 +283,8 @@
 .ledger-theme .slide-background[data-slide-background="grid"] {
   background-image: linear-gradient(
     to bottom,
-    var(--slide-grid-color) 1px,
-    transparent 1px
+    var(--slide-grid-color) var(--slide-hairline, 1px),
+    transparent 0
   );
   background-size: 100% var(--slide-grid-size);
 }

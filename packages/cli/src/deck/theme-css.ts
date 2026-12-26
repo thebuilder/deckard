@@ -1,13 +1,8 @@
-const commentPattern = /\/\*[\s\S]*?\*\//g
-const customPropertyPattern = /(--[\w-]+)\s*:/gu
+import { customPropertiesOf, readCssRules } from "./css-rules.ts"
+
 const darkPattern = /\bdark\b/u
 const backgroundPattern =
   /data-slide-background\s*[~^|*$]?=\s*["']([^"']+)["']/g
-
-interface CssRule {
-  body: string
-  selector: string
-}
 
 interface ThemeCssReport {
   /** Background variant names the stylesheet selects, whatever it paints them with. */
@@ -19,43 +14,7 @@ interface ThemeCssReport {
   lightTokens: string[]
 }
 
-// A flat scanner, not a CSS parser: the theme contract is top-level rules and custom properties, and nothing here needs more.
-function topLevelRules(css: string): CssRule[] {
-  const source = css.replaceAll(commentPattern, "")
-  const rules: CssRule[] = []
-  let depth = 0
-  let selectorStart = 0
-  let bodyStart = 0
-  let selector = ""
-
-  for (let index = 0; index < source.length; index += 1) {
-    const character = source[index]
-
-    if (character === "{") {
-      if (depth === 0) {
-        selector = source.slice(selectorStart, index).trim()
-        bodyStart = index + 1
-      }
-
-      depth += 1
-    } else if (character === "}") {
-      depth -= 1
-
-      if (depth === 0) {
-        rules.push({ body: source.slice(bodyStart, index), selector })
-        selectorStart = index + 1
-      }
-    }
-  }
-
-  return rules
-}
-
-function customProperties(body: string): string[] {
-  return [...body.matchAll(customPropertyPattern)].map((match) => match[1])
-}
-
-function mentionsClass(text: string, className: string): boolean {
+export function mentionsClass(text: string, className: string): boolean {
   return new RegExp(`\\.${className}(?![\\w-])`).test(text)
 }
 
@@ -63,10 +22,8 @@ export function inspectThemeCss(
   css: string,
   className: string
 ): ThemeCssReport {
-  const rules = topLevelRules(css).filter(
-    (rule) =>
-      mentionsClass(rule.selector, className) ||
-      mentionsClass(rule.body, className)
+  const rules = readCssRules(css).filter((rule) =>
+    mentionsClass(rule.selector, className)
   )
 
   const light = new Set<string>()
@@ -76,7 +33,7 @@ export function inspectThemeCss(
   for (const rule of rules) {
     const target = darkPattern.test(rule.selector) ? dark : light
 
-    for (const property of customProperties(rule.body)) {
+    for (const property of customPropertiesOf(rule.body).keys()) {
       target.add(property)
     }
 

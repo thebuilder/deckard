@@ -40,7 +40,9 @@
     --slide-code-size: 1.75rem;
     --slide-support-size: 1.75rem;
     --slide-label-size: 1.5rem;
-    --slide-label-tracking: 0.25em;
+
+    /* The canvas element also carries --canvas-width and --canvas-height, for a
+     * decoration that has to know the size of the sheet. */
 
     /* The number on a StatGrid, its unit, and the bar under it. */
     --slide-figure-size: 7.5rem;
@@ -95,6 +97,9 @@
     --slide-motion-color-3: var(--accent);
     --slide-motion-speed: 1;
 
+    /* A line drawn in a gradient. See the canvas rule below. */
+    --slide-hairline: 1px;
+
     --slide-chrome-foreground: var(--muted-foreground);
     --slide-chrome-emphasis: var(--foreground);
     --slide-chrome-border: var(--border);
@@ -114,6 +119,11 @@
    * :root --primary is the app's color. Declared here it takes the theme's. */
   [data-slide-canvas] {
     --slide-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
+
+    /* A 1px stop in a gradient falls between two screen pixels when the canvas
+     * is scaled down, and the line goes missing. This is one screen pixel at any
+     * scale under 1, and one canvas pixel above it. */
+    --slide-hairline: calc(1px / clamp(0.05, var(--deckard-scale, 1), 1));
   }
 
   /*
@@ -288,6 +298,12 @@
  *   [data-slide-layout]            "default" or "fullscreen", which is how the
  *                                  layout checks know a slide was handed the
  *                                  whole canvas with the chrome out of the way
+ *   [data-slide-role]              "hero", "breaker", "statement", or "closing"
+ *                                  on the canvas of a slide that asks for that
+ *                                  background. The variant name says what it
+ *                                  renders as, so style a role through this
+ *   [data-slide-color-mode]        "light" or "dark" on the canvas of a theme that
+ *                                  has only that mode
  *   [data-slide-frame]             the padded region a slide body renders in
  *   [data-slide-background]        the background layer, and the variant name
  *                                  on the canvas itself
@@ -316,11 +332,14 @@
  *                                  what makes a panel around it warn
  *   [data-slide-panel]             the ContentSlideCard panel
  *   [data-slide-intro]             the heading and lead above a body
+ *   [data-slide-content]           the layout with an intro above a body
+ *   [data-slide-content-body]      the body of an OpenContentSlide
  *   [data-slide-title]             a slide's own headline, which is an h1 on
  *                                  most layouts and never a document title
  *   [data-slide-lead]              the sentence under a headline
  *   [data-slide-caption]           the line under a FocusSlide body
  *   [data-slide-hero]              the opener layout
+ *   [data-slide-hero-copy]         its headline and lead
  *   [data-slide-hero-meta]         the credit row along the bottom of an opener
  *   [data-slide-rail]              the fixed side column on a split layout,
  *                                  which is an opener's facts or a prose

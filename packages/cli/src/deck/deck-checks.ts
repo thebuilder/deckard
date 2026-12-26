@@ -1,5 +1,7 @@
 import type { Deck, ResolvedSlide, SlideTheme } from "@thebuilder/deckard-core"
 
+import type { ThemeAuditInput } from "./theme-audit.ts"
+import { auditTheme } from "./theme-audit.ts"
 import { inspectThemeCss } from "./theme-css.ts"
 import type { ThemeStylesheet } from "./theme-source.ts"
 
@@ -143,9 +145,16 @@ export function themeBackgrounds(
   return inspectThemeCss(stylesheet.css, theme.className).backgrounds
 }
 
+/** What the stylesheet is held against. Without it only its modes are checked. */
+export type ThemeContext = Pick<
+  ThemeAuditInput,
+  "contract" | "deckSource" | "hasFile"
+>
+
 export function checkTheme(
   theme: SlideTheme,
-  stylesheet: ThemeStylesheet
+  stylesheet: ThemeStylesheet,
+  context?: ThemeContext
 ): Section {
   const { css, source: themeCssPath } = stylesheet
 
@@ -183,10 +192,17 @@ export function checkTheme(
     `${report.lightTokens.length} tokens in the light block, ${report.darkTokens.length} dark overrides, from ${themeCssPath}`
   )
 
+  const audit = context
+    ? auditTheme({ ...context, css, theme, themeCssPath })
+    : { notes: [], problems: [] }
+
   return {
     name: "theme",
-    problems: checkColorModes(theme, report, themeCssPath),
-    summary,
+    problems: [
+      ...checkColorModes(theme, report, themeCssPath),
+      ...audit.problems,
+    ],
+    summary: [...summary, ...audit.notes],
   }
 }
 

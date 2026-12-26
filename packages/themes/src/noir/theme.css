@@ -124,7 +124,6 @@
   --slide-code-size: 1.625rem;
   --slide-support-size: 1.625rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.18em;
 
   --slide-figure-size: 7.5rem;
   --slide-figure-unit-size: 3rem;
@@ -152,7 +151,6 @@
   --slide-chrome-border: var(--slide-rule);
   --slide-chrome-size: 1.5rem;
   /* Read by nothing in this file. Kept for decks that set a label with it. */
-  --slide-track: 0.2em;
   --slide-chrome-tracking: 0;
   --slide-chrome-gap: 1.5rem;
   --slide-progress-track: transparent;
@@ -250,8 +248,8 @@
 .noir-theme .slide-background[data-slide-background="grid"] {
   background-image: linear-gradient(
     to right,
-    var(--slide-grid-color) 1px,
-    transparent 1px
+    var(--slide-grid-color) var(--slide-hairline, 1px),
+    transparent 0
   );
   background-size: var(--slide-grid-size) 100%;
 }

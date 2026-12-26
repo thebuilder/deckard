@@ -27,7 +27,7 @@ const specs: Record<string, FlagSpec> = {
   "check-overflow": { booleans: previewFlags, strings: ["port"] },
   "contact-sheet": { strings: ["columns"] },
   doctor: {},
-  eject: { strings: ["theme"] },
+  eject: { strings: ["as", "theme"] },
   export: { booleans: ["dark", "skip-build"], strings: ["port"] },
   init: {
     booleans: ["empty"],
@@ -97,7 +97,8 @@ const help = `deckard ${version}
     --themes-tarball <path>      install @thebuilder/deckard-themes from a local tarball
     --registry <url>             the @deckard registry for components.json
 
-  deckard validate           load the deck, check its slides and its theme
+  deckard validate           load the deck, check its slides, and check its theme for
+                             contrast, misspelled names, and missing fonts
     --registry <path>            also check a shadcn registry.json
 
   deckard doctor             check node, the package, the stylesheet, the deck, and the routes
@@ -119,6 +120,7 @@ const help = `deckard ${version}
 
   deckard add theme <name>   point deck/deck.ts at another built-in theme
   deckard eject theme        copy the built-in the deck uses into deck/theme, yours to edit
+    --as <name>                  give the copy its own name: the class, the id, and THEME.md
     --theme <name>               name it, when deck.ts does not import the theme directly
   deckard add block <name>   install a block from the registry, into app/slides/blocks
     --registry <url>             a registry URL carrying a {name} placeholder
@@ -186,5 +188,15 @@ function runExport(
 
   return runExportPdf(args)
 }
+
+// `deckard --help | head` closes the pipe while there is more to print. That is
+// the reader being done, not a failure.
+process.stdout.on("error", (error: NodeJS.ErrnoException) => {
+  if (error.code === "EPIPE") {
+    process.exit()
+  }
+
+  throw error
+})
 
 dispatch(process.argv.slice(2)).catch(fail)

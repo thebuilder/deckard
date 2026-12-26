@@ -130,13 +130,6 @@ function readAsset(name: string, asset: string): string {
   return fs.readFileSync(from, "utf8")
 }
 
-function copyAsset(name: string, asset: string): void {
-  fs.writeFileSync(
-    projectPath(localThemeDirectory, asset),
-    readAsset(name, asset)
-  )
-}
-
 // A face is named <family>[-<weight>][-italic]-<subset>.woff2 and its licence is
 // <family>.OFL.txt, so the family is whatever stands before the subset once the
 // weight, when it is a three digit one, and the slope are taken off.
@@ -197,9 +190,66 @@ function copyFonts(css: string): FontPlan {
   return { css: plan.css, files: plan.files.map((file) => `fonts/${file}`) }
 }
 
+const themeName = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u
+
+function chooseName(args: ParsedArgs, builtIn: string): string {
+  const name = stringFlag(args, "as")
+
+  if (name === undefined) {
+    return builtIn
+  }
+
+  if (!themeName.test(name)) {
+    throw new Error(
+      `"${name}" does not work as a theme name. Use lowercase letters, digits, and hyphens, such as --as acme.`
+    )
+  }
+
+  if (isBuiltInTheme(name)) {
+    throw new Error(
+      `"${name}" is a built-in theme. Pick a name of your own for the copy.`
+    )
+  }
+
+  return name
+}
+
+function titleCase(name: string): string {
+  return name
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ")
+}
+
+/** The class a theme's rules hang off, renamed wherever a file mentions it. */
+export function renameClass(source: string, from: string, to: string): string {
+  return source.replaceAll(
+    new RegExp(`(?<![\\w-])${from}-theme(?![\\w-])`, "gu"),
+    `${to}-theme`
+  )
+}
+
+/** THEME.md describes the built-in until someone rewrites it, and says so. */
+export function renameDocument(
+  source: string,
+  from: string,
+  to: string
+): string {
+  const [, ...rest] = renameClass(source, from, to).split("\n")
+
+  return [
+    `# ${titleCase(to)} theme`,
+    "",
+    `Copied from the built-in ${titleCase(from)} theme, which the rest of this file describes. Update it as \`theme.css\` changes.`,
+    ...rest,
+  ].join("\n")
+}
+
 async function ejectTheme(args: ParsedArgs): Promise<void> {
   const source = readDeckSource()
   const name = chooseTheme(args, source)
+  const as = chooseName(args, name)
+  const renamed = as !== name
 
   assertNoLocalTheme()
 
@@ -212,25 +262,36 @@ async function ejectTheme(args: ParsedArgs): Promise<void> {
   }
 
   fs.mkdirSync(projectPath(localThemeDirectory), { recursive: true })
-  copyAsset(name, "THEME.md")
 
+  const document = readAsset(name, "THEME.md")
   const fonts = copyFonts(readAsset(name, "theme.css"))
 
-  fs.writeFileSync(projectPath(localThemeDirectory, "theme.css"), fonts.css)
+  fs.writeFileSync(
+    projectPath(localThemeDirectory, "THEME.md"),
+    renamed ? renameDocument(document, name, as) : document
+  )
+  fs.writeFileSync(
+    projectPath(localThemeDirectory, "theme.css"),
+    renameClass(fonts.css, name, as)
+  )
   fs.writeFileSync(
     projectPath(localThemeDirectory, "index.ts"),
-    themeEntry(deck.theme)
+    themeEntry(
+      renamed ? { ...deck.theme, className: `${as}-theme`, id: as } : deck.theme
+    )
   )
   fs.writeFileSync(projectPath(deckSourcePath), applyLocalTheme(source))
 
-  write(`Ejected the ${name} theme into ${localThemeDirectory}/`)
+  write(
+    `Ejected the ${name} theme into ${localThemeDirectory}/${renamed ? ` as "${as}"` : ""}`
+  )
 
   for (const asset of ["theme.css", "index.ts", "THEME.md", ...fonts.files]) {
     write(`  ${path.join(localThemeDirectory, asset)}`)
   }
 
   write(
-    `\n${deckSourcePath} now imports it from "@/deck/theme". The directory is yours: read THEME.md, then edit theme.css.`
+    `\n${deckSourcePath} now imports it from "@/deck/theme". The directory is yours: read THEME.md, edit theme.css, then run deckard validate.`
   )
 }
 

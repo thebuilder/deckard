@@ -155,6 +155,12 @@ export function scaffold(options: ScaffoldOptions): void {
     fill(readTemplate("deck/deck.ts"), options)
   )
 
+  write(
+    path.join(target, "AGENTS.md"),
+    fill(readTemplate("AGENTS.md"), options)
+  )
+  write(path.join(target, "CLAUDE.md"), readTemplate("CLAUDE.md"))
+
   const variant = options.sample ? "sample" : "empty"
 
   write(

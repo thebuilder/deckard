@@ -4,7 +4,13 @@ import { fileURLToPath } from "node:url"
 
 import { describe, expect, it } from "vitest"
 
-import { planFonts, themeEntry, toSource } from "./eject.ts"
+import {
+  planFonts,
+  renameClass,
+  renameDocument,
+  themeEntry,
+  toSource,
+} from "./eject.ts"
 
 const themesSource = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -124,5 +130,29 @@ describe("toSource", () => {
 
   it("writes an empty object and skips undefined values", () => {
     expect(toSource({ gone: undefined })).toBe("{}")
+  })
+})
+
+describe("renaming an ejected theme", () => {
+  it("renames the class and leaves longer names alone", () => {
+    expect(
+      renameClass(
+        ".noir-theme h1, .noir-theme-dark, .my-noir-theme",
+        "noir",
+        "acme-labs"
+      )
+    ).toBe(".acme-labs-theme h1, .noir-theme-dark, .my-noir-theme")
+  })
+
+  it("heads the document with the new name and says where it came from", () => {
+    const document = renameDocument(
+      "# Noir theme\n\nScoped to `.noir-theme`.\n",
+      "noir",
+      "acme-labs"
+    )
+
+    expect(document).toContain("# Acme Labs theme\n")
+    expect(document).toContain("built-in Noir theme")
+    expect(document).toContain("`.acme-labs-theme`")
   })
 })

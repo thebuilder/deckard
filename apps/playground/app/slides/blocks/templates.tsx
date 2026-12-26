@@ -71,7 +71,10 @@ export function ContentSlideCard({
   useNestedSurfaceWarning(panel)
 
   return (
-    <div className="flex h-full flex-col justify-center gap-[var(--slide-content-gap)]">
+    <div
+      className="flex h-full flex-col justify-center gap-[var(--slide-content-gap)]"
+      data-slide-content=""
+    >
       <SlideIntro description={description} title={title} />
 
       <div
@@ -91,9 +94,14 @@ export function OpenContentSlide({
   children,
 }: SlideIntroProps & { children: React.ReactNode }) {
   return (
-    <div className="flex h-full flex-col gap-[var(--slide-content-gap)] py-[var(--slide-item-gap)]">
+    <div
+      className="flex h-full flex-col gap-[var(--slide-content-gap)] py-[var(--slide-item-gap)]"
+      data-slide-content=""
+    >
       <SlideIntro description={description} title={title} />
-      <div className="min-h-0 flex-1">{children}</div>
+      <div className="min-h-0 flex-1" data-slide-content-body="">
+        {children}
+      </div>
     </div>
   )
 }
@@ -141,7 +149,7 @@ export function HeroSlide({
       className="flex h-full flex-col py-[var(--slide-item-gap)]"
       data-slide-hero=""
     >
-      <div className="mt-auto space-y-8">
+      <div className="mt-auto space-y-8" data-slide-hero-copy="">
         {resolvedTitle ? (
           <h1
             className="max-w-[1500px] leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"
@@ -194,7 +202,7 @@ export function HeroSplitSlide({
       data-slide-hero=""
     >
       <div className="flex min-w-0 flex-col">
-        <div className="mt-auto space-y-8">
+        <div className="mt-auto space-y-8" data-slide-hero-copy="">
           {resolvedTitle ? (
             <h1
               className="leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"

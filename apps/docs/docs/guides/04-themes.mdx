@@ -53,13 +53,13 @@ import "@thebuilder/deckard-themes/ledger/theme.css"
 `deckard eject theme` copies the theme the deck imports out of the installed package into `deck/theme/`, fonts included, then repoints `deck/deck.ts` at the copy.
 
 ```bash
-deckard add theme ledger   # switch first, to eject a theme the deck does not use yet
-deckard eject theme
+deckard add theme ledger          # switch first, to eject a theme the deck does not use yet
+deckard eject theme --as acme     # the copy's class, id, and THEME.md say "acme"
 ```
 
 It refuses when `deck/theme/` already exists. `deckard add theme <name>` switches back to a built-in.
 
-The copied `index.ts` carries the built-in's [share card](#share-cards) as literal values. Editing the palette in `theme.css` leaves the card as it was, so change `card` in the same edit.
+The copied `index.ts` carries the built-in's [share card](#share-cards) as literal values. Editing the palette in `theme.css` leaves the card as it was, so change `card` in the same edit. `deckard validate` prints a note when the two differ.
 
 :::warning
 An ejected theme no longer receives updates from `@thebuilder/deckard-themes`. A token or a contrast fix added to the built-in does not reach your copy.
@@ -140,7 +140,7 @@ Each built-in's card takes `--background`, `--foreground`, `--muted-foreground`,
 
 The [token reference](/reference/tokens) lists all of them. A theme sets:
 
-- **Type**: the font families, the size scale, and the label tracking.
+- **Type**: the font families and the size scale.
 - **Surfaces**: the radii, a surface color, a muted surface, a border, a shadow.
 - **Backgrounds**: a grid color and pitch, a rule color, and the `--slide-scanline`, `--slide-hatch` and `--slide-halo` effects, which the `background` variants paint with.
 - **Chrome**: the colours and type of the header and footer, plus `--slide-header-space` and `--slide-footer-space` for how much canvas each gets.
@@ -150,6 +150,16 @@ The [token reference](/reference/tokens) lists all of them. A theme sets:
 ## Block parts
 
 Themes style blocks through data attributes, such as `data-slide-title`, `data-slide-list-marker`, and `data-stat-meter`. The [structural attributes](/reference/tokens#structural-attributes) table lists them. They can add decorative `::before` and `::after` content too: ledger hangs a rule where a list marker goes.
+
+A theme's stylesheet is unlayered, so its rules win over the utility classes on a block. Layout can change from `theme.css` as well as color:
+
+```css deck/theme/theme.css
+/* The title in a column beside the body, on every OpenContentSlide. */
+.acme-theme [data-slide-content] {
+  display: grid;
+  grid-template-columns: 26rem minmax(0, 1fr);
+}
+```
 
 Put status tables and boot logs in a block, not in theme CSS.
 
@@ -178,7 +188,7 @@ Roles name what a slide does in the talk. Mark the opener `background: "hero"`, 
 | `"statement"` | `"default"` |
 | `"closing"` | `"accent"` |
 
-The canvas and the background layer carry the resolved name, so a theme that paints no field for `"closing"` styles it through its `"accent"` rules. A theme that adds a field keys `motion` by the role and styles `[data-slide-background="<role>"]` under it. The [slide metadata reference](/reference/slide-metadata#background-roles) has the full contract.
+The canvas also carries the role on `data-slide-role`, so a theme with no field can still give the opener its own look: `.acme-theme[data-slide-role="hero"] .slide-background`. `data-slide-background` carries the resolved name, such as `"accent"` for `"closing"`. A theme that adds a field keys `motion` by the role and styles `[data-slide-background="<role>"]` under it. The [slide metadata reference](/reference/slide-metadata#background-roles) has the full contract.
 
 `SlideBackground` renders one element carrying `data-slide-background`, and the canvas carries the variant name too, so a theme can restyle the chrome along with the sheet. To change what a variant paints, edit `theme.css`. Read the theme's `THEME.md` first, and run `deckard eject theme` if it is still an import.
 
@@ -186,15 +196,14 @@ The canvas and the background layer carry the resolved name, so a theme that pai
 
 ## Writing your own
 
-Start by ejecting the built-in closest to what you want. Its `THEME.md` lists the tokens the blocks read.
+Start from the built-in closest to what you want. Its `THEME.md` lists the tokens the blocks read.
 
 Then:
 
 <Steps>
-  <Step title="Rename the class and the id">
-    Change `className` and `id` in `index.ts`, and the selector prefix
-    throughout `theme.css`. Every built-in uses `<id>-theme` as the
-    class.
+  <Step title="Eject under your own name">
+    `deckard eject theme --as acme` copies the built-in and renames its class,
+    its id, and its document.
   </Step>
   <Step title="Set the tokens">
     Work top-down: the shadcn color variables first (`--background`, `--card`,
@@ -217,8 +226,9 @@ Then:
     deckard validate
     ```
 
-    It checks the theme class is a real selector in the stylesheet the deck
-    renders, and names which file it read.
+    It reports text that is hard to read, a misspelled token or part, a rule
+    outside the theme class, and a missing font. The [CLI
+    reference](/reference/cli#deckard-validate) lists every check.
 
   </Step>
 </Steps>

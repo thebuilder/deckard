@@ -156,6 +156,7 @@ describe("background roles", () => {
       canvas: element?.dataset.slideBackground,
       layer: layer?.dataset.slideBackground,
       motion: layer?.querySelector("[data-slide-motion]") !== null,
+      role: element?.dataset.slideRole,
     }
   }
 
@@ -164,11 +165,13 @@ describe("background roles", () => {
       canvas: "accent",
       layer: "accent",
       motion: false,
+      role: "closing",
     })
     expect(renderBackground("breaker")).toEqual({
       canvas: "spotlight",
       layer: "spotlight",
       motion: false,
+      role: "breaker",
     })
   })
 
@@ -184,5 +187,40 @@ describe("background roles", () => {
 
     expect(rendered.canvas).toBe("hero")
     expect(rendered.layer).toBe("hero")
+    expect(rendered.role).toBe("hero")
+  })
+
+  it("names no role on a slide that asks for a variant", () => {
+    expect(renderBackground("accent").role).toBeUndefined()
+  })
+})
+
+describe("--slide-hairline", () => {
+  // Read off a real box: a custom property computes to its expression.
+  function hairlineAt(scale: string) {
+    renderThemedCanvas(["light"])
+
+    const element = container.querySelector<HTMLElement>("[data-slide-canvas]")
+    const probe = document.createElement("div")
+
+    container.style.setProperty("--deckard-scale", scale)
+    probe.style.width = "var(--slide-hairline)"
+    element?.append(probe)
+
+    const { width } = getComputedStyle(probe)
+
+    probe.remove()
+
+    return Number.parseFloat(width)
+  }
+
+  it("keeps a gradient line one screen pixel wide on a scaled down canvas", () => {
+    expect(hairlineAt("0.5")).toBeCloseTo(2, 1)
+    expect(hairlineAt("0.25")).toBeCloseTo(4, 1)
+  })
+
+  it("stays one canvas pixel at full size and above", () => {
+    expect(hairlineAt("1")).toBeCloseTo(1, 1)
+    expect(hairlineAt("2")).toBeCloseTo(1, 1)
   })
 })

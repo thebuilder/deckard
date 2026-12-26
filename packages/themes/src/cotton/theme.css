@@ -146,7 +146,6 @@
   --slide-code-size: 1.875rem;
   --slide-support-size: 1.6875rem;
   --slide-label-size: 1.4375rem;
-  --slide-label-tracking: 0.14em;
 
   --slide-figure-size: 7rem;
   --slide-figure-unit-size: 3.25rem;
@@ -265,8 +264,16 @@
 
 .cotton-theme .slide-background[data-slide-background="grid"] {
   background-image:
-    linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-color) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    );
   background-size: var(--slide-grid-size) var(--slide-grid-size);
 }
 
@@ -405,6 +412,11 @@
 /* The accent variant. The field is read on the canvas and the ink is remapped
  * one level down, because remapping --primary on the element that reads it for
  * the field would paint the field in its own ink. */
+
+/* The peach is too light for a number on this sheet. */
+.cotton-theme [data-slide-list-marker] {
+  color: var(--cotton-ink);
+}
 
 .cotton-theme[data-slide-background="accent"] {
   --background: var(--primary);
