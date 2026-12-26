@@ -89,7 +89,7 @@
   --slide-item-gap: 1.625rem;
   --slide-rail-size: 26.5rem;
 
-  --slide-title-size: 6.5rem;
+  --slide-title-size: 7rem;
   --slide-heading-size: 4.25rem;
   --slide-subheading-size: 2.625rem;
   --slide-lead-size: 2.625rem;
@@ -98,7 +98,7 @@
   --slide-support-size: 1.75rem;
   --slide-label-size: 1.5rem;
 
-  --slide-figure-size: 7.5rem;
+  --slide-figure-size: 10rem;
   --slide-figure-unit-size: 3.5rem;
 
   --slide-radius: 0.625rem;
@@ -221,6 +221,50 @@
 
 .meridian-theme [data-slide-quote-text] {
   letter-spacing: -0.025em;
+}
+
+/* Layout. The title stands at the top of the frame and the content on its bottom
+ * margin, so the space between them is the slide's own. */
+
+.meridian-theme [data-slide-hero-copy] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block-start: 0;
+}
+
+.meridian-theme
+  :is(
+    [data-slide-breaker]:has([data-slide-lead]),
+    [data-slide-statement],
+    [data-slide-quote],
+    [data-slide-prose],
+    [data-slide-content]
+  ) {
+  justify-content: space-between;
+}
+
+.meridian-theme [data-slide-content-body] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+}
+
+.meridian-theme
+  :is([data-stat-grid], [data-slide-columns], [data-slide-timeline]) {
+  align-content: end;
+}
+
+/* One row of cards. More rows share the height of the slide already. */
+
+.meridian-theme
+  [data-slide-content-body]
+  > [data-slide-grid]:not(:has(> :nth-child(4)))
+  > [data-slide-card] {
+  justify-content: space-between;
+  min-block-size: 24rem;
 }
 
 /* The accent variant. The field is read on the canvas and the ink is remapped

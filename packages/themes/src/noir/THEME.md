@@ -1,8 +1,9 @@
 # Noir theme
 
-Black and champagne, with wide margins and large, light serif headlines. Light
-mode is warm white with bronze. Corners are square and lines are hairlines. The
-theme opens in dark.
+Black and champagne. A thin frame runs round every slide, everything inside it is
+centered, and headlines are in a large, light serif. Light mode is warm white
+with bronze. Corners are square and lines are hairlines. The
+theme opens in dark. It suits a deck with few words to a slide.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.noir-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
@@ -42,28 +43,33 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 - `spotlight`: the card color, edge to edge.
 - `accent`: the accent color across the canvas, with the text in
   `--primary-foreground`.
-- `none`: nothing.
+- `none`: nothing, the frame included.
 
 `hero` and `statement` paint `default`, `breaker` paints `spotlight`, and
 `closing` paints `accent`.
 
 ## Blocks
 
-- Openers, dividers, statements, and quotations are centered. An opener with a
-  rail keeps its columns.
+- Titles, figures, cards, columns, and timeline steps are centered. Tables, code,
+  and list items are aligned to the start. An opener with a rail keeps its
+  columns.
+- Cards have no fill and no border. The accent card takes a champagne border.
+- A `Timeline` is a hairline with a dot for each step, filled once the step is
+  done.
 - `BulletList` markers are short hairlines.
-- The accent card takes a champagne border.
 
 ## Header and footer
 
-The slide title is in italic serif. Progress is a hairline along the bottom
+Both strips sit in the margin outside the frame. The slide title is in italic
+serif. Progress is a hairline along the bottom
 edge. `--slide-chrome-size` and `--slide-chrome-foreground` set the size and
 color.
 
 ## Tokens only this theme has
 
-- `--slide-track`: letter spacing for a label in a block of your own. This
-  stylesheet does not read it.
+- `--noir-mat`: the margin outside the frame, and the height of the header and
+  the footer.
+- `--noir-frame`: the color of the frame.
 
 ## Changing it
 

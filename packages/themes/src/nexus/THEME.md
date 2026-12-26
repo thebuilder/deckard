@@ -1,6 +1,7 @@
 # Nexus theme
 
-An instrument panel. Dark mode is blue-black with an amber accent, and light mode
+An instrument panel. Figures sit in housings under a tick scale, and meters are
+cut into segments. Dark mode is blue-black with an amber accent, and light mode
 is cool gray with burnt orange. Surfaces are flat with thin borders and nearly
 square corners. The theme opens in dark.
 
@@ -39,7 +40,7 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 - `default`: the flat sheet.
 - `grid`: a fine grid with a stronger line at every fifth cell, in
   `--slide-grid-color` and `--slide-grid-major`.
-- `spotlight`: the card color, edge to edge.
+- `spotlight`: the card color, with a tick scale down the left edge.
 - `accent`: the accent color across the canvas, with the text in
   `--primary-foreground`.
 - `none`: nothing.
@@ -50,7 +51,12 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 ## Blocks
 
 - Columns, contents lists, logs, and rails open on a line in the accent.
-- Meters have an accent outline.
+- The sentence under a title moves to the right of it, in small type.
+- Each figure in a `StatGrid` has a housing of its own, with a tick scale at the
+  top and the caption at the bottom.
+- Meters and `Timeline` markers are cut into segments.
+- Cards have a bar along the top edge. The accent card's bar, border, and tint are
+  in the accent.
 
 ## Header and footer
 
@@ -60,6 +66,10 @@ along the top edge of the footer. `--slide-chrome-size` and
 
 ## Tokens only this theme has
 
+- `--nexus-track`: the empty part of a meter, and the bar over a card.
+- `--nexus-tick`: the color of the tick scale.
+- `--nexus-scale`, `--nexus-scale-block`: the scale itself, along a row and down a
+  column, as `background` values.
 - `--slide-grid-major`: the stronger grid lines.
 
 ## Changing it

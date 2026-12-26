@@ -1,7 +1,8 @@
 # Quorum theme
 
-A board pack. The sheet is near-white in light mode and deep blue-gray in dark
-mode, with a navy accent. The type scale is the smallest of the built-in themes,
+A board pack. The title sits in a narrow column on the left, and the content in a
+wide one beside it, under one heavy rule. The sheet is near-white in light mode
+and deep blue-gray in dark mode, with a navy accent. The type scale is the smallest of the built-in themes,
 which leaves room for wide tables and dense slides. The theme opens in light.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
@@ -49,9 +50,15 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 ## Blocks
 
+- `StatGrid`, `CardGrid`, `FeatureGrid`, and `Timeline` are rows read down the
+  page, with a hairline between them. A slide holds fewer rows than columns, so
+  run `deckard check-overflow` when you switch a deck to this theme.
+- The credits or the rail of an opener, and the name under a quotation, sit in
+  the title's column.
+- Code, media, and other slides without a title keep the full width.
 - The highlighted row of a `DataTable` is bold with a strong rule under it, and
   has no fill.
-- The accent card is a step darker than the others.
+- The accent card is a tinted band across its row.
 - Completed `Timeline` markers and `ok` rows in a `LogList` are green. The green
   is `--quorum-positive`, and nothing else uses it.
 
@@ -64,6 +71,8 @@ size and color.
 ## Tokens only this theme has
 
 - `--slide-font-figure`: the serif used by figures and quotations.
+- `--quorum-column`, `--quorum-gutter`: the width of the title's column and the
+  space beside it.
 - `--quorum-positive`: the green for a finished milestone and an `ok` status.
 - `--quorum-paper`, `--quorum-ink`: the sheet and its ink, which `accent` swaps.
 

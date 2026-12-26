@@ -1,7 +1,8 @@
 # Meridian theme
 
 The neutral default. A near-white sheet in light mode, a cool near-black in dark
-mode, flat cards with a hairline border, and one blue accent. It suits a deck
+mode, flat cards with a hairline border, and one blue accent. The title stands
+at the top of the slide and the content on its bottom margin. It suits a deck
 whose content already has color in it.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
@@ -48,6 +49,11 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 ## Blocks
 
+- The space between a title and its content is left open. Content that needs the
+  room grows up into it.
+- An opener puts its headline at the top and the sentence under it at the bottom.
+- Cards in a single row share a minimum height, with the title at the top and the
+  copy at the bottom.
 - Meters, timeline markers, and a quotation's portrait are fully rounded.
 - Every other part takes the block's own styling.
 

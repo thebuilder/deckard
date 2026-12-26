@@ -152,7 +152,7 @@
   --slide-meter-size: 0.75rem;
 
   --slide-radius: 1.25rem;
-  --slide-radius-lg: 2rem;
+  --slide-radius-lg: 2.5rem;
   --slide-surface: oklch(0.995 0.006 62);
   --cotton-alert-ink: oklch(0.995 0.006 62);
   --slide-surface-muted: oklch(0.935 0.032 60);
@@ -171,10 +171,17 @@
     transparent 22px 44px
   );
 
+  /* The blocks. Text and muted text both read on every one of them. */
+  --cotton-peach: oklch(0.905 0.055 44);
+  --cotton-butter: oklch(0.925 0.065 88);
+  --cotton-sage: oklch(0.905 0.045 150);
+  --cotton-sky: oklch(0.905 0.04 240);
+  --cotton-glow: oklch(0.8 0.115 60);
+
   --slide-pill: 999px;
 
   /* The accent as text. --primary is a fill in light mode and too pale to read. */
-  --cotton-ink: oklch(0.51 0.13 42);
+  --cotton-ink: oklch(0.5 0.13 42);
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
@@ -209,6 +216,11 @@
   --input: oklch(0.375 0.03 44);
   --ring: oklch(0.795 0.125 46);
 
+  --cotton-peach: oklch(0.365 0.06 40);
+  --cotton-butter: oklch(0.37 0.05 80);
+  --cotton-sage: oklch(0.35 0.04 155);
+  --cotton-sky: oklch(0.355 0.045 245);
+  --cotton-glow: oklch(0.85 0.1 70);
   --cotton-ink: var(--primary);
   --slide-surface: oklch(0.285 0.03 42);
   --cotton-alert-ink: oklch(0.285 0.03 42);
@@ -320,36 +332,6 @@
   border-block-start-width: 0;
 }
 
-.cotton-theme [data-slide-card] {
-  border-color: transparent;
-}
-
-.cotton-theme
-  :is(
-    [data-slide-card-accent],
-    [data-slide-card-accent] :is(h1, h2, h3, h4, h5, h6),
-    [data-slide-card-accent] [data-slide-card-body]
-  ) {
-  color: var(--accent-foreground);
-}
-
-.cotton-theme [data-stat-grid] {
-  gap: 2.5rem;
-  height: auto;
-  padding: 2.75rem;
-  background-color: var(--slide-accent-soft);
-  border-radius: var(--slide-radius-lg);
-}
-
-.cotton-theme [data-stat-item] {
-  padding-block-start: 0;
-  border-block-start-width: 0;
-}
-
-.cotton-theme :is([data-stat-value], [data-stat-unit], [data-stat-caption]) {
-  color: var(--accent-foreground);
-}
-
 .cotton-theme [data-slide-table] {
   background-color: var(--slide-surface);
   border-radius: var(--slide-radius-lg);
@@ -409,14 +391,135 @@
   color: var(--cotton-ink);
 }
 
-/* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
+/* Layout. Big soft blocks of color. Each kind of slide has its own pair, and the
+ * items in a set take the four colors in turn. */
+
+.cotton-theme .slide-background {
+  overflow: hidden;
+}
+
+.cotton-theme .slide-background::before {
+  position: absolute;
+  inset: var(--cotton-block, 100% 0 0 100%);
+  content: "";
+  background-color: var(--cotton-shape);
+  border-radius: 16rem;
+}
+
+.cotton-theme[data-slide-role="hero"] .slide-background {
+  --cotton-shape: var(--cotton-butter);
+  --cotton-block: -14% -10% 50% 52%;
+
+  background-color: var(--cotton-peach);
+}
+
+.cotton-theme .slide-background[data-slide-background="spotlight"] {
+  --cotton-shape: var(--cotton-sky);
+  --cotton-block: 60% -8% -30% 52%;
+
+  background-color: var(--cotton-sage);
+}
+
+.cotton-theme[data-slide-role="statement"] .slide-background {
+  --cotton-shape: var(--cotton-peach);
+  --cotton-block: 58% 58% -40% -10%;
+
+  background-color: var(--cotton-butter);
+}
+
+.cotton-theme .slide-background[data-slide-background="accent"] {
+  --cotton-shape: var(--cotton-glow);
+  --cotton-block: -30% -10% 70% 58%;
+}
+
+.cotton-theme [data-slide-content-body] > [data-slide-grid] {
+  block-size: 100%;
+}
+
+.cotton-theme [data-stat-grid] {
+  gap: var(--slide-item-gap);
+  align-content: stretch;
+}
+
+.cotton-theme
+  :is(
+    [data-stat-item],
+    [data-slide-card],
+    [data-slide-column],
+    [data-slide-timeline-item]
+  ) {
+  padding: 2.75rem;
+  background-color: var(--cotton-peach);
+  border: 0;
+  border-radius: var(--slide-radius-lg);
+}
+
+.cotton-theme :is([data-stat-item], [data-slide-card]) {
+  justify-content: space-between;
+}
+
+.cotton-theme
+  :is([data-stat-item], [data-slide-card], [data-slide-column]):nth-child(
+    4n + 2
+  ) {
+  background-color: var(--cotton-butter);
+}
+
+.cotton-theme
+  :is([data-stat-item], [data-slide-card], [data-slide-column]):nth-child(
+    4n + 3
+  ) {
+  background-color: var(--cotton-sage);
+}
+
+.cotton-theme
+  :is([data-stat-item], [data-slide-card], [data-slide-column]):nth-child(4n) {
+  background-color: var(--cotton-sky);
+}
+
+.cotton-theme [data-stat-meter] {
+  background-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+  border-width: 0;
+}
+
+/* The marked card is the only one in the accent itself. */
+
+.cotton-theme [data-slide-card][data-slide-card-accent] {
+  background-color: var(--primary);
+}
+
+.cotton-theme
+  [data-slide-card][data-slide-card-accent]
+  :is([data-slide-card-title], [data-slide-card-body]) {
+  color: var(--primary-foreground);
+}
+
+.cotton-theme [data-slide-columns] {
+  gap: var(--slide-item-gap);
+  align-items: stretch;
+}
+
+.cotton-theme [data-slide-timeline] {
+  gap: var(--slide-item-gap);
+}
+
+.cotton-theme [data-slide-timeline-item] {
+  background-color: var(--slide-surface);
+}
+
+.cotton-theme [data-slide-timeline-item]:has([data-slide-timeline-done]) {
+  background-color: var(--cotton-sage);
+}
 
 /* The peach is too light for a number on this sheet. */
+
 .cotton-theme [data-slide-list-marker] {
   color: var(--cotton-ink);
 }
+
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .cotton-theme[data-slide-background="accent"] {
   --background: var(--primary);
