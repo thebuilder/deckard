@@ -110,7 +110,7 @@ vec3 aurora(vec2 uv, float s){
   vec3 c=mix(mix(mix(lin(u_c2),lin(u_c3),smoothstep(0.0,1.0,k)),lin(u_c4),smoothstep(1.0,2.0,k)),lin(u_c5),smoothstep(2.0,3.0,k));
   vec3 ground=lin(u_c1);
   vec3 lit=ground+(1.0-ground)*(1.0-exp(-c*light*1.3));
-  vec3 tinted=mix(ground,c,1.0-exp(-light*1.6));
+  vec3 tinted=mix(ground,c,1.0-exp(-light*2.6));
   vec3 col=pow(mix(lit,tinted,smoothstep(0.3,0.6,dot(ground,vec3(0.2126,0.7152,0.0722)))),vec3(1.0/2.2));
   float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))-0.5;
   return col+n/255.0+n*0.0308*light;

@@ -3,8 +3,8 @@
 Northern lights over a dark blue-green sheet. The hero, breaker, statement, and
 closing backgrounds carry a soft curtain of lime, green, blue, and violet light
 along one edge, highest toward the right. Every other slide is a flat sheet with
-rounded cards. Light mode tints near-white with the same colors. The theme opens
-in dark.
+rounded cards. Light mode tints near-white with mint, cyan, blue, and violet. The
+theme opens in dark.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.aurora-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that

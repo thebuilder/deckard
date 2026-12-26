@@ -282,10 +282,10 @@
 
 .aurora-theme .slide-background {
   --slide-motion-color-1: var(--background);
-  --slide-motion-color-2: #b4ee3c;
-  --slide-motion-color-3: #2fd79b;
-  --slide-motion-color-4: #4f8dff;
-  --slide-motion-color-5: #a274ff;
+  --slide-motion-color-2: #5cf0b0;
+  --slide-motion-color-3: #2fd3ea;
+  --slide-motion-color-4: #5487ff;
+  --slide-motion-color-5: #b67bff;
 }
 
 .aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
