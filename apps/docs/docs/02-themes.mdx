@@ -35,13 +35,13 @@ The neutral default: a near-white sheet in light mode, a cool near-black in dark
 
 `defaultColorMode: "dark"`, both modes.
 
-Northern lights over a dark blue-green sheet. Slides that open, break, state, or close a deck get slanted curtains of green and teal light, and every other slide is flat. A slide asks for one of the [slide roles](/guides/themes#roles) with its `background`. In a theme that does not paint the role, the slide falls back to a background it does paint.
+Northern lights over a dark blue-green sheet. Slides that open, break, state, or close a deck get folds of light that run from lime through green and blue to violet, and every other slide is flat. A slide asks for one of the [slide roles](/guides/themes#roles) with its `background`. In a theme that does not paint the role, the slide falls back to a background it does paint.
 
 ```tsx deck/slides.tsx
 { title: "What we shipped in Q1", background: "hero", body: <HeroSlide /> }
 ```
 
-The curtains move in a WebGL canvas. The theme paints a still gradient in the same colors underneath, which is what shows without WebGL and in the presenter window's previews. Reduced motion and the capture commands hold one fixed frame.
+The light moves in a WebGL canvas. The theme paints a still gradient in the same colors underneath, which is what shows without WebGL and in the presenter window's previews. Reduced motion and the capture commands hold one fixed frame.
 
 <ThemePalette theme="aurora" />
 

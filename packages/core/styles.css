@@ -90,11 +90,14 @@
     --slide-halo: none;
 
     /* The shader field behind a variant a theme names in its `motion` map. The
-     * three colors are read off the canvas element, so a theme can set them per
-     * variant and per color mode. */
+     * colors are read off the canvas element, so a theme can set them per
+     * variant and per color mode. The last two are for the aurora field, and
+     * one left unset repeats the color before it. */
     --slide-motion-color-1: var(--background);
     --slide-motion-color-2: var(--muted);
     --slide-motion-color-3: var(--accent);
+    --slide-motion-color-4: initial;
+    --slide-motion-color-5: initial;
     --slide-motion-speed: 1;
 
     /* A line drawn in a gradient. See the canvas rule below. */

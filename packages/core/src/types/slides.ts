@@ -46,8 +46,8 @@ export type SlideBackgroundMode =
 // whatever the last frame happened to be.
 export type SlideMotionMode = "auto" | "frozen"
 
-// The three programs the motion background paints: banded curtains over noise,
-// an undulating horizontal band, and a soft noise wash.
+// The three programs the motion background paints: light that spills up from the
+// bottom edge, an undulating horizontal band, and a soft noise wash.
 export const slideMotionFields = ["aurora", "waves", "wash"] as const
 
 export type SlideMotionField = (typeof slideMotionFields)[number]

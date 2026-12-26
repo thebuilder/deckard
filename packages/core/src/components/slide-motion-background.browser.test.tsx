@@ -281,6 +281,21 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
     expect(times).toHaveBeenCalledWith(expect.anything(), frozenTime)
   })
 
+  test("repeats the last color a theme sets in the ones it leaves out", async () => {
+    const colors = vi.spyOn(WebGLRenderingContext.prototype, "uniform3f")
+
+    render({ motion: "frozen" })
+
+    expect(await settledState()).toBe("frozen")
+
+    const painted = colors.mock.calls.map(([, ...channels]) => channels)
+
+    expect(painted).toHaveLength(5)
+    expect(painted[2]).not.toEqual(painted[1])
+    expect(painted[3]).toEqual(painted[2])
+    expect(painted[4]).toEqual(painted[2])
+  })
+
   test("draws one fixed frame under prefers-reduced-motion", async () => {
     reportReducedMotion(true)
 

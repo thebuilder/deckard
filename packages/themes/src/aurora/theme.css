@@ -272,44 +272,63 @@
 /*
  * The four variants with a motion field: hero, breaker, statement, and closing.
  *
- * The shader draws into a short, wide canvas that is then stretched down the
- * slide, which pulls its noise into upright curtains. The first motion color is
- * the neutral of the blend, black for screen in dark mode and white for multiply
- * in light, so only the curtains reach the sheet. The box ends above the lower
- * half of the slide, where a rail or a lead sits.
+ * The shader draws light that spills up from the bottom edge of its canvas and
+ * fades into the sheet's own color on the other three. Each variant places and
+ * turns that canvas, so its light falls away from the copy: the hero from the
+ * top right, a breaker from below the title, a statement from the top right
+ * corner, the closing slide from the top.
  *
- * ::before paints still curtains in the same box, for a browser with no WebGL.
+ * ::before paints a still glow in the same box and colors, for a browser with
+ * no WebGL and for previews.
  */
 
 .aurora-theme .slide-background {
-  --slide-motion-color-1: #ffffff;
-  --slide-motion-color-2: oklch(0.86 0.13 166);
-  --slide-motion-color-3: oklch(0.86 0.09 205);
-  --aurora-blend: multiply;
-  --aurora-top: -34%;
-  --aurora-tint-start: 22%;
-  --aurora-tint-end: 52%;
-  --aurora-sides: linear-gradient(to right, transparent 34%, #000 78%);
+  --slide-motion-color-1: var(--background);
+  --slide-motion-color-2: #b4ee3c;
+  --slide-motion-color-3: #2fd79b;
+  --slide-motion-color-4: #4f8dff;
+  --slide-motion-color-5: #a274ff;
 }
 
 .aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
   .slide-background,
 .aurora-theme:where([data-slide-color-mode="dark"]) .slide-background {
-  --slide-motion-color-1: #000000;
-  --slide-motion-color-2: oklch(0.64 0.16 160);
-  --slide-motion-color-3: oklch(0.5 0.1 205);
-  --aurora-blend: screen;
+  --slide-motion-color-2: #b6ff2e;
+  --slide-motion-color-3: #19e68c;
+  --slide-motion-color-4: #2a6bff;
+  --slide-motion-color-5: #8a3cf0;
 }
 
-.aurora-theme
-  .slide-background:is(
-    [data-slide-background="breaker"],
-    [data-slide-background="closing"]
-  ) {
-  --aurora-top: -58%;
-  --aurora-tint-start: 0%;
-  --aurora-tint-end: 34%;
-  --aurora-sides: linear-gradient(to right, transparent 8%, #000 60%);
+.aurora-theme .slide-background[data-slide-background="hero"] {
+  --aurora-left: 14%;
+  --aurora-top: -14%;
+  --aurora-width: 112%;
+  --aurora-height: 92%;
+  --aurora-turn: 188deg;
+}
+
+.aurora-theme .slide-background[data-slide-background="breaker"] {
+  --aurora-left: 12%;
+  --aurora-top: 44%;
+  --aurora-width: 74%;
+  --aurora-height: 56%;
+  --aurora-turn: 0deg;
+}
+
+.aurora-theme .slide-background[data-slide-background="statement"] {
+  --aurora-left: 42%;
+  --aurora-top: -22%;
+  --aurora-width: 92%;
+  --aurora-height: 100%;
+  --aurora-turn: 222deg;
+}
+
+.aurora-theme .slide-background[data-slide-background="closing"] {
+  --aurora-left: 8%;
+  --aurora-top: -10%;
+  --aurora-width: 108%;
+  --aurora-height: 70%;
+  --aurora-turn: 176deg;
 }
 
 .aurora-theme
@@ -321,15 +340,10 @@
   )::before,
 .aurora-theme .slide-background [data-slide-motion] {
   position: absolute;
-  inset: var(--aurora-top) auto auto -15%;
-  width: 130%;
-  height: 20%;
-  mix-blend-mode: var(--aurora-blend);
-  mask-image:
-    linear-gradient(to bottom, #000 72%, transparent), var(--aurora-sides);
-  mask-composite: intersect;
-  transform: rotate(-6deg) skewX(-12deg) scaleY(5.5);
-  transform-origin: 50% 0;
+  inset: var(--aurora-top) auto auto var(--aurora-left);
+  width: var(--aurora-width);
+  height: var(--aurora-height);
+  rotate: var(--aurora-turn);
 }
 
 .aurora-theme
@@ -341,62 +355,53 @@
   )::before {
   content: "";
   background-image:
-    linear-gradient(to bottom, var(--slide-motion-color-1) 20%, transparent 78%),
-    repeating-linear-gradient(
-      to right,
-      var(--slide-motion-color-1) 0,
-      transparent 1.1% 1.6%,
-      var(--slide-motion-color-1) 3.7%
+    radial-gradient(
+      26% 34% at 56% 102%,
+      var(--slide-motion-color-2) 10%,
+      transparent
     ),
-    repeating-linear-gradient(
-      to right,
-      transparent 0 2%,
-      var(--slide-motion-color-1) 4.4%,
-      transparent 7.3%
+    radial-gradient(
+      42% 58% at 47% 102%,
+      var(--slide-motion-color-3) 35%,
+      transparent
     ),
-    linear-gradient(
-      to right,
-      var(--slide-motion-color-2) 12%,
-      var(--slide-motion-color-1) 24%,
-      var(--slide-motion-color-3) 38%,
-      var(--slide-motion-color-2) 47%,
-      var(--slide-motion-color-3) 58%,
-      var(--slide-motion-color-2) 69%,
-      var(--slide-motion-color-1) 76%,
-      var(--slide-motion-color-2) 86%,
-      var(--slide-motion-color-3)
+    radial-gradient(
+      36% 74% at 60% 102%,
+      var(--slide-motion-color-4) 35%,
+      transparent
+    ),
+    radial-gradient(
+      30% 92% at 38% 102%,
+      var(--slide-motion-color-5) 20%,
+      transparent 95%
+    ),
+    radial-gradient(
+      28% 86% at 68% 102%,
+      var(--slide-motion-color-5) 20%,
+      transparent 95%
     );
+  background-repeat: no-repeat;
+  opacity: 0.8;
+  mask-image:
+    linear-gradient(to top, #000 20%, transparent 92%),
+    repeating-conic-gradient(
+      from -80deg at 50% 150%,
+      #000 0 1deg,
+      rgb(0 0 0 / 74%) 4deg,
+      #000 5deg,
+      rgb(0 0 0 / 86%) 9deg,
+      #000 11deg
+    );
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
 }
-
-/* Under a running field the still curtains stay faintly, so the slide is never
- * empty between two sweeps. */
 
 .aurora-theme
   .slide-background:has(
     [data-slide-motion-state="running"],
     [data-slide-motion-state="frozen"]
   )::before {
-  opacity: 0.4;
-}
-
-/* Curtains turn from green to blue-green toward the top. */
-
-.aurora-theme
-  .slide-background:is(
-    [data-slide-background="hero"],
-    [data-slide-background="breaker"],
-    [data-slide-background="statement"],
-    [data-slide-background="closing"]
-  )::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background-image: linear-gradient(
-    174deg,
-    oklch(0.6 0.13 225) var(--aurora-tint-start),
-    oklch(0.6 0.13 225 / 0%) var(--aurora-tint-end)
-  );
-  mix-blend-mode: hue;
+  display: none;
 }
 
 /* The chrome sits on the field, so its rules take the ink at low strength. */
@@ -414,6 +419,24 @@
     var(--foreground) 18%,
     transparent
   );
+}
+
+/* Header text is backed by the sheet's own color, which shows only where the
+ * light passes behind it. The shadow is the padding, so nothing moves. */
+
+.aurora-theme:is(
+    [data-slide-background="hero"],
+    [data-slide-background="breaker"],
+    [data-slide-background="statement"],
+    [data-slide-background="closing"]
+  )
+  [data-slide-header]
+  > * {
+  --aurora-backing: color-mix(in oklab, var(--background) 72%, transparent);
+
+  background-color: var(--aurora-backing);
+  border-radius: 0.125rem;
+  box-shadow: 0 0 0 0.5rem var(--aurora-backing);
 }
 
 /* Block parts. */

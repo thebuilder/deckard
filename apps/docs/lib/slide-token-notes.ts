@@ -122,11 +122,19 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   },
   "slide-motion-color-2": {
     group: "backgrounds",
-    note: "The colour its bands and its wash are mixed toward",
+    note: "The first light: the brightest one in aurora, the bands in waves and wash",
   },
   "slide-motion-color-3": {
     group: "backgrounds",
-    note: "The second mix, which lands on the highlights",
+    note: "The second light, which lands on the highlights in waves and wash",
+  },
+  "slide-motion-color-4": {
+    group: "backgrounds",
+    note: "The third light in aurora. Unset, it repeats the one before",
+  },
+  "slide-motion-color-5": {
+    group: "backgrounds",
+    note: "The outer fringe in aurora. Unset, it repeats the one before",
   },
   "slide-motion-speed": {
     group: "backgrounds",
