@@ -16,6 +16,7 @@ import {
 } from "react"
 import { slideCountLabel, toSlideSummaries } from "../deck/slide-summary"
 import type { DeckPresentation, OverviewSlide } from "../deck/types"
+import { isForThisDeck } from "../lib/deck-id"
 import { isTypingTarget } from "../lib/event-target"
 import {
   overviewSlideParam,
@@ -30,7 +31,7 @@ import { PresenterKeyboardShortcut, PresenterSync } from "./presenter-controls"
 import { SlideContextProvider } from "./slide-context"
 import { SlideErrorBoundary } from "./slide-error-boundary"
 import { SlideFrame } from "./slide-frame"
-import { HeldSlideStep } from "./slide-stepper"
+import { cancelBackwardsEntry, HeldSlideStep } from "./slide-stepper"
 import { StaticMediaBoundary } from "./static-media-boundary"
 
 /** Where the overview was opened from. */
@@ -147,10 +148,7 @@ function OverviewCanvas({
       }}
     >
       <SlideContextProvider isPresenterPreview title={slide.authoredTitle}>
-        <HeldSlideStep
-          step={Math.max(slide.stepCount - 1, 0)}
-          stepCount={slide.stepCount}
-        >
+        <HeldSlideStep step={lastStepOf(slide)} stepCount={slide.stepCount}>
           <SlideFrame
             background={slide.background}
             deck={deck}
@@ -218,9 +216,32 @@ function OverviewItem({
   )
 }
 
+function lastStepOf(slide: OverviewSlide) {
+  return Math.max(slide.stepCount - 1, 0)
+}
+
+// Where the presenter's keys lead, a step at a time like on the slide itself.
+function remoteTargets(slides: OverviewSlide[], { index, step }: Origin) {
+  const slide = slides[index]
+  const before = slides[index - 1]
+  const after = slides[index + 1]
+  const here = slideStepUrl(slide.href, step)
+
+  return {
+    next:
+      step < lastStepOf(slide)
+        ? slideStepUrl(slide.href, step + 1)
+        : (after?.href ?? here),
+    previous:
+      step > 0 || !before
+        ? slideStepUrl(slide.href, Math.max(step - 1, 0))
+        : slideStepUrl(before.href, lastStepOf(before)),
+  }
+}
+
 // The deck window is showing the overview, and the presenter window still has a
-// deck to talk to: it keeps the slide the overview was opened from, and moving
-// on from there closes the overview.
+// deck to talk to: it keeps the slide and step the overview was opened from, and
+// moving on from there closes the overview.
 function usePresenterRemote(
   slides: OverviewSlide[],
   origin: Origin | null,
@@ -233,18 +254,22 @@ function usePresenterRemote(
       return
     }
 
-    const { index } = origin
+    const { next, previous } = remoteTargets(slides, origin)
     const channel = new BroadcastChannel(PRESENTER_CHANNEL_NAME)
 
     channel.addEventListener(
       "message",
       ({ data }: MessageEvent<PresenterChannelMessage>) => {
-        if (data?.type === "navigate-to-slide") {
+        if (!isForThisDeck(data)) {
+          return
+        }
+
+        if (data.type === "navigate-to-slide") {
           router.push(data.href)
-        } else if (data?.type === "navigate-next") {
-          router.push((slides[index + 1] ?? slides[index]).href)
-        } else if (data?.type === "navigate-previous") {
-          router.push((slides[index - 1] ?? slides[index]).href)
+        } else if (data.type === "navigate-next") {
+          router.push(next)
+        } else if (data.type === "navigate-previous") {
+          router.push(previous)
         }
       }
     )
@@ -278,6 +303,9 @@ export function DeckOverview({
     }
   }, [current, origin, router])
 
+  // A move to the previous slide that the overview interrupted is off.
+  useEffect(cancelBackwardsEntry, [])
+
   // The slide the overview was opened from starts focused and in view, so the
   // arrow keys move from there.
   useEffect(() => {
@@ -307,7 +335,12 @@ export function DeckOverview({
 
       if (event.key === "Escape" || event.key.toLowerCase() === "o") {
         event.preventDefault()
-        close()
+
+        // The press that opened the overview may still be held down.
+        if (!event.repeat) {
+          close()
+        }
+
         return
       }
 

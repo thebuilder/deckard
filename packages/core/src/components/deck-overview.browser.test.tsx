@@ -8,7 +8,7 @@ import { PRESENTER_CHANNEL_NAME } from "../types/presenter"
 import { pushed } from "./__fixtures__/next-navigation"
 import { DeckOverview } from "./deck-overview"
 import { useIsPresenterPreview } from "./slide-context"
-import { SlideStep } from "./slide-stepper"
+import { SlideStep, SlideStepper, useSlideStepper } from "./slide-stepper"
 
 const deck: DeckPresentation = {
   canvas: {
@@ -32,6 +32,20 @@ const deck: DeckPresentation = {
 
 function PreviewProbe() {
   return <i data-preview={String(useIsPresenterPreview())} />
+}
+
+function BackButton() {
+  const stepper = useSlideStepper()
+
+  return (
+    <button
+      data-step={stepper?.currentStep}
+      onClick={stepper?.previous}
+      type="button"
+    >
+      back
+    </button>
+  )
 }
 
 function overviewSlide(number: number): OverviewSlide {
@@ -160,8 +174,59 @@ describe("DeckOverview", () => {
       })
     })
 
-    channel.postMessage({ type: "navigate-next" })
-    await vi.waitFor(() => expect(pushed).toEqual(["/slides/s5"]))
     channel.close()
+  })
+
+  it.each([
+    ["navigate-next", "?slide=s4&step=1", "/slides/s4?step=2"],
+    ["navigate-next", "?slide=s4&step=2", "/slides/s5"],
+    ["navigate-next", "?slide=s7&step=2", "/slides/s7?step=2"],
+    ["navigate-previous", "?slide=s4&step=1", "/slides/s4"],
+    ["navigate-previous", "?slide=s4", "/slides/s3?step=2"],
+    ["navigate-previous", "?slide=s1", "/slides/s1"],
+  ] as const)("answers %s from %s a step at a time", async (type, from, to) => {
+    const channel = new BroadcastChannel(PRESENTER_CHANNEL_NAME)
+    mount(from)
+
+    channel.postMessage({ to: "another-tab", type })
+    channel.postMessage({ type })
+
+    await vi.waitFor(() => expect(pushed).toEqual([to]))
+    channel.close()
+  })
+
+  it("stays open while the key that opened it is held down", () => {
+    mount("?slide=s4")
+    document.activeElement?.dispatchEvent(
+      new KeyboardEvent("keydown", { bubbles: true, key: "o", repeat: true })
+    )
+
+    expect(pushed).toEqual([])
+  })
+
+  it("forgets a move to the previous slide that it interrupted", () => {
+    function show(href: string, previousHref?: string) {
+      Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
+      act(() =>
+        root.render(
+          <SlideStepper
+            href={href}
+            key={href}
+            previousHref={previousHref}
+            stepCount={3}
+          >
+            <BackButton />
+          </SlideStepper>
+        )
+      )
+      Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: false })
+
+      return container.querySelector("button")
+    }
+
+    show("/slides/s4", "/slides/s3")?.click()
+    mount("?slide=s4")
+
+    expect(show("/slides/s3")?.dataset.step).toBe("0")
   })
 })

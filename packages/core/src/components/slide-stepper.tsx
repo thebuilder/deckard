@@ -11,6 +11,7 @@ import {
   useRef,
   useState,
 } from "react"
+import { isForThisDeck } from "../lib/deck-id"
 import { deckKeyDirection, isInteractiveTarget } from "../lib/event-target"
 import { cn } from "../lib/utils"
 import type {
@@ -98,6 +99,10 @@ export function useSlideStepper() {
 // that slide opens on its last step, and a jump to the same slide does not.
 let enteringBackwards: string | null = null
 
+export function cancelBackwardsEntry() {
+  enteringBackwards = null
+}
+
 export function SlideStepper({
   children,
   href,
@@ -132,9 +137,7 @@ export function SlideStepper({
     setCurrentStep(clampedInitialStep)
   }
 
-  useEffect(() => {
-    enteringBackwards = null
-  }, [])
+  useEffect(cancelBackwardsEntry, [])
 
   // A presenter preview is an iframe the console owns. It steps the frame in
   // place, so a step press does not load the slide document again.
@@ -340,6 +343,10 @@ export function SlideStepper({
     const channel = new BroadcastChannel(PRESENTER_CHANNEL_NAME)
 
     function handleMessage(event: MessageEvent<PresenterChannelMessage>) {
+      if (!isForThisDeck(event.data)) {
+        return
+      }
+
       if (event.data?.type === "navigate-previous") {
         goPrevious()
         return

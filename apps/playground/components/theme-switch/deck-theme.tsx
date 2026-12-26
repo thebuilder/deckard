@@ -37,6 +37,8 @@ function readColorMode(value: unknown) {
   return value === "light" || value === "dark" ? value : null
 }
 
+let hasAnnounced = false
+
 /*
  * The docs site frames the deck and drives it from outside: a theme and a color
  * mode, posted as `{ type: "deckard:view", theme?, mode? }`. Both are choices a
@@ -45,6 +47,13 @@ function readColorMode(value: unknown) {
  * the page around it once it is listening.
  */
 function useViewMessages(setColorMode: (mode: string) => void) {
+  // next-themes hands out a new setter with every mode change.
+  const latestSetColorMode = useRef(setColorMode)
+
+  useEffect(() => {
+    latestSetColorMode.current = setColorMode
+  }, [setColorMode])
+
   useEffect(() => {
     function handleMessage(event: MessageEvent) {
       const data: unknown = event.data
@@ -67,20 +76,23 @@ function useViewMessages(setColorMode: (mode: string) => void) {
       }
 
       if (mode) {
-        setColorMode(mode)
+        latestSetColorMode.current(mode)
       }
     }
 
     window.addEventListener("message", handleMessage)
 
-    if (window.parent !== window) {
+    // Once for each page load. The page around the deck answers with the view it
+    // holds, which would undo a mode picked in the deck since.
+    if (window.parent !== window && !hasAnnounced) {
+      hasAnnounced = true
       window.parent.postMessage({ type: "deckard:ready" }, "*")
     }
 
     return () => {
       window.removeEventListener("message", handleMessage)
     }
-  }, [setColorMode])
+  }, [])
 }
 
 function ThemeSwitchReader() {

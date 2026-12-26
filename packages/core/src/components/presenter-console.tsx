@@ -488,6 +488,8 @@ export function PresenterConsole({
   const [timer, setTimer] = useState<TimerState | null>(null)
   const [notesFontSize, setNotesFontSize] = useState(1.5)
   const channelRef = useRef<BroadcastChannel | null>(null)
+  // The deck tab this window follows: the last one that moved.
+  const followedRef = useRef<string | undefined>(undefined)
 
   useEffect(() => {
     setClock(new Date())
@@ -531,6 +533,18 @@ export function PresenterConsole({
         return
       }
 
+      // Every open tab answers. Another one takes over when it moves, or when
+      // the one followed has stopped answering.
+      if (
+        event.data.isAnswer &&
+        followedRef.current !== undefined &&
+        event.data.from !== followedRef.current &&
+        unanswered <= maxUnanswered
+      ) {
+        return
+      }
+
+      followedRef.current = event.data.from
       unanswered = 0
       setIsConnected(true)
       setState(event.data.payload)
@@ -573,7 +587,7 @@ export function PresenterConsole({
         | { type: "navigate-to-slide" }
       >
     ) => {
-      channelRef.current?.postMessage(message)
+      channelRef.current?.postMessage({ ...message, to: followedRef.current })
     },
     []
   )

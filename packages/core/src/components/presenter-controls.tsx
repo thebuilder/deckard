@@ -3,6 +3,7 @@
 import { MonitorUp } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import type { SlideSummary } from "../deck/types"
+import { deckId } from "../lib/deck-id"
 import { isTypingTarget } from "../lib/event-target"
 import type {
   PresenterChannelMessage,
@@ -108,6 +109,8 @@ export function PresenterSync({
       }
 
       channel.postMessage({
+        from: deckId,
+        isAnswer: true,
         payload: stateRef.current,
         type: "slide-state",
       } satisfies PresenterChannelMessage)
@@ -128,6 +131,7 @@ export function PresenterSync({
     }
 
     channelRef.current.postMessage({
+      from: deckId,
       payload: state,
       type: "slide-state",
     } satisfies PresenterChannelMessage)
@@ -136,11 +140,13 @@ export function PresenterSync({
   return null
 }
 
-// A window opened a moment ago is on about:blank. One that has gone to another
-// origin does not say where it is.
-function isBlank(target: Window) {
+// A window opened a moment ago is on about:blank. One that shows an error page or
+// another site does not say where it is.
+function isShowing(target: Window, href: string) {
   try {
-    return target.location.href === "about:blank"
+    const { pathname } = new URL(href, window.location.href)
+
+    return new URL(target.location.href).pathname === pathname
   } catch {
     return false
   }
@@ -159,7 +165,7 @@ function openPresenterWindow(href: string) {
     return
   }
 
-  if (isBlank(presenterWindow)) {
+  if (!isShowing(presenterWindow, href)) {
     presenterWindow.location.href = href
   }
 

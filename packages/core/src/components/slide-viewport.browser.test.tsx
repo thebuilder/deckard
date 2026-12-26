@@ -68,7 +68,10 @@ async function settledRect(
   const fitted = config.width * expectedScale(boxWidth, boxHeight, config)
 
   await vi.waitUntil(
-    () => Math.abs(stage.getBoundingClientRect().width - fitted) < 0.5
+    () => Math.abs(stage.getBoundingClientRect().width - fitted) < 0.5,
+    // The observer reports on a painted frame, and a busy CI machine can hold
+    // WebKit's back for longer than the default second.
+    { timeout: 5000 }
   )
 
   return stage.getBoundingClientRect()

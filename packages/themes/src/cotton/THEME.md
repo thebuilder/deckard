@@ -69,6 +69,7 @@ is a rounded line along the bottom edge. `--slide-chrome-size` and
 
 - `--slide-pill`: the radius of a pill.
 - `--cotton-ink`: a darker terracotta for small text.
+- `--cotton-alert-ink`: the text on an alert status in a `LogList`.
 
 ## Changing it
 

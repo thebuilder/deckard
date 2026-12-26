@@ -41,14 +41,22 @@ export type PresenterChannelMessage =
   | {
       type: "slide-state"
       payload: PresenterSlideState
+      /** The deck tab that sent it. */
+      from?: string
+      /** Set on an answer to "request-state", and not on a move. */
+      isAnswer?: boolean
     }
   | {
       type: "navigate-previous"
+      /** The deck tab to move. Without it every tab does. */
+      to?: string
     }
   | {
       type: "navigate-next"
+      to?: string
     }
   | {
       type: "navigate-to-slide"
       href: string
+      to?: string
     }

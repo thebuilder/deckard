@@ -226,10 +226,13 @@
     --slide-progress-fill: var(--primary-foreground);
   }
 
-  /* Full bleed media is dark under its scrim in both color modes, so the copy on
-   * it and the footer below take the media ink. */
+  /* Media is dark under its scrim in both color modes, so the copy on it takes
+   * the media ink. So does the footer of a fullscreen slide, which is over it. */
   [data-slide-canvas] [data-slide-media-overlay],
-  [data-slide-canvas]:has([data-slide-media-overlay]) [data-slide-footer] {
+  [data-slide-canvas][data-slide-layout="fullscreen"]:has(
+      [data-slide-media-overlay]
+    )
+    [data-slide-footer] {
     --primary: var(--slide-media-foreground);
     --muted-foreground: var(--slide-media-foreground-muted);
     --slide-chrome-foreground: var(--slide-media-foreground-muted);
@@ -373,7 +376,7 @@
  *   [data-slide-media]             a media layout
  *   [data-slide-media-item]        one captioned figure in a pair or a gallery
  *   [data-slide-media-frame]       the framed box the image fills
- *   [data-slide-media-overlay]     the scrim over full bleed media
+ *   [data-slide-media-overlay]     the scrim under copy on media
  *   [data-slide-media-caption]     the caption under or beside it
  *   [data-slide-media-credit]      the credit line
  *   [data-slide-table]             a DataTable

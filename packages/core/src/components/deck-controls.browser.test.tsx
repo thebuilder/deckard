@@ -233,6 +233,19 @@ describe("DeckControls", () => {
     expect(opened.focus).toHaveBeenCalled()
   })
 
+  it.each(["https://deck.example/not-the-presenter", "chrome-error://page"])(
+    "loads the presenter route over a window left on %s",
+    (current) => {
+      const opened = presenterWindow(current)
+      vi.spyOn(window, "open").mockReturnValue(opened)
+      mountControls({ presenterHref: "/review/presenter" })
+
+      button("Open presenter view").click()
+
+      expect(opened.location.href).toBe("/review/presenter")
+    }
+  )
+
   // Loading the route again restarts the talk timer.
   it("brings an open presenter window forward without loading it again", () => {
     const current = "https://deck.example/review/presenter"

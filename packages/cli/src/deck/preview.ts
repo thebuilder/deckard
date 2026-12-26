@@ -336,9 +336,17 @@ export async function openSlide(
   href: string,
   colorMode: ColorMode
 ): Promise<void> {
-  await page.goto(`${baseUrl}${href}?step=${lastStep}`, {
+  const response = await page.goto(`${baseUrl}${href}?step=${lastStep}`, {
     waitUntil: "networkidle",
   })
+
+  // The slides come from deck/deck.ts and the pages from the build, so an old
+  // build can be missing one. Its 404 page would pass for the slide.
+  if (response && !response.ok()) {
+    throw new Error(
+      `${href} answered ${response.status()}. The build does not have this slide. Run again without --skip-build, and check that the deck has the same slides in a production build.`
+    )
+  }
 
   // A theme can self-host its typeface, and font-display: swap paints the
   // fallback first. Every capture below measures or photographs the slide, so

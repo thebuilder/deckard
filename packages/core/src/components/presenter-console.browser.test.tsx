@@ -276,6 +276,43 @@ describe("PresenterConsole", () => {
     expect(container.textContent).not.toContain("Waiting")
   })
 
+  it("stays with one of two open decks until the other one moves", async () => {
+    const moves: PresenterChannelMessage[] = []
+    const answer = (from: string, slide: SlideSummary, isAnswer: boolean) =>
+      deck.postMessage({
+        from,
+        isAnswer,
+        payload: { ...deckState(0), slide },
+        type: "slide-state",
+      } satisfies PresenterChannelMessage)
+    const title = () => container.querySelector("header p")?.textContent
+
+    deck.close()
+    deck = new BroadcastChannel(PRESENTER_CHANNEL_NAME)
+    deck.addEventListener("message", ({ data }) => {
+      if (data.type === "request-state") {
+        answer("first", slides[1], true)
+        answer("second", slides[2], true)
+      } else {
+        moves.push(data)
+      }
+    })
+
+    await mountConsole()
+    await wait(1200)
+    expect(title()).toContain("Slide 2")
+
+    press("ArrowRight")
+    await expect
+      .poll(() => moves)
+      .toEqual([{ to: "first", type: "navigate-next" }])
+
+    answer("second", slides[2], false)
+    await expect.poll(title).toContain("Slide 3")
+    await wait(1200)
+    expect(title()).toContain("Slide 3")
+  })
+
   it("says so when the deck closes, and recovers when it comes back", async () => {
     await mountConsole()
     deck.close()
