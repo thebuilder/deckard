@@ -8,35 +8,32 @@ export const meta: SlideMeta = {
   title: "Discovery",
 }
 
-export const notes = `Show the file tree next to this slide. Every slide after the spread is a file in deck/slides, and the array never names any of them.
+export const notes = `Show the file tree next to this slide.
 
-The glob is eager, so every module is in the bundle either way. Moving a slide into its own file changes where you edit it, not what ships.
-
-Keep the manual point in the room. deck/slides.tsx is still a plain array, and a deck that never adds a file needs none of it.`
+This is optional. A deck that keeps every slide in deck/slides.tsx needs none of it.`
 
 export default function DiscoverySlide() {
   return (
     <OpenContentSlide
-      description="This slide is deck/slides/20-discovery.slide.tsx. The deck array never names it."
-      eyebrow="Discovery"
+      description="This one is deck/slides/20-discovery.slide.tsx."
       title="Slides can live in their own files"
     >
       <FeatureGrid
         items={[
           {
             description:
-              "One eager glob over deck/slides hands every .slide.tsx module to discoverSlides, which sorts them and returns slide definitions.",
-            title: "One glob, eager",
+              "discoverSlides takes every .slide.tsx file in deck/slides and sorts them.",
+            title: "Finding them",
           },
           {
             description:
-              "The spread sits between the manual cover and closing slides, so the discovered group lands exactly there and nowhere else.",
-            title: "The array decides placement",
+              "Spread the result into the deck array where the group should go.",
+            title: "Placing them",
           },
           {
             description:
-              "Extract a slide once it grows its own data loading, widgets, or long notes. A slide that reads fine in the array can stay in the array.",
-            title: "Extraction is an editing call",
+              "Move a slide out when it has its own data, widgets, or long notes.",
+            title: "When to use one",
           },
         ]}
       />

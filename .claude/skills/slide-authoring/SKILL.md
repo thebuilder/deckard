@@ -24,35 +24,35 @@ size. `apps/playground/deck/deck.ts` names it, and its document sits in
 Compose the body from the blocks in `apps/playground/app/slides/blocks/`. Write
 new markup only when none of these fits.
 
-| Block                                      | Use it for                                        |
-| ------------------------------------------ | ------------------------------------------------- |
-| `HeroSlide` (templates.tsx)                | the opener, one headline and a credit row         |
-| `HeroSplitSlide` (templates.tsx)           | the opener with its facts stood up in a rail      |
-| `HeroCenteredSlide` (templates.tsx)        | the centered opener, with an optional pill badge  |
-| `BreakerSlide` (templates.tsx)             | a section divider, with an optional index         |
-| `MinimalBreakerSlide` (templates.tsx)      | a rule and a title, centered, with no index       |
-| `StatementSlide` (templates.tsx)           | one sentence at display size                      |
-| `CodeSplitSlide` (templates.tsx)           | a block one side, numbered notes the other        |
-| `ContentSlideCard` (templates.tsx)         | intro copy above a bordered panel                 |
-| `OpenContentSlide` (templates.tsx)         | the same intro with no panel                      |
-| `FocusSlide` (templates.tsx)               | one block, no heading                             |
-| `BulletList` (collections.tsx)             | four to six numbered points                       |
-| `RevealList` (collections.tsx)             | points revealed in order with `SlideStep`         |
-| `ContentsList` (collections.tsx)           | an agenda: numeral, section, folio                |
-| `ColumnGrid` (collections.tsx)             | parallel points as ruled, numbered columns        |
-| `FeatureGrid` (collections.tsx)            | three parallel cards                              |
-| `CardGrid` (collections.tsx)               | cards on two or three columns, one of them tinted |
-| `StatGrid` (metrics.tsx)                   | two to four figures with their comparisons        |
-| `QuoteSlide` (prose.tsx)                   | someone else's sentence, attributed on a rule     |
-| `ProseSlide` (prose.tsx)                   | a label rail beside running copy                  |
-| `DataTable` (tables.tsx)                   | columns of figures, one row highlighted           |
-| `Timeline` (tables.tsx)                    | milestones as columns on one rule                 |
-| `LogList` (tables.tsx)                     | timestamped rows with a status                    |
-| `ImageShowcaseSlide` (media.tsx)           | copy left, one image right, caption under it      |
-| `MediaPair` (media.tsx)                    | two captioned frames side by side                 |
-| `MediaGallery` (media.tsx)                 | captioned frames on a grid                        |
-| `FullscreenMediaSlide` (media.tsx)         | an image or video bleeding to every canvas edge   |
-| `Eyebrow`, `SlideHeading` (typography.tsx) | your own layout, with the deck's type rhythm      |
+| Block                                 | Use it for                                        |
+| ------------------------------------- | ------------------------------------------------- |
+| `HeroSlide` (templates.tsx)           | the opener, one headline and a credit row         |
+| `HeroSplitSlide` (templates.tsx)      | the opener with its facts stood up in a rail      |
+| `HeroCenteredSlide` (templates.tsx)   | the centered opener                               |
+| `BreakerSlide` (templates.tsx)        | a section divider, with an optional lead          |
+| `MinimalBreakerSlide` (templates.tsx) | a centered title                                  |
+| `StatementSlide` (templates.tsx)      | one sentence at display size                      |
+| `CodeSplitSlide` (templates.tsx)      | a block one side, notes the other                 |
+| `ContentSlideCard` (templates.tsx)    | intro copy above a bordered panel                 |
+| `OpenContentSlide` (templates.tsx)    | the same intro with no panel                      |
+| `FocusSlide` (templates.tsx)          | one block, no heading                             |
+| `BulletList` (collections.tsx)        | three to six points, `ordered` to number them     |
+| `RevealList` (collections.tsx)        | points revealed in order with `SlideStep`         |
+| `ContentsList` (collections.tsx)      | an agenda: each section and its slide number      |
+| `ColumnGrid` (collections.tsx)        | parallel points as ruled columns                  |
+| `FeatureGrid` (collections.tsx)       | three parallel cards                              |
+| `CardGrid` (collections.tsx)          | cards on two or three columns, one of them tinted |
+| `StatGrid` (metrics.tsx)              | two to four figures with their comparisons        |
+| `QuoteSlide` (prose.tsx)              | someone else's sentence, attributed on a rule     |
+| `ProseSlide` (prose.tsx)              | running copy, with short notes beside it          |
+| `DataTable` (tables.tsx)              | columns of figures, one row highlighted           |
+| `Timeline` (tables.tsx)               | milestones as columns on one rule                 |
+| `LogList` (tables.tsx)                | timestamped rows with a status                    |
+| `ImageShowcaseSlide` (media.tsx)      | copy left, one image right, caption under it      |
+| `MediaPair` (media.tsx)               | two captioned frames side by side                 |
+| `MediaGallery` (media.tsx)            | captioned frames on a grid                        |
+| `FullscreenMediaSlide` (media.tsx)    | an image or video bleeding to every canvas edge   |
+| `SlideHeading` (typography.tsx)       | your own layout, with the deck's type rhythm      |
 
 Prefer an explicit variant component over a boolean prop. `ContentSlideCard`,
 `OpenContentSlide`, and `FocusSlide` are three components rather than one with a
@@ -64,51 +64,57 @@ Every block is left aligned and fills the padded frame. `HeroCenteredSlide` and
 block's outer element, and cap a measure only where prose needs it, in canvas
 pixels the way `typography.tsx` does.
 
-Counts are yours. `FeatureGrid` is three across, but `ContentsList`,
-`ColumnGrid`, `CardGrid`, `Timeline`, `MediaGallery`, and `DataTable` take as
-many items as you give them, and the overflow check is what tells you when that
-is too many. Two blocks say no in the type: `StatGrid` takes two to four, and
-`MediaPair` takes exactly two.
+`StatGrid` takes two to four items and `MediaPair` takes two. The other
+collections take any number, and the overflow check reports when there are too
+many. `FeatureGrid` is three across, so use `CardGrid` for four.
+
+Blocks fall back to the slide's own `title`, so set it in the metadata and leave
+the prop out. `FullscreenMediaSlide` and `ImageShowcaseSlide` draw no heading, so
+put a `SlideHeading` in their `children`.
+
+## Leave out the decoration
+
+A slide holds its title and its content. Do not add:
+
+- a small label above a title or a card heading, in capitals or not. Put the
+  event, the speaker, and the date in the `meta` row of `HeroSlide`, and drop a
+  label that names the topic the title already names.
+- section numbers, or `01`, `02`, `03` on points that have no order. Set
+  `ordered` on `BulletList` when the order matters.
+- a pill, a short accent line, or an icon that carries no information.
+- capitals with wide letter spacing, or a mono face for anything but code,
+  times, and figures.
 
 ## Card, open, or focus
 
-One surface per slide. A slide is either a framed panel with flat content in it,
-or an open frame holding content that carries its own surface. Never a bordered
-panel full of bordered cards.
+Put at most one bordered surface on a slide.
 
 - `ContentSlideCard` when the body has no surface of its own: a paragraph, a
   short definition list, your own flat markup.
 - `OpenContentSlide` when the body brings its own frame: `FeatureGrid`,
   `BulletList`, `StatGrid`, `CodeBlock`, a chart, a table.
-- `FocusSlide` when the body is the whole point and the heading was scaffolding:
-  a code sample, a list of keys, one image, three figures. It hands the block
-  the whole frame at the normal type scale, so a code sample shows more lines
-  rather than bigger ones, and takes one optional `kicker` string for
-  orientation. No heading, no lead, no panel. Do not reach for it when the
-  slide needs a sentence to make sense.
+- `FocusSlide` when the body needs no heading: a code sample, a list of keys, one
+  image, three figures. The block gets the whole frame at the normal type scale,
+  so a code sample shows more lines rather than bigger ones. `caption` puts one
+  line under it, such as a filename. Use `OpenContentSlide` when the slide needs a sentence to make
+  sense.
 
-The rule is a convention with a warning behind it. A block with its own surface
-carries `data-slide-surface`, `ContentSlideCard`'s panel carries
-`data-slide-panel`, and the panel always paints its card. Put a surfaced block
-inside one and you get a frame inside a frame on the slide, plus a console
-warning in development naming `OpenContentSlide` and `FocusSlide`. Switch to one
-of those.
+A block with its own surface carries `data-slide-surface`. Put one inside
+`ContentSlideCard` and you get a frame inside a frame, and a console warning in
+development naming `OpenContentSlide` and `FocusSlide`.
 
 A new block that paints a border or a background needs `data-slide-surface` on
 its outer element, so a card wrapped around it says so.
 
 ## Name the parts a theme reaches
 
-Tokens are half the theme contract. Data attributes are the other half. Every
-part of a block a theme might want to restyle carries one, from
-`data-slide-eyebrow` and `data-slide-list-marker` to `data-stat-meter`, and the
-theme styles those attributes including decorative `::before` content. Phosphor
-writes `[x]` where the list number goes and ledger hangs a rule there instead,
-and neither touches the block. The full list is the block part contract at the
-bottom of `@thebuilder/deckard-core/styles.css`. A new block adds its parts to that list.
+Themes style blocks through data attributes, such as `data-slide-title`,
+`data-slide-list-marker`, and `data-stat-meter`, decorative `::before` content
+included. The full list is the block part contract at the bottom of
+`@thebuilder/deckard-core/styles.css`. A new block adds its parts to that list.
 
-A theme styles parts; it never adds content. A boot log, a status table, a
-cursor line with words in it are slide content, so they go in a block.
+Put real content, such as a status table or a boot log, in a block rather than in
+theme CSS.
 
 ## Inline, or its own file
 
@@ -135,8 +141,7 @@ export default async function PricingSlide() {
 }
 ```
 
-Discovery is an editing convenience. The glob is eager, so both forms ship
-identical bundles.
+Both forms load the same way, so choose the one that is easier to edit.
 
 ## Server components
 
@@ -151,31 +156,29 @@ the data resolves.
 
 A discovered module has to be synchronous. Top-level await anywhere in its
 imports turns it into an async module, the eager glob hands back a promise, and
-discovery throws naming the file. That is why `CodeBlock` ships from
-`@thebuilder/deckard-core/code-block` and why a slide using it stays in the array.
+discovery throws naming the file. `CodeBlock` from
+`@thebuilder/deckard-core/code-block` does this, so a slide using it stays in the
+array.
 
-## The canvas is 1920x1080, always
+## Size against the canvas
 
 Size content with `h-full`, percentages, and fixed values. No `svh`, `vh`, `vw`,
-and no `sm:` or `lg:` breakpoints inside the canvas. The canvas is one fixed size
-and the browser window is not.
+and no `sm:` or `lg:` breakpoints inside the canvas. They follow the browser
+window, and the canvas is a fixed 1920x1080.
 
 What does not fit gets clipped. `next dev` draws an amber outline and logs a
 warning; `pnpm deck:check-overflow` fails on it. Trim the content, or wrap the
 part that has to scroll in `SlideScrollArea` from `@thebuilder/deckard-core/components`, so
 scrolling never steps the deck.
 
-Both of those run one measurement, and it catches three things. Content past the
-canvas edge. Content still inside the canvas but running under
-`[data-slide-header]` or over `[data-slide-footer]`, which is the failure that
-looks fine in a screenshot of the body and wrong on the slide. And a box with a
-non-visible `overflow` whose content is bigger than it is, which says nothing at
-all. Each finding names the part by its `data-slide-*` or `data-stat-*`
-attribute, so a report reads back to the block that made it.
+Both run the same measurement. It reports content past the canvas edge, content
+running under `[data-slide-header]` or `[data-slide-footer]`, and a box that
+hides its own overflow. Each finding names the part by its `data-slide-*` or
+`data-stat-*` attribute. The command measures a slide with every step revealed,
+and the outline measures the step on screen.
 
-Inside a `SlideScrollArea` nothing is measured for the last two, and a
-`layout: "fullscreen"` slide is not measured against the chrome, because in both
-cases leaving the box is the point. Everywhere else, trim.
+Content inside a `SlideScrollArea` is exempt from the last two checks, and a
+`layout: "fullscreen"` slide is exempt from the header and footer check.
 
 Inside the canvas, style with semantic tokens (`bg-card`, `text-muted-foreground`,
 `border-border`) or slide tokens (`--slide-title-size`, `--slide-code-size`,
@@ -183,7 +186,7 @@ Inside the canvas, style with semantic tokens (`bg-card`, `text-muted-foreground
 font size where a token exists. Changing how a background variant looks is a
 `theme.css` edit, not a component edit.
 
-Outside the canvas, in the deck controls, command center, presenter console, and
+Outside the canvas, in the deck controls, slide list, overview, presenter console, and
 dialogs, keep the app tokens from `app/globals.css`.
 
 The deck header and footer are inside the canvas and belong to the theme. Core
@@ -198,10 +201,14 @@ in `deck.ts` leaves the progress element out of the deck entirely.
 1-based position. Lowercase letters, digits, and hyphens only, and unique.
 
 `stepCount` plus `SlideStep` reveals content in phases. Steps stay in the layout
-while hidden, so a stepped slide takes its full height from the first step.
+while hidden, so nothing reflows. The overflow check, the screenshots, and the
+PDF capture the slide with every step revealed, `mountOnReveal` content included.
 
-`notes` is speaker-only text. It reaches the presenter window, which opens with
-`P` or the popout button and lives at `/presenter`.
+`counted: false` leaves a backup slide out of the slide count. It keeps its URL
+and its place in the deck.
+
+`notes` is speaker-only text for the presenter window, which opens with `P`. It
+ships in the slide's HTML, so keep secrets out of it.
 
 `layout: "fullscreen"`, `header`, `footer`, and `background` change the frame for
 one slide. Use them instead of route-level special cases.

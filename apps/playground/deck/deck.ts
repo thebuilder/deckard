@@ -13,9 +13,9 @@ export const deck = defineDeck({
   header: {
     brand: "Deckard",
     href: "/",
-    meta: "March 2026",
     mode: "auto",
   },
+  routes: { overview: "/overview" },
   slides,
   theme: meridian,
   title: "Deckard",

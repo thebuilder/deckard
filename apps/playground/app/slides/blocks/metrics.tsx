@@ -1,16 +1,12 @@
 export interface Stat {
   caption: React.ReactNode
-  /* A rough proportion of the column, 0 to 1. It is a meter, not a chart. */
+  /* A proportion from 0 to 1, drawn as a bar under the figure. */
   meter?: number
   unit?: string
   value: string
 }
 
-/*
- * Two to four figures. The range is the type rather than a note, because a
- * fifth column stops being a figure and starts being a table, and one column
- * is a sentence with a number in it.
- */
+/* Two to four figures. Use DataTable for more. */
 export type StatGridItems =
   | readonly [Stat, Stat]
   | readonly [Stat, Stat, Stat]
@@ -23,7 +19,7 @@ function meterWidth(meter: number) {
 export function StatGrid({ items }: { items: StatGridItems }) {
   return (
     <dl
-      className="grid gap-14"
+      className="grid h-full content-center gap-14"
       data-slide-surface=""
       data-stat-grid=""
       style={{
@@ -53,7 +49,7 @@ export function StatGrid({ items }: { items: StatGridItems }) {
             {item.value}
             {item.unit ? (
               <span
-                className="text-muted-foreground text-[length:var(--slide-figure-unit-size)]"
+                className="text-muted-foreground ms-[0.2em] text-[length:var(--slide-figure-unit-size)]"
                 data-stat-unit=""
               >
                 {item.unit}

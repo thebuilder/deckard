@@ -36,8 +36,8 @@ function PresetButton({
   return (
     <Button
       aria-pressed={isSelected}
+      className="h-14 px-6 text-[length:var(--slide-support-size)]"
       onClick={handleClick}
-      size="sm"
       type="button"
       variant={isSelected ? "default" : "outline"}
     >

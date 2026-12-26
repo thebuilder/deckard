@@ -41,7 +41,8 @@ function readColorMode(value: unknown) {
  * The docs site frames the deck and drives it from outside: a theme and a color
  * mode, posted as `{ type: "deckard:view", theme?, mode? }`. Both are choices a
  * reader can already make inside the deck, so any origin may send them, and a
- * value nothing ships is ignored.
+ * value nothing ships is ignored. The deck posts `{ type: "deckard:ready" }` to
+ * the page around it once it is listening.
  */
 function useViewMessages(setColorMode: (mode: string) => void) {
   useEffect(() => {
@@ -71,6 +72,10 @@ function useViewMessages(setColorMode: (mode: string) => void) {
     }
 
     window.addEventListener("message", handleMessage)
+
+    if (window.parent !== window) {
+      window.parent.postMessage({ type: "deckard:ready" }, "*")
+    }
 
     return () => {
       window.removeEventListener("message", handleMessage)

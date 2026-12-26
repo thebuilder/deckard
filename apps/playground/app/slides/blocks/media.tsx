@@ -1,6 +1,7 @@
 import { SlideMediaVideo } from "@thebuilder/deckard-core/components"
 import type { ImageProps } from "next/image"
 import Image from "next/image"
+import { HiddenSlideTitle } from "@/app/slides/blocks/typography"
 
 export interface ImageShowcaseConfig {
   alt?: string
@@ -15,18 +16,7 @@ export interface ImageShowcaseConfig {
   unoptimized?: boolean
 }
 
-export interface MediaPanel {
-  alt?: string
-  blurDataURL?: string
-  caption?: React.ReactNode
-  credit?: React.ReactNode
-  fit?: "cover" | "contain"
-  placeholder?: ImageProps["placeholder"]
-  priority?: boolean
-  sizes?: string
-  src: ImageProps["src"]
-  unoptimized?: boolean
-}
+export type MediaPanel = ImageShowcaseConfig
 
 interface FullscreenImageMedia {
   alt?: string
@@ -110,11 +100,8 @@ function resolvePlaceholder(
   return media.placeholder
 }
 
-/*
- * A slide is one screen, so nothing on it is below the fold and lazy loading it
- * only means the room watches the picture arrive. next/image warns when
- * priority and loading are both set, so priority wins where a deck asked for it.
- */
+/* Nothing on a slide is below the fold, so images load eagerly. next/image warns
+ * when priority and loading are both set, so priority wins. */
 function eagerLoading(priority: boolean | undefined) {
   return priority ? undefined : ("eager" as const)
 }
@@ -162,7 +149,7 @@ export function FullscreenMediaSlide({
           loading={eagerLoading(media.priority)}
           placeholder={resolvedPlaceholder}
           priority={media.priority}
-          sizes={media.sizes}
+          sizes={media.sizes ?? "100vw"}
           src={media.src}
           unoptimized={media.unoptimized}
         />
@@ -240,7 +227,7 @@ function MediaFigure({ panel }: { panel: MediaPanel }) {
       ) : null}
       {panel.credit ? (
         <p
-          className="text-muted-foreground tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
+          className="text-muted-foreground text-[length:var(--slide-label-size)]"
           data-slide-media-credit=""
         >
           {panel.credit}
@@ -250,12 +237,8 @@ function MediaFigure({ panel }: { panel: MediaPanel }) {
   )
 }
 
-/*
- * Two framed images side by side, each captioned under itself. The pair is a
- * tuple rather than an array because two is the layout: a third frame on this
- * row is a gallery, and MediaGallery puts it on a grid instead of squeezing the
- * row until none of the three reads.
- */
+/* Two framed images side by side, each with its own caption. Use MediaGallery for
+ * three or more. */
 export function MediaPair({
   items,
 }: {
@@ -267,6 +250,7 @@ export function MediaPair({
       data-slide-media=""
       data-slide-surface=""
     >
+      <HiddenSlideTitle />
       {items.map((panel, index) => (
         <MediaFigure
           // biome-ignore lint/suspicious/noArrayIndexKey: a next/image source is a module object with no identity of its own, and the row never reorders
@@ -278,11 +262,7 @@ export function MediaPair({
   )
 }
 
-/*
- * Captioned frames on a grid, two across by default. The count is the deck's
- * call: four frames is the 2x2 the source templates show, six still reads, and
- * the overflow check is what tells you when it has stopped reading.
- */
+/* Captioned frames on a grid, two across by default. */
 export function MediaGallery({
   columns = 2,
   items,
@@ -297,6 +277,7 @@ export function MediaGallery({
       data-slide-surface=""
       style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
     >
+      <HiddenSlideTitle />
       {items.map((panel, index) => (
         <MediaFigure
           // biome-ignore lint/suspicious/noArrayIndexKey: a next/image source is a module object with no identity of its own, and the row never reorders
@@ -308,14 +289,8 @@ export function MediaGallery({
   )
 }
 
-/*
- * Copy left, media right, caption under the media, centred inside the ordinary
- * frame padding. It is a padded grid rather than a fullscreen layout on
- * purpose: fullscreen strips the frame's gutters, which leaves the image flush
- * to the canvas edge and the copy hanging off the bottom of a taller frame.
- *
- * The copy carries no panel, so the media frame is the slide's one surface.
- */
+/* Copy left, media right, caption under the media. Use it with the default
+ * layout: fullscreen removes the gutters this composition sits in. */
 export function ImageShowcaseSlide({
   image,
   children,
@@ -376,7 +351,7 @@ export function ImageShowcaseSlide({
         ) : null}
         {credit ? (
           <p
-            className="text-muted-foreground tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
+            className="text-muted-foreground text-[length:var(--slide-label-size)]"
             data-slide-media-credit=""
           >
             {credit}

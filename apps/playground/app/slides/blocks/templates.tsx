@@ -3,11 +3,10 @@
 import { useSlideTitle } from "@thebuilder/deckard-core/components"
 import type { RefObject } from "react"
 import { useEffect, useRef } from "react"
-import { Eyebrow, SlideHeading } from "@/app/slides/blocks/typography"
+import { HiddenSlideTitle, SlideHeading } from "@/app/slides/blocks/typography"
 
 interface SlideIntroProps {
   description?: React.ReactNode
-  eyebrow: React.ReactNode
   title?: React.ReactNode
 }
 
@@ -16,23 +15,18 @@ function useResolvedSlideTitle(title?: React.ReactNode) {
   return title ?? contextTitle ?? null
 }
 
-function SlideIntro({ description, eyebrow, title }: SlideIntroProps) {
+function SlideIntro({ description, title }: SlideIntroProps) {
   const resolvedTitle = useResolvedSlideTitle(title)
 
   return (
     <div className="space-y-4" data-slide-intro="">
-      <Eyebrow>{eyebrow}</Eyebrow>
       <SlideHeading description={description} title={resolvedTitle} />
     </div>
   )
 }
 
-/*
- * One surface per slide is a convention, not a stylesheet trick. The card always
- * renders, so a block that paints its own frame inside it looks like what it is:
- * a frame in a frame. This says so in development, the way SlideOverflowGuard
- * says a slide is clipped, and names the two layouts that compose it right.
- */
+/* The panel always paints its card, so a framed block inside it draws a frame in
+ * a frame. This warns in development and names the two layouts to use instead. */
 const nestedSurfaceAdvice = [
   "A ContentSlideCard panel holds a block carrying data-slide-surface, so a framed block sits inside a framed panel.",
   "One surface per slide: put the block in OpenContentSlide, or give it the whole frame with FocusSlide.",
@@ -68,7 +62,6 @@ function useNestedSurfaceWarning(panel: RefObject<HTMLDivElement | null>) {
 }
 
 export function ContentSlideCard({
-  eyebrow,
   title,
   description,
   children,
@@ -79,10 +72,10 @@ export function ContentSlideCard({
 
   return (
     <div className="flex h-full flex-col justify-center gap-[var(--slide-content-gap)]">
-      <SlideIntro description={description} eyebrow={eyebrow} title={title} />
+      <SlideIntro description={description} title={title} />
 
       <div
-        className="grid gap-[var(--slide-item-gap)] rounded-[var(--slide-radius-lg)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface)] p-11 shadow-[var(--slide-surface-shadow)] backdrop-blur-sm"
+        className="grid gap-[var(--slide-item-gap)] rounded-[var(--slide-radius-lg)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface)] p-11 leading-[1.45] text-[length:var(--slide-body-size)] shadow-[var(--slide-surface-shadow)]"
         data-slide-panel=""
         ref={panel}
       >
@@ -93,61 +86,50 @@ export function ContentSlideCard({
 }
 
 export function OpenContentSlide({
-  eyebrow,
   title,
   description,
   children,
 }: SlideIntroProps & { children: React.ReactNode }) {
   return (
     <div className="flex h-full flex-col gap-[var(--slide-content-gap)] py-[var(--slide-item-gap)]">
-      <SlideIntro description={description} eyebrow={eyebrow} title={title} />
+      <SlideIntro description={description} title={title} />
       <div className="min-h-0 flex-1">{children}</div>
     </div>
   )
 }
 
-/*
- * The content is the slide. No heading, no lead, no panel: one block gets the
- * whole frame to show more of itself at the normal type scale, with an
- * optional kicker under it for orientation.
- */
+/* One block with the whole frame, no visible heading, and an optional caption
+ * under it. The slide's title stays in the page for screen readers. */
 export function FocusSlide({
+  caption,
   children,
-  kicker,
 }: {
+  caption?: React.ReactNode
   children: React.ReactNode
-  kicker?: string
 }) {
   return (
     <section className="flex h-full w-full flex-col py-[var(--slide-item-gap)]">
+      <HiddenSlideTitle />
       {/* flex-1 rather than a centred auto height: an auto row hands the
-          kicker's margin back to the content, which then paints over it. */}
+          caption's margin back to the content, which then paints over it. */}
       <div className="grid min-h-0 w-full flex-1 grid-cols-[minmax(0,1fr)] items-center overflow-hidden [&_:is(img,video)]:h-auto [&_:is(img,video)]:max-h-full [&_:is(img,video)]:w-auto [&_:is(img,video)]:object-contain">
         {children}
       </div>
-      {kicker ? (
+      {caption ? (
         <p
-          className="text-muted-foreground mt-12 shrink-0 font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
-          data-slide-kicker=""
+          className="text-muted-foreground mt-10 shrink-0 text-[length:var(--slide-support-size)]"
+          data-slide-caption=""
         >
-          {kicker}
+          {caption}
         </p>
       ) : null}
     </section>
   )
 }
 
-/*
- * The opener runs the height of the frame: the eyebrow rides the top edge and
- * the title block sits on the bottom one, which is the composition three of the
- * four source templates use. The meta row is the credit line under it.
- *
- * The free height goes above the title rather than either side of it. Spread
- * three ways, a two-line headline floats in a band with 300 canvas pixels of
- * nothing over and under it, which is not what the source openers do.
- */
+/* The opener. The title block sits at the bottom of the frame, and the meta row
+ * is the credit line under it. */
 export function HeroSlide({
-  eyebrow,
   title,
   description,
   meta,
@@ -159,8 +141,6 @@ export function HeroSlide({
       className="flex h-full flex-col py-[var(--slide-item-gap)]"
       data-slide-hero=""
     >
-      <Eyebrow>{eyebrow}</Eyebrow>
-
       <div className="mt-auto space-y-8">
         {resolvedTitle ? (
           <h1
@@ -182,7 +162,7 @@ export function HeroSlide({
 
       {meta && meta.length > 0 ? (
         <div
-          className="text-muted-foreground mt-[var(--slide-content-gap)] flex gap-14 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)]"
+          className="text-muted-foreground mt-[var(--slide-content-gap)] flex gap-14 text-[length:var(--slide-support-size)]"
           data-slide-hero-meta=""
         >
           {meta.map((entry) => (
@@ -199,13 +179,9 @@ export interface RailEntry {
   term: string
 }
 
-/*
- * The opener with its credit line stood up as a rail instead of laid along the
- * bottom. Same composition as HeroSlide, but the facts get a column of their
- * own, which is where a title that runs three lines wants them.
- */
+/* HeroSlide with its facts in a column on the right. Use it when the title runs
+ * to three lines or the facts need a term each. */
 export function HeroSplitSlide({
-  eyebrow,
   title,
   description,
   rail,
@@ -218,8 +194,6 @@ export function HeroSplitSlide({
       data-slide-hero=""
     >
       <div className="flex min-w-0 flex-col">
-        <Eyebrow>{eyebrow}</Eyebrow>
-
         <div className="mt-auto space-y-8">
           {resolvedTitle ? (
             <h1
@@ -241,7 +215,7 @@ export function HeroSplitSlide({
       </div>
 
       <dl
-        className="mt-auto grid min-w-0 content-end gap-7 border-t-2 border-[var(--slide-surface-border)] pt-9 font-[family-name:var(--slide-font-mono)]"
+        className="mt-auto grid min-w-0 content-end gap-7 border-t-2 border-[var(--slide-surface-border)] pt-9"
         data-slide-rail=""
       >
         {/* min-w-0 because a grid item's automatic minimum is its longest
@@ -250,7 +224,7 @@ export function HeroSplitSlide({
         {rail.map((entry) => (
           <div className="min-w-0" key={entry.term}>
             <dt
-              className="text-muted-foreground tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
+              className="text-muted-foreground text-[length:var(--slide-support-size)]"
               data-slide-rail-term=""
             >
               {entry.term}
@@ -268,18 +242,12 @@ export function HeroSplitSlide({
   )
 }
 
-/*
- * One of the two layouts in the catalogue that centres anything, and its own
- * component rather than a prop on HeroSlide, because a centred opener is a
- * different slide and not a setting on this one.
- */
+/* The centered opener. */
 export function HeroCenteredSlide({
-  badge,
   title,
   description,
   meta,
 }: {
-  badge?: React.ReactNode
   description?: React.ReactNode
   meta?: readonly string[]
   title?: React.ReactNode
@@ -291,14 +259,6 @@ export function HeroCenteredSlide({
       className="flex h-full flex-col items-center justify-center gap-9 text-center"
       data-slide-hero=""
     >
-      {badge ? (
-        <span
-          className="text-primary rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] px-7 py-2 font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
-          data-slide-badge=""
-        >
-          {badge}
-        </span>
-      ) : null}
       {resolvedTitle ? (
         <h1
           className="max-w-[1500px] leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"
@@ -317,7 +277,7 @@ export function HeroCenteredSlide({
       ) : null}
       {meta && meta.length > 0 ? (
         <div
-          className="text-muted-foreground mt-4 flex gap-14 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)]"
+          className="text-muted-foreground mt-4 flex gap-14 text-[length:var(--slide-support-size)]"
           data-slide-hero-meta=""
         >
           {meta.map((entry) => (
@@ -329,17 +289,8 @@ export function HeroCenteredSlide({
   )
 }
 
-/*
- * The index is the section number the source templates set oversized above the
- * rule. It is content, not decoration, so the deck passes it and the theme
- * decides how loud it gets.
- */
-export function BreakerSlide({
-  eyebrow,
-  index,
-  title,
-  description,
-}: SlideIntroProps & { description: React.ReactNode; index?: string }) {
+/* A section divider, with room for a lead. */
+export function BreakerSlide({ title, description }: SlideIntroProps) {
   const resolvedTitle = useResolvedSlideTitle(title)
 
   return (
@@ -347,15 +298,6 @@ export function BreakerSlide({
       className="flex h-full flex-col justify-center gap-8"
       data-slide-breaker=""
     >
-      {index ? (
-        <p
-          className="text-primary font-[family-name:var(--slide-font-heading)] leading-[0.82] font-bold tracking-tight text-[length:var(--slide-title-size)]"
-          data-slide-breaker-index=""
-        >
-          {index}
-        </p>
-      ) : null}
-      <Eyebrow>{eyebrow}</Eyebrow>
       {resolvedTitle ? (
         <h1
           className="max-w-[1500px] leading-[1.02] font-semibold tracking-tight text-balance text-[length:var(--slide-title-size)]"
@@ -364,33 +306,27 @@ export function BreakerSlide({
           {resolvedTitle}
         </h1>
       ) : null}
-      <p
-        className="text-muted-foreground max-w-[1100px] leading-[1.35] text-[length:var(--slide-lead-size)]"
-        data-slide-lead=""
-      >
-        {description}
-      </p>
+      {description ? (
+        <p
+          className="text-muted-foreground max-w-[1100px] leading-[1.35] text-[length:var(--slide-lead-size)]"
+          data-slide-lead=""
+        >
+          {description}
+        </p>
+      ) : null}
     </section>
   )
 }
 
-/*
- * The other centred layout. A rule and a title, with no eyebrow, lead, or
- * index. Reach for BreakerSlide when the section needs explaining and this one
- * when the room only needs to know the subject changed.
- */
+/* A centered section title. Use BreakerSlide when the section needs a lead. */
 export function MinimalBreakerSlide({ title }: { title?: React.ReactNode }) {
   const resolvedTitle = useResolvedSlideTitle(title)
 
   return (
     <section
-      className="flex h-full flex-col items-center justify-center gap-11 text-center"
+      className="flex h-full flex-col items-center justify-center text-center"
       data-slide-breaker=""
     >
-      <span
-        className="bg-primary block h-[3px] w-[120px]"
-        data-slide-accent-rule=""
-      />
       {resolvedTitle ? (
         <h1
           className="max-w-[1400px] leading-[1.02] font-semibold tracking-tight text-balance text-[length:var(--slide-title-size)]"
@@ -403,13 +339,9 @@ export function MinimalBreakerSlide({ title }: { title?: React.ReactNode }) {
   )
 }
 
-/*
- * One sentence at display size with a rule over it and a mono attribution
- * under. The sentence is a paragraph rather than an h1 because the themes that
- * set headings in capitals would shout a whole sentence, and because a claim is
- * not the slide's title. Pair it with background: "accent" for the one sentence
- * a deck is built around.
- */
+/* One sentence at display size with an optional attribution. It is a paragraph
+ * rather than an h1, so a theme that sets headings in capitals leaves it alone.
+ * Pairs with background: "accent". */
 export function StatementSlide({
   source,
   statement,
@@ -422,10 +354,7 @@ export function StatementSlide({
       className="flex h-full flex-col justify-center gap-10"
       data-slide-statement=""
     >
-      <span
-        className="bg-primary block h-[3px] w-[120px]"
-        data-slide-accent-rule=""
-      />
+      <HiddenSlideTitle />
       <p
         className="max-w-[1560px] leading-[1.06] font-semibold tracking-[-0.02em] text-balance text-[length:var(--slide-title-size)]"
         data-slide-statement-text=""
@@ -434,7 +363,7 @@ export function StatementSlide({
       </p>
       {source ? (
         <p
-          className="text-muted-foreground font-[family-name:var(--slide-font-mono)] tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
+          className="text-muted-foreground text-[length:var(--slide-support-size)]"
           data-slide-statement-source=""
         >
           {source}
@@ -444,18 +373,13 @@ export function StatementSlide({
   )
 }
 
-/*
- * A block on the left and a numbered rail of notes on the right. The left slot
- * is a child rather than a code string, so the same frame holds a CodeBlock, a
- * diagram, or a props table without this file importing any of them.
- */
+/* A block on the left and notes on the right. The left slot takes any
+ * node: a CodeBlock, a diagram, a table. */
 export function CodeSplitSlide({
   children,
-  kicker,
   notes,
 }: {
   children: React.ReactNode
-  kicker?: string
   notes: readonly React.ReactNode[]
 }) {
   return (
@@ -463,25 +387,20 @@ export function CodeSplitSlide({
       className="flex h-full flex-col py-[var(--slide-item-gap)]"
       data-slide-split=""
     >
+      <HiddenSlideTitle />
       <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-[var(--slide-content-gap)] overflow-hidden">
         <div className="min-w-0 self-center" data-slide-split-main="">
           {children}
         </div>
 
-        <ol className="grid content-center gap-6" data-slide-split-aside="">
+        <ul className="grid content-center gap-6" data-slide-split-aside="">
           {notes.map((note, index) => (
             <li
-              className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-6 border-t border-[var(--slide-surface-border)] pt-6"
+              className="border-t border-[var(--slide-surface-border)] pt-6"
               data-slide-note=""
               // biome-ignore lint/suspicious/noArrayIndexKey: authored note nodes have no stable identity and the rail never reorders
               key={index}
             >
-              <span
-                className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-support-size)] uppercase"
-                data-slide-note-index=""
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
               <p
                 className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
                 data-slide-note-text=""
@@ -490,17 +409,8 @@ export function CodeSplitSlide({
               </p>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
-
-      {kicker ? (
-        <p
-          className="text-muted-foreground mt-10 shrink-0 font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
-          data-slide-kicker=""
-        >
-          {kicker}
-        </p>
-      ) : null}
     </section>
   )
 }

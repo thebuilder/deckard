@@ -23,9 +23,7 @@ function renderCard(children: ReactNode) {
   act(() => {
     root.render(
       <div data-slide-canvas="">
-        <ContentSlideCard eyebrow="Eyebrow" title="A slide">
-          {children}
-        </ContentSlideCard>
+        <ContentSlideCard title="A slide">{children}</ContentSlideCard>
       </div>
     )
   })

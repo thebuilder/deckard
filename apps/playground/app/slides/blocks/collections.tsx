@@ -2,7 +2,7 @@ import { SlideStep } from "@thebuilder/deckard-core/components"
 
 export interface RevealEntry {
   accent?: boolean
-  description: string
+  description: React.ReactNode
   title: string
 }
 
@@ -39,24 +39,41 @@ export function RevealList({ items }: { items: readonly RevealEntry[] }) {
   )
 }
 
-export function BulletList({ items }: { items: React.ReactNode[] }) {
+/* A list of points. Set `ordered` when the order matters, such as the steps of a
+ * procedure, and the marker is a number. */
+export function BulletList({
+  items,
+  ordered = false,
+}: {
+  items: readonly React.ReactNode[]
+  ordered?: boolean
+}) {
+  const List = ordered ? "ol" : "ul"
+
   return (
-    <div data-slide-list="" data-slide-surface="">
+    <List
+      data-slide-list=""
+      data-slide-list-ordered={ordered ? "" : undefined}
+      data-slide-surface=""
+    >
       {items.map((item, index) => (
-        <div
-          className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-8 border-b border-[var(--slide-surface-border)] py-6 last:border-b-0"
+        <li
+          className="grid grid-cols-[auto_minmax(0,1fr)] gap-8 border-b border-[var(--slide-surface-border)] py-6 last:border-b-0"
           data-slide-list-item=""
           // biome-ignore lint/suspicious/noArrayIndexKey: authored bullet nodes have no stable identity and the list never reorders
           key={index}
         >
-          <div className="block">
-            <span
-              className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-support-size)] uppercase"
-              data-slide-list-marker=""
-            >
-              {String(index + 1).padStart(2, "0")}
-            </span>
-          </div>
+          <span
+            aria-hidden="true"
+            className={
+              ordered
+                ? "text-primary min-w-[2ch] leading-[1.4] font-semibold text-[length:var(--slide-body-size)] tabular-nums"
+                : "text-primary leading-[1.4] text-[length:var(--slide-body-size)] before:mt-[0.55em] before:block before:size-3 before:rounded-full before:bg-current"
+            }
+            data-slide-list-marker=""
+          >
+            {ordered ? index + 1 : null}
+          </span>
           {/* ch, not px: the measure has to follow the type when a focus slide
               swaps the body size up. */}
           <p
@@ -65,24 +82,18 @@ export function BulletList({ items }: { items: React.ReactNode[] }) {
           >
             {item}
           </p>
-        </div>
+        </li>
       ))}
-    </div>
+    </List>
   )
 }
 
 export interface ContentsEntry {
   folio?: string
-  index?: string
   title: string
 }
 
-/*
- * The table of contents: a numeral, a section name, and the folio it starts on,
- * ruled between rows. The numeral is authored rather than generated so a deck
- * can set roman numerals where its theme wants them, and falls back to 01, 02
- * so the common case passes titles alone.
- */
+/* A table of contents: a section name and the slide it starts on. */
 export function ContentsList({ items }: { items: readonly ContentsEntry[] }) {
   return (
     <ol
@@ -90,18 +101,12 @@ export function ContentsList({ items }: { items: readonly ContentsEntry[] }) {
       data-slide-contents=""
       data-slide-surface=""
     >
-      {items.map((item, index) => (
+      {items.map((item) => (
         <li
-          className="grid grid-cols-[6.875rem_minmax(0,1fr)_7.5rem] items-baseline gap-8 border-b border-[var(--slide-surface-border)] py-5 last:border-b-0"
+          className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-8 border-b border-[var(--slide-surface-border)] py-5 last:border-b-0"
           data-slide-contents-item=""
           key={item.title}
         >
-          <span
-            className="text-primary font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)]"
-            data-slide-contents-index=""
-          >
-            {item.index ?? String(index + 1).padStart(2, "0")}
-          </span>
           <span
             className="text-foreground leading-[1.25] text-pretty text-[length:var(--slide-body-size)]"
             data-slide-contents-title=""
@@ -121,17 +126,11 @@ export function ContentsList({ items }: { items: readonly ContentsEntry[] }) {
 }
 
 export interface ColumnEntry {
-  label?: string
   text: string
   title: string
 }
 
-/*
- * Parallel points as ruled columns rather than cards, which is what every
- * template but meridian does with a two-up or three-up. Reach for FeatureGrid
- * when the deck wants the points to read as objects and this when it wants them
- * to read as a continuation of the sentence above them.
- */
+/* Parallel points as ruled columns with no card around them. */
 export function ColumnGrid({ items }: { items: readonly ColumnEntry[] }) {
   return (
     <div
@@ -142,26 +141,12 @@ export function ColumnGrid({ items }: { items: readonly ColumnEntry[] }) {
         gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
       }}
     >
-      {items.map((item, index) => (
+      {items.map((item) => (
         <div
           className="flex flex-col gap-4 border-t-2 border-[var(--slide-surface-border)] pt-8"
           data-slide-column=""
           key={item.title}
         >
-          <span
-            className="text-primary font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)]"
-            data-slide-column-index=""
-          >
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          {item.label ? (
-            <span
-              className="text-muted-foreground font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
-              data-slide-column-label=""
-            >
-              {item.label}
-            </span>
-          ) : null}
           <h3
             className="leading-[1.15] font-semibold tracking-tight text-balance text-[length:var(--slide-subheading-size)]"
             data-slide-column-title=""
@@ -180,14 +165,15 @@ export function ColumnGrid({ items }: { items: readonly ColumnEntry[] }) {
   )
 }
 
+/* Three cards across, as tall as the longest one needs. */
 export function FeatureGrid({
   items,
 }: {
-  items: Array<{ title: string; description: string }>
+  items: ReadonlyArray<{ title: string; description: string }>
 }) {
   return (
     <div
-      className="grid h-full grid-cols-3 gap-[var(--slide-item-gap)]"
+      className="grid grid-cols-3 gap-[var(--slide-item-gap)]"
       data-slide-grid=""
     >
       {items.map((item) => (
@@ -204,7 +190,7 @@ export function FeatureGrid({
             {item.title}
           </h3>
           <p
-            className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
+            className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-body-size)]"
             data-slide-card-body=""
           >
             {item.description}
@@ -216,20 +202,14 @@ export function FeatureGrid({
 }
 
 export interface GridCard {
-  /* The one card in the set the deck is arguing for. It takes
-   * --slide-accent-soft, which is the only tint in the contract, so marking two
-   * marks neither. */
+  /* Tints the card with --slide-accent-soft. Mark one card per grid. */
   accent?: boolean
   description: string
-  label?: string
   title: string
 }
 
-/*
- * Cards on a fixed number of columns, wrapping onto as many rows as the items
- * need. FeatureGrid is three cards across in one row; this is the grid a deck
- * reaches for at four or six, and the one place a card may carry a tint.
- */
+/* Cards on two or three columns. One row is as tall as its longest card and sets
+ * its copy at body size. More rows share the height of the slide equally. */
 export function CardGrid({
   columns = 2,
   items,
@@ -237,9 +217,15 @@ export function CardGrid({
   columns?: 2 | 3
   items: readonly GridCard[]
 }) {
+  const isSingleRow = items.length <= columns
+
   return (
     <div
-      className="grid h-full auto-rows-fr gap-[var(--slide-item-gap)]"
+      className={
+        isSingleRow
+          ? "grid gap-[var(--slide-item-gap)]"
+          : "grid h-full auto-rows-fr gap-[var(--slide-item-gap)]"
+      }
       data-slide-grid=""
       data-slide-surface=""
       style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
@@ -255,14 +241,6 @@ export function CardGrid({
           data-slide-card-accent={item.accent ? "" : undefined}
           key={item.title}
         >
-          {item.label ? (
-            <span
-              className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
-              data-slide-card-label=""
-            >
-              {item.label}
-            </span>
-          ) : null}
           <h3
             className="leading-[1.15] font-semibold tracking-tight text-balance text-[length:var(--slide-subheading-size)]"
             data-slide-card-title=""
@@ -270,7 +248,11 @@ export function CardGrid({
             {item.title}
           </h3>
           <p
-            className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
+            className={
+              isSingleRow
+                ? "text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-body-size)]"
+                : "text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
+            }
             data-slide-card-body=""
           >
             {item.description}

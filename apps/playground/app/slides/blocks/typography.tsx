@@ -1,19 +1,19 @@
-export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p
-      className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
-      data-slide-eyebrow=""
-    >
-      {children}
-    </p>
-  )
-}
+"use client"
+
+import { useSlideTitle } from "@thebuilder/deckard-core/components"
 
 /*
- * The measures are canvas pixels, not a ch count. The canvas is 1920 wide and
- * never changes, so the line a title breaks on is a fixed decision, and a ch
- * measure would move it every time a theme swapped the heading face.
+ * The slide's title for a screen reader, on the layouts that show the room no
+ * heading. Every slide keeps one h1 either way.
  */
+export function HiddenSlideTitle() {
+  const title = useSlideTitle()
+
+  return title ? <h1 className="sr-only">{title}</h1> : null
+}
+
+/* The measures are canvas pixels, so a title breaks on the same line whatever
+ * face the theme sets it in. */
 export function SlideHeading({
   title,
   description,
