@@ -26,7 +26,7 @@ function escapeHtml(value: string) {
 function composeCell(slide: ScreenshotEntry) {
   return `<figure>
       <img alt="${escapeHtml(slide.title)}" src="./${encodeURIComponent(slide.file)}" />
-      <figcaption><b>${slide.number}</b> ${escapeHtml(slide.title)} <span>/slides/${escapeHtml(slide.id)}</span></figcaption>
+      <figcaption><b>${slide.number}</b> ${escapeHtml(slide.title)} <span>${escapeHtml(slide.href)}</span></figcaption>
     </figure>`
 }
 

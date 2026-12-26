@@ -1,11 +1,16 @@
 import type { Metadata, MetadataRoute } from "next"
 import { notFound, redirect } from "next/navigation"
+import { DeckOverview } from "../components/deck-overview"
 import { PresenterConsole } from "../components/presenter-console"
 import { SlideShell } from "../components/slide-shell"
 import { isPdfExport } from "../deck/pdf-export"
 import { getSlideById } from "../deck/resolve-slides"
 import { deckSiteUrl } from "../deck/site-url"
-import { toSlideSummaries, toSlideSummary } from "../deck/slide-summary"
+import {
+  toOverviewSlides,
+  toSlideSummaries,
+  toSlideSummary,
+} from "../deck/slide-summary"
 import { toDeckPresentation } from "../deck/theme"
 import type { Deck } from "../deck/types"
 import { slideParams } from "./slide-params"
@@ -97,12 +102,36 @@ export function createSlideRoute(deck: Deck) {
 export function createPresenterPage(deck: Deck) {
   function Page() {
     return (
-      <PresenterConsole canvas={deck.canvas} slidesPath={deck.routes.slides} />
+      <PresenterConsole
+        canvas={deck.canvas}
+        deckHref={deck.slides[0]?.href}
+        slidesPath={deck.routes.slides}
+      />
     )
   }
 
   return {
     metadata: { title: "Presenter View" } satisfies Metadata,
+    Page,
+  }
+}
+
+export function createOverviewPage(deck: Deck) {
+  function Page() {
+    return (
+      <DeckOverview
+        deck={toDeckPresentation(deck)}
+        slides={toOverviewSlides(deck.slides)}
+      />
+    )
+  }
+
+  return {
+    // Every slide has a page of its own to index.
+    metadata: {
+      robots: { index: false },
+      title: "Overview",
+    } satisfies Metadata,
     Page,
   }
 }

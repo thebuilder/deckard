@@ -242,6 +242,11 @@ export function measureSlideLayout(
       continue
     }
 
+    // A visually hidden heading is a one pixel box, and nothing in it shows.
+    if (element.clientWidth <= 1 && element.clientHeight <= 1) {
+      continue
+    }
+
     const style = getComputedStyle(element)
     const x =
       style.overflowX === "visible"

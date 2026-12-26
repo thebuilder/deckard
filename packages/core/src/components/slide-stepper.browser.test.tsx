@@ -60,6 +60,13 @@ function Deck({
         </div>
       </SlideStepAdvanceArea>
       <p data-testid="outside">Outside the viewport</p>
+      <input aria-label="Search" data-testid="field" />
+      <div role="dialog">
+        <div data-testid="dialog" tabIndex={-1} />
+      </div>
+      <div data-step-ignore-click="true">
+        <div data-testid="widget" tabIndex={-1} />
+      </div>
     </SlideStepper>
   )
 }
@@ -145,6 +152,14 @@ function mount(stepCount?: number, readOnly?: boolean) {
 function click(target: Element) {
   act(() => {
     target.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+  })
+}
+
+function press(key: string, target: Element) {
+  act(() => {
+    target.dispatchEvent(
+      new KeyboardEvent("keydown", { bubbles: true, cancelable: true, key })
+    )
   })
 }
 
@@ -238,6 +253,51 @@ describe("click navigation", () => {
     click(query("slide"))
     expect(currentStep()).toBe(0)
     expect(push).not.toHaveBeenCalled()
+  })
+})
+
+describe("keyboard navigation", () => {
+  it("answers the arrow and page keys while a control has focus", () => {
+    mount(3)
+
+    press("ArrowRight", query("button"))
+    expect(currentStep()).toBe(1)
+
+    press("PageDown", query("button"))
+    expect(currentStep()).toBe(2)
+
+    press("ArrowLeft", query("button"))
+    expect(currentStep()).toBe(1)
+  })
+
+  it("leaves Space on a focused control to the control", () => {
+    mount(3)
+
+    press(" ", query("button"))
+    expect(currentStep()).toBe(0)
+
+    press(" ", query("slide"))
+    expect(currentStep()).toBe(1)
+  })
+
+  it.each(["field", "dialog", "widget"])(
+    "leaves keys pressed in a %s alone",
+    (target) => {
+      mount(3)
+
+      press("ArrowRight", query(target))
+      expect(currentStep()).toBe(0)
+    }
+  )
+
+  it("leaves a key a widget already handled alone", () => {
+    mount(3)
+    query("button").addEventListener("keydown", (event) =>
+      event.preventDefault()
+    )
+
+    press("ArrowRight", query("button"))
+    expect(currentStep()).toBe(0)
   })
 })
 

@@ -33,6 +33,10 @@ function registryReader(registryPath: string) {
 }
 
 function readRegistryItems(registryPath: string): RegistryItem[] {
+  if (!fs.existsSync(registryPath)) {
+    throw new Error(`No registry file at ${registryPath}.`)
+  }
+
   const registry = JSON.parse(fs.readFileSync(registryPath, "utf8")) as {
     items?: RegistryItem[]
   }

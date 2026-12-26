@@ -17,7 +17,7 @@ export function appliedColorMode(classNames: string[]): ColorMode | undefined {
 export function assertColorMode(
   classNames: string[],
   requested: ColorMode,
-  id: string
+  href: string
 ): void {
   const applied = appliedColorMode(classNames)
 
@@ -26,6 +26,6 @@ export function assertColorMode(
   }
 
   throw new Error(
-    `/slides/${id} rendered in ${applied ?? "no"} color mode after ${requested} was requested, so this run would report a mode the deck never rendered. Check that the deck layout still wraps the app in ColorModeProvider.`
+    `${href} rendered in ${applied ?? "no"} color mode after ${requested} was requested, so this run would report a mode the deck never rendered. Check that the deck layout still wraps the app in ColorModeProvider.`
   )
 }

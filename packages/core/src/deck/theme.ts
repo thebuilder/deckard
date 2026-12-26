@@ -208,6 +208,7 @@ export function toDeckPresentation(deck: Deck): DeckPresentation {
   return {
     canvas: deck.canvas,
     meta: deck.header.meta,
+    overviewHref: deck.routes.overview || undefined,
     presenterHref: deck.routes.presenter || undefined,
     showProgress: deck.footer.progress ?? true,
     theme: deck.theme,

@@ -6,11 +6,10 @@ import {
   describeSlideLayoutFinding,
   measureSlideLayout,
 } from "../lib/slide-layout"
+import { useIsPresenterPreview } from "./slide-context"
 
-// The frame is the slide, the chrome is painted inside the same canvas, and a
-// box that hides its own overflow says nothing at all. All three are measured by
-// measureSlideLayout, which is the same function deckard check-overflow
-// evaluates in CI, so the ring and the gate can never disagree.
+// The boxes whose size decides whether a slide fits. measureSlideLayout does the
+// measuring here and in deckard check-overflow.
 const observed = [
   "[data-slide-frame]",
   "[data-slide-header]",
@@ -36,6 +35,11 @@ function describe(finding: SlideLayoutFinding) {
 
 // Development-only feedback: the canvas clips silently, so authors get told the moment a slide asks for more room than it has.
 export function SlideOverflowGuard() {
+  // The slide itself reports the problem. Its previews would each repeat it.
+  return useIsPresenterPreview() ? null : <OverflowReport />
+}
+
+function OverflowReport() {
   const anchorRef = useRef<HTMLDivElement>(null)
   const [findings, setFindings] = useState<SlideLayoutFinding[]>([])
 

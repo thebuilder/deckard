@@ -37,12 +37,13 @@ function toTitle(name: string): string {
   return [first[0].toUpperCase() + first.slice(1), ...words.slice(1)].join(" ")
 }
 
-function assertEmptyTarget(target: string): void {
+export function assertEmptyTarget(target: string): void {
   if (!fs.existsSync(target)) {
     return
   }
 
-  const entries = fs.readdirSync(target)
+  // A repository created first and cloned here has nothing in it to lose.
+  const entries = fs.readdirSync(target).filter((entry) => entry !== ".git")
 
   if (entries.length > 0) {
     throw new Error(
@@ -189,7 +190,7 @@ export function runInit(args: ParsedArgs, cliVersion: string): void {
   })
 
   write(`Created ${name} in ${target}`)
-  write(`  ${theme} theme, ${sample ? "sample deck" : "two empty slides"}`)
+  write(`  ${theme} theme, ${sample ? "sample deck" : "a deck to fill in"}`)
   write(`  ${manager} is the package manager for this deck`)
 
   const installed = booleanFlag(args, "install", true)

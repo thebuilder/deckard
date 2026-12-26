@@ -1,6 +1,7 @@
 import type { Deck, ResolvedSlide, SlideTheme } from "@thebuilder/deckard-core"
 
 import { inspectThemeCss } from "./theme-css.ts"
+import type { ThemeStylesheet } from "./theme-source.ts"
 
 export interface Section {
   name: string
@@ -128,11 +129,6 @@ function checkColorModes(
   }
 
   return problems
-}
-
-interface ThemeStylesheet {
-  css: string | null
-  source: string
 }
 
 /** The background variants a theme's own stylesheet selects. */

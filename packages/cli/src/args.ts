@@ -1,5 +1,7 @@
 export interface FlagSpec {
   booleans?: string[]
+  /** Booleans that are on already, so the flag worth passing is --no-<name>. */
+  onByDefault?: string[]
   strings?: string[]
 }
 
@@ -10,16 +12,20 @@ export interface ParsedArgs {
 
 const flagPattern = /^--([\w-]+)(=(.*))?$/s
 
-function knownNames(spec: FlagSpec): string[] {
-  return [...(spec.booleans ?? []), ...(spec.strings ?? [])].sort()
+function knownFlags(spec: FlagSpec): string[] {
+  return [
+    ...(spec.booleans ?? []),
+    ...(spec.onByDefault ?? []).map((name) => `no-${name}`),
+    ...(spec.strings ?? []),
+  ]
+    .sort()
+    .map((name) => `--${name}`)
 }
 
-function rejectUnknown(name: string, spec: FlagSpec): never {
+function rejectUnknown(flag: string, spec: FlagSpec): never {
   throw new Error(
-    `Unknown flag --${name}. This command takes: ${
-      knownNames(spec)
-        .map((entry) => `--${entry}`)
-        .join(", ") || "no flags"
+    `Unknown flag ${flag}. This command takes: ${
+      knownFlags(spec).join(", ") || "no flags"
     }.`
   )
 }
@@ -39,7 +45,7 @@ function joinValueFlags(argv: string[], strings: Set<string>): string[] {
 
     const value = argv[index + 1]
 
-    if (value === undefined || value.startsWith("--")) {
+    if (value === undefined || value.startsWith("-")) {
       throw new Error(`--${name} needs a value.`)
     }
 
@@ -52,15 +58,23 @@ function joinValueFlags(argv: string[], strings: Set<string>): string[] {
 
 // One parser for every subcommand: --flag, --flag=value, --flag value, --no-flag.
 export function parseArgs(argv: string[], spec: FlagSpec): ParsedArgs {
-  const booleans = new Set(spec.booleans ?? [])
+  const { booleans: offByDefault = [], onByDefault = [] } = spec
+  const booleans = new Set([...offByDefault, ...onByDefault])
   const strings = new Set(spec.strings ?? [])
   const flags: Record<string, boolean | string> = {}
   const positionals: string[] = []
 
-  for (const entry of joinValueFlags(argv, strings)) {
+  // pnpm passes the separator in "pnpm deck:screenshots -- --light" through.
+  const entries = argv.filter((entry) => entry !== "--")
+
+  for (const entry of joinValueFlags(entries, strings)) {
     const [, name, , inline] = flagPattern.exec(entry) ?? []
 
     if (!name) {
+      if (entry.startsWith("-")) {
+        rejectUnknown(entry, spec)
+      }
+
       positionals.push(entry)
       continue
     }
@@ -78,7 +92,7 @@ export function parseArgs(argv: string[], spec: FlagSpec): ParsedArgs {
     }
 
     if (!booleans.has(name)) {
-      rejectUnknown(name, spec)
+      rejectUnknown(`--${name}`, spec)
     }
 
     flags[name] = inline === undefined ? true : inline !== "false"

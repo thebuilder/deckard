@@ -16,6 +16,7 @@ import type { SlideSummary } from "../deck/types"
 import { cn } from "../lib/utils"
 import { Button } from "../ui/button"
 import { SlideshowColorModeToggle } from "./color-mode-toggle"
+import { OverviewButton } from "./overview-controls"
 import { PresenterPopoutButton } from "./presenter-controls"
 import { SlideCommandCenter } from "./slide-command-center"
 import { useSlideStepper } from "./slide-stepper"
@@ -220,6 +221,7 @@ interface DeckControlsProps {
   currentNumber: number
   deckTitle: string
   next?: SlideSummary
+  overviewHref?: string
   presenterHref?: string
   previous?: SlideSummary
   showColorModeToggle: boolean
@@ -231,6 +233,7 @@ export function DeckControls({
   currentNumber,
   deckTitle,
   next,
+  overviewHref,
   presenterHref,
   previous,
   showColorModeToggle,
@@ -256,10 +259,10 @@ export function DeckControls({
 
   const previousHref = previous?.href
   const nextHref = next?.href
+  const currentSlide = slides[currentNumber - 1]
 
   const goPrevious = useCallback(() => {
-    if (stepper?.canRetreat) {
-      stepper.retreat()
+    if (stepper?.previous()) {
       return
     }
 
@@ -269,8 +272,7 @@ export function DeckControls({
   }, [previousHref, router, stepper])
 
   const goNext = useCallback(() => {
-    if (stepper?.canAdvance) {
-      stepper.advance()
+    if (stepper?.next()) {
       return
     }
 
@@ -292,7 +294,7 @@ export function DeckControls({
     <nav
       aria-label="Deck controls"
       className={cn(
-        "pointer-events-none absolute right-0 bottom-0 z-50 flex items-center gap-2 p-3 sm:p-4 pointer-coarse:static pointer-coarse:justify-end",
+        "pointer-events-none absolute right-0 bottom-0 z-50 flex items-center gap-2 p-3 sm:p-4 print:hidden pointer-coarse:static pointer-coarse:justify-end",
         controlsHiddenClass
       )}
       data-deck-controls=""
@@ -334,6 +336,9 @@ export function DeckControls({
           onOpenChange={setIsCommandOpen}
           slides={slides}
         />
+        {overviewHref && currentSlide ? (
+          <OverviewButton href={overviewHref} slideId={currentSlide.id} />
+        ) : null}
         {presenterHref ? <PresenterPopoutButton href={presenterHref} /> : null}
         {showColorModeToggle ? <SlideshowColorModeToggle /> : null}
 

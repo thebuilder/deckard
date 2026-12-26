@@ -3,6 +3,7 @@
 import { MonitorUp } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import type { SlideSummary } from "../deck/types"
+import { isTypingTarget } from "../lib/event-target"
 import type {
   PresenterChannelMessage,
   PresenterSlideState,
@@ -66,17 +67,26 @@ function buildPresenterState({
   }
 }
 
-export function PresenterSync(props: PresenterSyncProps) {
+export function PresenterSync({
+  enabled,
+  next,
+  notes,
+  slide,
+  slides,
+}: PresenterSyncProps) {
   const stepper = useSlideStepper()
   const channelRef = useRef<BroadcastChannel | null>(null)
   const currentStep = stepper?.currentStep ?? 0
   const state = useMemo(
     () =>
       buildPresenterState({
-        ...props,
         currentStep,
+        next,
+        notes,
+        slide,
+        slides,
       }),
-    [currentStep, props]
+    [currentStep, next, notes, slide, slides]
   )
   const stateRef = useRef(state)
 
@@ -85,14 +95,7 @@ export function PresenterSync(props: PresenterSyncProps) {
   }, [state])
 
   useEffect(() => {
-    if (!props.enabled) {
-      return
-    }
-
-    if (
-      typeof window === "undefined" ||
-      typeof BroadcastChannel === "undefined"
-    ) {
+    if (!enabled || typeof BroadcastChannel === "undefined") {
       return
     }
 
@@ -117,10 +120,10 @@ export function PresenterSync(props: PresenterSyncProps) {
       channel.close()
       channelRef.current = null
     }
-  }, [props.enabled])
+  }, [enabled])
 
   useEffect(() => {
-    if (!(props.enabled && channelRef.current)) {
+    if (!(enabled && channelRef.current)) {
       return
     }
 
@@ -128,32 +131,39 @@ export function PresenterSync(props: PresenterSyncProps) {
       payload: state,
       type: "slide-state",
     } satisfies PresenterChannelMessage)
-  }, [props.enabled, state])
+  }, [enabled, state])
 
   return null
 }
 
+// A window opened a moment ago is on about:blank. One that has gone to another
+// origin does not say where it is.
+function isBlank(target: Window) {
+  try {
+    return target.location.href === "about:blank"
+  } catch {
+    return false
+  }
+}
+
+// An empty address finds the open presenter window without loading it again,
+// which keeps its timer running.
 function openPresenterWindow(href: string) {
   const presenterWindow = window.open(
-    href,
+    "",
     "slideshow-presenter",
     "popup=yes,width=1420,height=920,left=80,top=60"
   )
 
-  presenterWindow?.focus()
-}
-
-export function isTypingTarget(target: EventTarget | null) {
-  if (!(target instanceof HTMLElement)) {
-    return false
+  if (!presenterWindow) {
+    return
   }
 
-  return (
-    target.isContentEditable ||
-    target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    target instanceof HTMLSelectElement
-  )
+  if (isBlank(presenterWindow)) {
+    presenterWindow.location.href = href
+  }
+
+  presenterWindow.focus()
 }
 
 export function PresenterKeyboardShortcut({

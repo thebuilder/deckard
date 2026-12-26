@@ -29,13 +29,13 @@ export function runExportPdf(args: ParsedArgs): Promise<void> {
   )
   const skipBuild = booleanFlag(args, "skip-build")
 
-  async function exportPdf({ baseUrl, canvas, ids, page }: CanvasSession) {
+  async function exportPdf({ baseUrl, canvas, page, slides }: CanvasSession) {
     const { PDFDocument } = await loadPdfLib()
     const pdf = await PDFDocument.create()
 
-    for (const id of ids) {
+    for (const { href, id } of slides) {
       // biome-ignore lint/performance/noAwaitInLoops: slides are captured one at a time on a single page
-      await openSlide(page, baseUrl, id, colorMode)
+      await openSlide(page, baseUrl, href, colorMode)
 
       const imageBuffer = await page.locator("[data-slide-canvas]").screenshot({
         animations: "disabled",

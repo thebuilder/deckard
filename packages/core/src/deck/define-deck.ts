@@ -15,6 +15,7 @@ function routePath(path: string, field: string) {
 
 function resolveRoutes(config: DeckConfig["routes"]): DeckRoutes {
   return {
+    overview: config?.overview ? routePath(config.overview, "overview") : false,
     presenter:
       config?.presenter === false
         ? false

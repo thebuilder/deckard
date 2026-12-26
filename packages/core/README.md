@@ -24,6 +24,9 @@ import { meridian } from "@thebuilder/deckard-themes"
 import { slides } from "@/deck/slides"
 
 export const deck = defineDeck({
+  description: "What we shipped and what it cost.",
+  footer: { mode: "visible" },
+  header: { brand: "Acme", href: "/", mode: "auto" },
   slides,
   theme: meridian,
   title: "Q1 review",
@@ -40,7 +43,7 @@ export const slides: SlideDefinition[] = [
 ]
 ```
 
-The route files re-export `createSlideRoute`, `createPresenterPage`, `createDeckSitemap`, and `createFirstSlideRedirect` from `@thebuilder/deckard-core/next`, and `createSlideShareCard` from `@thebuilder/deckard-core/share-card`. `npx @thebuilder/deckard-cli init` writes all of it.
+The route files re-export `createSlideRoute`, `createPresenterPage`, `createOverviewPage`, `createDeckSitemap`, and `createFirstSlideRedirect` from `@thebuilder/deckard-core/next`, and `createSlideShareCard` from `@thebuilder/deckard-core/share-card`. `npx @thebuilder/deckard-cli init` writes all of it.
 
 ## Documentation
 

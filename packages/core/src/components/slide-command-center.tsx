@@ -99,11 +99,11 @@ export function SlideCommandCenter({
   return (
     <>
       <Button
-        aria-label="Open slide command center"
+        aria-label="Go to slide"
         className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
         onClick={openDialog}
         size="icon-sm"
-        title="Open slide command center (Cmd K)"
+        title="Go to slide (Cmd K)"
         type="button"
         variant="outline"
       >
@@ -117,7 +117,7 @@ export function SlideCommandCenter({
         open={isOpen}
         title={deckTitle}
       >
-        <Command>
+        <Command label="Go to slide">
           <CommandInput placeholder="Go to slide by number, title, or id..." />
           <CommandList>
             <CommandEmpty>No slides found.</CommandEmpty>

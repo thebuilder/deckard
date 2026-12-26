@@ -6,6 +6,7 @@ import { projectRoot } from "../project.ts"
 
 export interface ScreenshotEntry {
   file: string
+  href: string
   id: string
   number: number
   title: string

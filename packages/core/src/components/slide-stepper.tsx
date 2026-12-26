@@ -11,13 +11,16 @@ import {
   useRef,
   useState,
 } from "react"
+import { deckKeyDirection, isInteractiveTarget } from "../lib/event-target"
 import { cn } from "../lib/utils"
 import type {
   PresenterChannelMessage,
+  PresenterPreviewReadyMessage,
   PresenterPreviewStepMessage,
 } from "../types/presenter"
 import {
   PRESENTER_CHANNEL_NAME,
+  PRESENTER_PREVIEW_READY_MESSAGE,
   PRESENTER_PREVIEW_STEP_MESSAGE,
 } from "../types/presenter"
 
@@ -29,25 +32,13 @@ interface SlideStepContextValue {
   isReadOnly: boolean
   /** The next step, or the next slide once the steps run out. */
   next: () => boolean
+  /** The previous step, or the end of the previous slide. */
+  previous: () => boolean
   retreat: () => void
   stepCount: number
 }
 
 const SlideStepContext = createContext<SlideStepContextValue | null>(null)
-
-// Element rather than HTMLElement, so the icon inside a button counts: a click
-// on it lands on an SVG path.
-export function isInteractiveTarget(target: EventTarget | null) {
-  if (!(target instanceof Element)) {
-    return false
-  }
-
-  return Boolean(
-    target.closest(
-      "a, button, input, textarea, select, summary, details, [role='button'], [contenteditable='true'], [data-step-ignore-click='true']"
-    )
-  )
-}
 
 // A swipe is a horizontal flick, in browser pixels: long enough not to be a
 // tap, mostly sideways so a vertical drag never pages, and quick enough not to
@@ -99,28 +90,17 @@ function isIgnoredSwipeStart(event: TouchEvent) {
   )
 }
 
-export const previousKeys = ["ArrowLeft", "ArrowUp", "PageUp"]
-export const nextKeys = ["ArrowRight", "ArrowDown", "PageDown", " "]
-const zoomKeys = ["+", "=", "-", "_"]
-const zoomCodes = ["Equal", "Minus", "NumpadAdd", "NumpadSubtract"]
-
-export function isIgnoredKeyEvent(event: KeyboardEvent) {
-  return (
-    event.defaultPrevented ||
-    event.metaKey ||
-    event.ctrlKey ||
-    event.altKey ||
-    zoomKeys.includes(event.key) ||
-    zoomCodes.includes(event.code)
-  )
-}
-
 export function useSlideStepper() {
   return useContext(SlideStepContext)
 }
 
+// The slide the deck is moving back into. The next stepper to mount reads it, so
+// that slide opens on its last step, and a jump to the same slide does not.
+let enteringBackwards: string | null = null
+
 export function SlideStepper({
   children,
+  href,
   stepCount = 0,
   initialStep = 0,
   readOnly = false,
@@ -128,6 +108,8 @@ export function SlideStepper({
   nextHref,
 }: {
   children: ReactNode
+  /** The slide's own address. Without it the slide always opens on `initialStep`. */
+  href?: string
   stepCount?: number
   initialStep?: number
   readOnly?: boolean
@@ -135,17 +117,27 @@ export function SlideStepper({
   nextHref?: string
 }) {
   const router = useRouter()
-  const clampedInitialStep = Math.max(0, Math.min(initialStep, stepCount - 1))
-  const [currentStep, setCurrentStep] = useState(clampedInitialStep)
+  const maxStepIndex = Math.max(stepCount - 1, 0)
+  const clampedInitialStep = Math.max(0, Math.min(initialStep, maxStepIndex))
+  const [appliedInitialStep, setAppliedInitialStep] =
+    useState(clampedInitialStep)
+  const [currentStep, setCurrentStep] = useState(() =>
+    href !== undefined && href === enteringBackwards
+      ? maxStepIndex
+      : clampedInitialStep
+  )
+
+  if (appliedInitialStep !== clampedInitialStep) {
+    setAppliedInitialStep(clampedInitialStep)
+    setCurrentStep(clampedInitialStep)
+  }
 
   useEffect(() => {
-    setCurrentStep(clampedInitialStep)
-  }, [clampedInitialStep])
-
-  const maxStepIndex = Math.max(stepCount - 1, 0)
+    enteringBackwards = null
+  }, [])
 
   // A presenter preview is an iframe the console owns. It steps the frame in
-  // place rather than reloading the slide document on every step press.
+  // place, so a step press does not load the slide document again.
   useEffect(() => {
     if (!readOnly) {
       return
@@ -164,6 +156,16 @@ export function SlideStepper({
     }
 
     window.addEventListener("message", onMessage)
+
+    if (window.parent !== window) {
+      window.parent.postMessage(
+        {
+          type: PRESENTER_PREVIEW_READY_MESSAGE,
+        } satisfies PresenterPreviewReadyMessage,
+        window.location.origin
+      )
+    }
+
     return () => window.removeEventListener("message", onMessage)
   }, [maxStepIndex, readOnly])
 
@@ -193,6 +195,7 @@ export function SlideStepper({
     }
 
     if (previousHref) {
+      enteringBackwards = previousHref
       router.push(previousHref)
       return true
     }
@@ -222,6 +225,7 @@ export function SlideStepper({
       currentStep,
       isReadOnly: readOnly,
       next: goNext,
+      previous: goPrevious,
       retreat,
       stepCount,
     }),
@@ -231,6 +235,7 @@ export function SlideStepper({
       canRetreat,
       currentStep,
       goNext,
+      goPrevious,
       readOnly,
       retreat,
       stepCount,
@@ -243,16 +248,13 @@ export function SlideStepper({
     }
 
     function onKeyDown(event: KeyboardEvent) {
-      if (isIgnoredKeyEvent(event) || isInteractiveTarget(event.target)) {
+      const direction = deckKeyDirection(event)
+
+      if (!direction) {
         return
       }
 
-      if (previousKeys.includes(event.key) && goPrevious()) {
-        event.preventDefault()
-        return
-      }
-
-      if (nextKeys.includes(event.key) && goNext()) {
+      if (direction === "previous" ? goPrevious() : goNext()) {
         event.preventDefault()
       }
     }
@@ -368,6 +370,39 @@ export function SlideStepper({
   )
 }
 
+// A slide held on one step, with nothing listening for keys, swipes, or the
+// presenter: a thumbnail, or the slide the overview stands in for.
+export function HeldSlideStep({
+  children,
+  step,
+  stepCount,
+}: {
+  children: ReactNode
+  step: number
+  stepCount: number
+}) {
+  const value = useMemo(
+    () => ({
+      advance: () => undefined,
+      canAdvance: false,
+      canRetreat: false,
+      currentStep: step,
+      isReadOnly: true,
+      next: () => false,
+      previous: () => false,
+      retreat: () => undefined,
+      stepCount,
+    }),
+    [step, stepCount]
+  )
+
+  return (
+    <SlideStepContext.Provider value={value}>
+      {children}
+    </SlideStepContext.Provider>
+  )
+}
+
 export function SlideStep({
   step,
   children,
@@ -401,9 +436,8 @@ export function SlideStep({
   )
 }
 
-// Now that a click can leave the slide, a click that ends a drag must not: a
-// drag across a 3D scene or a chart, or over text to select it, still fires
-// one on release.
+// A drag across a 3D scene or a chart, or over text to select it, fires a click
+// on release. It does not move the deck.
 const dragTolerance = 6
 
 function isDragOrSelection(
@@ -440,10 +474,6 @@ export function SlideStepAdvanceArea({
 
   const handleClick = useCallback(
     (event: MouseEvent<HTMLDivElement>) => {
-      // A click moves on the way the arrow keys do: through the steps, then
-      // to the next slide. Stopping at the last step left a presenter with a
-      // clicker stuck on any slide that had steps, and on every slide that
-      // had none.
       if (
         !context ||
         context.isReadOnly ||

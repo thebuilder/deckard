@@ -19,6 +19,7 @@ const { version } = JSON.parse(
   fs.readFileSync(new URL("../package.json", import.meta.url), "utf8")
 ) as { version: string }
 
+const helpFlags = ["--help", "-h"]
 const previewFlags = ["light", "skip-build"]
 
 const specs: Record<string, FlagSpec> = {
@@ -29,7 +30,8 @@ const specs: Record<string, FlagSpec> = {
   eject: { strings: ["theme"] },
   export: { booleans: ["dark", "skip-build"], strings: ["port"] },
   init: {
-    booleans: ["empty", "git", "install"],
+    booleans: ["empty"],
+    onByDefault: ["git", "install"],
     strings: [
       "cli-tarball",
       "core-tarball",
@@ -117,7 +119,7 @@ const help = `deckard ${version}
 
   deckard add theme <name>   point deck/deck.ts at another built-in theme
   deckard eject theme        copy the built-in the deck uses into deck/theme, yours to edit
-    --theme <name>               eject that built-in instead of the imported one
+    --theme <name>               name it, when deck.ts does not import the theme directly
   deckard add block <name>   install a block from the registry, into app/slides/blocks
     --registry <url>             a registry URL carrying a {name} placeholder
     --yes                        overwrite the files it installs without asking
@@ -128,7 +130,11 @@ Every command except init runs against the deck in the current directory.
 async function dispatch(argv: string[]): Promise<void> {
   const [name, ...rest] = argv
 
-  if (!name || name === "--help" || name === "-h" || name === "help") {
+  if (
+    !name ||
+    name === "help" ||
+    argv.some((entry) => helpFlags.includes(entry))
+  ) {
     write(help)
     return
   }

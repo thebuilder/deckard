@@ -10,18 +10,18 @@ cd my-talk
 npm run dev
 ```
 
-`init` writes a Next.js app with a sample deck in it, installs it with whichever package manager ran it, makes the first commit, and typechecks the result. It asks no questions. `--theme <name>` picks any built-in, `--empty` skips the sample deck, `--no-install` and `--no-git` do what they say.
+`init` writes a Next.js app with a sample deck in it, installs it with whichever package manager ran it, makes the first commit, and typechecks the result. `--theme <name>` picks any built-in, and `--empty` skips the sample deck.
 
 ## Commands
 
-Every command treats the current directory as the deck.
+Every command except `init` treats the current directory as the deck. The CLI is a dev dependency of the deck, so run it there with `npx deckard <command>` or the scripts `init` writes.
 
 | Command                  | What it does                                                          |
 | ------------------------ | --------------------------------------------------------------------- |
 | `deckard init <dir>`     | Write a new deck                                                      |
-| `deckard validate`       | The deck resolves, the theme is coherent, registry paths exist        |
+| `deckard validate`       | The deck loads, and its slides and theme are valid                    |
 | `deckard doctor`         | Node, package resolution, the stylesheet import, the deck, the routes |
-| `deckard check-overflow` | Exits 1 naming any slide the canvas clips                             |
+| `deckard check-overflow` | Exits 1 naming any slide that loses content                           |
 | `deckard screenshots`    | One PNG per slide at canvas size                                      |
 | `deckard contact-sheet`  | Every slide in one grid image                                         |
 | `deckard export pdf`     | One page per slide at canvas size                                     |

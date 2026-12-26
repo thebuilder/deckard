@@ -20,7 +20,7 @@ export const defaultTheme: BuiltInTheme = defaultThemeId
 
 export const localThemeDirectory = "deck/theme"
 
-interface ThemeStylesheet {
+export interface ThemeStylesheet {
   css: string | null
   source: string
 }

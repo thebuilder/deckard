@@ -11,6 +11,14 @@ export interface PresenterPreviewStepMessage {
   type: typeof PRESENTER_PREVIEW_STEP_MESSAGE
 }
 
+export const PRESENTER_PREVIEW_READY_MESSAGE = "deckard-preview-ready"
+
+// Posted by a preview frame once it listens for steps. The console answers with
+// the current one, which may have moved on while the frame loaded.
+export interface PresenterPreviewReadyMessage {
+  type: typeof PRESENTER_PREVIEW_READY_MESSAGE
+}
+
 export interface PresenterPreviewState {
   id: string
   step: number

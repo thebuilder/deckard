@@ -5,6 +5,7 @@ import type { ReactNode } from "react"
 import { useEffect } from "react"
 
 import type { SlideColorMode, SlideTheme } from "../deck/types"
+import { isTypingTarget } from "../lib/event-target"
 
 // Light/dark only. The deck theme is static config and never switches at runtime.
 // forcedColorMode pins the mode for a render that has to be one of them, the PDF
@@ -32,19 +33,6 @@ function ColorModeProvider({
       {switchable && !forcedColorMode ? <ColorModeHotkey /> : null}
       {children}
     </NextThemesProvider>
-  )
-}
-
-function isTypingTarget(target: EventTarget | null) {
-  if (!(target instanceof HTMLElement)) {
-    return false
-  }
-
-  return (
-    target.isContentEditable ||
-    target.tagName === "INPUT" ||
-    target.tagName === "TEXTAREA" ||
-    target.tagName === "SELECT"
   )
 }
 

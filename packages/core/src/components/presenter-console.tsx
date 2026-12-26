@@ -9,29 +9,26 @@ import {
   Plus,
   RotateCcw,
 } from "lucide-react"
+import Link from "next/link"
 import type { CSSProperties } from "react"
 import { useCallback, useEffect, useRef, useState } from "react"
 import { slideCountLabel } from "../deck/slide-summary"
 import type { DeckCanvasConfig, SlideSummary } from "../deck/types"
+import { deckKeyDirection } from "../lib/event-target"
 import type {
   PresenterChannelMessage,
+  PresenterPreviewReadyMessage,
   PresenterPreviewState,
   PresenterPreviewStepMessage,
   PresenterSlideState,
 } from "../types/presenter"
 import {
   PRESENTER_CHANNEL_NAME,
+  PRESENTER_PREVIEW_READY_MESSAGE,
   PRESENTER_PREVIEW_STEP_MESSAGE,
 } from "../types/presenter"
 import { Button } from "../ui/button"
-import { isTypingTarget } from "./presenter-controls"
 import { SlideErrorBoundary } from "./slide-error-boundary"
-import {
-  isIgnoredKeyEvent,
-  isInteractiveTarget,
-  nextKeys,
-  previousKeys,
-} from "./slide-stepper"
 import { SlideViewport } from "./slide-viewport"
 
 function formatClock(date: Date) {
@@ -74,9 +71,11 @@ function getFlowWindow(state: PresenterSlideState | null) {
 type FlowItem = ReturnType<typeof getFlowWindow>[number]
 
 function FlowButton({
+  disabled,
   item,
   onSelect,
 }: {
+  disabled: boolean
   item: FlowItem
   onSelect: (href: string) => void
 }) {
@@ -87,11 +86,12 @@ function FlowButton({
   return (
     <button
       aria-current={item.isCurrent ? "step" : undefined}
-      className={`focus-visible:text-foreground flex w-full items-baseline gap-3 py-1 text-left transition-colors outline-none ${
+      className={`focus-visible:ring-ring/50 focus-visible:text-foreground flex w-full items-baseline gap-3 rounded-sm py-1 text-left transition-colors outline-none focus-visible:ring-3 disabled:pointer-events-none ${
         item.isCurrent
           ? "text-foreground"
           : "text-muted-foreground hover:text-foreground"
       }`}
+      disabled={disabled}
       onClick={handleClick}
       type="button"
     >
@@ -174,6 +174,16 @@ function previewSrc(slidesPath: string, id: string, step: number) {
   return `${slidesPath}/${id}?presenterPreview=1&step=${step}`
 }
 
+function postStep(frame: Window | null | undefined, step: number) {
+  frame?.postMessage(
+    {
+      step,
+      type: PRESENTER_PREVIEW_STEP_MESSAGE,
+    } satisfies PresenterPreviewStepMessage,
+    window.location.origin
+  )
+}
+
 // The slide document is loaded once per slide and stepped from here. Putting the
 // step in the src instead would refetch two whole slides on every step press.
 function PreviewFrame({
@@ -181,7 +191,7 @@ function PreviewFrame({
   previewId,
   slidesPath,
   step,
-  emptyLabel = "End of deck",
+  emptyLabel,
   titlePrefix = "Preview",
 }: {
   canvas: DeckCanvasConfig
@@ -201,7 +211,7 @@ function PreviewFrame({
     null,
   ])
   // The iframe key is layer plus src, so a layer that already holds the wanted
-  // document never fires onLoad again. Reveal it from here instead.
+  // document fires no second onLoad, and is revealed from here instead.
   const loadedIdsRef = useRef<[string | null, string | null]>([null, null])
   const framesRef = useRef<
     [HTMLIFrameElement | null, HTMLIFrameElement | null]
@@ -247,6 +257,7 @@ function PreviewFrame({
     const nextSrcs: [string | null, string | null] = [...layerSrcs]
     nextIds[hiddenLayer] = previewId
     nextSrcs[hiddenLayer] = previewSrc(slidesPath, previewId, stepRef.current)
+    loadedIdsRef.current[hiddenLayer] = null
     setLayerIds(nextIds)
     setLayerSrcs(nextSrcs)
   }, [activeLayer, layerIds, layerSrcs, previewId, slidesPath])
@@ -264,15 +275,33 @@ function PreviewFrame({
         continue
       }
 
-      framesRef.current[layer]?.contentWindow?.postMessage(
-        {
-          step,
-          type: PRESENTER_PREVIEW_STEP_MESSAGE,
-        } satisfies PresenterPreviewStepMessage,
-        window.location.origin
-      )
+      postStep(framesRef.current[layer]?.contentWindow, step)
     }
   }, [layerIds, previewId, step])
+
+  // A step sent to a frame that is still loading is lost, so each frame says
+  // when it is listening.
+  useEffect(() => {
+    function onMessage(event: MessageEvent<PresenterPreviewReadyMessage>) {
+      if (
+        event.origin !== window.location.origin ||
+        event.data?.type !== PRESENTER_PREVIEW_READY_MESSAGE
+      ) {
+        return
+      }
+
+      for (const layer of [0, 1] as const) {
+        const frame = framesRef.current[layer]?.contentWindow
+
+        if (frame === event.source && layerIds[layer] === previewId) {
+          postStep(frame, stepRef.current)
+        }
+      }
+    }
+
+    window.addEventListener("message", onMessage)
+    return () => window.removeEventListener("message", onMessage)
+  }, [layerIds, previewId])
 
   const handleLoad = useCallback(
     (layer: 0 | 1) => {
@@ -334,7 +363,6 @@ function CurrentSlidePreview({
     <SlideErrorBoundary slideId={state?.slide.id ?? "current"}>
       <PreviewFrame
         canvas={canvas}
-        emptyLabel="Waiting for current slide preview"
         previewId={state?.slide.id ?? null}
         slidesPath={slidesPath}
         step={state?.currentStep ?? 0}
@@ -344,6 +372,8 @@ function CurrentSlidePreview({
   )
 }
 
+// The preview is null on the last step of the last slide, and undefined until a
+// deck connects.
 function NextStepPreview({
   canvas,
   preview,
@@ -357,6 +387,7 @@ function NextStepPreview({
     <SlideErrorBoundary slideId={preview?.id ?? "next"}>
       <PreviewFrame
         canvas={canvas}
+        emptyLabel={preview === null ? "End of deck" : undefined}
         previewId={preview?.id ?? null}
         slidesPath={slidesPath}
         step={preview?.step ?? 0}
@@ -379,6 +410,54 @@ function timerElapsed(timer: TimerState, now: number) {
     : timer.accumulatedMs + now - timer.runningSince
 }
 
+const timerStorageKey = "deckard-presenter-timer"
+
+// The timer outlives a reload of this window. Storage can be blocked, and the
+// timer then lasts as long as the page does.
+function readStoredTimer(): TimerState | null {
+  try {
+    const stored: unknown = JSON.parse(
+      window.sessionStorage.getItem(timerStorageKey) ?? "null"
+    )
+
+    return stored as TimerState | null
+  } catch {
+    return null
+  }
+}
+
+function storeTimer(timer: TimerState) {
+  try {
+    window.sessionStorage.setItem(timerStorageKey, JSON.stringify(timer))
+  } catch {
+    // Storage is blocked.
+  }
+}
+
+// The console asks for the deck's state every second, because a closed tab says
+// nothing. A move to the next slide or a reload can miss a request or two.
+const requestMs = 1000
+const maxUnanswered = 3
+
+function ConnectMessage({ deckHref }: { deckHref?: string }) {
+  return (
+    <p className="text-muted-foreground text-sm" role="status">
+      {deckHref ? (
+        <Link
+          className="text-foreground underline underline-offset-4"
+          href={deckHref}
+          target="_blank"
+        >
+          Open the deck
+        </Link>
+      ) : (
+        "Open the deck"
+      )}{" "}
+      in this browser to connect.
+    </p>
+  )
+}
+
 function slidePosition(slide: SlideSummary | undefined, total: number) {
   if (!slide) {
     return null
@@ -393,19 +472,27 @@ function slidePosition(slide: SlideSummary | undefined, total: number) {
 
 export function PresenterConsole({
   canvas,
+  deckHref,
   slidesPath = "/slides",
 }: {
   canvas: DeckCanvasConfig
+  /** The first slide, linked while no deck is connected. */
+  deckHref?: string
   slidesPath?: string
 }) {
   const previewAspectRatio = canvas.width / canvas.height
   const [state, setState] = useState<PresenterSlideState | null>(null)
-  const [clock, setClock] = useState(() => new Date())
+  const [isConnected, setIsConnected] = useState(false)
+  // Unset until the page is live, because it is prerendered at build time.
+  const [clock, setClock] = useState<Date | null>(null)
   const [timer, setTimer] = useState<TimerState | null>(null)
   const [notesFontSize, setNotesFontSize] = useState(1.5)
   const channelRef = useRef<BroadcastChannel | null>(null)
 
   useEffect(() => {
+    setClock(new Date())
+    setTimer(readStoredTimer())
+
     const interval = window.setInterval(() => {
       setClock(new Date())
     }, 1000)
@@ -414,18 +501,38 @@ export function PresenterConsole({
   }, [])
 
   useEffect(() => {
+    if (timer) {
+      storeTimer(timer)
+    }
+  }, [timer])
+
+  useEffect(() => {
     if (typeof BroadcastChannel === "undefined") {
       return
     }
 
     const channel = new BroadcastChannel(PRESENTER_CHANNEL_NAME)
     channelRef.current = channel
+    let unanswered = 0
+
+    function requestState() {
+      if (unanswered >= maxUnanswered) {
+        setIsConnected(false)
+      }
+
+      unanswered += 1
+      channel.postMessage({
+        type: "request-state",
+      } satisfies PresenterChannelMessage)
+    }
 
     function handleMessage(event: MessageEvent<PresenterChannelMessage>) {
       if (event.data?.type !== "slide-state") {
         return
       }
 
+      unanswered = 0
+      setIsConnected(true)
       setState(event.data.payload)
 
       setTimer(
@@ -434,11 +541,11 @@ export function PresenterConsole({
     }
 
     channel.addEventListener("message", handleMessage)
-    channel.postMessage({
-      type: "request-state",
-    } satisfies PresenterChannelMessage)
+    requestState()
+    const interval = window.setInterval(requestState, requestMs)
 
     return () => {
+      clearInterval(interval)
       channel.removeEventListener("message", handleMessage)
       channel.close()
       channelRef.current = null
@@ -447,15 +554,15 @@ export function PresenterConsole({
 
   const isTimerRunning = Boolean(timer?.runningSince)
   const elapsed = formatElapsed(
-    timer ? timerElapsed(timer, clock.getTime()) : 0
+    timer && clock ? timerElapsed(timer, clock.getTime()) : 0
   )
   const notesLineHeight = Number((notesFontSize * 1.45).toFixed(2))
   const flowItems = getFlowWindow(state)
   const position = slidePosition(state?.slide, state?.slides.length ?? 0)
   const canNavigatePrevious = Boolean(
-    state && (state.slide.number > 1 || state.currentStep > 0)
+    isConnected && state && (state.slide.number > 1 || state.currentStep > 0)
   )
-  const canNavigateNext = Boolean(state?.preview)
+  const canNavigateNext = Boolean(isConnected && state?.preview)
 
   const sendNavigationMessage = useCallback(
     (
@@ -486,26 +593,20 @@ export function PresenterConsole({
     [sendNavigationMessage]
   )
 
-  // The deck's own keys, sent on to the deck. Space on a focused button is
-  // left to press the button, so one press never moves twice.
+  // The deck's own keys, sent on to the deck.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (isIgnoredKeyEvent(event) || isTypingTarget(event.target)) {
+      const direction = deckKeyDirection(event)
+
+      if (!direction) {
         return
       }
 
-      if (event.key === " " && isInteractiveTarget(event.target)) {
-        return
-      }
+      event.preventDefault()
 
-      if (previousKeys.includes(event.key)) {
-        event.preventDefault()
+      if (direction === "previous") {
         goToPreviousStep()
-        return
-      }
-
-      if (nextKeys.includes(event.key)) {
-        event.preventDefault()
+      } else {
         goToNextStep()
       }
     }
@@ -545,10 +646,11 @@ export function PresenterConsole({
   }, [])
 
   return (
-    <div className="bg-background text-foreground flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
+    <main className="bg-background text-foreground flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
+      <h1 className="sr-only">Presenter view</h1>
       <header className="border-border/60 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-5 py-3 sm:px-6">
         <div className="flex min-w-40 flex-1 items-center">
-          {state ? (
+          {isConnected && state ? (
             <p className="flex min-w-0 items-baseline gap-3">
               <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
                 {position}
@@ -556,9 +658,7 @@ export function PresenterConsole({
               <span className="truncate font-medium">{state.slide.title}</span>
             </p>
           ) : (
-            <p className="text-muted-foreground text-sm">
-              Waiting for connection from the slideshow tab.
-            </p>
+            <ConnectMessage deckHref={deckHref} />
           )}
         </div>
 
@@ -594,10 +694,10 @@ export function PresenterConsole({
         </div>
 
         <p
-          className="text-muted-foreground text-sm tabular-nums"
+          className="text-muted-foreground min-w-[8ch] text-sm tabular-nums"
           title="Current time"
         >
-          {formatClock(clock)}
+          {clock ? formatClock(clock) : "\u00a0"}
         </p>
 
         <div className="text-muted-foreground flex items-center gap-1">
@@ -651,7 +751,10 @@ export function PresenterConsole({
             </div>
           </div>
 
-          <div className="border-border/60 min-h-48 border-t px-5 py-5 sm:px-6 lg:min-h-56 lg:basis-[30%] lg:overflow-y-auto">
+          <section
+            aria-label="Notes"
+            className="border-border/60 min-h-48 border-t px-5 py-5 sm:px-6 lg:min-h-56 lg:basis-[30%] lg:overflow-y-auto"
+          >
             <p
               className="text-foreground max-w-[70ch] whitespace-pre-wrap"
               style={{
@@ -661,12 +764,12 @@ export function PresenterConsole({
             >
               {state?.notes?.trim().length ? state.notes : ""}
             </p>
-          </div>
+          </section>
         </section>
 
         <aside className="border-border/60 flex flex-col gap-8 border-t p-5 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
           <div>
-            <p className="text-muted-foreground text-xs">Next</p>
+            <h2 className="text-muted-foreground text-xs">Next</h2>
             <div
               className="bg-muted ring-border/60 relative mt-2 w-full overflow-hidden ring-1"
               style={{ aspectRatio: previewAspectRatio }}
@@ -687,10 +790,15 @@ export function PresenterConsole({
           </div>
 
           <nav aria-label="Slides">
-            <p className="text-muted-foreground text-xs">Slides</p>
+            <h2 className="text-muted-foreground text-xs">Slides</h2>
             <div className="mt-2">
               {flowItems.map((item) => (
-                <FlowButton item={item} key={item.href} onSelect={goToSlide} />
+                <FlowButton
+                  disabled={!isConnected}
+                  item={item}
+                  key={item.href}
+                  onSelect={goToSlide}
+                />
               ))}
             </div>
           </nav>
@@ -719,6 +827,6 @@ export function PresenterConsole({
           </div>
         </aside>
       </div>
-    </div>
+    </main>
   )
 }

@@ -1,6 +1,7 @@
-import type { ResolvedSlide, SlideSummary } from "./types"
+import type { OverviewSlide, ResolvedSlide, SlideSummary } from "./types"
 
-export function toSlideSummary(slide: ResolvedSlide): SlideSummary {
+// Copies field by field, so a slide that carries its body comes out plain.
+export function toSlideSummary(slide: SlideSummary): SlideSummary {
   return {
     authoredTitle: slide.authoredTitle,
     counted: slide.counted,
@@ -14,8 +15,20 @@ export function toSlideSummary(slide: ResolvedSlide): SlideSummary {
   }
 }
 
-export function toSlideSummaries(slides: ResolvedSlide[]): SlideSummary[] {
+export function toSlideSummaries(slides: SlideSummary[]): SlideSummary[] {
   return slides.map(toSlideSummary)
+}
+
+export function toOverviewSlides(slides: ResolvedSlide[]): OverviewSlide[] {
+  return slides.map((slide) => ({
+    ...toSlideSummary(slide),
+    background: slide.background,
+    body: slide.body,
+    footer: slide.footer,
+    header: slide.header,
+    layout: slide.layout,
+    notes: slide.notes,
+  }))
 }
 
 // What a slide list prints beside a title. An uncounted slide has no number of
