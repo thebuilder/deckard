@@ -1,27 +1,8 @@
-/*
- * Noir theme.
- * Every rule is scoped to .noir-theme, which lives on the slide canvas.
- * Nothing here reaches the utility bar, the command center, or the presenter console.
- */
+/* Noir theme. Every rule is scoped to .noir-theme, the class on the slide canvas. */
 
-/*
- * The typefaces the source design asks for, self-hosted in this package under
- * SIL Open Font License 1.1. ../fonts holds the files and one <family>.OFL.txt
- * per family, and both the packed tarball and `deckard eject theme` carry the
- * licence wherever the binaries go.
- *
- * Every url is relative to this stylesheet, so a theme resolves its own fonts
- * from node_modules, from a tarball, and from deck/theme after an eject,
- * without the deck wiring anything up. Every family stays at the front of the
- * system stack it replaces, so a missing file degrades rather than fails, and
- * font-display: swap paints that stack first so a slide is never blank.
- *
- * latin is what an English deck downloads. latin-ext carries its own
- * unicode-range, so a deck that sets no character in it never asks for the file.
- *
- * Two families, no third. The design has no monospace face, and the tracked
- * capitals further down are what stands where another theme would set mono.
- */
+/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
+ * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
+ * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
   font-family: "Cormorant Garamond";
@@ -102,7 +83,7 @@
   --card-foreground: oklch(0.185 0.008 60);
   --popover: oklch(0.945 0.008 80);
   --popover-foreground: oklch(0.185 0.008 60);
-  --primary: oklch(0.545 0.075 68);
+  --primary: oklch(0.52 0.075 68);
   --primary-foreground: oklch(0.975 0.006 80);
   --secondary: oklch(0.895 0.01 78);
   --secondary-foreground: oklch(0.185 0.008 60);
@@ -113,7 +94,7 @@
   --destructive: oklch(0.505 0.16 27);
   --border: oklch(0.855 0.008 78);
   --input: oklch(0.855 0.008 78);
-  --ring: oklch(0.545 0.075 68);
+  --ring: oklch(0.52 0.075 68);
   --radius: 0rem;
 
   --slide-font-heading:
@@ -123,13 +104,8 @@
     "Jost", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
     sans-serif;
 
-  /*
-   * The design has no third face. Every part the blocks set in the mono face is
-   * metadata rather than code, so the token carries the body sans and the
-   * tracked capitals further down do the work mono would have done. Code keeps
-   * a monospaced stack of its own, further down, because a code sample set in a
-   * proportional face stops lining up.
-   */
+  /* The body sans, because every part the blocks set in mono is metadata here.
+   * Code names its own monospaced stack below. */
   --slide-font-mono:
     "Jost", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
     sans-serif;
@@ -138,7 +114,7 @@
   --slide-padding-block: 6.5rem;
   --slide-content-gap: 3rem;
   --slide-item-gap: 1.625rem;
-  --slide-rail-size: 15rem;
+  --slide-rail-size: 22rem;
 
   --slide-title-size: 8.75rem;
   --slide-heading-size: 5.5rem;
@@ -171,16 +147,14 @@
     transparent 24px 48px
   );
 
-  /* The widest setting in the theme, kept for the standing house lines: the
-   * brand in the header and the credit row on an opener. Labels and eyebrows
-   * run narrower, off --slide-label-tracking and the rule below it. */
-  --slide-track: 0.36em;
-
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
   --slide-chrome-border: var(--slide-rule);
-  --slide-chrome-size: 1.25rem;
-  --slide-chrome-tracking: var(--slide-track);
+  --slide-chrome-size: 1.5rem;
+  /* Read by nothing in this file. Kept for decks that set a label with it. */
+  --slide-track: 0.2em;
+  --slide-chrome-tracking: 0;
+  --slide-chrome-gap: 1.5rem;
   --slide-progress-track: transparent;
   --slide-progress-fill: var(--primary);
   color-scheme: light;
@@ -217,13 +191,11 @@
   color-scheme: dark;
 }
 
-/* Body copy is the sans at its lightest, set long. Nothing in this theme is
- * bold, so every part that arrives carrying a weight has it taken back. */
-
 .noir-theme {
   font-family: var(--slide-font-body);
-  font-weight: 200;
-  line-height: 1.65;
+  font-weight: 400;
+  font-variant-numeric: lining-nums;
+  line-height: 1.5;
 }
 
 .noir-theme :is(h1, h2, h3, h4, h5, h6) {
@@ -237,9 +209,6 @@
   font-weight: 400;
   line-height: 1.2;
 }
-
-/* Display type without a heading element around it. The statement and the
- * quotation are the only italics in the theme. */
 
 .noir-theme :is([data-slide-statement-text], [data-slide-quote-text]) {
   font-family: var(--slide-font-heading);
@@ -256,15 +225,9 @@
 }
 
 .noir-theme :is([data-slide-lead], [data-slide-prose-paragraph]) {
-  font-weight: 200;
-  line-height: 1.72;
+  font-weight: 300;
+  line-height: 1.45;
 }
-
-/*
- * The one place a monospaced face is kept. --slide-font-mono carries the sans
- * for every metadata part the blocks set in it, so code names its own stack
- * here rather than reading that token.
- */
 
 .noir-theme :is(code, kbd, pre, samp) {
   font-family:
@@ -275,7 +238,7 @@
   letter-spacing: 0;
 }
 
-/* Background variants. The runtime only renders the hook element and the variant name. */
+/* Background variants. */
 
 .noir-theme .slide-background {
   position: absolute;
@@ -294,13 +257,10 @@
 }
 
 .noir-theme .slide-background[data-slide-background="spotlight"] {
-  background-image: var(--slide-hatch);
+  background-color: var(--card);
 }
 
-/*
- * Block parts. Every rule the blocks draw at two pixels comes back to one,
- * because a hairline is the only line this theme draws.
- */
+/* Block parts. */
 
 .noir-theme
   :is(
@@ -323,9 +283,8 @@
   border-color: transparent;
 }
 
-/* Panels are blocks of the second sheet colour with nothing drawn around them. */
-
 .noir-theme [data-slide-card] {
+  padding-block: 1.75rem;
   border-color: transparent;
 }
 
@@ -333,8 +292,7 @@
   border-color: var(--primary);
 }
 
-/* The centred layouts. The split opener keeps its columns, so it is the one
- * hero this does not reach. */
+/* The centered layouts. An opener with a rail keeps its columns. */
 
 .noir-theme
   :is(
@@ -347,6 +305,12 @@
   text-align: center;
 }
 
+.noir-theme
+  :is([data-slide-hero]:not(:has([data-slide-rail])), [data-slide-breaker])
+  [data-slide-lead] {
+  margin-inline: auto;
+}
+
 .noir-theme [data-slide-hero-meta] {
   justify-content: center;
 }
@@ -355,140 +319,37 @@
   justify-content: center;
 }
 
-/* The recurring ornament: a hairline of accent under a centred title and beside
- * an attribution, rather than a bar. */
-
-.noir-theme [data-slide-accent-rule] {
-  width: 6rem;
-  height: 1px;
-}
+/* The margin keeps the columns level with a 2px marker beside a 1px one. */
 
 .noir-theme [data-slide-timeline-marker] {
   height: 1px;
+  margin-block-end: 1px;
 }
 
 .noir-theme [data-slide-timeline-marker][data-slide-timeline-done] {
   height: 2px;
-}
-
-/* Roman numerals, which is what the source design counts an index and a set of
- * columns in. The block writes 01, 02, so this counts the rows and swaps the
- * numeral; the number goes to zero rather than display:none so the row keeps
- * its column. */
-
-.noir-theme :is([data-slide-contents], [data-slide-columns]) {
-  counter-reset: noir-numeral;
-}
-
-.noir-theme :is([data-slide-contents-index], [data-slide-column-index]) {
-  font-size: 0;
+  margin-block-end: 0;
 }
 
 .noir-theme
-  :is([data-slide-contents-index], [data-slide-column-index])::before {
-  font-family: var(--slide-font-heading);
-  font-weight: 300;
-  line-height: 1;
-  content: counter(noir-numeral, upper-roman);
-  counter-increment: noir-numeral;
-}
-
-/* A column heading stands over its own paragraph and takes the larger numeral.
- * An index row sits beside its section name and takes the smaller one, because
- * the numeral sets the row height and the body line is what has to lead. */
-
-.noir-theme [data-slide-column-index]::before {
-  font-size: var(--slide-subheading-size);
-}
-
-.noir-theme [data-slide-contents-index]::before {
-  font-size: var(--slide-body-size);
-}
-
-/* A dash where another theme puts a number or a dot. */
-
-.noir-theme [data-slide-list-marker] {
-  font-size: 0;
-}
-
-.noir-theme [data-slide-list-marker]::before {
+  [data-slide-list]:not([data-slide-list-ordered])
+  [data-slide-list-marker]::before {
   display: block;
-  width: 2.5rem;
+  width: 1.3em;
   height: 1px;
-  margin-block-start: 1.1rem;
+  margin-block-start: 0.7em;
   content: "";
   background-color: var(--primary);
+  border-radius: 0;
 }
-
-.noir-theme [data-slide-breaker-index] {
-  font-family: var(--slide-font-heading);
-  font-size: calc(var(--slide-title-size) * 1.3);
-  font-weight: 300;
-  line-height: 0.9;
-  letter-spacing: -0.005em;
-}
-
-/*
- * Tracked capitals stand where every other theme sets mono. Labels run at
- * --slide-label-tracking, eyebrows a step wider, and the standing house lines
- * at --slide-track, the widest setting here.
- */
-
-.noir-theme
-  :is(
-    [data-slide-eyebrow],
-    [data-slide-badge],
-    [data-slide-kicker],
-    [data-slide-rail-term],
-    [data-slide-column-label],
-    [data-slide-card-label],
-    [data-slide-statement-source],
-    [data-slide-table-heading],
-    [data-slide-timeline-date],
-    [data-slide-media-credit],
-    [data-slide-log-status]
-  ) {
-  font-family: var(--slide-font-body);
-  font-weight: 400;
-  text-transform: uppercase;
-}
-
-.noir-theme :is([data-slide-eyebrow], [data-slide-badge]) {
-  letter-spacing: 0.28em;
-}
-
-.noir-theme :is([data-slide-hero-meta], [data-slide-media-credit]) {
-  text-transform: uppercase;
-  letter-spacing: var(--slide-track);
-}
-
-.noir-theme
-  :is(
-    [data-slide-contents-folio],
-    [data-slide-note-index],
-    [data-slide-quote-source],
-    [data-slide-quote-name],
-    [data-slide-log-time]
-  ) {
-  font-family: var(--slide-font-body);
-  font-weight: 300;
-  letter-spacing: 0.12em;
-}
-
-.noir-theme [data-slide-badge] {
-  border-width: 1px;
-}
-
-/* Media sits in a hairline frame with nothing behind it. */
 
 .noir-theme [data-slide-media-frame] {
   border-width: 1px;
 }
 
-/* The chapter plate: the accent flooded to every edge.
- * The field colour is read on the canvas and the ink is remapped one level
- * down: a custom property resolves against the element that uses it, so
- * remapping --primary here would flood the slide with its own ink. */
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .noir-theme[data-slide-background="accent"] {
   --background: var(--primary);
@@ -501,11 +362,7 @@
 .noir-theme[data-slide-background="accent"]
   :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
   --primary: var(--primary-foreground);
-  --muted-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 76%,
-    transparent
-  );
+  --muted-foreground: var(--primary-foreground);
   --slide-surface: transparent;
   --slide-surface-muted: color-mix(
     in oklab,
@@ -517,11 +374,7 @@
     var(--primary-foreground) 34%,
     transparent
   );
-  --slide-chrome-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 74%,
-    transparent
-  );
+  --slide-chrome-foreground: var(--primary-foreground);
   --slide-chrome-emphasis: var(--primary-foreground);
   --slide-chrome-border: color-mix(
     in oklab,
@@ -531,13 +384,7 @@
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. A masthead: the brand tracked to --slide-track, the slide title
- * in the serif italic, and a hairline under both. */
-
-.noir-theme :is([data-slide-header], [data-slide-footer]) {
-  text-transform: uppercase;
-  letter-spacing: var(--slide-chrome-tracking);
-}
+/* Deck chrome. */
 
 .noir-theme [data-slide-header-brand] {
   font-weight: 400;
@@ -545,14 +392,12 @@
 
 .noir-theme [data-slide-header-title] {
   font-family: var(--slide-font-heading);
-  font-size: var(--slide-support-size);
+  font-size: 1.875rem;
   font-style: italic;
-  text-transform: none;
-  letter-spacing: 0;
 }
 
 .noir-theme [data-slide-counter] {
-  font-variant-numeric: tabular-nums;
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 .noir-theme [data-slide-progress] {

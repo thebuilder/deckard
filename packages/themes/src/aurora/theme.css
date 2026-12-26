@@ -1,24 +1,8 @@
-/*
- * Aurora theme.
- * Every rule is scoped to .aurora-theme, which lives on the slide canvas.
- * Nothing here reaches the utility bar, the command center, or the presenter console.
- */
+/* Aurora theme. Every rule is scoped to .aurora-theme, the class on the slide canvas. */
 
-/*
- * The typefaces the source design asks for, self-hosted in this package under
- * SIL Open Font License 1.1. ../fonts holds the files and one <family>.OFL.txt
- * per family, and both the packed tarball and `deckard eject theme` carry the
- * licence wherever the binaries go.
- *
- * Every url is relative to this stylesheet, so a theme resolves its own fonts
- * from node_modules, from a tarball, and from deck/theme after an eject,
- * without the deck wiring anything up. Every family stays at the front of the
- * system stack it replaces, so a missing file degrades rather than fails, and
- * font-display: swap paints that stack first so a slide is never blank.
- *
- * latin is what an English deck downloads. latin-ext carries its own
- * unicode-range, so a deck that sets no character in it never asks for the file.
- */
+/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
+ * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
+ * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
   font-family: "Space Grotesk";
@@ -117,24 +101,24 @@
 }
 
 .aurora-theme {
-  --background: oklch(0.985 0.006 275);
-  --foreground: oklch(0.215 0.032 275);
-  --card: oklch(0.955 0.012 275);
-  --card-foreground: oklch(0.215 0.032 275);
-  --popover: oklch(0.955 0.012 275);
-  --popover-foreground: oklch(0.215 0.032 275);
-  --primary: oklch(0.45 0.155 195);
-  --primary-foreground: oklch(0.985 0.006 195);
-  --secondary: oklch(0.905 0.02 275);
-  --secondary-foreground: oklch(0.215 0.032 275);
-  --muted: oklch(0.955 0.012 275);
-  --muted-foreground: oklch(0.495 0.028 275);
-  --accent: oklch(0.905 0.02 275);
-  --accent-foreground: oklch(0.505 0.19 300);
+  --background: oklch(0.985 0.005 200);
+  --foreground: oklch(0.225 0.026 215);
+  --card: oklch(0.955 0.011 190);
+  --card-foreground: oklch(0.225 0.026 215);
+  --popover: oklch(0.955 0.011 190);
+  --popover-foreground: oklch(0.225 0.026 215);
+  --primary: oklch(0.455 0.085 183);
+  --primary-foreground: oklch(0.985 0.012 172);
+  --secondary: oklch(0.91 0.02 185);
+  --secondary-foreground: oklch(0.225 0.026 215);
+  --muted: oklch(0.955 0.011 190);
+  --muted-foreground: oklch(0.46 0.024 210);
+  --accent: oklch(0.91 0.02 185);
+  --accent-foreground: oklch(0.38 0.085 160);
   --destructive: oklch(0.53 0.2 27);
-  --border: oklch(0.885 0.016 275);
-  --input: oklch(0.885 0.016 275);
-  --ring: oklch(0.45 0.155 195);
+  --border: oklch(0.875 0.016 195);
+  --input: oklch(0.875 0.016 195);
+  --ring: oklch(0.455 0.085 183);
   --radius: 1.25rem;
 
   --slide-font-heading:
@@ -151,6 +135,7 @@
   --slide-padding-block: 6rem;
   --slide-content-gap: 2.75rem;
   --slide-item-gap: 1.5rem;
+  --slide-rail-size: 26.5rem;
 
   --slide-title-size: 8.25rem;
   --slide-heading-size: 4.625rem;
@@ -171,8 +156,9 @@
   --slide-surface-muted: var(--secondary);
   --slide-surface-border: var(--border);
   --slide-surface-shadow: none;
-  --slide-grid-color: oklch(0.45 0.03 275 / 8%);
-  --slide-rule: oklch(0.545 0.155 195 / 55%);
+  --slide-accent-soft: color-mix(in oklab, var(--primary) 12%, transparent);
+  --slide-grid-color: oklch(0.45 0.04 195 / 9%);
+  --slide-rule: oklch(0.455 0.085 183 / 55%);
   --slide-grid-size: 3rem;
   --slide-hatch: repeating-linear-gradient(
     120deg,
@@ -181,15 +167,15 @@
   );
   --slide-halo: none;
 
-  /* The lit edge under a panel and along the chrome, which is the one place
-   * the field's second colour reaches a slide that has no field. */
-  --slide-aurora-edge: oklch(0.505 0.19 300 / 42%);
+  /* The line that opens a column, a contents list, a log, or a rail. */
+  --slide-aurora-edge: oklch(0.455 0.085 183 / 42%);
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
   --slide-chrome-border: var(--border);
   --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0.16em;
+  --slide-chrome-tracking: 0;
+  --slide-chrome-gap: 2rem;
   --slide-progress-track: var(--border);
   --slide-progress-fill: var(--primary);
   color-scheme: light;
@@ -199,39 +185,35 @@
   :not([data-slide-color-mode="light"])
 ),
 .aurora-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.165 0.032 275);
-  --foreground: oklch(0.975 0.008 275);
-  --card: oklch(0.215 0.038 275);
-  --card-foreground: oklch(0.975 0.008 275);
-  --popover: oklch(0.215 0.038 275);
-  --popover-foreground: oklch(0.975 0.008 275);
-  --primary: oklch(0.755 0.155 195);
-  --primary-foreground: oklch(0.165 0.032 275);
-  --secondary: oklch(0.285 0.042 275);
-  --secondary-foreground: oklch(0.975 0.008 275);
-  --muted: oklch(0.215 0.038 275);
-  --muted-foreground: oklch(0.735 0.022 275);
-  --accent: oklch(0.285 0.042 275);
-  --accent-foreground: oklch(0.685 0.19 300);
+  --background: oklch(0.165 0.022 220);
+  --foreground: oklch(0.97 0.01 180);
+  --card: oklch(0.215 0.026 215);
+  --card-foreground: oklch(0.97 0.01 180);
+  --popover: oklch(0.215 0.026 215);
+  --popover-foreground: oklch(0.97 0.01 180);
+  --primary: oklch(0.84 0.12 177);
+  --primary-foreground: oklch(0.175 0.03 200);
+  --secondary: oklch(0.28 0.03 212);
+  --secondary-foreground: oklch(0.97 0.01 180);
+  --muted: oklch(0.215 0.026 215);
+  --muted-foreground: oklch(0.77 0.022 195);
+  --accent: oklch(0.28 0.03 212);
+  --accent-foreground: oklch(0.86 0.14 155);
   --destructive: oklch(0.7 0.19 22);
-  --border: oklch(0.345 0.036 275);
-  --input: oklch(0.345 0.036 275);
-  --ring: oklch(0.755 0.155 195);
+  --border: oklch(0.345 0.03 210);
+  --input: oklch(0.345 0.03 210);
+  --ring: oklch(0.84 0.12 177);
 
-  --slide-grid-color: oklch(0.755 0.05 275 / 10%);
-  --slide-rule: oklch(0.755 0.155 195 / 55%);
-  --slide-aurora-edge: oklch(0.685 0.19 300 / 55%);
+  --slide-grid-color: oklch(0.8 0.05 190 / 10%);
+  --slide-rule: oklch(0.84 0.12 177 / 55%);
+  --slide-aurora-edge: oklch(0.84 0.12 177 / 45%);
   color-scheme: dark;
 }
 
 .aurora-theme {
   font-family: var(--slide-font-body);
-  font-weight: 300;
+  font-weight: 400;
 }
-
-/* Display type is set tight and heavy against body copy that is set light, and
- * that gap between 300 and 600 is what carries the theme where the field does
- * not reach. */
 
 .aurora-theme :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--slide-font-heading);
@@ -243,8 +225,7 @@
   letter-spacing: -0.035em;
 }
 
-/* Display type without a heading element around it: the metrics figure, the
- * statement, and a pulled quote. */
+/* Display type that is not a heading element. */
 
 .aurora-theme
   :is([data-stat-value], [data-slide-statement-text], [data-slide-quote-text]) {
@@ -259,17 +240,16 @@
   letter-spacing: 0;
 }
 
-/* Background variants. The runtime only renders the hook element and the variant name. */
+/* Background variants. */
 
 .aurora-theme .slide-background {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
   background-color: var(--background);
+  isolation: isolate;
 }
-
-/* Flat. A slide with no field paints one colour, so the four that carry a field
- * are the ones the eye moves to. */
 
 .aurora-theme .slide-background[data-slide-background="grid"] {
   background-image:
@@ -279,152 +259,140 @@
 }
 
 .aurora-theme .slide-background[data-slide-background="spotlight"] {
-  background-image: var(--slide-hatch);
+  background-color: var(--card);
 }
 
 /*
- * The four fields.
+ * The four variants with a motion field: hero, breaker, statement, and closing.
  *
- * Each variant sets the three colours the shader reads off the canvas and
- * paints a gradient of the same three underneath it. The canvas covers the
- * gradient once WebGL is up, so the two are read as one picture: the painted
- * half is what an audience sees while the runtime loads, on a machine with no
- * WebGL, and after a lost context.
+ * The shader draws into a short, wide canvas that is then stretched down the
+ * slide, which pulls its noise into upright curtains. The first motion color is
+ * the neutral of the blend, black for screen in dark mode and white for multiply
+ * in light, so only the curtains reach the sheet. The box ends above the lower
+ * half of the slide, where a rail or a lead sits.
  *
- * Colours run to the top of the canvas the way they run up the shader's own
- * coordinate space, so a curtain lands in the same half of the slide either
- * way. Dark values are the source design's; light values are this theme's.
+ * ::before paints still curtains in the same box, for a browser with no WebGL.
  */
+
+.aurora-theme .slide-background {
+  --slide-motion-color-1: #ffffff;
+  --slide-motion-color-2: oklch(0.86 0.13 166);
+  --slide-motion-color-3: oklch(0.86 0.09 205);
+  --aurora-blend: multiply;
+  --aurora-top: -34%;
+  --aurora-tint-start: 22%;
+  --aurora-tint-end: 52%;
+  --aurora-sides: linear-gradient(to right, transparent 34%, #000 78%);
+}
+
+.aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
+  .slide-background,
+.aurora-theme:where([data-slide-color-mode="dark"]) .slide-background {
+  --slide-motion-color-1: #000000;
+  --slide-motion-color-2: oklch(0.64 0.16 160);
+  --slide-motion-color-3: oklch(0.5 0.1 205);
+  --aurora-blend: screen;
+}
+
+.aurora-theme
+  .slide-background:is(
+    [data-slide-background="breaker"],
+    [data-slide-background="closing"]
+  ) {
+  --aurora-top: -58%;
+  --aurora-tint-start: 0%;
+  --aurora-tint-end: 34%;
+  --aurora-sides: linear-gradient(to right, transparent 8%, #000 60%);
+}
 
 .aurora-theme
   .slide-background:is(
     [data-slide-background="hero"],
-    [data-slide-background="breaker"]
-  ) {
+    [data-slide-background="breaker"],
+    [data-slide-background="statement"],
+    [data-slide-background="closing"]
+  )::before,
+.aurora-theme .slide-background [data-slide-motion] {
+  position: absolute;
+  inset: var(--aurora-top) auto auto -15%;
+  width: 130%;
+  height: 20%;
+  mix-blend-mode: var(--aurora-blend);
+  mask-image:
+    linear-gradient(to bottom, #000 72%, transparent), var(--aurora-sides);
+  mask-composite: intersect;
+  transform: rotate(-6deg) skewX(-12deg) scaleY(5.5);
+  transform-origin: 50% 0;
+}
+
+.aurora-theme
+  .slide-background:is(
+    [data-slide-background="hero"],
+    [data-slide-background="breaker"],
+    [data-slide-background="statement"],
+    [data-slide-background="closing"]
+  )::before {
+  content: "";
+  background-image:
+    linear-gradient(to bottom, var(--slide-motion-color-1) 20%, transparent 78%),
+    repeating-linear-gradient(
+      to right,
+      var(--slide-motion-color-1) 0,
+      transparent 1.1% 1.6%,
+      var(--slide-motion-color-1) 3.7%
+    ),
+    repeating-linear-gradient(
+      to right,
+      transparent 0 2%,
+      var(--slide-motion-color-1) 4.4%,
+      transparent 7.3%
+    ),
+    linear-gradient(
+      to right,
+      var(--slide-motion-color-2) 12%,
+      var(--slide-motion-color-1) 24%,
+      var(--slide-motion-color-3) 38%,
+      var(--slide-motion-color-2) 47%,
+      var(--slide-motion-color-3) 58%,
+      var(--slide-motion-color-2) 69%,
+      var(--slide-motion-color-1) 76%,
+      var(--slide-motion-color-2) 86%,
+      var(--slide-motion-color-3)
+    );
+}
+
+/* Under a running field the still curtains stay faintly, so the slide is never
+ * empty between two sweeps. */
+
+.aurora-theme
+  .slide-background:has(
+    [data-slide-motion-state="running"],
+    [data-slide-motion-state="frozen"]
+  )::before {
+  opacity: 0.4;
+}
+
+/* Curtains turn from green to blue-green toward the top. */
+
+.aurora-theme
+  .slide-background:is(
+    [data-slide-background="hero"],
+    [data-slide-background="breaker"],
+    [data-slide-background="statement"],
+    [data-slide-background="closing"]
+  )::after {
+  position: absolute;
+  inset: 0;
+  content: "";
   background-image: linear-gradient(
-    to top,
-    var(--slide-motion-color-1) 0%,
-    color-mix(
-        in oklab,
-        var(--slide-motion-color-3) 55%,
-        var(--slide-motion-color-1)
-      )
-      26%,
-    var(--slide-motion-color-1) 46%,
-    color-mix(
-        in oklab,
-        var(--slide-motion-color-2) 85%,
-        var(--slide-motion-color-1)
-      )
-      74%,
-    var(--slide-motion-color-1) 100%
+    174deg,
+    oklch(0.6 0.13 225) var(--aurora-tint-start),
+    oklch(0.6 0.13 225 / 0%) var(--aurora-tint-end)
   );
+  mix-blend-mode: hue;
 }
 
-.aurora-theme .slide-background[data-slide-background="statement"] {
-  background-image: linear-gradient(
-    140deg,
-    var(--slide-motion-color-1) 0%,
-    color-mix(
-        in oklab,
-        var(--slide-motion-color-2) 78%,
-        var(--slide-motion-color-1)
-      )
-      52%,
-    color-mix(
-        in oklab,
-        var(--slide-motion-color-3) 62%,
-        var(--slide-motion-color-2)
-      )
-      100%
-  );
-}
-
-.aurora-theme .slide-background[data-slide-background="closing"] {
-  background-image: linear-gradient(
-    to top,
-    var(--slide-motion-color-1) 0%,
-    var(--slide-motion-color-1) 26%,
-    color-mix(
-        in oklab,
-        var(--slide-motion-color-2) 85%,
-        var(--slide-motion-color-1)
-      )
-      50%,
-    var(--slide-motion-color-1) 66%,
-    color-mix(
-        in oklab,
-        var(--slide-motion-color-3) 45%,
-        var(--slide-motion-color-1)
-      )
-      78%,
-    var(--slide-motion-color-1) 100%
-  );
-}
-
-.aurora-theme .slide-background[data-slide-background="hero"] {
-  --slide-motion-color-1: oklch(0.975 0.008 275);
-  --slide-motion-color-2: oklch(0.86 0.075 300);
-  --slide-motion-color-3: oklch(0.885 0.07 195);
-}
-
-.aurora-theme .slide-background[data-slide-background="breaker"] {
-  --slide-motion-color-1: oklch(0.97 0.01 275);
-  --slide-motion-color-2: oklch(0.83 0.09 300);
-  --slide-motion-color-3: oklch(0.87 0.075 195);
-}
-
-.aurora-theme .slide-background[data-slide-background="statement"] {
-  --slide-motion-color-1: oklch(0.975 0.008 275);
-  --slide-motion-color-2: oklch(0.9 0.05 275);
-  --slide-motion-color-3: oklch(0.87 0.06 240);
-}
-
-.aurora-theme .slide-background[data-slide-background="closing"] {
-  --slide-motion-color-1: oklch(0.975 0.008 275);
-  --slide-motion-color-2: oklch(0.875 0.07 275);
-  --slide-motion-color-3: oklch(0.885 0.07 195);
-}
-
-.aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
-  .slide-background[data-slide-background="hero"],
-.aurora-theme:where([data-slide-color-mode="dark"])
-  .slide-background[data-slide-background="hero"] {
-  --slide-motion-color-1: #0a0d1f;
-  --slide-motion-color-2: #3a2f86;
-  --slide-motion-color-3: #1c7c96;
-}
-
-.aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
-  .slide-background[data-slide-background="breaker"],
-.aurora-theme:where([data-slide-color-mode="dark"])
-  .slide-background[data-slide-background="breaker"] {
-  --slide-motion-color-1: #0d1130;
-  --slide-motion-color-2: #5c2f92;
-  --slide-motion-color-3: #1c8fa0;
-}
-
-.aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
-  .slide-background[data-slide-background="statement"],
-.aurora-theme:where([data-slide-color-mode="dark"])
-  .slide-background[data-slide-background="statement"] {
-  --slide-motion-color-1: #0b0f24;
-  --slide-motion-color-2: #232a63;
-  --slide-motion-color-3: #3f7fa6;
-}
-
-.aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
-  .slide-background[data-slide-background="closing"],
-.aurora-theme:where([data-slide-color-mode="dark"])
-  .slide-background[data-slide-background="closing"] {
-  --slide-motion-color-1: #0a0d1f;
-  --slide-motion-color-2: #2f3f96;
-  --slide-motion-color-3: #1c8fa0;
-}
-
-/* A slide over a field carries no panel, so the chrome and the copy sit on the
- * paint. The ink is the deck's own either way: the fields are dark in dark mode
- * and pale in light, which is what keeps the same header readable on both. */
+/* The chrome sits on the field, so its rules take the ink at low strength. */
 
 .aurora-theme:is(
   [data-slide-background="hero"],
@@ -432,11 +400,8 @@
   [data-slide-background="statement"],
   [data-slide-background="closing"]
 ) {
-  --slide-chrome-border: color-mix(
-    in oklab,
-    var(--foreground) 18%,
-    transparent
-  );
+  --slide-chrome-foreground: var(--foreground);
+  --slide-chrome-border: transparent;
   --slide-progress-track: color-mix(
     in oklab,
     var(--foreground) 18%,
@@ -444,69 +409,11 @@
   );
 }
 
-/* The cover and the section breaks carry the curtains behind the copy, so their
- * rules step back: the header and footer rules fade further and the hero meta
- * row drops its rule, keeping its spacing. */
-
-.aurora-theme:is(
-  [data-slide-background="hero"],
-  [data-slide-background="breaker"]
-) {
-  --slide-chrome-border: color-mix(in oklab, var(--foreground) 9%, transparent);
-}
-
-.aurora-theme[data-slide-background="hero"] [data-slide-hero-meta] {
-  color: color-mix(in oklab, var(--muted-foreground) 80%, transparent);
-}
-
 /* Block parts. */
 
-.aurora-theme [data-slide-breaker-index] {
-  font-family: var(--slide-font-heading);
-  font-size: calc(var(--slide-title-size) * 1.5);
-  font-weight: 600;
-  line-height: 0.85;
-  color: color-mix(in oklab, var(--primary) 70%, transparent);
-  letter-spacing: -0.045em;
-}
-
-.aurora-theme
-  :is(
-    [data-slide-hero-meta],
-    [data-slide-contents-index],
-    [data-slide-column-index],
-    [data-slide-note-index],
-    [data-slide-rail-term],
-    [data-slide-statement-source],
-    [data-slide-table-heading],
-    [data-slide-log-status],
-    [data-slide-list-marker],
-    [data-stat-unit]
-  ) {
+.aurora-theme [data-stat-unit] {
   font-family: var(--slide-font-mono);
   font-weight: 400;
-  letter-spacing: 0.06em;
-}
-
-/* The emphasised surface: the panel a content slide frames its body in, lit
- * from the top left corner the way the source design lights it. Every other
- * surface stays flat, so one box per slide is the raised one. */
-
-.aurora-theme [data-slide-panel] {
-  background-image: linear-gradient(
-    120deg,
-    var(--secondary),
-    var(--slide-surface)
-  );
-  border-color: var(--slide-surface-border);
-}
-
-.aurora-theme [data-slide-accent-rule] {
-  background-color: var(--slide-aurora-edge);
-}
-
-.aurora-theme [data-slide-badge] {
-  border-color: var(--slide-aurora-edge);
 }
 
 .aurora-theme [data-stat-meter] {
@@ -523,10 +430,9 @@
   border-block-start-color: var(--slide-aurora-edge);
 }
 
-/* The statement slide: the canvas floods with the accent and the ink flips.
- * The field colour is read on the canvas and the ink is remapped one level
- * down: a custom property resolves against the element that uses it, so
- * remapping --primary here would flood the slide with its own ink. */
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .aurora-theme[data-slide-background="accent"] {
   --background: var(--primary);
@@ -541,7 +447,7 @@
   --primary: var(--primary-foreground);
   --muted-foreground: color-mix(
     in oklab,
-    var(--primary-foreground) 74%,
+    var(--primary-foreground) 90%,
     transparent
   );
   --slide-surface: transparent;
@@ -555,6 +461,11 @@
     var(--primary-foreground) 38%,
     transparent
   );
+  --slide-accent-soft: color-mix(
+    in oklab,
+    var(--primary-foreground) 14%,
+    transparent
+  );
   --slide-aurora-edge: color-mix(
     in oklab,
     var(--primary-foreground) 45%,
@@ -562,7 +473,7 @@
   );
   --slide-chrome-foreground: color-mix(
     in oklab,
-    var(--primary-foreground) 72%,
+    var(--primary-foreground) 90%,
     transparent
   );
   --slide-chrome-emphasis: var(--primary-foreground);
@@ -579,23 +490,10 @@
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. One thin band of mono at the top and the bottom, tracked out and
- * left in the muted ink, so it reads as a caption on the field rather than a
- * second heading. */
-
-.aurora-theme :is([data-slide-header], [data-slide-footer]) {
-  font-family: var(--slide-font-mono);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: var(--slide-chrome-tracking);
-}
+/* Deck chrome. */
 
 .aurora-theme [data-slide-header-brand] {
   color: var(--slide-chrome-emphasis);
-}
-
-.aurora-theme [data-slide-header-meta] {
-  color: color-mix(in oklab, var(--slide-chrome-foreground) 80%, transparent);
 }
 
 .aurora-theme [data-slide-counter-current] {

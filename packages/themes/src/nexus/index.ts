@@ -7,7 +7,7 @@ import "./theme.css"
 export const nexus = {
   card: {
     colors: cardColors,
-    font: { family: cardFontFamily, uppercase: true, weight: 700 },
+    font: { family: cardFontFamily, weight: 700 },
   },
   className: "nexus-theme",
   colorModes: ["light", "dark"],

@@ -7,7 +7,7 @@ import "./theme.css"
 export const phosphor = {
   card: {
     colors: cardColors,
-    font: { family: cardFontFamily, uppercase: true, weight: 700 },
+    font: { family: cardFontFamily, weight: 700 },
   },
   className: "phosphor-theme",
   colorModes: ["light", "dark"],

@@ -1,29 +1,8 @@
-/*
- * Cotton theme.
- * Every rule is scoped to .cotton-theme, which lives on the slide canvas.
- * Nothing here reaches the utility bar, the command center, or the presenter console.
- */
+/* Cotton theme. Every rule is scoped to .cotton-theme, the class on the slide canvas. */
 
-/*
- * The typefaces the source design asks for, self-hosted in this package under
- * SIL Open Font License 1.1. ../fonts holds the files and one <family>.OFL.txt
- * per family, and both the packed tarball and `deckard eject theme` carry the
- * licence wherever the binaries go.
- *
- * Every url is relative to this stylesheet, so a theme resolves its own fonts
- * from node_modules, from a tarball, and from deck/theme after an eject,
- * without the deck wiring anything up. Every family stays at the front of the
- * system stack it replaces, so a missing file degrades rather than fails, and
- * font-display: swap paints that stack first so a slide is never blank.
- *
- * latin is what an English deck downloads. latin-ext carries its own
- * unicode-range, so a deck that sets no character in it never asks for the file.
- *
- * Bricolage Grotesque carries an optical size axis alongside its weight axis.
- * The file is the whole axis rather than one instance, and the display rules
- * below turn optical sizing on, so a 112px headline and a 24px label are drawn
- * from different points on it.
- */
+/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
+ * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
+ * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
   font-family: "Bricolage Grotesque";
@@ -135,7 +114,7 @@
   --secondary: oklch(0.935 0.032 60);
   --secondary-foreground: oklch(0.285 0.036 42);
   --muted: oklch(0.935 0.032 60);
-  --muted-foreground: oklch(0.525 0.03 42);
+  --muted-foreground: oklch(0.49 0.03 42);
   --accent: oklch(0.925 0.05 44);
   --accent-foreground: oklch(0.245 0.05 42);
   --destructive: oklch(0.585 0.19 27);
@@ -173,20 +152,14 @@
   --slide-figure-unit-size: 3.25rem;
   --slide-meter-size: 0.75rem;
 
-  /* --r-sm on the small shapes, --r on the ones that hold a whole block. */
   --slide-radius: 1.25rem;
   --slide-radius-lg: 2rem;
   --slide-surface: oklch(0.995 0.006 62);
   --slide-surface-muted: oklch(0.935 0.032 60);
   --slide-surface-border: oklch(0.895 0.024 58);
 
-  /* The one lift in the theme. Only [data-slide-panel] reads it, so a slide
-   * carries at most one raised surface however many blocks it composes. */
   --slide-surface-shadow: 0 24px 60px -30px oklch(0.4 0.06 42 / 0.32);
 
-  /* The workhorse. Tinted cards, the highlighted table row, the metrics panel
-   * and every filled capsule sit on it, and the accent itself is kept for the
-   * breaker numeral, the closing plate and the dots. */
   --slide-accent-soft: oklch(0.925 0.05 44);
 
   --slide-grid-color: oklch(0.55 0.04 44 / 9%);
@@ -198,15 +171,16 @@
     transparent 22px 44px
   );
 
-  /* Metadata, tags and status are capsules. One token so squaring the theme off
-   * is one edit rather than a search. */
   --slide-pill: 999px;
+
+  /* The accent as text. --primary is a fill in light mode and too pale to read. */
+  --cotton-ink: oklch(0.51 0.13 42);
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
   --slide-chrome-border: transparent;
   --slide-chrome-size: 1.375rem;
-  --slide-chrome-tracking: 0.06em;
+  --slide-chrome-tracking: 0;
   --slide-progress-track: transparent;
   --slide-progress-fill: var(--primary);
   color-scheme: light;
@@ -235,6 +209,7 @@
   --input: oklch(0.375 0.03 44);
   --ring: oklch(0.795 0.125 46);
 
+  --cotton-ink: var(--primary);
   --slide-surface: oklch(0.285 0.03 42);
   --slide-surface-muted: oklch(0.345 0.034 42);
   --slide-surface-border: oklch(0.375 0.03 44);
@@ -245,12 +220,9 @@
   color-scheme: dark;
 }
 
-/* Body copy runs light, which is what makes the theme read soft. Every heading
- * and label below states its own weight, so nothing inherits this by accident. */
-
 .cotton-theme {
   font-family: var(--slide-font-body);
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .cotton-theme :is(h1, h2, h3, h4, h5, h6) {
@@ -266,9 +238,6 @@
   letter-spacing: -0.03em;
 }
 
-/* Display type without a heading element around it, so the display face reaches
- * them here. */
-
 .cotton-theme
   :is([data-slide-statement-text], [data-slide-quote-text], [data-stat-value]) {
   font-family: var(--slide-font-heading);
@@ -283,7 +252,7 @@
   letter-spacing: 0;
 }
 
-/* Background variants. The runtime only renders the hook element and the variant name. */
+/* Background variants. */
 
 .cotton-theme .slide-background {
   position: absolute;
@@ -300,33 +269,14 @@
 }
 
 .cotton-theme .slide-background[data-slide-background="spotlight"] {
-  background-image: var(--slide-hatch);
+  background-color: var(--card);
 }
 
-/*
- * Block parts. Nothing here is ruled off against the page: a group that another
- * theme opens with a line opens with a tinted or rounded block instead.
- */
-
-/* Capsules. Metadata and status are filled with the tint; the badge over a
- * centred opener is outlined instead, which is the pair the source design
- * alternates between. */
+/* Block parts. */
 
 .cotton-theme
-  :is(
-    [data-slide-badge],
-    [data-slide-timeline-marker],
-    [data-slide-accent-rule],
-    [data-stat-meter],
-    [data-stat-meter] > *
-  ) {
+  :is([data-slide-timeline-marker], [data-stat-meter], [data-stat-meter] > *) {
   border-radius: var(--slide-pill);
-}
-
-.cotton-theme [data-slide-badge] {
-  padding-block: 0.5rem;
-  color: var(--accent-foreground);
-  border-width: 2px;
 }
 
 .cotton-theme [data-slide-log-status] {
@@ -337,26 +287,15 @@
   border-radius: var(--slide-pill);
 }
 
-/* A dot where another theme puts a number. The number goes to zero rather than
- * display:none so the rail keeps its width and every list in the deck starts
- * its copy on the same column. */
-
-.cotton-theme [data-slide-list-marker] {
-  font-size: 0;
+.cotton-theme [data-slide-log-tone="note"] [data-slide-log-status] {
+  color: var(--muted-foreground);
+  background-color: var(--slide-surface-muted);
 }
 
-.cotton-theme [data-slide-list-marker]::before {
-  display: block;
-  width: 1.25rem;
-  height: 1.25rem;
-  margin-block-start: 0.85rem;
-  content: "";
-  background-color: var(--primary);
-  border-radius: var(--slide-pill);
+.cotton-theme [data-slide-log-tone="alert"] [data-slide-log-status] {
+  color: var(--slide-surface);
+  background-color: var(--destructive);
 }
-
-/* The numbered step: a filled circle holding the numeral, on a rounded row
- * rather than between two rules. */
 
 .cotton-theme [data-slide-contents-item] {
   align-items: center;
@@ -372,22 +311,6 @@
   border-block-start-width: 0;
 }
 
-.cotton-theme [data-slide-contents-index] {
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
-  font-family: var(--slide-font-heading);
-  font-weight: 600;
-  color: var(--primary-foreground);
-  background-color: var(--primary);
-  border-radius: var(--slide-pill);
-}
-
-/* Cards read as one soft block. The line around them goes and the fill carries
- * the separation, and the card the deck argues for takes the tint with the ink
- * that belongs on it. */
-
 .cotton-theme [data-slide-card] {
   border-color: transparent;
 }
@@ -401,11 +324,9 @@
   color: var(--accent-foreground);
 }
 
-/* The metrics row sits on the tint as one panel rather than each figure being
- * ruled off on its own. */
-
 .cotton-theme [data-stat-grid] {
   gap: 2.5rem;
+  height: auto;
   padding: 2.75rem;
   background-color: var(--slide-accent-soft);
   border-radius: var(--slide-radius-lg);
@@ -419,10 +340,6 @@
 .cotton-theme :is([data-stat-value], [data-stat-unit], [data-stat-caption]) {
   color: var(--accent-foreground);
 }
-
-/* The table is a rounded panel with hairline rows inside it, rather than a
- * block ruled off against the sheet. The end cells give their padding back so
- * the first word clears the panel edge. */
 
 .cotton-theme [data-slide-table] {
   background-color: var(--slide-surface);
@@ -453,26 +370,14 @@
   color: var(--accent-foreground);
 }
 
-/* The statement is the one centred layout in the theme, and the rule it opens
- * on is a soft disc rather than a line. */
-
 .cotton-theme [data-slide-statement] {
   align-items: center;
   text-align: center;
 }
 
-.cotton-theme [data-slide-accent-rule] {
-  width: 4.5rem;
-  height: 4.5rem;
-  background-color: var(--slide-accent-soft);
-}
-
 .cotton-theme [data-slide-timeline-marker] {
   height: 0.5rem;
 }
-
-/* Placeholder media is a flat fill at the theme's own radius, with no stripe
- * and no line around it. */
 
 .cotton-theme [data-slide-media-frame] {
   border-color: transparent;
@@ -487,39 +392,17 @@
   border-block-start-width: 1px;
 }
 
-/* Labels are the body face rather than the mono one; the mono face is kept for
- * numerals, captions and code, which is where the source design puts it. */
-
-.cotton-theme
-  :is(
-    [data-slide-eyebrow],
-    [data-slide-badge],
-    [data-slide-kicker],
-    [data-slide-rail-term],
-    [data-slide-column-label],
-    [data-slide-card-label],
-    [data-slide-table-heading]
-  ) {
-  font-family: var(--slide-font-body);
+.cotton-theme :is([data-slide-rail-term], [data-slide-table-heading]) {
   font-weight: 500;
 }
 
-.cotton-theme
-  :is(
-    [data-slide-contents-folio],
-    [data-slide-column-index],
-    [data-slide-note-index],
-    [data-slide-timeline-date],
-    [data-slide-media-credit]
-  ) {
-  font-family: var(--slide-font-mono);
-  font-weight: 500;
+.cotton-theme :is([data-slide-rail-term], [data-slide-timeline-date]) {
+  color: var(--cotton-ink);
 }
 
-/* The closing plate: the accent flooded to every edge.
- * The field colour is read on the canvas and the ink is remapped one level
- * down: a custom property resolves against the element that uses it, so
- * remapping --primary here would flood the slide with its own ink. */
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .cotton-theme[data-slide-background="accent"] {
   --background: var(--primary);
@@ -533,11 +416,8 @@
   :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
   --primary: var(--primary-foreground);
   --accent-foreground: var(--primary-foreground);
-  --muted-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 76%,
-    transparent
-  );
+  --cotton-ink: var(--primary-foreground);
+  --muted-foreground: var(--primary-foreground);
   --slide-surface: transparent;
   --slide-surface-muted: color-mix(
     in oklab,
@@ -555,17 +435,13 @@
     transparent
   );
   --slide-surface-shadow: none;
-  --slide-chrome-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 74%,
-    transparent
-  );
+  --slide-chrome-foreground: var(--primary-foreground);
   --slide-chrome-emphasis: var(--primary-foreground);
   --slide-chrome-border: transparent;
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. Quiet, with the counter set as one more capsule. */
+/* Deck chrome. */
 
 .cotton-theme :is([data-slide-header], [data-slide-footer]) {
   border-color: transparent;
@@ -575,14 +451,6 @@
   font-family: var(--slide-font-heading);
   font-weight: 600;
   font-optical-sizing: auto;
-}
-
-.cotton-theme [data-slide-counter] {
-  padding-block: 0.25rem;
-  padding-inline: 1rem;
-  font-variant-numeric: tabular-nums;
-  background-color: var(--slide-surface-muted);
-  border-radius: var(--slide-pill);
 }
 
 .cotton-theme [data-slide-progress] {

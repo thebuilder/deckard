@@ -2,7 +2,7 @@
 
 export const cardColors = {
   dark: {
-    accent: "#eb8d69",
+    accent: "#d7746f",
     background: "#17110d",
     foreground: "#f3f0e7",
     muted: "#a59f96",

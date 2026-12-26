@@ -1,6 +1,6 @@
 # @thebuilder/deckard-themes
 
-The built-in themes for [Deckard](https://deckard.thebuilder.dk), a React presentation framework for Next.js. Each export is a `SlideTheme` that carries its own stylesheet and fonts, so importing it is the whole install.
+The built-in themes for [Deckard](https://deckard.thebuilder.dk), a React presentation framework for Next.js. Each export is a `SlideTheme` that carries its own stylesheet and fonts, so importing it is all the setup it needs.
 
 ## Use a theme
 
@@ -15,7 +15,7 @@ export const deck = defineDeck({
 })
 ```
 
-Every theme is on the [theme gallery](https://deckard.thebuilder.dk/themes), in light and dark, painted by its own stylesheet.
+Every theme is on the [theme gallery](https://deckard.thebuilder.dk/themes), in light and dark.
 
 ## Make it yours
 
@@ -23,9 +23,9 @@ Every theme is on the [theme gallery](https://deckard.thebuilder.dk/themes), in 
 deckard eject theme
 ```
 
-That copies the theme's source into `deck/theme/` and repoints `deck/deck.ts` at the copy. From then on the stylesheet and the `THEME.md` beside it are yours to edit. `deckard add theme <name>` switches back to a built-in.
+That copies the theme's stylesheet, fonts, and `THEME.md` into `deck/theme/` and points `deck/deck.ts` at the copy. `deckard add theme <name>` switches back to a built-in.
 
-Fonts that come with a theme are SIL Open Font License 1.1, subset and self-hosted inside the package. A deck loads only the theme it uses and calls no font host.
+Fonts that come with a theme are under the SIL Open Font License, subset and self-hosted inside the package.
 
 ## Documentation
 

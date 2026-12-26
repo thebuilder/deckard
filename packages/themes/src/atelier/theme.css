@@ -1,24 +1,8 @@
-/*
- * Atelier theme.
- * Every rule is scoped to .atelier-theme, which lives on the slide canvas.
- * Nothing here reaches the utility bar, the command center, or the presenter console.
- */
+/* Atelier theme. Every rule is scoped to .atelier-theme, the class on the slide canvas. */
 
-/*
- * The typefaces the source design asks for, self-hosted in this package under
- * SIL Open Font License 1.1. ../fonts holds the files and one <family>.OFL.txt
- * per family, and both the packed tarball and `deckard eject theme` carry the
- * licence wherever the binaries go.
- *
- * Every url is relative to this stylesheet, so a theme resolves its own fonts
- * from node_modules, from a tarball, and from deck/theme after an eject,
- * without the deck wiring anything up. Every family stays at the front of the
- * system stack it replaces, so a missing file degrades rather than fails, and
- * font-display: swap paints that stack first so a slide is never blank.
- *
- * latin is what an English deck downloads. latin-ext carries its own
- * unicode-range, so a deck that sets no character in it never asks for the file.
- */
+/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
+ * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
+ * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
   font-family: "Archivo";
@@ -101,7 +85,7 @@
   --card-foreground: oklch(0.155 0.01 60);
   --popover: oklch(0.995 0.004 95);
   --popover-foreground: oklch(0.155 0.01 60);
-  --primary: oklch(0.575 0.215 28);
+  --primary: oklch(0.555 0.215 28);
   --primary-foreground: oklch(0.985 0.01 95);
   --secondary: oklch(0.915 0.02 95);
   --secondary-foreground: oklch(0.155 0.01 60);
@@ -112,7 +96,7 @@
   --destructive: oklch(0.505 0.21 27);
   --border: oklch(0.155 0.01 60);
   --input: oklch(0.155 0.01 60);
-  --ring: oklch(0.575 0.215 28);
+  --ring: oklch(0.555 0.215 28);
   --radius: 0rem;
 
   --slide-font-heading:
@@ -130,7 +114,7 @@
   --slide-content-gap: 3rem;
   --slide-item-gap: 1.625rem;
 
-  --slide-title-size: 9.25rem;
+  --slide-title-size: 8.25rem;
   --slide-heading-size: 5.25rem;
   --slide-subheading-size: 2.875rem;
   --slide-lead-size: 2.875rem;
@@ -151,10 +135,9 @@
   --slide-surface-border: oklch(0.155 0.01 60);
   --slide-surface-shadow: none;
 
-  /* Flat, not a tint. The source design marks the recommended block by filling
-   * it with the accent, so this is the accent itself and the rules below flip
+  /* A solid fill, not a tint. The rules on card-accent and table-highlight set
    * the ink on top of it. */
-  --slide-accent-soft: oklch(0.575 0.215 28);
+  --slide-accent-soft: oklch(0.555 0.215 28);
 
   --slide-grid-color: oklch(0.155 0.01 60 / 16%);
   --slide-grid-size: 4rem;
@@ -166,16 +149,15 @@
     transparent 16px 32px
   );
 
-  /* The signature measure. Section rules, table heads and dividers all take it,
-   * and the blocks set their own widths in the markup, so every rule this theme
-   * thickens names this token rather than a number. */
+  /* The width of every heavy rule in the theme. */
   --slide-poster-rule: 4px;
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
   --slide-chrome-border: var(--slide-rule);
   --slide-chrome-size: 1.375rem;
-  --slide-chrome-tracking: 0.2em;
+  --slide-chrome-tracking: 0;
+  --slide-chrome-gap: 2rem;
   --slide-progress-track: transparent;
   --slide-progress-fill: var(--primary);
   color-scheme: light;
@@ -219,46 +201,38 @@
   font-family: var(--slide-font-body);
 }
 
-/*
- * One family, set the way a poster sets it: capitals at the heaviest weight the
- * face carries, pulled tight enough that the counters close up at display size.
- */
-
 .atelier-theme :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--slide-font-heading);
   font-weight: 800;
-  line-height: 0.98;
-  text-transform: uppercase;
-  letter-spacing: -0.035em;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
+
+/* Headlines are set in capitals. The word spacing restores the gaps that tight
+ * tracking closes. Card and column titles keep the case they are written in. */
 
 .atelier-theme :is(h1, h2) {
   line-height: 0.92;
-  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  word-spacing: 0.12em;
+  letter-spacing: -0.03em;
 }
 
-/* Display type without a heading element around it, so the capitals and the
- * tracking reach them here. */
+/* Display type that is not a heading element. A figure keeps its own case, so
+ * "6.2s" does not turn into "6.2S". */
 
 .atelier-theme :is([data-slide-statement-text], [data-stat-value]) {
   font-family: var(--slide-font-heading);
   font-weight: 800;
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: -0.045em;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
-
-/* The source design sets a statement below the display size rather than at it,
- * which is what lets a sentence run four lines and still clear the chrome.
- * StatementSlide reads --slide-title-size, so the size is set on the part. */
 
 .atelier-theme [data-slide-statement-text] {
-  font-size: 7.75rem;
+  font-size: 6.5rem;
+  text-transform: uppercase;
+  word-spacing: 0.12em;
 }
-
-/* Body copy runs a step heavier than a screen would set it, and the sentence
- * under a headline heavier still, which is what holds a poster together at
- * reading distance. */
 
 .atelier-theme [data-slide-lead] {
   font-weight: 500;
@@ -270,7 +244,7 @@
   letter-spacing: 0;
 }
 
-/* Background variants. The runtime only renders the hook element and the variant name. */
+/* Background variants. */
 
 .atelier-theme .slide-background {
   position: absolute;
@@ -279,8 +253,6 @@
   background-color: var(--background);
 }
 
-/* A registration grid, the pitch a poster is pasted up on. */
-
 .atelier-theme .slide-background[data-slide-background="grid"] {
   background-image:
     linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
@@ -288,18 +260,11 @@
   background-size: var(--slide-grid-size) var(--slide-grid-size);
 }
 
-/* The two-tone stripe the source design fills an empty plate with, promoted to
- * a whole sheet. */
-
 .atelier-theme .slide-background[data-slide-background="spotlight"] {
-  background-image: var(--slide-hatch);
+  background-color: var(--card);
 }
 
-/*
- * Block parts. Every rule the blocks draw at one or two pixels is restated at
- * the poster measure, because the width is the theme and the blocks set theirs
- * in the markup.
- */
+/* Block parts. */
 
 .atelier-theme
   :is(
@@ -316,9 +281,6 @@
   border-block-start-width: var(--slide-poster-rule);
 }
 
-/* The table head rule is drawn on the row in the markup, so it is restated on
- * the cells, which collapse into the same line. */
-
 .atelier-theme [data-slide-table-heading] {
   border-block-end: var(--slide-poster-rule) solid var(--slide-surface-border);
 }
@@ -331,11 +293,9 @@
   border-width: var(--slide-poster-rule);
 }
 
-/* Colour blocks, not cards. A grid cell is a flat panel with no line around it,
- * and the one the deck marks takes the accent with the paper colour on top. */
-
 .atelier-theme [data-slide-card] {
-  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1.5rem;
   border-color: transparent;
 }
 
@@ -343,126 +303,65 @@
   :is(
     [data-slide-card-accent],
     [data-slide-card-accent] :is(h1, h2, h3, h4, h5, h6),
-    [data-slide-card-accent] [data-slide-card-body],
-    [data-slide-card-accent] [data-slide-card-label]
+    [data-slide-card-accent] [data-slide-card-body]
   ) {
   color: var(--primary-foreground);
-}
-
-/* A figure sits at the top of its block and the caption on the floor of it,
- * which is the composition the source design gives a metrics row. */
-
-.atelier-theme [data-stat-item] {
-  justify-content: space-between;
 }
 
 .atelier-theme [data-stat-meter] {
   border-width: 2px;
 }
 
-/* The highlighted row is flooded rather than tinted, so the ink flips with it. */
-
 .atelier-theme
   :is([data-slide-table-highlight], [data-slide-table-highlight] *) {
   color: var(--primary-foreground);
 }
 
-/* A solid square where a lesser deck puts a bullet. The number goes to zero
- * rather than display:none so the rail keeps its width and every list in the
- * deck starts its copy on the same column. */
-
-.atelier-theme [data-slide-list-marker] {
-  font-size: 0;
-}
-
-.atelier-theme [data-slide-list-marker]::before {
+.atelier-theme
+  [data-slide-list]:not([data-slide-list-ordered])
+  [data-slide-list-marker]::before {
   display: block;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-block-start: 0.75rem;
+  width: 0.7em;
+  height: 0.7em;
+  margin-block-start: 0.35em;
   content: "";
   background-color: var(--primary);
-}
-
-/* A chapter opens on a numeral set at the largest size in the deck. The source
- * design stands it in an accent panel beside the copy; the breaker block is one
- * column, so the numeral takes the accent and the panel goes. */
-
-.atelier-theme [data-slide-breaker-index] {
-  font-size: calc(var(--slide-title-size) * 1.35);
-  font-weight: 800;
-  line-height: 0.7;
-  letter-spacing: -0.05em;
-}
-
-/* The statement rule and the milestone bar are the same 4px measure as every
- * other rule here. */
-
-.atelier-theme [data-slide-accent-rule] {
-  width: 12.5rem;
-  height: var(--slide-poster-rule);
+  border-radius: 0;
 }
 
 .atelier-theme [data-slide-timeline-marker] {
   height: var(--slide-poster-rule);
 }
 
-/* Every label, caption and numeral is Space Mono at its heaviest, uppercase and
- * spaced out, which is where the source design puts all of its metadata. */
-
 .atelier-theme
   :is(
-    [data-slide-eyebrow],
-    [data-slide-badge],
-    [data-slide-kicker],
     [data-slide-rail-term],
-    [data-slide-column-label],
-    [data-slide-card-label],
-    [data-slide-media-caption],
-    [data-slide-media-credit],
-    [data-slide-statement-source],
     [data-slide-table-heading],
     [data-slide-timeline-date],
-    [data-slide-quote-source],
     [data-slide-log-status]
   ) {
-  font-family: var(--slide-font-mono);
   font-weight: 700;
-  text-transform: uppercase;
 }
 
-.atelier-theme
-  :is(
-    [data-slide-contents-index],
-    [data-slide-contents-folio],
-    [data-slide-column-index],
-    [data-slide-note-index]
-  ) {
+.atelier-theme [data-slide-contents-folio] {
   font-family: var(--slide-font-mono);
   font-weight: 700;
 }
 
-.atelier-theme [data-slide-badge] {
-  border-width: 2px;
+.atelier-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
+  color: var(--foreground);
 }
-
-/* Placeholder media is the stripe rather than a flat fill, and the frame around
- * it carries the poster rule. */
 
 .atelier-theme [data-slide-media-frame] {
   background-image: var(--slide-hatch);
   border-width: 2px;
 }
 
-/* A quotation is display type in this theme too, so it takes the capitals the
- * headings take and hangs its own opening mark. */
-
 .atelier-theme [data-slide-quote-text] {
   font-family: var(--slide-font-heading);
-  font-weight: 800;
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .atelier-theme [data-slide-quote-text]::before {
@@ -470,11 +369,9 @@
   content: "\201C";
 }
 
-/* The closing plate: the accent flooded to every edge with the type in the
- * paper colour.
- * The field colour is read on the canvas and the ink is remapped one level
- * down: a custom property resolves against the element that uses it, so
- * remapping --primary here would flood the slide with its own ink. */
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .atelier-theme[data-slide-background="accent"] {
   --background: var(--primary);
@@ -487,11 +384,7 @@
 .atelier-theme[data-slide-background="accent"]
   :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
   --primary: var(--primary-foreground);
-  --muted-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 80%,
-    transparent
-  );
+  --muted-foreground: var(--primary-foreground);
   --slide-surface: transparent;
   --slide-surface-muted: color-mix(
     in oklab,
@@ -499,24 +392,16 @@
     transparent
   );
   --slide-surface-border: var(--primary-foreground);
-  --slide-chrome-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 78%,
-    transparent
-  );
+  --slide-chrome-foreground: var(--primary-foreground);
   --slide-chrome-emphasis: var(--primary-foreground);
   --slide-chrome-border: var(--primary-foreground);
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. A poster's colophon: everything in the mono face, capitals, and
- * tracked wider than anything else on the sheet. */
+/* Deck chrome. */
 
 .atelier-theme :is([data-slide-header], [data-slide-footer]) {
-  font-family: var(--slide-font-mono);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: var(--slide-chrome-tracking);
+  font-weight: 600;
 }
 
 .atelier-theme [data-slide-header] {

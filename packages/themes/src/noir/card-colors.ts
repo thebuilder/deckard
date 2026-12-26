@@ -8,7 +8,7 @@ export const cardColors = {
     muted: "#a7a29b",
   },
   light: {
-    accent: "#8d683e",
+    accent: "#866037",
     background: "#f9f6f2",
     foreground: "#15120f",
     muted: "#605b56",

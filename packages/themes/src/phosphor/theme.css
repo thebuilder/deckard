@@ -1,24 +1,8 @@
-/*
- * Phosphor theme.
- * Every rule is scoped to .phosphor-theme, which lives on the slide canvas.
- * Nothing here reaches the utility bar, the command center, or the presenter console.
- */
+/* Phosphor theme. Every rule is scoped to .phosphor-theme, the class on the slide canvas. */
 
-/*
- * The typefaces the source design asks for, self-hosted in this package under
- * SIL Open Font License 1.1. ../fonts holds the files and one <family>.OFL.txt
- * per family, and both the packed tarball and `deckard eject theme` carry the
- * licence wherever the binaries go.
- *
- * Every url is relative to this stylesheet, so a theme resolves its own fonts
- * from node_modules, from a tarball, and from deck/theme after an eject,
- * without the deck wiring anything up. Every family stays at the front of the
- * system stack it replaces, so a missing file degrades rather than fails, and
- * font-display: swap paints that stack first so a slide is never blank.
- *
- * latin is what an English deck downloads. latin-ext carries its own
- * unicode-range, so a deck that sets no character in it never asks for the file.
- */
+/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
+ * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
+ * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
   font-family: "JetBrains Mono";
@@ -79,6 +63,7 @@
   --slide-padding-block: 5.25rem;
   --slide-content-gap: 2.75rem;
   --slide-item-gap: 1.5rem;
+  --slide-rail-size: 29rem;
 
   --slide-title-size: 5.5rem;
   --slide-heading-size: 3.75rem;
@@ -115,12 +100,12 @@
   --slide-chrome-emphasis: var(--primary);
   --slide-chrome-border: var(--border);
   --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0.16em;
+  --slide-chrome-tracking: 0;
+  --slide-chrome-gap: 2rem;
   --slide-progress-track: transparent;
   --slide-progress-fill: currentcolor;
 
-  /* The status bar below holds itself a line thinner than the base footer, so
-   * the slide above it gets that line back. */
+  /* The status bar is thinner than the base footer. */
   --slide-footer-space: 5.5rem;
   color-scheme: light;
 }
@@ -167,13 +152,10 @@
   font-family: var(--slide-font-body);
 }
 
-/* One family for the whole deck. The hierarchy is size, weight, and capitals. */
-
 .phosphor-theme :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--slide-font-heading);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .phosphor-theme :is(h1, h2) {
@@ -185,7 +167,7 @@
   text-transform: none;
 }
 
-/* Background variants. The runtime only renders the hook element and the variant name. */
+/* Background variants. */
 
 .phosphor-theme .slide-background {
   position: absolute;
@@ -194,16 +176,9 @@
   background-color: var(--background);
 }
 
-/* Scanlines are the theme, not decoration, so every variant lists
- * --slide-scanline as its first background layer and only "none" escapes them.
- * The sheet under them is flat: a tube is evenly lit, and the bloom that used
- * to sit here read as a smudge on a projector and as grey on paper. */
-
 .phosphor-theme .slide-background[data-slide-background="default"] {
   background-image: var(--slide-scanline);
 }
-
-/* A character cell grid, the shape of the text buffer underneath the picture. */
 
 .phosphor-theme .slide-background[data-slide-background="grid"] {
   background-image:
@@ -216,82 +191,24 @@
     100% var(--slide-grid-size);
 }
 
-/* Test card: the diagonal hatch the source design fills an empty capture with,
- * scanned over like everything else. */
-
 .phosphor-theme .slide-background[data-slide-background="spotlight"] {
-  background-image: var(--slide-scanline), var(--slide-hatch);
+  background-color: var(--card);
+  background-image: var(--slide-scanline);
 }
 
-/* Block parts. The source design writes its eyebrows as source comments, marks
- * a checklist with [x], puts a status light on each module, and ends a prompt
- * line with a block cursor. All four are decoration on a part the block already
- * names, so they live here rather than in the markup. */
+/* Block parts. */
 
-.phosphor-theme [data-slide-eyebrow]::before {
-  margin-inline-end: 0.5ch;
-  content: "//";
-}
-
-/* The number goes to zero rather than display:none so the rail keeps its width
- * and the copy stays on the same column as every other list in the deck. */
-
-.phosphor-theme [data-slide-list-marker] {
-  font-size: 0;
-}
-
-.phosphor-theme [data-slide-list-marker]::before {
-  font-size: var(--slide-support-size);
-  letter-spacing: 0;
-  content: "[x]";
-}
-
-.phosphor-theme [data-slide-card-title] {
-  display: flex;
-  gap: 0.5em;
-  align-items: baseline;
-}
-
-.phosphor-theme [data-slide-card-title]::before {
-  flex: none;
-  width: 0.34em;
-  height: 0.34em;
+.phosphor-theme
+  [data-slide-list]:not([data-slide-list-ordered])
+  [data-slide-list-marker]::before {
+  display: block;
+  width: 0.5em;
+  height: 1em;
+  margin-block-start: 0.2em;
   content: "";
   background-color: var(--primary);
-  box-shadow: var(--slide-halo);
+  border-radius: 0;
 }
-
-/* The block cursor at the end of the opener's credit line. */
-
-.phosphor-theme [data-slide-hero-meta]::after {
-  align-self: center;
-  width: 0.6em;
-  height: 1.1em;
-  content: "";
-  background-color: var(--primary);
-  animation: phosphor-blink 1.1s step-end infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .phosphor-theme [data-slide-hero-meta]::after {
-    animation: none;
-  }
-}
-
-@keyframes phosphor-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* A metrics figure is display type without being a heading element, so the
- * bloom the headings carry reaches it here. */
 
 .phosphor-theme [data-stat-value] {
   text-shadow: var(--slide-halo);
@@ -301,52 +218,11 @@
   border-color: var(--primary);
 }
 
-.phosphor-theme [data-slide-breaker-index] {
-  font-size: calc(var(--slide-title-size) * 1.6);
-  text-shadow: var(--slide-halo);
-}
-
-/* Display type without a heading element around it, so the bloom reaches both
- * of them here. */
-
 .phosphor-theme :is([data-slide-statement-text], [data-slide-quote-text]) {
   text-shadow: var(--slide-halo);
 }
 
-/* A log status and a badge are bracketed, the way the checklist marker above
- * is. Both are decoration on a part the block already named, so the brackets
- * live here and the words stay in the deck. */
-
-.phosphor-theme [data-slide-log-status]::before {
-  content: "[";
-}
-
-.phosphor-theme [data-slide-log-status]::after {
-  content: "]";
-}
-
-.phosphor-theme [data-slide-badge] {
-  text-shadow: var(--slide-halo);
-}
-
-.phosphor-theme [data-slide-badge]::before {
-  margin-inline-end: 0.5ch;
-  content: "[";
-}
-
-.phosphor-theme [data-slide-badge]::after {
-  margin-inline-start: 0.5ch;
-  content: "]";
-}
-
-/* The status light the source design puts on a module card, lit on a milestone
- * that has landed and on the rule that opens a statement. */
-
-.phosphor-theme
-  :is(
-    [data-slide-accent-rule],
-    [data-slide-timeline-marker][data-slide-timeline-done]
-  ) {
+.phosphor-theme [data-slide-timeline-marker][data-slide-timeline-done] {
   box-shadow: var(--slide-halo);
 }
 
@@ -354,11 +230,14 @@
   color: var(--destructive);
 }
 
-/* The statement slide, flooded with phosphor and read in reverse video. The
- * tube is off: scanlines over a lit field read as a fault rather than a CRT.
- * The field colour is read on the canvas and the ink is remapped one level
- * down: a custom property resolves against the element that uses it, so
- * remapping --primary here would flood the slide with its own ink. */
+.phosphor-theme [data-slide-card] {
+  gap: 0.625rem;
+  padding-block: 1.375rem;
+}
+
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .phosphor-theme[data-slide-background="accent"] {
   --background: var(--primary);
@@ -373,7 +252,7 @@
   --primary: var(--primary-foreground);
   --muted-foreground: color-mix(
     in oklab,
-    var(--primary-foreground) 74%,
+    var(--primary-foreground) 90%,
     transparent
   );
   --slide-surface: transparent;
@@ -389,7 +268,7 @@
   );
   --slide-chrome-foreground: color-mix(
     in oklab,
-    var(--primary-foreground) 72%,
+    var(--primary-foreground) 90%,
     transparent
   );
   --slide-chrome-emphasis: var(--primary-foreground);
@@ -401,36 +280,17 @@
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. The header is a command line and the footer is the status bar
- * under it, held in reverse video the way a terminal holds one. */
-
-.phosphor-theme :is([data-slide-header], [data-slide-footer]) {
-  text-transform: uppercase;
-  letter-spacing: var(--slide-chrome-tracking);
-}
-
-.phosphor-theme [data-slide-header] {
-  border-block-end-style: dashed;
-}
+/* Deck chrome. */
 
 .phosphor-theme [data-slide-header-brand] {
   text-shadow: var(--slide-halo);
 }
 
-.phosphor-theme [data-slide-header-brand]::before {
-  margin-inline-end: 0.5ch;
-  content: ">";
-}
-
-.phosphor-theme [data-slide-header-title]::before {
-  margin-inline-end: 0.5ch;
-  content: "::";
-}
-
-/* A status bar is one line of cells, not a band, so it holds itself thinner
- * than the base footer. */
+/* The status bar, in reverse video. --primary inherits the theme's green, which
+ * core otherwise replaces under full bleed media. */
 
 .phosphor-theme [data-slide-footer] {
+  --primary: inherit;
   min-block-size: 3.5rem;
   padding-block: 0.5rem;
   color: var(--primary-foreground);
@@ -438,35 +298,10 @@
   border-block-start: 0;
 }
 
-.phosphor-theme [data-slide-counter]::before {
-  content: "[";
-}
-
-.phosphor-theme [data-slide-counter]::after {
-  content: "]";
-}
-
-/* The separator is a slash in a status bar, not a word. */
-
-.phosphor-theme [data-slide-counter-separator] {
-  font-size: 0;
-}
-
-.phosphor-theme [data-slide-counter-separator]::before {
-  font-size: var(--slide-chrome-size);
-  content: "/";
-}
-
-/* A solid bar of phosphor across the status line. Cells were tempting, but the
- * fill ends wherever the deck is, and a cell cut in half reads as a glitch. */
-
 .phosphor-theme [data-slide-progress] {
   inset-block: auto 0;
   height: 3px;
 }
-
-/* Reverse video again on the statement slide: the bar takes the ink and the
- * type takes the field, so the status line still reads as one. */
 
 .phosphor-theme[data-slide-background="accent"] [data-slide-footer] {
   color: var(--background);

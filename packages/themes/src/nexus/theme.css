@@ -1,24 +1,8 @@
-/*
- * Nexus theme.
- * Every rule is scoped to .nexus-theme, which lives on the slide canvas.
- * Nothing here reaches the utility bar, the command center, or the presenter console.
- */
+/* Nexus theme. Every rule is scoped to .nexus-theme, the class on the slide canvas. */
 
-/*
- * The typefaces the source design asks for, self-hosted in this package under
- * SIL Open Font License 1.1. ../fonts holds the files and one <family>.OFL.txt
- * per family, and both the packed tarball and `deckard eject theme` carry the
- * licence wherever the binaries go.
- *
- * Every url is relative to this stylesheet, so a theme resolves its own fonts
- * from node_modules, from a tarball, and from deck/theme after an eject,
- * without the deck wiring anything up. Every family stays at the front of the
- * system stack it replaces, so a missing file degrades rather than fails, and
- * font-display: swap paints that stack first so a slide is never blank.
- *
- * latin is what an English deck downloads. latin-ext carries its own
- * unicode-range, so a deck that sets no character in it never asks for the file.
- */
+/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
+ * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
+ * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
   font-family: "Orbitron";
@@ -139,6 +123,7 @@
   --slide-padding-block: 6rem;
   --slide-content-gap: 2.75rem;
   --slide-item-gap: 1.625rem;
+  --slide-rail-size: 26.5rem;
 
   --slide-title-size: 7rem;
   --slide-heading-size: 4.5rem;
@@ -148,7 +133,7 @@
   --slide-code-size: 2rem;
   --slide-support-size: 1.75rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.3em;
+  --slide-label-tracking: 0.18em;
 
   --slide-figure-size: 8.25rem;
   --slide-figure-unit-size: 3.25rem;
@@ -174,7 +159,8 @@
   --slide-chrome-emphasis: var(--foreground);
   --slide-chrome-border: var(--slide-grid-major);
   --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0.28em;
+  --slide-chrome-tracking: 0;
+  --slide-chrome-gap: 2rem;
   --slide-progress-track: var(--slide-grid-major);
   --slide-progress-fill: var(--primary);
   color-scheme: light;
@@ -208,7 +194,7 @@
   --slide-grid-color: oklch(0.75 0.05 258 / 9%);
   --slide-rule: oklch(0.79 0.155 68 / 45%);
   --slide-grid-major: oklch(0.79 0.09 68 / 15%);
-  --slide-halo: 0 0 34px oklch(0.79 0.155 68 / 32%);
+  --slide-halo: none;
   color-scheme: dark;
 }
 
@@ -216,28 +202,15 @@
   font-family: var(--slide-font-body);
 }
 
-/* Every heading in this deck is a callsign: set in capitals, spaced out, and
- * lit from behind on the dark sheet. --slide-halo is the whole effect. */
-
 .nexus-theme :is(h1, h2, h3, h4, h5, h6) {
   font-family: var(--slide-font-heading);
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
 }
-
-.nexus-theme :is(h1, h2) {
-  text-shadow: var(--slide-halo);
-}
-
-/* A metrics figure is display type without being a heading element, so the
- * block marks it and the callsign treatment reaches it here. */
 
 .nexus-theme [data-stat-value] {
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: 0.01em;
-  text-shadow: var(--slide-halo);
 }
 
 .nexus-theme :is(code, kbd, pre, samp) {
@@ -246,7 +219,7 @@
   letter-spacing: 0;
 }
 
-/* Background variants. The runtime only renders the hook element and the variant name. */
+/* Background variants. */
 
 .nexus-theme .slide-background {
   position: absolute;
@@ -254,37 +227,6 @@
   pointer-events: none;
   background-color: var(--background);
 }
-
-.nexus-theme .slide-background::before,
-.nexus-theme .slide-background::after {
-  position: absolute;
-  pointer-events: none;
-  content: "";
-}
-
-/* Deep field: flat, with a hairline bracket in each opposite corner. The
- * brackets are the frame the source design rules its panels with, pulled out
- * to the canvas edge. */
-
-.nexus-theme .slide-background[data-slide-background="default"]::before {
-  top: var(--slide-header-space);
-  left: calc(var(--slide-padding-inline) / 2);
-  width: 7rem;
-  height: 7rem;
-  border-top: 1px solid var(--slide-rule);
-  border-left: 1px solid var(--slide-rule);
-}
-
-.nexus-theme .slide-background[data-slide-background="default"]::after {
-  right: calc(var(--slide-padding-inline) / 2);
-  bottom: var(--slide-footer-space);
-  width: 7rem;
-  height: 7rem;
-  border-right: 1px solid var(--slide-rule);
-  border-bottom: 1px solid var(--slide-rule);
-}
-
-/* Blueprint: a fine cell grid with every fifth line drawn heavier. */
 
 .nexus-theme .slide-background[data-slide-background="grid"] {
   background-image:
@@ -299,65 +241,19 @@
     calc(var(--slide-grid-size) * 5) calc(var(--slide-grid-size) * 5);
 }
 
-/* Hazard hatch, the fill the source design puts behind a missing plate. */
-
 .nexus-theme .slide-background[data-slide-background="spotlight"] {
-  background-image: var(--slide-hatch);
+  background-color: var(--card);
 }
 
-/* Block parts. The section number is the loudest thing in the source design,
- * set far past any heading and lit from behind. */
+/* Block parts. */
 
-.nexus-theme [data-slide-breaker-index] {
-  font-family: var(--slide-font-heading);
-  font-size: calc(var(--slide-title-size) * 2.5);
-  font-weight: 900;
-  line-height: 0.8;
-  letter-spacing: -0.02em;
-  text-shadow: var(--slide-halo);
-}
-
-.nexus-theme [data-slide-hero-meta] {
-  font-family: var(--slide-font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-}
-
-.nexus-theme :is([data-slide-list-marker], [data-stat-unit]) {
+.nexus-theme [data-stat-unit] {
   font-family: var(--slide-font-mono);
 }
 
 .nexus-theme [data-stat-meter] {
   border-color: color-mix(in oklab, var(--primary) 55%, transparent);
 }
-
-/* Display type without a heading element around it. Both take the bloom the
- * headings carry. */
-
-.nexus-theme :is([data-slide-statement-text], [data-slide-quote-text]) {
-  text-shadow: var(--slide-halo);
-}
-
-/* Everything in the chrome is uppercase and spaced out, and in this deck a
- * numeral, a folio, and a status count as chrome. */
-
-.nexus-theme
-  :is(
-    [data-slide-contents-index],
-    [data-slide-column-index],
-    [data-slide-note-index],
-    [data-slide-rail-term],
-    [data-slide-statement-source],
-    [data-slide-table-heading],
-    [data-slide-log-status]
-  ) {
-  font-family: var(--slide-font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-}
-
-/* The accent rule the source design opens a panel with, on every block that
- * rules a group off at the top. */
 
 .nexus-theme
   :is(
@@ -373,25 +269,13 @@
   );
 }
 
-.nexus-theme
-  :is(
-    [data-slide-accent-rule],
-    [data-slide-timeline-marker][data-slide-timeline-done]
-  ) {
-  box-shadow: var(--slide-halo);
+.nexus-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
+  color: var(--foreground);
 }
 
-.nexus-theme [data-slide-badge] {
-  font-family: var(--slide-font-heading);
-  text-shadow: var(--slide-halo);
-  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
-}
-
-/* The statement slide: the whole console lit in the accent, halo off, because
- * a glow on a field of the same hue is invisible.
- * The field colour is read on the canvas and the ink is remapped one level
- * down: a custom property resolves against the element that uses it, so
- * remapping --primary here would flood the slide with its own ink. */
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .nexus-theme[data-slide-background="accent"] {
   --background: var(--primary);
@@ -406,7 +290,7 @@
   --primary: var(--primary-foreground);
   --muted-foreground: color-mix(
     in oklab,
-    var(--primary-foreground) 74%,
+    var(--primary-foreground) 90%,
     transparent
   );
   --slide-surface: transparent;
@@ -422,7 +306,7 @@
   );
   --slide-chrome-foreground: color-mix(
     in oklab,
-    var(--primary-foreground) 72%,
+    var(--primary-foreground) 90%,
     transparent
   );
   --slide-chrome-emphasis: var(--primary-foreground);
@@ -434,29 +318,14 @@
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. Console strips: everything set in capitals, spaced out, and
- * ruled off in the accent, the way the headings are. */
+/* Deck chrome. */
 
 .nexus-theme :is([data-slide-header], [data-slide-footer]) {
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: var(--slide-chrome-tracking);
+  font-weight: 500;
 }
 
 .nexus-theme [data-slide-header-brand] {
   color: var(--primary);
-  text-shadow: var(--slide-halo);
-}
-
-.nexus-theme [data-slide-header-title]::before {
-  margin-inline-end: var(--slide-chrome-gap);
-  color: var(--primary);
-  content: "//";
-}
-
-.nexus-theme [data-slide-header-meta] {
-  font-family: var(--slide-font-mono);
-  letter-spacing: 0.12em;
 }
 
 .nexus-theme [data-slide-footer] {
@@ -466,9 +335,6 @@
 .nexus-theme [data-slide-counter-current] {
   color: var(--primary);
 }
-
-/* A lit bar on an unlit track. Solid rather than ticked: the fill ends at an
- * arbitrary fraction of the width, and a repeating gradient gets cut mid-tick. */
 
 .nexus-theme [data-slide-progress] {
   inset-block: 0 auto;
