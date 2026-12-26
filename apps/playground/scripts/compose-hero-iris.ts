@@ -4,7 +4,6 @@ import path from "node:path"
 import { chromium } from "playwright"
 import {
   irisAtlasPath,
-  irisReflection,
   irisSlides,
   irisStillPath,
   irisStillSeconds,
@@ -53,16 +52,7 @@ async function writeImage(publicPath: string, dataUrl: string) {
 try {
   const page = await browser.newPage()
   const images = await page.evaluate(
-    async ({
-      columns,
-      module,
-      reflection,
-      rows,
-      seconds,
-      size,
-      sources,
-      tileSize,
-    }) => {
+    async ({ columns, module, rows, seconds, size, sources, tileSize }) => {
       const atlas = document.createElement("canvas")
       const pen = atlas.getContext("2d")
 
@@ -102,7 +92,6 @@ try {
       const canvas = document.createElement("canvas")
       const iris = createSlideIris(canvas, slides, {
         columns,
-        reflection,
         rows,
       })
 
@@ -118,7 +107,6 @@ try {
     {
       columns: irisThemes.length,
       module: shader,
-      reflection: irisReflection,
       rows: irisSlides.length,
       seconds: irisStillSeconds,
       size: stillSize,

@@ -10,8 +10,8 @@ interface IrisTheme {
   theme: string
 }
 
-/* From the pupil out to the rim, so the order sets the iris's colors. The last
- * ones are dark, because a loose white slide disappears on a white page. */
+/* From the pupil out to the rim, so the order sets the iris's colors: warm
+ * themes first, then blue and green ones, and dark ones at the rim. */
 export const irisThemes: IrisTheme[] = [
   { mode: "dark", theme: "nexus" },
   { mode: "light", theme: "atelier" },
@@ -40,6 +40,3 @@ export const irisStillSeconds = 12
 
 export const irisAtlasPath = "/hero/slides.webp"
 export const irisStillPath = "/hero/iris.webp"
-
-/* The theme of the slide reflected in the pupil, by its place in the list. */
-export const irisReflection = 7

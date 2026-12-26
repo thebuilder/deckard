@@ -25,8 +25,9 @@
 /* Hero */
 
 /*
- * The copy on the left, the iris on the right and running off the edge, and the
- * live deck across both. On a narrow screen the iris rises behind the deck.
+ * The copy on the left, the iris on the right with its full top arc clear of the
+ * header, and the live deck across both. On a narrow screen the iris rises
+ * behind the deck.
  *
  * Every single-column grid on this page names its column as minmax(0, 1fr): an
  * implicit auto column grows to its widest unbreakable child in Safari, and one
@@ -108,13 +109,12 @@
 
   .hero-iris {
     position: absolute;
-    inset-block-start: clamp(18rem, 43svh, 25rem);
+    inset-block-start: 1.5rem;
     inset-inline-start: calc(50% + 21rem);
     width: clamp(44rem, 57vw, 58rem);
     max-width: none;
     margin: 0;
-    clip-path: none;
-    translate: -50% -50%;
+    translate: -50%;
   }
 }
 
@@ -245,6 +245,7 @@
 
 .install-notes {
   display: grid;
+  max-width: 28rem;
   margin-block-start: 0.875rem;
 }
 

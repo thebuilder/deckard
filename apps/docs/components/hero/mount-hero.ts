@@ -5,7 +5,6 @@
 
 import {
   irisAtlasPath,
-  irisReflection,
   irisSlides,
   irisStillSeconds,
   irisThemes,
@@ -49,7 +48,6 @@ async function mount(root: HTMLElement, signal: AbortSignal) {
     ? null
     : createSlideIris(canvas, atlas, {
         columns: irisThemes.length,
-        reflection: irisReflection,
         rows: irisSlides.length,
       })
 
