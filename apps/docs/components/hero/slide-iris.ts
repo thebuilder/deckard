@@ -5,7 +5,8 @@
  * The fragment shader maps the disc to log-polar coordinates, so each ring
  * holds the same number of slides and a slide keeps its proportions from the
  * pupil to the rim. The rings turn slowly, a slide now and then changes to the
- * next one, and the pupil follows the pointer.
+ * next one, and the pupil follows the pointer. A color grade, amber at the pupil
+ * and blue at the rim, holds the themes together as one iris.
  *
  * The tiles come from one atlas, written with the still image by
  * `pnpm --filter playground docs:previews`. This file has no imports, because
@@ -15,8 +16,6 @@
 interface SlideIrisOptions {
   /** Columns in the atlas, one per theme. */
   columns: number
-  /** The column of the slide reflected in the pupil. */
-  reflection: number
   /** Rows in the atlas, one per slide. */
   rows: number
 }
@@ -52,7 +51,6 @@ uniform float time;
 uniform float pixel;
 uniform float themes;
 uniform float slides;
-uniform float reflection;
 
 const float TAU = 6.28318530718;
 const float PUPIL = 0.27;
@@ -118,34 +116,38 @@ void main() {
   vec2 gy = vec2(0.0, unit * 0.7);
   vec3 ink = textureGrad(tiles, vec3(uv.x, 1.0 - uv.y, slide * themes + theme), gx, gy).rgb;
 
-  // Light falls from the upper left, and the iris darkens at the pupil and rim.
+  // An iris has one color that shifts from the pupil out.
+  vec3 warm = vec3(1.0, 0.66, 0.3);
+  vec3 cool = vec3(0.3, 0.72, 0.95);
+  vec3 tint = mix(warm, cool, smoothstep(0.12, 0.5, spread + wave(angle, 1.7) * 0.12));
+  float lum = dot(ink, vec3(0.3, 0.6, 0.1));
+  ink = mix(ink, tint * (0.18 + 0.82 * lum), 0.45);
+
+  // Light falls from the upper left, the upper lid shades the top, and the iris
+  // darkens at the pupil and into the ring around its rim.
   float light = 0.88 + 0.22 * dot(at, normalize(vec2(-0.6, 0.8)));
   ink *= light * mix(0.18, 1.0, smoothstep(-0.02, 0.24, spread));
+  ink *= 1.0 - 0.88 * smoothstep(0.8, 1.0, spread);
+  ink *= mix(1.0, 0.6, smoothstep(0.45, 1.05, at.y));
 
-  // The last rings thin out instead of ending on a hard circle.
-  float keep = step(max(ring - (RINGS - 3.0), 0.0) * 0.36, hash(cell + 17.0));
-  float body = step(0.0, depth) * step(ring, RINGS - 1.0) * tile * keep;
+  float body = step(0.0, depth) * step(ring, RINGS - 1.0) * tile;
   float inside = smoothstep(pupil - edge, pupil + edge, r);
 
   vec3 dark = vec3(0.024, 0.036, 0.066);
-  float bed = RINGS - 2.0;
-  float well = 1.0 - smoothstep(bed - unit, bed, depth);
-  float base = max(1.0 - inside, well);
-  vec4 lit = vec4(dark * base, base);
-  lit = mix(lit, vec4(ink, 1.0), body * inside);
+  vec3 seen = mix(dark, ink, body * inside);
 
-  // The slide the eye is looking at, reflected in the pupil.
-  vec2 glint = (p - vec2(-0.075, 0.085) * dilate) / (vec2(0.115, 0.115 / ratio) * dilate);
-  glint.x += glint.y * 0.12;
-  glint.y -= glint.x * glint.x * 0.1;
-  vec2 q = abs(glint) - 0.9;
-  float round_ = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - 0.1;
-  float soft = fwidth(glint.x);
-  float show = 1.0 - smoothstep(-soft, soft, round_);
-  vec3 seen = textureGrad(tiles, vec3(glint.x * 0.5 + 0.5, 0.5 - glint.y * 0.5, mod(floor(time / 7.0), slides) * themes + reflection), vec2(soft * 0.5, 0.0), vec2(0.0, soft * 0.9)).rgb;
-  lit.rgb = mix(lit.rgb, seen, show * 0.92);
+  // Light on the cornea: a lamp at the upper left and its echo across from it.
+  // It barely moves with the gaze, the way a reflection does.
+  vec2 lamp = at - gaze * 0.4 - vec2(-0.15, 0.19);
+  float spot = 1.0 - smoothstep(0.052, 0.08, length(lamp * vec2(1.0, 0.88)));
+  float halo = exp(-dot(lamp, lamp) * 45.0);
+  vec2 far = at - gaze * 0.4 - vec2(0.13, -0.16);
+  float echo = 1.0 - smoothstep(0.012, 0.034, length(far));
+  seen += vec3(0.45, 0.6, 0.8) * halo * 0.22;
+  seen = mix(seen, vec3(0.96, 0.98, 1.0), max(spot * mix(0.78, 0.97, smoothstep(-0.08, 0.06, lamp.y)), echo * 0.4));
 
-  color = lit;
+  float disc = 1.0 - smoothstep(rim - 0.025, rim, r);
+  color = vec4(seen * disc, disc);
 }`
 
 function compile(gl: WebGL2RenderingContext, type: number, source: string) {
@@ -258,7 +260,6 @@ export function createSlideIris(
 
   gl.uniform1f(uniform("themes"), options.columns)
   gl.uniform1f(uniform("slides"), options.rows)
-  gl.uniform1f(uniform("reflection"), options.reflection)
 
   let gazeX = 0
   let gazeY = 0
