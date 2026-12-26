@@ -12,7 +12,7 @@
  * Backticks render as inline code.
  */
 
-export const tokenGroups = [
+const tokenGroups = [
   "type",
   "spacing",
   "figures",
@@ -24,7 +24,7 @@ export const tokenGroups = [
 
 export type TokenGroup = (typeof tokenGroups)[number]
 
-export interface TokenNote {
+interface TokenNote {
   group: TokenGroup
   note: string
 }
@@ -97,7 +97,7 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   },
   "slide-label-size": {
     group: "type",
-    note: "Eyebrows and other uppercase labels",
+    note: "Small type, such as an image credit",
   },
   "slide-label-tracking": {
     group: "type",
@@ -165,7 +165,7 @@ export const slideTokenNotes: Record<string, TokenNote> = {
     group: "backgrounds",
     note: "A repeating line mask over the canvas",
   },
-  "slide-subheading-size": { group: "type", note: "An `h2` inside a body" },
+  "slide-subheading-size": { group: "type", note: "An `h3` inside a block" },
   "slide-support-size": {
     group: "type",
     note: "Captions, grid copy, metadata rows",

@@ -1,210 +1,169 @@
 /*
- * Mounts the hero effect and keeps it honest with the page around it.
- *
- * The harness owns what is the same for every variant: which module to load,
- * the support check, pausing when the hero is off-screen or the tab hidden,
- * following the site's light and dark toggle, honouring reduced motion, and
- * tearing down before the client router swaps the document. The variant owns
- * the pixels.
- *
- * The hero renders with data-hero-state="idle" and a CSS backdrop under the
- * canvas. The state moves to "live" once the effect has mounted, and to
- * "unsupported" when the effect declines or fails, in which case the backdrop
- * is what the reader sees.
+ * Runs the hero iris on the page: loads it, points the pupil at the pointer,
+ * and stops the loop while the hero is off screen or the tab is hidden.
  */
 
 import {
-  type HeroColorMode,
-  type HeroEffectHandle,
-  heroVariants,
-  isHeroVariantId,
-} from "./hero-effect"
+  irisAtlasPath,
+  irisReflection,
+  irisSlides,
+  irisStillSeconds,
+  irisThemes,
+} from "../../lib/hero-iris"
 
-const reducedMotionQuery = "(prefers-reduced-motion: reduce)"
-const darkSchemeQuery = "(prefers-color-scheme: dark)"
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
 
-function currentMode(): HeroColorMode {
-  const chosen = document.documentElement.dataset.theme
+/* Above this the fill rate buys nothing the eye can see. */
+const maxPixels = 1800
 
-  if (chosen === "dark" || chosen === "light") {
-    return chosen
-  }
+/* A tab that was in the background does not jump ahead when it returns. */
+const maxStepSeconds = 0.1
 
-  return matchMedia(darkSchemeQuery).matches ? "dark" : "light"
+/* The share of the distance to its target the pupil covers in a second. */
+const gazeSpeed = 3.2
+
+/* Without a pointer to follow for this long, the pupil wanders. */
+const idleMs = 4000
+
+async function loadAtlas() {
+  const atlas = new Image()
+
+  atlas.src = irisAtlasPath
+  await atlas.decode()
+
+  return atlas
 }
 
-interface Mounted {
-  destroy: () => void
-}
-
-async function mount(root: HTMLElement): Promise<Mounted | null> {
+async function mount(root: HTMLElement, signal: AbortSignal) {
   const canvas = root.querySelector("canvas")
-  const id = root.dataset.heroVariant
 
-  if (canvas === null || !isHeroVariantId(id)) {
-    return null
+  if (!canvas) {
+    return
   }
 
-  const reduced = matchMedia(reducedMotionQuery)
-  const cleanups: Array<() => void> = []
-  let handle: HeroEffectHandle | null = null
-  let cancelled = false
+  const [{ createSlideIris }, atlas] = await Promise.all([
+    import("./slide-iris"),
+    loadAtlas(),
+  ])
+  const iris = signal.aborted
+    ? null
+    : createSlideIris(canvas, atlas, {
+        columns: irisThemes.length,
+        reflection: irisReflection,
+        rows: irisSlides.length,
+      })
 
-  const cleanup = () => {
-    cancelled = true
-
-    for (const fn of cleanups.splice(0)) {
-      fn()
-    }
-
-    handle?.destroy()
-    handle = null
-    root.dataset.heroState = "idle"
+  if (!iris) {
+    return
   }
 
-  try {
-    const { effect } = await heroVariants[id].load()
+  let seconds = irisStillSeconds
+  let last = 0
+  let request = 0
+  let isVisible = false
+  let movedAt = Number.NEGATIVE_INFINITY
+  const gaze = { x: 0, y: 0 }
+  const pointer = { x: 0, y: 0 }
 
-    if (cancelled) {
-      return null
-    }
+  const resize = () => {
+    const scale = Math.min(devicePixelRatio, 2)
 
-    if (!effect.supported()) {
-      root.dataset.heroState = "unsupported"
-      return null
-    }
-
-    handle = await effect.mount({
-      canvas,
-      mode: currentMode(),
-      reducedMotion: reduced.matches,
-    })
-
-    if (cancelled) {
-      handle.destroy()
-      handle = null
-      return null
-    }
-  } catch (error) {
-    console.warn(`Hero effect "${id}" did not mount.`, error)
-    root.dataset.heroState = "unsupported"
-    return null
-  }
-
-  root.dataset.heroState = "live"
-
-  /* A still frame under reduced motion: mounted, never resumed. */
-  if (reduced.matches) {
-    handle.setPaused(true)
-  } else {
-    let visible = true
-
-    const applyPause = () => {
-      handle?.setPaused(!visible || document.hidden)
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          visible = entry.isIntersecting
-        }
-
-        applyPause()
-      },
-      { threshold: 0 }
+    iris.resize(
+      Math.max(1, Math.min(maxPixels, Math.round(root.clientWidth * scale)))
     )
-
-    observer.observe(root)
-    document.addEventListener("visibilitychange", applyPause)
-
-    cleanups.push(() => {
-      observer.disconnect()
-      document.removeEventListener("visibilitychange", applyPause)
-    })
+    iris.render(seconds)
   }
 
-  /* The theme toggle writes data-theme on <html>. */
-  const themeObserver = new MutationObserver(() => {
-    handle?.setMode(currentMode())
-  })
+  const tick = (now: number) => {
+    const step = Math.min((now - last) / 1000, maxStepSeconds)
+    const isIdle = now - movedAt > idleMs
+    const drift = seconds - irisStillSeconds
+    const x = isIdle ? Math.sin(drift * 0.23) * 0.35 : pointer.x
+    const y = isIdle ? Math.sin(drift * 0.31) * 0.3 : pointer.y
+    const blend = 1 - Math.exp(-gazeSpeed * step)
 
-  themeObserver.observe(document.documentElement, {
-    attributeFilter: ["data-theme"],
-  })
-
-  const scheme = matchMedia(darkSchemeQuery)
-  const onScheme = () => handle?.setMode(currentMode())
-  scheme.addEventListener("change", onScheme)
-
-  cleanups.push(() => {
-    themeObserver.disconnect()
-    scheme.removeEventListener("change", onScheme)
-  })
-
-  /* Reduced motion changed under us: the effect decides what a still looks
-   * like, so remount rather than guess. */
-  const onReduced = () => {
-    cleanup()
-    run()
+    last = now
+    seconds += step
+    gaze.x += (x - gaze.x) * blend
+    gaze.y += (y - gaze.y) * blend
+    iris.look(gaze.x, gaze.y)
+    iris.render(seconds)
+    request = requestAnimationFrame(tick)
   }
 
-  reduced.addEventListener("change", onReduced)
-  cleanups.push(() => reduced.removeEventListener("change", onReduced))
+  const play = () => {
+    cancelAnimationFrame(request)
 
-  return { destroy: cleanup }
-}
-
-let current: Mounted | null = null
-let currentRoot: HTMLElement | null = null
-
-/* Mounts run one at a time. The client router fires astro:page-load on the
- * first load as well as after every swap, so the hero on the page may already
- * be the one mounted, in which case there is nothing to do. */
-let queue: Promise<void> = Promise.resolve()
-
-function start() {
-  queue = queue.then(async () => {
-    const root = document.querySelector<HTMLElement>("[data-hero-variant]")
-
-    if (root !== null && root === currentRoot) {
-      return
+    if (isVisible && !document.hidden && !signal.aborted) {
+      last = performance.now()
+      request = requestAnimationFrame(tick)
     }
+  }
 
-    current?.destroy()
-    current = null
-    currentRoot = null
+  const follow = (event: PointerEvent) => {
+    const box = root.getBoundingClientRect()
+    const x = (event.clientX - box.left - box.width / 2) / box.width
+    const y = (box.top + box.height / 2 - event.clientY) / box.height
+    const reach = Math.max(1, Math.hypot(x, y))
 
-    if (root === null) {
-      return
-    }
+    pointer.x = x / reach
+    pointer.y = y / reach
+    movedAt = performance.now()
+  }
 
-    currentRoot = root
-    current = await mount(root)
-
-    if (current === null) {
-      currentRoot = null
-    }
+  const resizes = new ResizeObserver(resize)
+  const views = new IntersectionObserver(([entry]) => {
+    isVisible = entry?.isIntersecting ?? false
+    play()
   })
 
-  return queue
+  const halt = () => {
+    cancelAnimationFrame(request)
+    resizes.disconnect()
+    views.disconnect()
+    delete root.dataset.live
+  }
+
+  signal.addEventListener("abort", () => {
+    halt()
+    iris.destroy()
+  })
+  canvas.addEventListener("webglcontextlost", halt, { signal })
+  document.addEventListener("visibilitychange", play, { signal })
+  window.addEventListener("pointermove", follow, { passive: true, signal })
+
+  resize()
+  resizes.observe(root)
+  views.observe(root)
+  root.dataset.live = ""
 }
+
+let running: AbortController | null = null
 
 function stop() {
-  current?.destroy()
-  current = null
-  currentRoot = null
+  running?.abort()
+  running = null
 }
 
-/* start() only rejects on a bug of its own: an effect that fails to mount is
- * caught inside it and leaves the hero on the CSS backdrop. */
-function run() {
-  start().catch((error: unknown) => {
-    console.warn("The hero effect did not start.", error)
+function start() {
+  const root = document.querySelector<HTMLElement>("[data-hero-iris]")
+
+  stop()
+
+  if (!root || reducedMotion.matches) {
+    return
+  }
+
+  running = new AbortController()
+  mount(root, running.signal).catch((error: unknown) => {
+    // The still image is already on the page.
+    console.warn("The hero animation did not start.", error)
   })
 }
 
 export function installHero() {
-  document.addEventListener("astro:page-load", run)
+  // The client router fires this on the first load and after every swap.
+  document.addEventListener("astro:page-load", start)
   document.addEventListener("astro:before-swap", stop)
-  run()
+  reducedMotion.addEventListener("change", start)
 }

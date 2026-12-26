@@ -9,6 +9,7 @@ import { write } from "../output.ts"
 import { deckPackageManager, execCommand } from "../package-manager.ts"
 import { projectRoot, resolveFromProject } from "../project.ts"
 import { assertColorMode, colorModeStorageKey } from "./color-mode.ts"
+import { loadDeck } from "./deck-module.ts"
 import { loadPlaywright } from "./tooling.ts"
 
 // Resolved rather than assumed: in this workspace these are packages/core and
@@ -37,25 +38,31 @@ function packageInputs(packagePath: string | null) {
   ]
 }
 
-export interface BuildProfile {
+interface BuildProfile {
   env: Record<string, string>
   id: string
 }
 
-export interface CanvasGeometry {
+interface CanvasGeometry {
   height: number
   margin: number
   width: number
 }
 
+/** A slide and the path the deck serves it at, which `routes.slides` can move. */
+export interface SlideRoute {
+  href: string
+  id: string
+}
+
 export interface CanvasSession {
   baseUrl: string
   canvas: CanvasGeometry
-  ids: string[]
   page: Page
+  slides: SlideRoute[]
 }
 
-export interface SessionOptions {
+interface SessionOptions {
   colorMode: ColorMode
   port: number
   profile: BuildProfile
@@ -275,42 +282,11 @@ async function waitForServer(
   throw new Error(`Timed out waiting for the server at ${baseUrl}.`)
 }
 
-async function readSlideIds(baseUrl: string): Promise<string[]> {
-  const sitemapUrl = `${baseUrl}/sitemap.xml`
-  const response = await fetch(sitemapUrl)
-
-  if (!response.ok) {
-    throw new Error(`Failed to load the sitemap at ${sitemapUrl}.`)
-  }
-
-  const xml = await response.text()
-  const ids = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)]
-    .map((match) => match[1]?.trim() ?? "")
-    .map((loc) => {
-      try {
-        return new URL(loc).pathname
-      } catch {
-        return ""
-      }
-    })
-    .filter((pathname) => pathname.startsWith("/slides/"))
-    .map((pathname) => decodeURIComponent(pathname.replace("/slides/", "")))
-    .filter((id) => id.length > 0)
-
-  if (ids.length === 0) {
-    throw new Error(
-      "No slide routes in the sitemap. Check that app/sitemap.ts still lists /slides/* entries."
-    )
-  }
-
-  return [...new Set(ids)]
-}
-
 function isPositive(value: number): boolean {
   return Number.isFinite(value) && value > 0
 }
 
-// Geometry comes from the canvas the route renders, so tooling can never drift from the presentation.
+// Read from the canvas the route renders, so a deck that sets its own size is captured at it.
 async function readCanvasGeometry(page: Page): Promise<CanvasGeometry> {
   const geometry = await page.evaluate(() => {
     const canvas = document.querySelector<HTMLElement>("[data-slide-canvas]")
@@ -350,13 +326,27 @@ export async function launchBrowser(): Promise<Browser> {
   }
 }
 
+// The route clamps the step to the slide's own count, so this opens any slide
+// with every step revealed. A PDF of the first step would lose the rest.
+const lastStep = 999
+
 export async function openSlide(
   page: Page,
   baseUrl: string,
-  id: string,
+  href: string,
   colorMode: ColorMode
 ): Promise<void> {
-  await page.goto(`${baseUrl}/slides/${id}`, { waitUntil: "networkidle" })
+  const response = await page.goto(`${baseUrl}${href}?step=${lastStep}`, {
+    waitUntil: "networkidle",
+  })
+
+  // The slides come from deck/deck.ts and the pages from the build, so an old
+  // build can be missing one. Its 404 page would pass for the slide.
+  if (response && !response.ok()) {
+    throw new Error(
+      `${href} answered ${response.status()}. The build does not have this slide. Run again without --skip-build, and check that the deck has the same slides in a production build.`
+    )
+  }
 
   // A theme can self-host its typeface, and font-display: swap paints the
   // fallback first. Every capture below measures or photographs the slide, so
@@ -367,7 +357,7 @@ export async function openSlide(
   assertColorMode(
     await page.evaluate(() => [...document.documentElement.classList]),
     colorMode,
-    id
+    href
   )
 }
 
@@ -421,7 +411,12 @@ export async function withCanvasSession<T>(
   try {
     await waitForServer(baseUrl, server)
 
-    const ids = await readSlideIds(baseUrl)
+    const { slides } = await loadDeck()
+
+    if (slides.length === 0) {
+      throw new Error("The deck has no slides. Add one to deck/slides.tsx.")
+    }
+
     const browser = await launchBrowser()
 
     try {
@@ -435,7 +430,7 @@ export async function withCanvasSession<T>(
 
       const page = await context.newPage()
 
-      await openSlide(page, baseUrl, ids[0], options.colorMode)
+      await openSlide(page, baseUrl, slides[0].href, options.colorMode)
 
       const canvas = await readCanvasGeometry(page)
       const gutter = canvas.margin * 2
@@ -445,7 +440,7 @@ export async function withCanvasSession<T>(
         width: canvas.width + gutter,
       })
 
-      return await run({ baseUrl, canvas, ids, page })
+      return await run({ baseUrl, canvas, page, slides })
     } finally {
       await browser.close()
     }

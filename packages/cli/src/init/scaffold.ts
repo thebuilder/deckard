@@ -7,7 +7,7 @@ import type { BuiltInTheme } from "../deck/theme-source.ts"
 // checkout and from the installed package a tarball unpacks into.
 const templateRoot = fileURLToPath(new URL("../../template/", import.meta.url))
 
-export interface ScaffoldOptions {
+interface ScaffoldOptions {
   cliDependency: string
   coreDependency: string
   description: string

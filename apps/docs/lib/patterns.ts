@@ -1,13 +1,13 @@
 import { playgroundHref } from "./playground"
 import type { SlidePreviewRoute } from "./slide-previews"
 
-export type PatternGroup =
+type PatternGroup =
   | "Open and divide"
   | "Explain and argue"
   | "Show numbers and plans"
   | "Show evidence"
 
-export interface SlidePattern {
+interface SlidePattern {
   /* What the author writes, frame first. */
   component: string
   group: PatternGroup
@@ -32,28 +32,28 @@ export const slidePatterns: SlidePattern[] = [
     group: "Open and divide",
     name: "Opener",
     previewRoute: "/slides/intro",
-    use: "One title and one line that need the whole room.",
+    use: "A title and one line, on the whole canvas.",
   }),
   pattern({
     component: "BreakerSlide",
     group: "Open and divide",
     name: "Section break",
     previewRoute: "/slides/canvas",
-    use: "Reset the room before the next part of the argument.",
+    use: "Marks the start of a new part.",
   }),
   pattern({
     component: "OpenContentSlide + BulletList",
     group: "Explain and argue",
-    name: "Numbered argument",
+    name: "Argument",
     previewRoute: "/slides/presenter",
-    use: "Ordered points, each worth a full sentence.",
+    use: "Points that each need a full sentence.",
   }),
   pattern({
     component: "ContentSlideCard",
     group: "Explain and argue",
     name: "Framed explanation",
     previewRoute: "/slides/content-card",
-    use: "Flat prose or a definition in one clear frame.",
+    use: "A paragraph or a definition in one panel.",
   }),
   pattern({
     component: "OpenContentSlide + CardGrid",
@@ -67,7 +67,7 @@ export const slidePatterns: SlidePattern[] = [
     group: "Show numbers and plans",
     name: "Key figures",
     previewRoute: "/slides/numbers",
-    use: "A small set of numbers that carries the argument.",
+    use: "Two to four numbers with captions.",
   }),
   pattern({
     component: "OpenContentSlide + Timeline",
@@ -81,14 +81,14 @@ export const slidePatterns: SlidePattern[] = [
     group: "Show evidence",
     name: "Pull quote",
     previewRoute: "/slides/quote",
-    use: "Someone else's sentence is the evidence.",
+    use: "A quote with its source.",
   }),
   pattern({
     component: "ImageShowcaseSlide",
     group: "Show evidence",
     name: "Image and context",
     previewRoute: "/slides/image",
-    use: "An image that needs context beside it, not text on top.",
+    use: "An image with text beside it.",
   }),
 ]
 

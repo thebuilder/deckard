@@ -22,7 +22,7 @@ const switchToTheme =
 type PackageName = (typeof packageNames)[number]
 
 const timings: [string, number][] = []
-const managerPattern = /\b(pnpm|yarn|bun)\b/
+const managerPattern = /\b(pnpm|yarn|bun)\b/u
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) {

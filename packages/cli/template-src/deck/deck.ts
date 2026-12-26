@@ -18,6 +18,7 @@ export const deck = defineDeck({
     href: "/",
     mode: "auto",
   },
+  routes: { overview: "/overview" },
   slides,
   theme: __DECK_THEME__,
   title: "__DECK_TITLE__",

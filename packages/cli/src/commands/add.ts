@@ -3,8 +3,8 @@ import fs from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 import process from "node:process"
-
-import { booleanFlag, type ParsedArgs, stringFlag } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, stringFlag } from "../args.ts"
 import {
   applyBuiltInTheme,
   deckSourcePath,
@@ -106,17 +106,13 @@ async function assertReachable(url: string): Promise<void> {
   throw new Error(
     [
       `The registry at ${url} did not answer${response ? ` (HTTP ${response.status})` : ""}.`,
-      "Deckard has no public registry host yet. The docs app in the Deckard repository serves it on port 3001:",
-      "",
-      "  pnpm --filter docs dev",
-      "",
-      "Start that, or pass the host it is on with --registry <url>. The URL carries a {name} placeholder.",
+      'Check the block name and the "@deckard" entry in components.json, or pass another host with --registry <url>. The URL carries a {name} placeholder.',
     ].join("\n")
   )
 }
 
-// A theme is no longer an install. It is a named export of @thebuilder/deckard-themes,
-// so switching one is an edit to the import in deck/deck.ts.
+// The built-in themes are named exports of @thebuilder/deckard-themes, which the
+// deck already has, so switching one edits the import in deck/deck.ts.
 function switchTheme(name: string): void {
   if (!isBuiltInTheme(name)) {
     throw new Error(

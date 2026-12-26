@@ -21,7 +21,7 @@ function config(overrides: Partial<DeckConfig> = {}): DeckConfig {
   }
 }
 
-const systemError = /defaults to "system"/
+const systemError = /defaults to "system"/u
 
 describe("defineDeck", () => {
   it("falls back to the app tokens when a deck declares no theme", () => {
@@ -65,23 +65,33 @@ describe("defineDeck", () => {
     expect(defineDeck(config()).header.meta).toBeUndefined()
   })
 
-  it("resolves custom slide and presenter routes once", () => {
+  it("resolves custom routes once", () => {
     const deck = defineDeck(
       config({
-        routes: { presenter: "/review/presenter/", slides: "/review/" },
+        routes: {
+          overview: "/review/overview/",
+          presenter: "/review/presenter/",
+          slides: "/review/",
+        },
       })
     )
 
     expect(deck.routes).toEqual({
+      overview: "/review/overview",
       presenter: "/review/presenter",
       slides: "/review",
     })
     expect(deck.slides[0].href).toBe("/review/1")
   })
 
+  it("has no overview until the deck names its route", () => {
+    expect(defineDeck(config()).routes.overview).toBe(false)
+  })
+
   it("can disable presenter routes", () => {
     expect(defineDeck(config({ routes: { presenter: false } })).routes).toEqual(
       {
+        overview: false,
         presenter: false,
         slides: "/slides",
       }

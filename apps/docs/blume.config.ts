@@ -1,8 +1,11 @@
 import { defineConfig } from "blume"
+import { orama } from "blume/search"
 
 export default defineConfig({
-  ai: {
+  agents: {
     llmsTxt: true,
+  },
+  ai: {
     openInChat: ["claude", "chatgpt", "cursor"],
   },
   deployment: {
@@ -21,7 +24,7 @@ export default defineConfig({
     text: "Deckard",
   },
   markdown: {
-    codeBlocks: {
+    code: {
       theme: {
         dark: "github-dark-high-contrast",
         light: "github-light-high-contrast",
@@ -29,6 +32,9 @@ export default defineConfig({
     },
   },
   navigation: {
+    actions: [
+      { href: "https://github.com/thebuilder/deckard", label: "GitHub" },
+    ],
     sidebar: {
       display: "flat",
     },
@@ -58,7 +64,7 @@ export default defineConfig({
       { href: "/reference/cli", icon: "terminal", label: "CLI reference" },
       { href: "/themes", icon: "palette", label: "Theme gallery" },
     ],
-    provider: "orama",
+    provider: orama(),
   },
   seo: {
     // The share cards take the site's dark palette. The landing page carries
@@ -78,7 +84,11 @@ export default defineConfig({
   theme: {
     accent: "teal",
     fonts: {
-      display: { name: "Orbitron", provider: "google", weights: [500, 700] },
+      display: {
+        name: "Schibsted Grotesk",
+        provider: "google",
+        weights: [500, 600, 700],
+      },
     },
     mode: "system",
     radius: "md",

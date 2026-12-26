@@ -7,7 +7,6 @@ import { ColorModeProvider } from "@thebuilder/deckard-core/components"
 import { cn } from "@thebuilder/deckard-core/utils"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
-import { TooltipProvider } from "@/components/ui/tooltip"
 import { deck } from "@/deck/deck"
 
 import "./globals.css"
@@ -53,7 +52,7 @@ export default function RootLayout({
     >
       <body>
         <ColorModeProvider forcedColorMode={pdfColorMode} theme={deck.theme}>
-          <TooltipProvider>{children}</TooltipProvider>
+          {children}
         </ColorModeProvider>
       </body>
     </html>

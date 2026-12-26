@@ -8,9 +8,9 @@ import process from "node:process"
 import { fileURLToPath } from "node:url"
 
 import { themeIds } from "../src/ids.ts"
+import type { Palette } from "./theme-palette.ts"
 import {
   firstFontFamily,
-  type Palette,
   readThemePalettes,
   toCardColor,
 } from "./theme-palette.ts"

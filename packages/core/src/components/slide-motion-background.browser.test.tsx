@@ -1,6 +1,15 @@
 import { act } from "react"
-import { createRoot, type Root } from "react-dom/client"
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import type { Root } from "react-dom/client"
+import { createRoot } from "react-dom/client"
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  it as test,
+  vi,
+} from "vitest"
 import { resolveCanvas } from "../deck/canvas"
 import type { SlideTheme } from "../deck/types"
 import type { SlideMotionMode } from "../types/slides"
@@ -246,7 +255,7 @@ describe("a theme's motion background", () => {
 })
 
 describe.skipIf(!hasWebgl)("freezing a motion background", () => {
-  it("runs a loop when nothing asks it to hold still", async () => {
+  test("runs a loop when nothing asks it to hold still", async () => {
     const draws = countDraws()
 
     render()
@@ -258,7 +267,7 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
     expect(draws.mock.calls.length).toBeGreaterThan(1)
   })
 
-  it("draws one fixed frame when the deck asks for a still slide", async () => {
+  test("draws one fixed frame when the deck asks for a still slide", async () => {
     const draws = countDraws()
     const times = countTimes()
 
@@ -272,7 +281,7 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
     expect(times).toHaveBeenCalledWith(expect.anything(), frozenTime)
   })
 
-  it("draws one fixed frame under prefers-reduced-motion", async () => {
+  test("draws one fixed frame under prefers-reduced-motion", async () => {
     reportReducedMotion(true)
 
     const draws = countDraws()
@@ -288,7 +297,7 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
     expect(times).toHaveBeenCalledWith(expect.anything(), frozenTime)
   })
 
-  it("starts running when the reduced motion preference is dropped", async () => {
+  test("starts running when the reduced motion preference is dropped", async () => {
     const preference = reportReducedMotion(true)
 
     render()
@@ -300,7 +309,7 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
     expect(await waitForState("running")).toBe("running")
   })
 
-  it("draws one fixed frame while the page is being captured", async () => {
+  test("draws one fixed frame while the page is being captured", async () => {
     document.documentElement.setAttribute("data-deck-capture", "")
 
     const draws = countDraws()
@@ -314,7 +323,7 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
     expect(draws).toHaveBeenCalledTimes(1)
   })
 
-  it("releases the context and stops drawing on unmount", async () => {
+  test("releases the context and stops drawing on unmount", async () => {
     const contexts: WebGLRenderingContext[] = []
     const original = HTMLCanvasElement.prototype.getContext
 

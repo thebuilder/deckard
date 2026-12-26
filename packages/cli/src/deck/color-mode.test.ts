@@ -30,21 +30,21 @@ describe("appliedColorMode", () => {
 describe("assertColorMode", () => {
   it("passes every mode the run asked for against itself", () => {
     for (const mode of modes) {
-      expect(() => assertColorMode([mode], mode, "intro")).not.toThrow()
+      expect(() => assertColorMode([mode], mode, "/slides/intro")).not.toThrow()
     }
   })
 
   // The regression: a theme defaulting to dark answered --light in dark, and
   // the run wrote a dark PNG under a manifest that said light.
   it("names the slide and both modes when the other one rendered", () => {
-    expect(() => assertColorMode(["dark"], "light", "numbers")).toThrow(
-      "/slides/numbers rendered in dark color mode after light was requested"
+    expect(() => assertColorMode(["dark"], "light", "/talk/numbers")).toThrow(
+      "/talk/numbers rendered in dark color mode after light was requested"
     )
   })
 
   it("fails on a page that applied no mode at all", () => {
-    expect(() => assertColorMode(["antialiased"], "dark", "intro")).toThrow(
-      "rendered in no color mode after dark was requested"
-    )
+    expect(() =>
+      assertColorMode(["antialiased"], "dark", "/slides/intro")
+    ).toThrow("rendered in no color mode after dark was requested")
   })
 })

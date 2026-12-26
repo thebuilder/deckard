@@ -4,8 +4,7 @@ import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import type { SlideSummary } from "../deck/types"
 
-// The neighbors used to be prefetched by the footer navigation links. The footer
-// is display now, so the warm-up is its own component and does not ride on any UI.
+// Nothing on a slide links to its neighbors, so Next does not prefetch them.
 export function SlidePrefetch({ slides = [] }: { slides?: SlideSummary[] }) {
   const router = useRouter()
 

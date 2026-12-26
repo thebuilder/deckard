@@ -10,36 +10,27 @@ import {
   HeroSlide,
   OpenContentSlide,
 } from "@/app/slides/blocks/templates"
-import { Eyebrow, SlideHeading } from "@/app/slides/blocks/typography"
+import { SlideHeading } from "@/app/slides/blocks/typography"
 
 const sampleImage = "/sample.svg"
 
 export const slides: SlideDefinition[] = [
   {
     body: (
-      <HeroSlide
-        description="Every block on this deck arrived through shadcn add."
-        eyebrow="Registry smoke"
-      />
+      <HeroSlide description="Every block on this deck arrived through shadcn add." />
     ),
     slug: "hero",
     title: "Installed from the registry",
   },
   {
     body: (
-      <BreakerSlide
-        description="A section divider uses the same type as the hero, aligned left."
-        eyebrow="Section"
-      />
+      <BreakerSlide description="A section divider uses the same type as the hero, aligned left." />
     ),
     title: "Layouts",
   },
   {
     body: (
-      <OpenContentSlide
-        description="The list brings its own frame, so the layout brings none."
-        eyebrow="Collections"
-      >
+      <OpenContentSlide description="The list brings its own frame, so the layout brings none.">
         <BulletList
           items={[
             "The theme landed in deck/theme and this app owns those files.",
@@ -53,7 +44,7 @@ export const slides: SlideDefinition[] = [
   },
   {
     body: (
-      <OpenContentSlide eyebrow="Collections">
+      <OpenContentSlide>
         <FeatureGrid
           items={[
             {
@@ -85,7 +76,7 @@ export const slides: SlideDefinition[] = [
         media={{ alt: "A placeholder", kind: "image", src: sampleImage }}
         overlay="strong"
       >
-        <Eyebrow>Media</Eyebrow>
+        <SlideHeading title="Media" />
       </FullscreenMediaSlide>
     ),
     layout: "fullscreen",

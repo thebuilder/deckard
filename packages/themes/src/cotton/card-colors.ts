@@ -11,7 +11,7 @@ export const cardColors = {
     accent: "#f08a62",
     background: "#fff5ec",
     foreground: "#39241c",
-    muted: "#7a655d",
+    muted: "#705b53",
   },
 } as const
 

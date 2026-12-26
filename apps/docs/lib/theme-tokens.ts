@@ -1,9 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
-import {
-  type Palette,
-  readThemePalettes,
-} from "../../../packages/themes/scripts/theme-palette"
+import type { Palette } from "../../../packages/themes/scripts/theme-palette"
+import { readThemePalettes } from "../../../packages/themes/scripts/theme-palette"
 import { resolveRepoDirectory } from "./repo-file"
 
 export const swatchTokens = [
@@ -15,8 +13,8 @@ export const swatchTokens = [
   "foreground",
 ] as const
 
-export type SwatchToken = (typeof swatchTokens)[number]
-export type Swatches = Palette<SwatchToken>
+type SwatchToken = (typeof swatchTokens)[number]
+type Swatches = Palette<SwatchToken>
 
 const themeSource = "packages/themes/src"
 const themeDirectory = resolveRepoDirectory(themeSource)

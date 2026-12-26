@@ -1,10 +1,16 @@
 import { act } from "react"
-import { createRoot, type Root } from "react-dom/client"
+import type { Root } from "react-dom/client"
+import { createRoot } from "react-dom/client"
+import { renderToString } from "react-dom/server"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { SlideSummary } from "../deck/types"
+import type {
+  PresenterChannelMessage,
+  PresenterSlideState,
+} from "../types/presenter"
 import {
   PRESENTER_CHANNEL_NAME,
-  type PresenterChannelMessage,
+  PRESENTER_PREVIEW_READY_MESSAGE,
 } from "../types/presenter"
 import { PresenterConsole } from "./presenter-console"
 
@@ -15,6 +21,9 @@ const canvas = {
   mode: "fixed",
   width: 1920,
 } as const
+
+// The stored start is 65 seconds back, and the test takes a moment.
+const justOverAMinute = /^00:01:0[5-9]$/u
 
 function summary(number: number): SlideSummary {
   return {
@@ -51,6 +60,20 @@ let root: Root
 let deck: BroadcastChannel
 let received: PresenterChannelMessage["type"][]
 
+function deckState(currentStep: number): PresenterSlideState {
+  return {
+    currentStep,
+    preview: { id: "3", step: 0, title: "Slide 3" },
+    sentAt: Date.now(),
+    slide: slides[1],
+    slides,
+  }
+}
+
+function send(message: PresenterChannelMessage) {
+  deck.postMessage(message)
+}
+
 // Stands in for the slideshow tab: answers the console's request for state and
 // records the navigation it sends back.
 function connectDeck() {
@@ -62,13 +85,7 @@ function connectDeck() {
     (event: MessageEvent<PresenterChannelMessage>) => {
       if (event.data.type === "request-state") {
         deck.postMessage({
-          payload: {
-            currentStep: 0,
-            preview: { id: "3", step: 0, title: "Slide 3" },
-            sentAt: Date.now(),
-            slide: slides[1],
-            slides,
-          },
+          payload: deckState(0),
           type: "slide-state",
         } satisfies PresenterChannelMessage)
         return
@@ -103,7 +120,13 @@ function press(key: string, target: EventTarget = document.body) {
 
 async function mountConsole() {
   actNow(() => {
-    root.render(<PresenterConsole canvas={canvas} slidesPath={slidesPath} />)
+    root.render(
+      <PresenterConsole
+        canvas={canvas}
+        deckHref="/slides/1"
+        slidesPath={slidesPath}
+      />
+    )
   })
 
   await vi.waitFor(() => {
@@ -124,6 +147,8 @@ afterEach(() => {
   actNow(() => root.unmount())
   container.remove()
   deck.close()
+  window.sessionStorage.clear()
+  vi.useRealTimers()
 })
 
 describe("PresenterConsole", () => {
@@ -178,4 +203,132 @@ describe("PresenterConsole", () => {
     actNow(() => button("Start timer").click())
     await expect.poll(() => elapsed(), { timeout: 2500 }).toBe("00:00:01")
   })
+
+  it("keeps the timer running across a reload of the window", async () => {
+    window.sessionStorage.setItem(
+      "deckard-presenter-timer",
+      JSON.stringify({ accumulatedMs: 0, runningSince: Date.now() - 65_000 })
+    )
+
+    await mountConsole()
+    expect(elapsed()).toMatch(justOverAMinute)
+
+    actNow(() => button("Pause timer").click())
+    const paused = elapsed()
+
+    actNow(() => root.unmount())
+    root = createRoot(container)
+    await mountConsole()
+
+    expect(elapsed()).toBe(paused)
+  })
+
+  it("prerenders the same markup whatever time the build runs at", () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date("2026-01-01T09:15:00Z"))
+    const morning = renderToString(<PresenterConsole canvas={canvas} />)
+    vi.setSystemTime(new Date("2026-01-01T17:42:31Z"))
+
+    expect(renderToString(<PresenterConsole canvas={canvas} />)).toBe(morning)
+  })
+
+  it("puts a preview on the current step once the slide in it is ready", async () => {
+    await mountConsole()
+
+    const frame = container.querySelector<HTMLIFrameElement>(
+      'iframe[title^="Current"]'
+    )
+    const posted = vi.fn()
+
+    if (!frame?.contentWindow) {
+      throw new Error("PresenterConsole rendered no current slide preview")
+    }
+
+    send({ payload: deckState(1), type: "slide-state" })
+    await wait(100)
+    vi.spyOn(frame.contentWindow, "postMessage").mockImplementation(posted)
+
+    window.dispatchEvent(
+      new MessageEvent("message", {
+        data: { type: PRESENTER_PREVIEW_READY_MESSAGE },
+        origin: window.location.origin,
+        source: frame.contentWindow,
+      })
+    )
+
+    expect(posted).toHaveBeenCalledWith(
+      expect.objectContaining({ step: 1 }),
+      window.location.origin
+    )
+  })
+
+  it("asks for the deck, once, until one connects", () => {
+    deck.close()
+    actNow(() => {
+      root.render(<PresenterConsole canvas={canvas} deckHref="/slides/1" />)
+    })
+
+    const link = container.querySelector<HTMLAnchorElement>("a")
+
+    expect(link?.getAttribute("href")).toBe("/slides/1")
+    expect(container.textContent).toContain("in this browser to connect")
+    expect(container.textContent).not.toContain("End of deck")
+    expect(container.textContent).not.toContain("Waiting")
+  })
+
+  it("stays with one of two open decks until the other one moves", async () => {
+    const moves: PresenterChannelMessage[] = []
+    const answer = (from: string, slide: SlideSummary, isAnswer: boolean) =>
+      deck.postMessage({
+        from,
+        isAnswer,
+        payload: { ...deckState(0), slide },
+        type: "slide-state",
+      } satisfies PresenterChannelMessage)
+    const title = () => container.querySelector("header p")?.textContent
+
+    deck.close()
+    deck = new BroadcastChannel(PRESENTER_CHANNEL_NAME)
+    deck.addEventListener("message", ({ data }) => {
+      if (data.type === "request-state") {
+        answer("first", slides[1], true)
+        answer("second", slides[2], true)
+      } else {
+        moves.push(data)
+      }
+    })
+
+    await mountConsole()
+    await wait(1200)
+    expect(title()).toContain("Slide 2")
+
+    press("ArrowRight")
+    await expect
+      .poll(() => moves)
+      .toEqual([{ to: "first", type: "navigate-next" }])
+
+    answer("second", slides[2], false)
+    await expect.poll(title).toContain("Slide 3")
+    await wait(1200)
+    expect(title()).toContain("Slide 3")
+  })
+
+  it("says so when the deck closes, and recovers when it comes back", async () => {
+    await mountConsole()
+    deck.close()
+
+    await expect
+      .poll(() => container.textContent, { timeout: 8000 })
+      .toContain("in this browser to connect")
+    const next = [...container.querySelectorAll("button")].find(
+      (candidate) => candidate.textContent === "Next"
+    )
+    expect(next?.disabled).toBe(true)
+
+    connectDeck()
+
+    await expect
+      .poll(() => container.textContent, { timeout: 3000 })
+      .not.toContain("in this browser to connect")
+  }, 15_000)
 })

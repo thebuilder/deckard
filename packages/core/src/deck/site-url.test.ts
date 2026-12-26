@@ -57,6 +57,12 @@ describe("deckSiteUrl", () => {
     expect(deckSiteUrl()).toBe("https://talk-git-draft.vercel.app")
   })
 
+  it("treats an empty NEXT_PUBLIC_SITE_URL as unset", () => {
+    stubEnv({ NEXT_PUBLIC_SITE_URL: "" })
+
+    expect(deckSiteUrl()).toBe("http://localhost:3000")
+  })
+
   it("falls back to localhost with nothing set", () => {
     stubEnv({})
 

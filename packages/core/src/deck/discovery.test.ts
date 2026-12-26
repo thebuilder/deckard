@@ -1,14 +1,14 @@
 import { describe, expect, it } from "vitest"
-
-import { discoverSlides, type SlideSort } from "./discovery"
+import type { SlideSort } from "./discovery"
+import { discoverSlides } from "./discovery"
 import { resolveSlides } from "./resolve-slides"
 import type { SlideMeta, SlideModule } from "./types"
 
 type GlobEntry = [string, SlideMeta?]
 
-const brokenPathPattern = /slides\/broken\.slide\.tsx/
-const missingDefaultPattern = /no default export/
-const asyncModulePattern = /async module/
+const brokenPathPattern = /slides\/broken\.slide\.tsx/u
+const missingDefaultPattern = /no default export/u
+const asyncModulePattern = /async module/u
 
 function slideModule(meta?: SlideMeta): SlideModule {
   return { default: () => null, meta }

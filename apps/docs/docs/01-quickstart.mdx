@@ -16,7 +16,7 @@ sidebar:
     npx @thebuilder/deckard-cli init my-talk
     ```
 
-    `init` installs with whichever package manager invoked it. Through `npx` that is npm, through `pnpm dlx` it is pnpm. It writes no `packageManager` field, so the deck is not locked to that choice, and later `deckard` commands read the lockfile.
+    `init` installs with whichever package manager invoked it. Through `npx` that is npm, through `pnpm dlx` it is pnpm.
 
   </Step>
   <Step title="Start the dev server">
@@ -43,6 +43,7 @@ sidebar:
       - blocks/ (the block families, yours to edit)
       - [id]/page.tsx
       - [id]/opengraph-image.tsx (the share card)
+    - overview/page.tsx
     - presenter/page.tsx
     - page.tsx
     - sitemap.ts
@@ -57,34 +58,77 @@ sidebar:
   - components.json
   - next.config.ts
   - package.json
+  - postcss.config.ts
+  - tsconfig.json
 
 </FileTree>
 
-The theme is not a file. `init` writes it as an import from `@thebuilder/deckard-themes` in `deck/deck.ts`, so `--theme phosphor` changes one identifier.
+`deck/deck.ts` imports the theme from `@thebuilder/deckard-themes`. [Eject it](/guides/themes#ejecting) when you want to edit it.
 
-## init flags
+## Common flags
 
-| Flag | Default | What it does |
-| --- | --- | --- |
-| `--theme <name>` | `meridian` | Any built-in, listed on the [theme gallery](/themes). |
-| `--empty` | off | A bare deck instead of the sample one. |
-| `--package-manager <name>` | detected | `bun`, `npm`, `pnpm`, or `yarn`. |
-| `--no-install` | install runs | Write the files and stop. Skips the typecheck too. |
-| `--no-git` | git runs | Skip `git init` and the first commit. |
-| `--registry <url>` | `https://deckard.thebuilder.dk/r/{name}.json` | The `@deckard` registry written into `components.json`. |
-| `--core-tarball <path>` | `^<cli version>` | Install `@thebuilder/deckard-core` from a local tarball instead of npm. |
-| `--themes-tarball <path>` | `^<cli version>` | Same, for `@thebuilder/deckard-themes`. |
-| `--cli-tarball <path>` | `^<cli version>` | Same, for `@thebuilder/deckard-cli`. |
+- `--theme <name>` starts from any theme in the [gallery](/themes).
+- `--empty` skips the sample slides.
 
-`init` refuses a directory that already has files in it. It asks no questions.
+The [CLI reference](/reference/cli#deckard-init) has the rest. `init` asks no questions and refuses a directory that already has files in it.
+
+## Running deckard commands
+
+The CLI installs into the deck, not onto your PATH. The docs write commands as `deckard validate`; from the deck's directory, run them through `npx` or the matching package script:
+
+```bash
+npx deckard validate
+npm run deck:validate
+```
 
 ## The blocks
 
-The slide blocks ship inside the CLI package, and `init` copies them into `app/slides/blocks/`, where they are source you edit. Adding a block later fetches it from the registry the docs site serves. See [Blocks and the registry](/guides/blocks-and-the-registry).
+`init` copies the slide blocks into `app/slides/blocks/`, where they are source you edit. `deckard add block` fetches one again from the registry. See [Blocks and the registry](/guides/blocks-and-the-registry).
+
+## Get it ready to show
+
+<Steps>
+  <Step title="Add a slide">
+    Add an entry to the array in `deck/slides.tsx`. Its position in the array is its position in the deck.
+
+    ```tsx deck/slides.tsx
+    {
+      title: "What changes on Monday",
+      notes: "Name the owner of each point.",
+      body: (
+        <OpenContentSlide>
+          <BulletList items={["Deploys pause at noon", "The old API goes read only"]} />
+        </OpenContentSlide>
+      ),
+    }
+    ```
+
+  </Step>
+  <Step title="Open the presenter window">
+    Press `P`. The notes, the next slide, and a timer open in a second window. Allow popups if nothing opens.
+  </Step>
+  <Step title="Check that every slide fits">
+    ```bash
+    npx playwright install chromium
+    npm run deck:check-overflow
+    ```
+
+    The first line downloads the browser the check drives. You need it once.
+
+  </Step>
+  <Step title="Export a PDF">
+    ```bash
+    npm run export:pdf
+    ```
+
+    The PDF lands in `out/slides.pdf`.
+
+  </Step>
+</Steps>
 
 ## Adding a deck to an app you already have
 
-`init` writes a new directory. Do the same four things by hand when the deck has to live inside an existing Next.js app.
+`init` writes a new directory. To put a deck inside an existing Next.js app, make the same changes by hand.
 
 <Steps>
   <Step title="Install the packages">
@@ -93,30 +137,89 @@ The slide blocks ship inside the CLI package, and `init` copies them into `app/s
     pnpm add -D @thebuilder/deckard-cli playwright pdf-lib
     ```
 
-    `playwright` and `pdf-lib` are what `check-overflow`, `screenshots`, `contact-sheet`, and `export pdf` load from the deck. Leave them out if the deck will only ever be presented.
+    `check-overflow`, `screenshots`, `contact-sheet`, and `export pdf` load `playwright` and `pdf-lib` from the deck. Leave them out if you will not run those.
 
   </Step>
   <Step title="Import the stylesheet">
     ```css app/globals.css
     @import "tailwindcss";
     @import "@thebuilder/deckard-core/styles.css";
+
+    html[data-pdf-export="true"] *,
+    html[data-pdf-export="true"] *::before,
+    html[data-pdf-export="true"] *::after {
+      animation: none !important;
+      transition: none !important;
+    }
     ```
 
-    That sheet carries the `--slide-*` token contract and registers the package's own compiled output as a Tailwind source, so the runtime's utility classes survive without you naming a path inside `node_modules`. There is no `transpilePackages` entry to add.
+    The second import carries the `--slide-*` tokens and registers the runtime's classes with Tailwind. The rule holds the deck still while the PDF export captures it.
 
   </Step>
   <Step title="Install the slide blocks">
-    ```bash
-    pnpm dlx shadcn@latest add https://deckard.thebuilder.dk/r/preset-blocks.json
+    Add the registry to `components.json`. An app without that file gets one from `pnpm dlx shadcn@latest init`, which also sets up the color tokens the blocks use.
+
+    ```json components.json
+    {
+      "registries": {
+        "@deckard": "https://deckard.thebuilder.dk/r/{name}.json"
+      }
+    }
     ```
 
-    This writes the block source and its barrel to `app/slides/blocks/`. The Introduction imports from that barrel.
+    ```bash
+    pnpm dlx shadcn@latest add @deckard/preset-blocks
+    ```
+
+    This writes the block source and its barrel to `app/slides/blocks/`.
 
   </Step>
   <Step title="Write the deck">
     Create `deck/deck.ts` and `deck/slides.tsx` as shown on the [Introduction](/introduction).
   </Step>
-  <Step title="Re-export the four routes">
+  <Step title="Wire up the root layout">
+    `ColorModeProvider` gives the deck its light and dark modes and the `D` key. `metadataBase` makes the share card URLs absolute.
+
+    ```tsx app/layout.tsx
+    import {
+      deckSiteUrl,
+      isPdfExport,
+      pdfExportColorMode,
+    } from "@thebuilder/deckard-core"
+    import { ColorModeProvider } from "@thebuilder/deckard-core/components"
+    import type { Metadata } from "next"
+    import type { ReactNode } from "react"
+    import { deck } from "@/deck/deck"
+    import "./globals.css"
+
+    export const metadata: Metadata = {
+      description: deck.description,
+      metadataBase: new URL(deckSiteUrl()),
+      title: { default: deck.title, template: `%s · ${deck.title}` },
+    }
+
+    export default function RootLayout({ children }: { children: ReactNode }) {
+      const pdfColorMode = pdfExportColorMode()
+
+      return (
+        <html
+          className={pdfColorMode}
+          data-pdf-export={isPdfExport() ? "true" : undefined}
+          lang="en"
+          suppressHydrationWarning
+        >
+          <body>
+            <ColorModeProvider forcedColorMode={pdfColorMode} theme={deck.theme}>
+              {children}
+            </ColorModeProvider>
+          </body>
+        </html>
+      )
+    }
+    ```
+
+  </Step>
+  <Step title="Re-export the routes">
     ```tsx app/slides/[id]/page.tsx
     import { createSlideRoute } from "@thebuilder/deckard-core/next"
     import { deck } from "@/deck/deck"
@@ -128,20 +231,20 @@ The slide blocks ship inside the CLI package, and `init` copies them into `app/s
     export default Page
     ```
 
-    The other three are `app/presenter/page.tsx`, `app/sitemap.ts`, and `app/page.tsx`. See [Route adapters](/reference/core#route-adapters). Add `app/slides/[id]/opengraph-image.tsx` for a [share card](/guides/deploying#share-cards) per slide.
+    Write `app/presenter/page.tsx`, `app/sitemap.ts`, and `app/page.tsx` the same way, from [Route adapters](/reference/core#route-adapters). `app/overview/page.tsx` is optional, and shows once `routes.overview` names it. `app/slides/[id]/opengraph-image.tsx` is optional and gives each slide a [share card](/guides/deploying#share-cards).
 
   </Step>
 </Steps>
 
-Run `deckard doctor` afterwards. It checks exactly these things and names the one you missed.
+Then run `npx deckard doctor`. It checks Node, the packages, the stylesheet import, the routes, and that the deck loads.
 
 ## Next steps
 
 <CardGroup cols={2}>
   <Card title="Writing slides" href="/guides/writing-slides" icon="file-text">
-    Which block to reach for, and when a slide earns its own file.
+    Which block to use, and when to give a slide its own file.
   </Card>
   <Card title="Presenting" href="/guides/presenting" icon="presentation">
-    Keys, the command center, the presenter window, notes, step reveals.
+    Keys, the overview, the presenter window, notes, step reveals.
   </Card>
 </CardGroup>

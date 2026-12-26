@@ -1,24 +1,8 @@
-/*
- * Ledger theme.
- * Every rule is scoped to .ledger-theme, which lives on the slide canvas.
- * Nothing here reaches the utility bar, the command center, or the presenter console.
- */
+/* Ledger theme. Every rule is scoped to .ledger-theme, the class on the slide canvas. */
 
-/*
- * The typefaces the source design asks for, self-hosted in this package under
- * SIL Open Font License 1.1. ../fonts holds the files and one <family>.OFL.txt
- * per family, and both the packed tarball and `deckard eject theme` carry the
- * licence wherever the binaries go.
- *
- * Every url is relative to this stylesheet, so a theme resolves its own fonts
- * from node_modules, from a tarball, and from deck/theme after an eject,
- * without the deck wiring anything up. Every family stays at the front of the
- * system stack it replaces, so a missing file degrades rather than fails, and
- * font-display: swap paints that stack first so a slide is never blank.
- *
- * latin is what an English deck downloads. latin-ext carries its own
- * unicode-range, so a deck that sets no character in it never asks for the file.
- */
+/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
+ * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
+ * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
   font-family: "Source Serif 4";
@@ -175,6 +159,7 @@
   --slide-padding-block: 6.5rem;
   --slide-content-gap: 2.75rem;
   --slide-item-gap: 1.625rem;
+  --slide-rail-size: 26.5rem;
 
   --slide-title-size: 7.75rem;
   --slide-heading-size: 4.875rem;
@@ -209,7 +194,8 @@
   --slide-chrome-emphasis: var(--foreground);
   --slide-chrome-border: var(--slide-rule);
   --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0.12em;
+  --slide-chrome-tracking: 0;
+  --slide-chrome-gap: 1.5rem;
   --slide-progress-track: transparent;
   --slide-progress-fill: transparent;
   color-scheme: light;
@@ -225,18 +211,18 @@
   --card-foreground: oklch(0.955 0.012 88);
   --popover: oklch(0.225 0.014 60);
   --popover-foreground: oklch(0.955 0.012 88);
-  --primary: oklch(0.735 0.125 42);
-  --primary-foreground: oklch(0.185 0.02 42);
+  --primary: oklch(0.67 0.125 24);
+  --primary-foreground: oklch(0.17 0.02 28);
   --secondary: oklch(0.285 0.016 60);
   --secondary-foreground: oklch(0.955 0.012 88);
   --muted: oklch(0.285 0.016 60);
   --muted-foreground: oklch(0.705 0.014 80);
   --accent: oklch(0.285 0.016 60);
-  --accent-foreground: oklch(0.86 0.09 46);
+  --accent-foreground: oklch(0.84 0.09 30);
   --destructive: oklch(0.68 0.18 27);
   --border: oklch(0.335 0.014 70);
   --input: oklch(0.335 0.014 70);
-  --ring: oklch(0.735 0.125 42);
+  --ring: oklch(0.67 0.125 24);
 
   --slide-surface: oklch(0.225 0.014 60 / 72%);
   --slide-surface-muted: oklch(0.285 0.016 60 / 52%);
@@ -244,7 +230,7 @@
   --slide-surface-shadow: none;
   --slide-grid-color: oklch(0.88 0.02 84 / 12%);
   --slide-rule: oklch(0.955 0.012 88 / 62%);
-  --slide-margin-rule: oklch(0.735 0.125 42 / 38%);
+  --slide-margin-rule: oklch(0.67 0.125 24 / 42%);
   color-scheme: dark;
 }
 
@@ -258,15 +244,11 @@
   letter-spacing: -0.012em;
 }
 
-/* A metrics figure is display type without being a heading element, so the
- * block marks it and the heading tracking reaches it here. */
-
-.ledger-theme [data-stat-value] {
+.ledger-theme :is([data-stat-value], [data-slide-statement-text]) {
+  font-family: var(--slide-font-heading);
   font-weight: 600;
   letter-spacing: -0.012em;
 }
-
-/* Eyebrows, folio numbers, and captions all speak in the mono face. */
 
 .ledger-theme :is(code, kbd, pre, samp) {
   font-family: var(--slide-font-mono);
@@ -277,7 +259,7 @@
   text-wrap: pretty;
 }
 
-/* Background variants. The runtime only renders the hook element and the variant name. */
+/* Background variants. */
 
 .ledger-theme .slide-background {
   position: absolute;
@@ -293,17 +275,11 @@
   content: "";
 }
 
-/* The folio: bare paper and the heavy rule this deck sets under everything.
- * The rule runs to the content measure, not to the bleed, and sits clear of
- * the footer. 20% of the canvas is the gutter the slide frame already reserves. */
-
 .ledger-theme .slide-background[data-slide-background="default"]::after {
   inset: auto calc(var(--canvas-width) * 0.2) calc(var(--canvas-height) * 0.075);
   height: 2px;
   background-color: var(--slide-rule);
 }
-
-/* Ledger paper: ruled rows and one accent rule down the left margin. */
 
 .ledger-theme .slide-background[data-slide-background="grid"] {
   background-image: linear-gradient(
@@ -317,15 +293,13 @@
 .ledger-theme .slide-background[data-slide-background="grid"]::before {
   top: 0;
   bottom: 0;
-  left: calc(var(--canvas-width) * 0.11);
+  left: calc(var(--slide-padding-inline) - 2rem);
   width: 2px;
   background-color: var(--slide-margin-rule);
 }
 
-/* Plate: the hatch a printed report reserves a figure with, under the same rule. */
-
 .ledger-theme .slide-background[data-slide-background="spotlight"] {
-  background-image: var(--slide-hatch);
+  background-color: var(--card);
 }
 
 .ledger-theme .slide-background[data-slide-background="spotlight"]::after {
@@ -334,81 +308,23 @@
   background-color: var(--slide-rule);
 }
 
-/* Block parts. A chapter opens on a numeral set in the text face, and a list
- * hangs a rule where a lesser deck would put a bullet. */
-
-.ledger-theme [data-slide-breaker-index] {
-  font-family: var(--slide-font-heading);
-  font-size: calc(var(--slide-title-size) * 1.6);
-  font-weight: 600;
-  line-height: 0.8;
-  letter-spacing: -0.02em;
-}
-
-/* The number goes to zero rather than display:none so the rail keeps its width
- * and every list in the deck starts its copy on the same column. */
-
-.ledger-theme [data-slide-list-marker] {
-  font-size: 0;
-}
-
-.ledger-theme [data-slide-list-marker]::before {
-  display: block;
-  width: 3.5rem;
-  height: 2px;
-  margin-block-start: 0.9em;
-  content: "";
-  background-color: var(--primary);
-}
-
-.ledger-theme :is([data-slide-hero-meta], [data-slide-kicker]) {
-  font-variant-caps: small-caps;
-  text-transform: none;
-}
-
-/* The contents runs on roman numerals, which is what a printed report sets a
- * section number in. The block writes 01, so this counts the rows and swaps the
- * numeral, the same trade the list marker above makes. */
-
-.ledger-theme [data-slide-contents] {
-  counter-reset: ledger-contents;
-}
-
-.ledger-theme [data-slide-contents-index] {
-  font-size: 0;
-}
-
-.ledger-theme [data-slide-contents-index]::before {
-  font-family: var(--slide-font-heading);
-  font-size: var(--slide-body-size);
-  font-weight: 600;
-  content: counter(ledger-contents, upper-roman);
-  counter-increment: ledger-contents;
-}
-
-/* Every label in the sans face is set in small caps rather than capitals, which
- * is the difference between a report and a sign. */
+/* Block parts. */
 
 .ledger-theme
-:is(
-  [data-slide-rail-term],
-  [data-slide-statement-source],
-  [data-slide-table-heading],
-  [data-slide-column-label],
-  [data-slide-card-label],
-  [data-slide-badge]
-) {
-  font-variant-caps: small-caps;
-  text-transform: none;
-  letter-spacing: 0.06em;
+  [data-slide-list]:not([data-slide-list-ordered])
+  [data-slide-list-marker]::before {
+  display: block;
+  width: 1.7em;
+  height: 2px;
+  margin-block-start: 0.7em;
+  content: "";
+  background-color: var(--primary);
+  border-radius: 0;
 }
 
-.ledger-theme :is([data-slide-contents-folio], [data-slide-note-index]) {
+.ledger-theme [data-slide-contents-folio] {
   font-family: var(--slide-font-mono);
 }
-
-/* A pull quote is set in the text face, italic, with the opening mark hung into
- * the margin the way a printed page hangs it. */
 
 .ledger-theme [data-slide-quote-text] {
   font-family: var(--slide-font-heading);
@@ -420,27 +336,30 @@
   content: "\201C";
 }
 
-/* No pills and no bars. A milestone is a rule, like everything else here, and a
- * milestone that has landed is the heavier of the two weights this deck sets. */
+/* The margin keeps the columns level with a 2px marker beside a 1px one. */
 
 .ledger-theme [data-slide-timeline-marker] {
   height: 1px;
+  margin-block-end: 1px;
 }
 
 .ledger-theme [data-slide-timeline-marker][data-slide-timeline-done] {
   height: 2px;
+  margin-block-end: 0;
 }
 
-.ledger-theme [data-slide-accent-rule] {
-  width: 9rem;
-  height: 2px;
+.ledger-theme [data-slide-card] {
+  gap: 0.5rem;
+  padding-block: 1.25rem;
 }
 
-/* The chapter plate: the accent flooded to every edge and the serif set in the
- * paper colour, the way a printed report opens a section.
- * The field colour is read on the canvas and the ink is remapped one level
- * down: a custom property resolves against the element that uses it, so
- * remapping --primary here would flood the slide with its own ink. */
+.ledger-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
+  color: var(--foreground);
+}
+
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .ledger-theme[data-slide-background="accent"] {
   --background: var(--primary);
@@ -453,11 +372,7 @@
 .ledger-theme[data-slide-background="accent"]
   :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
   --primary: var(--primary-foreground);
-  --muted-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 74%,
-    transparent
-  );
+  --muted-foreground: var(--primary-foreground);
   --slide-surface: transparent;
   --slide-surface-muted: color-mix(
     in oklab,
@@ -469,22 +384,17 @@
     var(--primary-foreground) 38%,
     transparent
   );
-  --slide-chrome-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 72%,
-    transparent
-  );
+  --slide-chrome-foreground: var(--primary-foreground);
   --slide-chrome-emphasis: var(--primary-foreground);
   --slide-chrome-border: color-mix(
     in oklab,
     var(--primary-foreground) 32%,
     transparent
   );
-  --slide-progress-fill: var(--primary-foreground);
+  --slide-progress-fill: transparent;
 }
 
-/* Deck chrome. A folio line at the head of the page and page numbers at the
- * foot, set in the mono face this deck uses for every number. */
+/* Deck chrome. */
 
 .ledger-theme [data-slide-header] {
   border-block-end-width: 2px;
@@ -493,8 +403,6 @@
 .ledger-theme [data-slide-header-brand] {
   font-family: var(--slide-font-heading);
   font-weight: 600;
-  font-variant-caps: small-caps;
-  letter-spacing: var(--slide-chrome-tracking);
 }
 
 .ledger-theme [data-slide-header-title] {
@@ -502,24 +410,13 @@
   font-style: italic;
 }
 
-.ledger-theme [data-slide-header-meta] {
-  font-family: var(--slide-font-mono);
-  font-size: 1.25rem;
-  text-transform: uppercase;
-}
-
-/* The folio sits centred under the text block, where a printed page carries it,
- * and the deck has no progress bar: a page does not tell you how far in you are.
- * The heavy rule the background sets above it is the line at the foot, so the
- * footer draws none of its own. */
-
 .ledger-theme [data-slide-footer] {
   border-block-start-width: 0;
 }
 
 .ledger-theme [data-slide-counter] {
   margin-inline: auto;
-  font-family: var(--slide-font-mono);
+  font-family: var(--slide-font-heading);
   color: var(--slide-chrome-emphasis);
 }
 

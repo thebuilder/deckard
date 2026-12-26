@@ -2,27 +2,26 @@ import { pathToFileURL } from "node:url"
 
 import type { SlideLayoutFinding } from "@thebuilder/deckard-core/layout"
 import type { Page } from "playwright"
-
-import { booleanFlag, numberFlag, type ParsedArgs } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, numberFlag } from "../args.ts"
+import type { CanvasSession, SlideRoute } from "../deck/preview.ts"
 import {
-  type CanvasSession,
   openSlide,
   previewProfile,
   withCanvasSession,
 } from "../deck/preview.ts"
-import { type ColorMode, write } from "../output.ts"
+import type { ColorMode } from "../output.ts"
+import { write } from "../output.ts"
 import { resolveFromProject } from "../project.ts"
 
 interface SlideFinding extends SlideLayoutFinding {
-  id: string
+  href: string
 }
 
 type LayoutModule = typeof import("@thebuilder/deckard-core/layout")
 
-// Resolved against the deck rather than bundled here. The measurement this gate
-// runs is the deck's own copy of @thebuilder/deckard-core, which is the same file
-// SlideOverflowGuard draws its amber ring from, so CI fails on exactly what an
-// author sees in next dev and neither can drift from the other.
+// The deck's own copy of the measurement, which is also what SlideOverflowGuard
+// draws its amber ring from in next dev.
 async function loadLayout(): Promise<LayoutModule> {
   const resolved = resolveFromProject("@thebuilder/deckard-core/layout")
 
@@ -38,11 +37,11 @@ async function loadLayout(): Promise<LayoutModule> {
 async function checkSlide(
   page: Page,
   baseUrl: string,
-  id: string,
+  { href, id }: SlideRoute,
   colorMode: ColorMode,
   layout: LayoutModule
 ): Promise<SlideFinding[]> {
-  await openSlide(page, baseUrl, id, colorMode)
+  await openSlide(page, baseUrl, href, colorMode)
 
   // No canvas handed in: the route serves one slide, so the measurement finds
   // the canvas itself, exactly as the guard does when it runs in the page.
@@ -54,7 +53,7 @@ async function checkSlide(
     )
   }
 
-  return report.findings.map((finding) => ({ ...finding, id }))
+  return report.findings.map((finding) => ({ ...finding, href }))
 }
 
 export function runCheckOverflow(args: ParsedArgs): Promise<void> {
@@ -62,31 +61,31 @@ export function runCheckOverflow(args: ParsedArgs): Promise<void> {
   const port = numberFlag(args, "port", 3412)
   const skipBuild = booleanFlag(args, "skip-build")
 
-  async function checkSlides({ baseUrl, canvas, ids, page }: CanvasSession) {
+  async function checkSlides({ baseUrl, canvas, page, slides }: CanvasSession) {
     const layout = await loadLayout()
     const found: SlideFinding[] = []
 
-    for (const id of ids) {
+    for (const slide of slides) {
       // biome-ignore lint/performance/noAwaitInLoops: slides are measured one at a time on a single page
-      found.push(...(await checkSlide(page, baseUrl, id, colorMode, layout)))
+      found.push(...(await checkSlide(page, baseUrl, slide, colorMode, layout)))
     }
 
     if (found.length === 0) {
       write(
-        `${ids.length} slides fit the ${canvas.width}x${canvas.height} canvas in ${colorMode} mode, clear of the chrome and clipping nothing.`
+        `${slides.length} slides fit the ${canvas.width}x${canvas.height} canvas in ${colorMode} mode, clear of the chrome and clipping nothing.`
       )
       return
     }
 
-    const slides = new Set(found.map((finding) => finding.id))
+    const clipped = new Set(found.map((finding) => finding.href))
 
     throw new Error(
       [
         ...found.map(
           (finding) =>
-            `/slides/${finding.id}  ${layout.describeSlideLayoutFinding(finding)}`
+            `${finding.href}  ${layout.describeSlideLayoutFinding(finding)}`
         ),
-        `${slides.size} of ${ids.length} slides lose content to the canvas edge, the chrome, or a box that hides it. Trim the content, or wrap the part that has to scroll in SlideScrollArea.`,
+        `${clipped.size} of ${slides.length} slides lose content to the canvas edge, the chrome, or a box that hides it. Trim the content, or wrap the part that has to scroll in SlideScrollArea.`,
       ].join("\n")
     )
   }

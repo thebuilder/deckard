@@ -12,47 +12,46 @@ import type { PreviewColorMode } from "./slide-previews"
  * read off the theme object rather than restated here, and a built-in with no
  * entry fails the build.
  */
-export interface GalleryCopy {
+interface GalleryCopy {
   summary: string
 }
 
 const galleryCopy = {
   atelier: {
-    summary: "A print poster. Hard rules, flat colour blocks, no radius.",
+    summary: "A printed poster. Heavy rules, capitals, signal red.",
   },
   aurora: {
-    summary: "A live field behind the opener, the breaks, and the close.",
+    summary: "Curtains of green light behind the opener and the breaks.",
   },
   blueprint: {
-    summary:
-      "A drafting sheet. A ruled field, boxed numerals, hairline gutters.",
+    summary: "A technical drawing in white on prussian blue.",
   },
   cotton: {
-    summary: "Large radii, one soft shadow, and tints instead of lines.",
+    summary: "Soft and warm. Peach, terracotta, and large corners.",
   },
   ledger: {
-    summary: "A bound report. Serif, sans, and mono, each with one job.",
+    summary: "A printed report. Serif headings and thin rules.",
   },
   meridian: {
-    summary: "The quietest one. Flat surfaces, no shadow in either mode.",
+    summary: "The neutral default. Flat cards and one blue accent.",
   },
   nexus: {
-    summary: "A flight console. Capitalised headings with an accent halo.",
+    summary: "An instrument panel. Blue-black, amber, and Orbitron.",
   },
   noir: {
-    summary: "A lookbook. Hairlines, centred layouts, and no mono face.",
+    summary: "Black and champagne, with large, light serif headlines.",
   },
   phosphor: {
-    summary: "A green CRT. Monospace everywhere, scanlines, a heading bloom.",
+    summary: "A green terminal. Monospace, with faint scanlines.",
   },
   quorum: {
-    summary: "A board pack. A tight scale, serif figures, no boxed cards.",
+    summary: "A board pack. A small type scale for dense tables.",
   },
 } satisfies Record<string, GalleryCopy>
 
 export type ThemeName = keyof typeof galleryCopy
 
-export interface GalleryEntry extends GalleryCopy {
+interface GalleryEntry extends GalleryCopy {
   defaultColorMode: PreviewColorMode | "system"
   /* The mode the docs show the theme in: its own default, or light for a
    * theme that follows the system. */

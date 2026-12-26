@@ -8,16 +8,21 @@ interface Props {
   columns?: number
   /* Grouped by job with a label per group, or one run of cards. */
   grouped?: boolean
+  /* Only the patterns with these names, for a page that shows a selection. */
+  names?: readonly string[]
 }
 
-const { columns, grouped = false } = Astro.props
+const { columns, grouped = false, names } = Astro.props
+const shown = names
+  ? slidePatterns.filter((item) => names.includes(item.name))
+  : slidePatterns
 
 const sections = grouped
   ? patternGroups.map((group) => ({
       group,
-      items: slidePatterns.filter((item) => item.group === group),
+      items: shown.filter((item) => item.group === group),
     }))
-  : [{ group: null, items: slidePatterns }]
+  : [{ group: null, items: shown }]
 ---
 
 <div
@@ -62,11 +67,9 @@ const sections = grouped
 
   .pattern-group {
     margin-block-end: 1rem;
-    font-family: var(--blume-font-mono);
-    font-size: 0.6875rem;
-    color: var(--blume-muted-foreground);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--blume-foreground);
   }
 
   .pattern-grid {
@@ -76,6 +79,14 @@ const sections = grouped
     padding: 0;
     margin: 0;
     list-style: none;
+  }
+
+  /* Two across on a phone, so the list is a page or two rather than twelve. */
+  @media (max-width: 47.99rem) {
+    .patterns[data-columns] .pattern-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 0.875rem;
+    }
   }
 
   @media (min-width: 56rem) {
@@ -135,7 +146,7 @@ const sections = grouped
     justify-self: start;
     font-family: var(--blume-font-mono);
     font-size: 0.75rem;
-    color: var(--blume-accent);
+    color: var(--blume-muted-foreground);
   }
 
   .pattern-use {

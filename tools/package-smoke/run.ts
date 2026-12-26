@@ -19,7 +19,7 @@ const runtimeUtilities = ["min-h-16", "backdrop-blur-sm", "data-slide-chrome"]
 
 // A face is named <family>[-<weight>][-italic]-<subset>.woff2 and its licence is
 // <family>.OFL.txt.
-const faceVariant = /-(?:italic|\d{3})$/
+const faceVariant = /-(?:italic|\d{3})$/u
 
 // The fixture deck imports one built-in theme. Its stylesheet has to reach the
 // build with no wiring, and every other one has to stay out of it, because the

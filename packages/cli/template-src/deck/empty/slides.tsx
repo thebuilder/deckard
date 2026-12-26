@@ -7,16 +7,10 @@ export const slides: SlideDefinition[] = [
     slug: "intro",
     title: "__DECK_TITLE__",
     background: "hero",
-    body: <HeroSlide eyebrow="A Deckard deck" />,
+    body: <HeroSlide />,
   },
   {
     title: "Second slide",
-    body: (
-      <HeroSlide
-        description="Add slides to this array. Move one into deck/slides/name.slide.tsx when it needs its own data or widgets."
-        eyebrow="Write here"
-        title="A slide needs only a body"
-      />
-    ),
+    body: <HeroSlide description="Add slides in deck/slides.tsx." />,
   },
 ]

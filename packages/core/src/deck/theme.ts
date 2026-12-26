@@ -75,7 +75,7 @@ function assertMotion(theme: SlideTheme) {
   }
 }
 
-const hexColor = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i
+const hexColor = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/iu
 const rgbColor = /^rgba?\([^()]*\)$/i
 const cardColorFields = ["accent", "background", "foreground", "muted"] as const
 const colorModes = ["light", "dark"] as const
@@ -208,6 +208,7 @@ export function toDeckPresentation(deck: Deck): DeckPresentation {
   return {
     canvas: deck.canvas,
     meta: deck.header.meta,
+    overviewHref: deck.routes.overview || undefined,
     presenterHref: deck.routes.presenter || undefined,
     showProgress: deck.footer.progress ?? true,
     theme: deck.theme,

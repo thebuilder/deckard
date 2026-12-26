@@ -3,7 +3,7 @@ import path from "node:path"
 
 import { describe, expect, it } from "vitest"
 
-const useClientDirective = /^["']use client["']/
+const useClientDirective = /^["']use client["']/u
 const deckDirectory = import.meta.dirname
 const moduleDirectory = path.join(deckDirectory, "slides")
 

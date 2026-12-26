@@ -1,16 +1,12 @@
 export interface Stat {
   caption: React.ReactNode
-  /* A rough proportion of the column, 0 to 1. It is a meter, not a chart. */
+  /* A proportion from 0 to 1, drawn as a bar under the figure. */
   meter?: number
   unit?: string
   value: string
 }
 
-/*
- * Two to four figures. The range is the type rather than a note, because a
- * fifth column stops being a figure and starts being a table, and one column
- * is a sentence with a number in it.
- */
+/* Two to four figures. Use DataTable for more. */
 export type StatGridItems =
   | readonly [Stat, Stat]
   | readonly [Stat, Stat, Stat]
@@ -23,7 +19,7 @@ function meterWidth(meter: number) {
 export function StatGrid({ items }: { items: StatGridItems }) {
   return (
     <dl
-      className="grid gap-14"
+      className="grid h-full content-center gap-14"
       data-slide-surface=""
       data-stat-grid=""
       style={{
@@ -35,25 +31,25 @@ export function StatGrid({ items }: { items: StatGridItems }) {
           // col-reverse keeps dt before dd in the DOM; justify-end then anchors
           // the stack at the top, so figures line up across a row where only
           // some of the columns carry a meter.
-          className="flex flex-col-reverse justify-end border-[var(--slide-surface-border)] border-t-2 pt-9"
+          className="flex flex-col-reverse justify-end border-t-2 border-[var(--slide-surface-border)] pt-9"
           data-stat-item=""
           // biome-ignore lint/suspicious/noArrayIndexKey: figures repeat, so the value is not an identity, and the list never reorders
           key={index}
         >
           <dt
-            className="mt-5 max-w-[26ch] text-pretty text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.4]"
+            className="text-muted-foreground mt-5 max-w-[26ch] leading-[1.4] text-pretty text-[length:var(--slide-support-size)]"
             data-stat-caption=""
           >
             {item.caption}
           </dt>
           <dd
-            className="font-[family-name:var(--slide-font-heading)] font-semibold text-[length:var(--slide-figure-size)] leading-[0.86] tracking-tight"
+            className="font-[family-name:var(--slide-font-heading)] leading-[0.86] font-semibold tracking-tight text-[length:var(--slide-figure-size)]"
             data-stat-value=""
           >
             {item.value}
             {item.unit ? (
               <span
-                className="text-[length:var(--slide-figure-unit-size)] text-muted-foreground"
+                className="text-muted-foreground ms-[0.2em] text-[length:var(--slide-figure-unit-size)]"
                 data-stat-unit=""
               >
                 {item.unit}
@@ -65,7 +61,7 @@ export function StatGrid({ items }: { items: StatGridItems }) {
                 data-stat-meter=""
               >
                 <span
-                  className="block h-full bg-primary"
+                  className="bg-primary block h-full"
                   style={{ width: meterWidth(item.meter) }}
                 />
               </div>

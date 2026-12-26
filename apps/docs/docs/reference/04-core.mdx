@@ -6,7 +6,7 @@ sidebar:
   icon: box
 ---
 
-The package compiles to `dist/` with `tsc`: ESM, `.d.ts`, and `"use client"` directives preserved. No bundler, so a stack trace still points at a file that matches the source. An app installs it and imports it like any other package, with no `transpilePackages` entry and no Tailwind `@source` of its own.
+The package ships as ESM with type declarations. An app needs no `transpilePackages` entry and no Tailwind `@source` of its own.
 
 ## Entry points
 
@@ -16,6 +16,7 @@ The package compiles to `dist/` with `tsc`: ESM, `.d.ts`, and `"use client"` dir
 | `@thebuilder/deckard-core/components` | The runtime components and slide context hooks |
 | `@thebuilder/deckard-core/code-block` | `CodeBlock`, kept off the components barrel because shiki loads WebAssembly |
 | `@thebuilder/deckard-core/discovery` | `discoverSlides` |
+| `@thebuilder/deckard-core/layout` | `measureSlideLayout`, the overflow measurement, and `describeSlideLayoutFinding` |
 | `@thebuilder/deckard-core/next` | The route adapters |
 | `@thebuilder/deckard-core/share-card` | `createSlideShareCard`, kept off `/next` because `next/og` loads a WebAssembly renderer |
 | `@thebuilder/deckard-core/slide-from-module` | `slideFromModule` |
@@ -23,18 +24,17 @@ The package compiles to `dist/` with `tsc`: ESM, `.d.ts`, and `"use client"` dir
 | `@thebuilder/deckard-core/utils` | `cn` |
 | `@thebuilder/deckard-core/styles.css` | The `--slide-*` token contract |
 
-`CodeBlock` is split out because shiki pulls in a WebAssembly regex engine. Importing it through the components barrel would turn every discovered slide module async, which discovery refuses. A slide that shows highlighted code belongs in the `slides` array.
-
 ## @thebuilder/deckard-core
 
 | Export | What it does |
 | --- | --- |
-| `defineDeck(config)` | Resolve a `DeckConfig` into a `Deck`. |
+| `defineDeck(config)` | Resolve a `DeckConfig` into a `Deck`. See [Deck config](/reference/deck-config#definedeck). |
 | `resolveCanvas(partial)` | Fill in and validate the canvas config. |
 | `resolveSlides(slides, defaults, slidesPath)` | Resolve a slide array. `slidesPath` defaults to `/slides`; `defineDeck` passes its resolved route. |
 | `getSlideById(slides, id)` | Find a resolved slide by its id. |
 | `normalizeFooterMode(mode)` | Collapse `"counter"` into `"visible"`. |
 | `toSlideSummary(slide)` / `toSlideSummaries(slides)` | The serializable shape client components receive. |
+| `toOverviewSlides(slides)` | The slides `DeckOverview` takes: a summary, the frame fields, and the body. |
 | `resolveTheme(theme)` | Fill in and validate a `SlideTheme`. |
 | `deckSiteUrl(siteUrl?)` | The deck's public origin: `siteUrl`, else `NEXT_PUBLIC_SITE_URL`, else the production domain on a Vercel production build or the branch address on a preview, else `http://localhost:3000`. The sitemap and the share card URLs are built on it. |
 | `toDeckPresentation(deck)` | The serializable slice the shell needs. |
@@ -48,16 +48,16 @@ The package compiles to `dist/` with `tsc`: ESM, `.d.ts`, and `"use client"` dir
 | `resolveBackground(theme, background)` | Returns `{ variant, field? }`: the name the canvas carries and the field it paints, with a role the theme does not paint in motion replaced by its fallback. |
 | `slideBackgroundModes` | The background variants the runtime paints for every deck. |
 | `slideBackgroundRoles` | The background roles, each mapped to the variant it renders as when the theme paints no field for it. |
-| `slideMotionFields` | The three fields a theme may name. |
+| `slideMotionFields` | The fields a theme may name. |
 | `PRESENTER_CHANNEL_NAME` | The `BroadcastChannel` name presenter mode uses. |
 
-Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooterConfig`, `DeckPresentation`, `ResolvedSlide`, `SlideDefinition`, `SlideMeta`, `SlideModule`, `SlideComponent`, `SlideDefaults`, `SlideSummary`, `SlideTheme`, `SlideThemeCard`, `SlideThemeCardColors`, `CardFontWeight`, `SlideColorMode`, `SlideHeaderMode`, `SlideFooterMode`, `SlideFooterModeInput`, `SlideLayoutMode`, `SlideBackgroundMode`, `BuiltInSlideBackgroundMode`, `PaintedSlideBackgroundMode`, `SlideBackgroundRole`, `ResolvedBackground`, `SlideMotionMode`, `SlideMotionField`, `PresenterChannelMessage`, `PresenterPreviewState`, `PresenterSlideState`.
+Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooterConfig`, `DeckRoutes`, `DeckRoutesConfig`, `DeckPresentation`, `ResolvedSlide`, `SlideDefinition`, `SlideMeta`, `SlideModule`, `SlideComponent`, `SlideDefaults`, `SlideSummary`, `SlideTheme`, `SlideThemeCard`, `SlideThemeCardColors`, `CardFontWeight`, `SlideColorMode`, `SlideHeaderMode`, `SlideFooterMode`, `SlideFooterModeInput`, `SlideLayoutMode`, `SlideBackgroundMode`, `BuiltInSlideBackgroundMode`, `PaintedSlideBackgroundMode`, `SlideBackgroundRole`, `ResolvedBackground`, `SlideMotionMode`, `SlideMotionField`, `PresenterChannelMessage`, `PresenterPreviewState`, `PresenterSlideState`.
 
 ## @thebuilder/deckard-core/components
 
 | Export | What it does |
 | --- | --- |
-| `SlideShell` | Assembles a slide: frame, canvas chrome, deck controls. |
+| [`SlideShell`](#slideshell) | Assembles a slide: frame, canvas chrome, deck controls. |
 | `SlideViewport` | Fits the canvas to the browser window and publishes `--deckard-scale`. |
 | `SlideCanvas` | The fixed coordinate space slides are authored in. |
 | `SlideCanvasHeader`, `SlideCanvasFooter` | The themed chrome inside the canvas. |
@@ -65,7 +65,8 @@ Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooter
 | `SlideMotionBackground` | The animated canvas itself. |
 | `SlideScrollArea` | A scroll region that does not step the deck. |
 | `SlideStepper`, `SlideStep`, `SlideStepAdvanceArea`, `useSlideStepper` | Step reveals. |
-| `SlideCommandCenter` | The `Cmd/Ctrl + K` jump dialog. |
+| `SlideCommandCenter` | The `Cmd/Ctrl + K` slide list. |
+| `DeckOverview` | Every slide as a thumbnail that opens it. |
 | `DeckControls` | The corner cluster. |
 | `PresenterConsole`, `PresenterPopoutButton` | Presenter mode. |
 | `ColorModeProvider`, `SlideshowColorModeToggle` | Light and dark. |
@@ -75,13 +76,118 @@ Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooter
 | `SlidePrefetch` | Prefetches the neighbouring slides. |
 | `StaticMediaBoundary` | Freezes video and audio inside a slide the audience is not on, so a presenter preview never plays. |
 
+### SlideShell
+
+```tsx
+import { SlideShell } from "@thebuilder/deckard-core/components"
+```
+
+`createSlideRoute` renders this for you. Render it yourself when a route needs something the adapter does not pass, such as a control of your own.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode`, the slide body | required |
+| `deck` | `DeckPresentation`, from `toDeckPresentation(deck)` | required |
+| `slide` | `SlideSummary`, from `toSlideSummary(slide)` | required |
+| `slides` | `SlideSummary[]`, from `toSlideSummaries(deck.slides)` | required |
+| `previous`, `next` | `SlideSummary` | none, so navigation stops there |
+| `prefetch` | `SlideSummary[]`, the slides to prefetch | none |
+| `notes` | `string`, sent to the presenter window | none |
+| `background` | `SlideBackgroundMode` | `"default"` |
+| `layout` | `"default" \| "fullscreen"` | `"default"` |
+| `headerMode` | `"visible" \| "hidden" \| "auto"` | `"auto"` |
+| `footerMode` | `"visible" \| "hidden"` | `"visible"` |
+| `motion` | `"auto" \| "frozen"` | `"auto"` |
+| `controlsAccessory` | `ReactNode`, rendered first in the controls cluster | none |
+| `controlsHidden` | `boolean` | `false` |
+| `initialStep` | `number`, zero-based. `?step=` in the URL wins over it | `0` |
+| `presenterEnabled` | `boolean` | `true` |
+| `readOnly` | `boolean`, ignores navigation | `false` |
+| `freezeMedia` | `boolean`, pauses and mutes media in the slide | `false` |
+
+**Behaviour.** Renders the canvas with its background, header, and footer, and the deck controls beside it. The presenter shortcut and its button need both `presenterEnabled` and a presenter route in the deck.
+
+**Example.**
+
+```tsx app/slides/[id]/page.tsx
+import {
+  getSlideById,
+  toDeckPresentation,
+  toSlideSummaries,
+  toSlideSummary,
+} from "@thebuilder/deckard-core"
+import { SlideShell } from "@thebuilder/deckard-core/components"
+import { createSlideRoute } from "@thebuilder/deckard-core/next"
+import { notFound } from "next/navigation"
+import { TalkTimer } from "@/components/talk-timer"
+import { deck } from "@/deck/deck"
+
+const { generateMetadata, generateStaticParams } = createSlideRoute(deck)
+
+export { generateMetadata, generateStaticParams }
+
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  const slide = getSlideById(deck.slides, id)
+
+  if (!slide) {
+    notFound()
+  }
+
+  const previous = deck.slides[slide.index - 1]
+  const next = deck.slides[slide.index + 1]
+
+  return (
+    <SlideShell
+      background={slide.background}
+      controlsAccessory={<TalkTimer />}
+      deck={toDeckPresentation(deck)}
+      footerMode={slide.footer}
+      headerMode={slide.header}
+      layout={slide.layout}
+      motion={slide.motion}
+      next={next && toSlideSummary(next)}
+      notes={slide.notes}
+      previous={previous && toSlideSummary(previous)}
+      slide={toSlideSummary(slide)}
+      slides={toSlideSummaries(deck.slides)}
+    >
+      {slide.body}
+    </SlideShell>
+  )
+}
+```
+
+**Related.** [Route adapters](#route-adapters), [Presenting](/guides/presenting#the-deck-controls).
+
+### DeckOverview
+
+```tsx
+import { DeckOverview } from "@thebuilder/deckard-core/components"
+```
+
+`createOverviewPage` renders this for you. Render it yourself to pass another theme or to put something around it.
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `deck` | `DeckPresentation`, from `toDeckPresentation(deck)` | required |
+| `slides` | `OverviewSlide[]`, from `toOverviewSlides(deck.slides)` | required |
+
+**Behaviour.** Reads `?slide=` and `?step=` from the URL to find the slide it was opened from. `O` and `Escape` return there.
+
+**Related.** [Route adapters](#route-adapters), [Presenting](/guides/presenting#the-overview).
+
 ### useSlideTitle
 
-Returns the current slide's authored title, or `null`. Layout blocks call it so a slide's title stays defined in one place, and only take an explicit `title` prop when you want to override the text inside the layout.
+Returns the current slide's authored title, or `undefined`. Layout blocks call it when they get no `title` prop.
 
 ### useIsPresenterPreview
 
-Returns `true` inside the presenter console's preview iframe. Use it in a client component to skip autoplay, audio, canvas work, or anything else expensive.
+Returns `true` inside the presenter console's preview iframe and in an overview thumbnail. Use it in a client component to skip autoplay, audio, canvas work, or anything else expensive.
 
 ### Motion backgrounds
 
@@ -120,24 +226,124 @@ The canvas reports which of the two it is doing on `data-slide-motion-state`, va
 
 #### Where no canvas mounts
 
-The canvas mounts once the slide has read its URL, and never in a presenter preview, the page the console's iframes load with `presenterPreview=1`. Until then, and in every preview, the background the theme painted underneath is the slide and the runtime is not fetched.
+The canvas mounts once the slide has read its URL, and never in a preview: an overview thumbnail, or the page the presenter console loads with `presenterPreview=1`. Until then, and in every preview, the background the theme painted underneath is the slide and the runtime is not fetched.
 
 #### When there is no WebGL
 
-The canvas paints nothing, reports `data-slide-motion-state="unavailable"`, and the background the theme painted underneath is the slide. The same holds while the runtime is loading and if the context is lost mid-presentation, so a theme paints a variant it animates as though it never would.
+The canvas paints nothing, reports `data-slide-motion-state="unavailable"`, and the background the theme painted underneath is the slide. The same holds while the runtime is loading and if the context is lost mid-presentation, so paint a still background for every variant you animate.
 
 ### useSlideStepper
 
-Returns `{ currentStep, stepCount, advance, retreat, canAdvance, canRetreat, isReadOnly }`, or `null` outside a stepper.
+Returns `{ currentStep, stepCount, advance, retreat, next, previous, canAdvance, canRetreat, isReadOnly }`, or `null` outside a stepper. `advance` and `retreat` stay on the slide. `next` and `previous` go on to the neighbouring slide, and return `false` when there is none.
+
+## CodeBlock
+
+```tsx
+import { CodeBlock } from "@thebuilder/deckard-core/code-block"
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `code` | `string` | required |
+| `language` | `string`, a language shiki bundles | `"typescript"` |
+| `maxHeight` | `number`, in canvas pixels | none, so the block takes its full height |
+
+**Returns** an async Server Component with a border of its own, so it goes in `OpenContentSlide`, `FocusSlide`, or `CodeSplitSlide`.
+
+**Behaviour.** Highlights on the server and follows the canvas between light and dark. With a `maxHeight` the code scrolls inside a [`SlideScrollArea`](/guides/the-canvas#slidescrollarea).
+
+**Errors.** A language shiki does not know logs `Shiki highlighting error:` and renders the code without colors. Importing `CodeBlock` in a discovered slide makes that module async, which `discoverSlides` rejects. Put the slide in the array, or wire its file with [`slideFromModule`](#slidefrommodule).
+
+**Example.**
+
+```tsx deck/slides.tsx
+{
+  title: "The whole config",
+  body: (
+    <FocusSlide caption="deck/deck.ts">
+      <CodeBlock code={source} maxHeight={760} />
+    </FocusSlide>
+  ),
+}
+```
+
+## discoverSlides
+
+```ts
+import { discoverSlides } from "@thebuilder/deckard-core/discovery"
+
+function discoverSlides(
+  modules: Record<string, unknown>,
+  options?: { sort?: "path" | "order" | SlideComparator }
+): SlideDefinition[]
+```
+
+| Argument | Type | Default |
+| --- | --- | --- |
+| `modules` | the result of `import.meta.glob(pattern, { eager: true })` | required |
+| `options.sort` | `"path"`, `"order"`, or `(left, right) => number` | `"path"` |
+
+**Returns** one slide definition per module, sorted, to spread into the `slides` array.
+
+**Behaviour.** `"path"` compares file paths with numbers read as numbers. `"order"` sorts by `meta.order`, then by path. A comparator receives two `DiscoveredSlide` objects, `{ meta, module, path }`. The entry point also exports the types `DiscoveredSlide`, `DiscoverSlidesOptions`, `SlideComparator`, and `SlideSort`.
+
+**Errors.** Throws naming the file when a module has no default export, and when a module is async. [Troubleshooting](/guides/troubleshooting#discovered-slide--has-no-default-export) has both messages.
+
+**Example.**
+
+```tsx deck/slides.tsx
+const discovered = discoverSlides(
+  import.meta.glob("./slides/**/*.slide.tsx", { eager: true }),
+  { sort: "order" }
+)
+```
+
+**Related.** [Discovery](/guides/writing-slides#discovery), [`SlideMeta`](/reference/slide-metadata#slidemeta).
+
+## slideFromModule
+
+```ts
+import { slideFromModule } from "@thebuilder/deckard-core/slide-from-module"
+
+function slideFromModule(
+  slideModule: SlideModule,
+  sourcePath?: string
+): SlideDefinition
+```
+
+| Argument | Type | Default |
+| --- | --- | --- |
+| `slideModule` | a slide module's exports: `default`, and optional `meta` and `notes` | required |
+| `sourcePath` | the file's path relative to `deck/` | none |
+
+**Returns** a slide definition with the module's component as its `body`.
+
+**Behaviour.** A `notes` export wins over `meta.notes`. `meta.order` is dropped, because the array decides the position. Give the file a name the discovery glob does not match, or the slide appears twice.
+
+**Errors.** None at the call. `deckard validate` reports a `sourcePath` that is not a file under `deck/`.
+
+**Example.**
+
+```tsx deck/slides.tsx
+import * as apiSlide from "@/deck/slides/api"
+import { slideFromModule } from "@thebuilder/deckard-core/slide-from-module"
+
+export const slides: SlideDefinition[] = [
+  slideFromModule(apiSlide, "slides/api.tsx"),
+]
+```
+
+**Related.** [`discoverSlides`](#discoverslides), [Slide metadata](/reference/slide-metadata).
 
 ## Route adapters
 
-`@thebuilder/deckard-core/next` ships the route logic, so an app owns its deck and re-exports the routes. Each adapter takes the resolved deck and returns the route pieces.
+`@thebuilder/deckard-core/next` holds the route logic, and an app re-exports it. Each adapter takes the resolved deck and returns the route pieces.
 
 | Adapter | File | Returns |
 | --- | --- | --- |
 | `createSlideRoute(deck)` | `app/slides/[id]/page.tsx` | `Page`, `generateMetadata`, `generateStaticParams` |
 | `createPresenterPage(deck)` | `app/presenter/page.tsx` | `Page`, `metadata` |
+| `createOverviewPage(deck)` | `app/overview/page.tsx` | `Page`, `metadata` |
 | `createDeckSitemap(deck, { siteUrl })` | `app/sitemap.ts` | The sitemap function |
 | `createFirstSlideRedirect(deck)` | `app/page.tsx` | `Page`, which redirects to the first slide |
 | `createSlideShareCard(deck)` | `app/slides/[id]/opengraph-image.tsx` | `Image`, `alt`, `contentType`, `generateStaticParams`, `size` |
@@ -159,6 +365,16 @@ import { createPresenterPage } from "@thebuilder/deckard-core/next"
 import { deck } from "@/deck/deck"
 
 const { Page, metadata } = createPresenterPage(deck)
+
+export { metadata }
+export default Page
+```
+
+```tsx app/overview/page.tsx
+import { createOverviewPage } from "@thebuilder/deckard-core/next"
+import { deck } from "@/deck/deck"
+
+const { Page, metadata } = createOverviewPage(deck)
 
 export { metadata }
 export default Page
@@ -191,11 +407,11 @@ export default Image
 
 </CodeGroup>
 
-Every slide prerenders statically. The route reads no request: `?presenterPreview=1` and `?step=` are read on the client, inside a Suspense boundary holding nothing but the reader.
+Every slide prerenders statically.
 
-`createDeckSitemap` takes its origin from `deckSiteUrl` when you pass no `siteUrl`: `NEXT_PUBLIC_SITE_URL`, then the address Vercel gives the deployment, then `http://localhost:3000`. `createSlideRoute`'s `generateMetadata` sets `metadataBase` from the same function, so the share card each slide links resolves to an absolute URL on the same origin. That sitemap is also how `deckard screenshots`, `check-overflow`, and `export pdf` find the slide list, so an app that drops the route breaks those three.
+`createDeckSitemap` takes its origin from `deckSiteUrl` when you pass no `siteUrl`: `NEXT_PUBLIC_SITE_URL`, then the address Vercel gives the deployment, then `http://localhost:3000`. `createSlideRoute`'s `generateMetadata` sets `metadataBase` from the same function, so the share card each slide links resolves to an absolute URL on the same origin. `deckard screenshots`, `check-overflow`, and `export pdf` read the slide list from that sitemap, so keep the route.
 
-The components the adapters compose are exported too, so a deck that needs its own route can write one.
+To write a slide route of your own, start from [`SlideShell`](#slideshell).
 
 ### createSlideShareCard
 
@@ -225,7 +441,7 @@ function createSlideShareCard(deck: Deck): {
 | `generateStaticParams` | Every slide id, the same list the slide page prerenders. |
 | `size` | `{ width: 1200, height: 630 }` |
 
-**Behaviour.** `next build` prerenders one PNG per slide at `<slides path>/<id>/opengraph-image`, and each slide page links it as `og:image` and `twitter:image`, with `twitter:card` set to `summary_large_image`. The card paints the theme's `card.colors` for its [home mode](#thebuilderdeckard-core), `homeColorMode(theme)`: the brand and the slide position (`3 / 18`) along the top in `muted`, an `accent` rule, the slide title in `foreground`, and `deck.description` along the bottom in `muted`, or `header.meta` when the description is empty. The title steps down in size as it gets longer and clamps at three lines. It is set in `card.font.family` at `card.font.weight`, capitalised when `card.font.uppercase` is true; the eyebrow and footer use the same family at 400.
+**Behaviour.** `next build` prerenders one PNG per slide at `<slides path>/<id>/opengraph-image`, and each slide page links it as `og:image` and `twitter:image`, with `twitter:card` set to `summary_large_image`. The card paints the theme's `card.colors` for its [home mode](#thebuilderdeckard-core), `homeColorMode(theme)`: the brand and the slide position (`3 / 18`) along the top in `muted`, an `accent` rule, the slide title in `foreground`, and `deck.description` along the bottom in `muted`, or `header.meta` when the description is empty. The title steps down in size as it gets longer and clamps at three lines. It is set in `card.font.family` at `card.font.weight`, capitalised when `card.font.uppercase` is true; the brand line and footer use the same family at 400.
 
 The face is fetched at build time from the Google Fonts CSS2 API, subset to the characters on the card and cached per family, weight, and text for the build. A theme with no `card` renders a grayscale card in the renderer's default face and fetches nothing.
 
@@ -247,9 +463,3 @@ export default Image
 ```
 
 **Related.** [`SlideThemeCard`](/guides/themes#share-cards) for the theme side, [Share cards](/guides/deploying#share-cards) for the site URL and the font fetch, `deckSiteUrl` for the origin.
-
-## The dependency direction
-
-`@thebuilder/deckard-core` holds nothing deck-specific. Colors, sizes, and backgrounds live in a theme, and a theme is data: the runtime depends on the token contract in `styles.css` and never on a preset.
-
-`@thebuilder/deckard-themes` takes `SlideTheme` from core as a type-only import and names core a peer dependency, so nothing crosses at runtime and core does not know the themes exist.

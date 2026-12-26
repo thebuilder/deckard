@@ -24,11 +24,11 @@ Use `ContentSlideCard` for flat prose or custom markup with no frame of its own.
 import { OpenContentSlide, StatGrid } from "@/app/slides/blocks"
 
 const figures = [
-  { value: "6.2s", caption: "Median build time" },
-  { value: "0", unit: "%", caption: "Slides fixed after export" },
+  { value: "6.2s", caption: "Median build, down from 11.4s" },
+  { value: "99.9", unit: "%", caption: "Uptime, up from 99.4%" },
 ] as const
 
-<OpenContentSlide eyebrow="Quarter in review" title="The numbers that moved">
+<OpenContentSlide title="Builds are down to six seconds">
   <StatGrid items={figures} />
 </OpenContentSlide>
 ```

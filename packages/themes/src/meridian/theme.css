@@ -1,24 +1,8 @@
-/*
- * Meridian theme.
- * Every rule is scoped to .meridian-theme, which lives on the slide canvas.
- * Nothing here reaches the utility bar, the command center, or the presenter console.
- */
+/* Meridian theme. Every rule is scoped to .meridian-theme, the class on the slide canvas. */
 
-/*
- * The typefaces the source design asks for, self-hosted in this package under
- * SIL Open Font License 1.1. ../fonts holds the files and one <family>.OFL.txt
- * per family, and both the packed tarball and `deckard eject theme` carry the
- * licence wherever the binaries go.
- *
- * Every url is relative to this stylesheet, so a theme resolves its own fonts
- * from node_modules, from a tarball, and from deck/theme after an eject,
- * without the deck wiring anything up. Every family stays at the front of the
- * system stack it replaces, so a missing file degrades rather than fails, and
- * font-display: swap paints that stack first so a slide is never blank.
- *
- * latin is what an English deck downloads. latin-ext carries its own
- * unicode-range, so a deck that sets no character in it never asks for the file.
- */
+/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
+ * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
+ * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -103,6 +87,7 @@
   --slide-padding-block: 6.25rem;
   --slide-content-gap: 3rem;
   --slide-item-gap: 1.625rem;
+  --slide-rail-size: 26.5rem;
 
   --slide-title-size: 6.5rem;
   --slide-heading-size: 4.25rem;
@@ -124,9 +109,6 @@
   --slide-surface-border: oklch(0.885 0.005 250);
   --slide-surface-shadow: none;
 
-  /* The soft tint the source design marks a recommendation with. It is stated
-   * rather than mixed off --primary, because the design picks a lighter chroma
-   * than a straight mix lands on. */
   --slide-accent-soft: oklch(0.945 0.03 258);
   --slide-grid-color: oklch(0.5 0.012 250 / 8%);
   --slide-hatch: repeating-linear-gradient(
@@ -141,7 +123,7 @@
   --slide-chrome-emphasis: var(--foreground);
   --slide-chrome-border: transparent;
   --slide-chrome-size: 1.375rem;
-  --slide-chrome-tracking: 0.02em;
+  --slide-chrome-tracking: 0;
   --slide-progress-track: transparent;
   --slide-progress-fill: var(--border);
   color-scheme: light;
@@ -184,9 +166,6 @@
   font-family: var(--slide-font-body);
 }
 
-/* The one typographic move in the theme. Grotesk display type set loose reads
- * as a web page; pulling it in is what makes it read as a slide. */
-
 .meridian-theme :is(h1, h2) {
   font-family: var(--slide-font-heading);
   letter-spacing: -0.03em;
@@ -203,7 +182,7 @@
   letter-spacing: 0;
 }
 
-/* Background variants. The runtime only renders the hook element and the variant name. */
+/* Background variants. */
 
 .meridian-theme .slide-background {
   position: absolute;
@@ -212,9 +191,6 @@
   background-color: var(--background);
 }
 
-/* Flat. The source design paints one colour behind a slide and lets the type
- * carry it, and a wash on a pale sheet only ever reads as a printing fault. */
-
 .meridian-theme .slide-background[data-slide-background="grid"] {
   background-image:
     linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
@@ -222,64 +198,27 @@
   background-size: var(--slide-grid-size) var(--slide-grid-size);
 }
 
-/* The placeholder hatch, promoted to a whole background. */
-
 .meridian-theme .slide-background[data-slide-background="spotlight"] {
-  background-image: var(--slide-hatch);
+  background-color: var(--muted);
 }
 
-/* Block parts. Quiet throughout: a numeral no louder than a heading, and a dot
- * where the source design puts one. */
-
-.meridian-theme [data-slide-breaker-index] {
-  font-size: var(--slide-title-size);
-  color: var(--muted-foreground);
-  letter-spacing: -0.03em;
-}
-
-.meridian-theme [data-slide-list-marker] {
-  font-size: 0;
-}
-
-.meridian-theme [data-slide-list-marker]::before {
-  display: block;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-block-start: 0.7em;
-  content: "";
-  background-color: var(--primary);
-  border-radius: 999px;
-}
+/* Block parts. */
 
 .meridian-theme [data-stat-meter] {
   border-radius: 999px;
 }
 
-/* The pill is this theme's one shape note, and it is the only template that
- * draws one. Everything the source design rounds all the way is listed here. */
-
-.meridian-theme
-:is(
-  [data-slide-badge],
-  [data-slide-quote-portrait],
-  [data-slide-timeline-marker],
-  [data-slide-accent-rule]
-) {
+.meridian-theme :is([data-slide-quote-portrait], [data-slide-timeline-marker]) {
   border-radius: 999px;
 }
-
-/* The headings carry this already. A quote is display type without being a
- * heading element, so it picks it up here. */
 
 .meridian-theme [data-slide-quote-text] {
   letter-spacing: -0.025em;
 }
 
-/* The statement slide: one flat field of the accent with the type in the page
- * colour, with no border and no card.
- * The field colour is read on the canvas and the ink is remapped one level
- * down: a custom property resolves against the element that uses it, so
- * remapping --primary here would flood the slide with its own ink. */
+/* The accent variant. The field is read on the canvas and the ink is remapped
+ * one level down, because remapping --primary on the element that reads it for
+ * the field would paint the field in its own ink. */
 
 .meridian-theme[data-slide-background="accent"] {
   --background: var(--primary);
@@ -294,7 +233,7 @@
   --primary: var(--primary-foreground);
   --muted-foreground: color-mix(
     in oklab,
-    var(--primary-foreground) 74%,
+    var(--primary-foreground) 90%,
     transparent
   );
   --slide-surface: transparent;
@@ -310,7 +249,7 @@
   );
   --slide-chrome-foreground: color-mix(
     in oklab,
-    var(--primary-foreground) 72%,
+    var(--primary-foreground) 90%,
     transparent
   );
   --slide-chrome-emphasis: var(--primary-foreground);
@@ -322,12 +261,10 @@
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. Quiet to the point of nearly not being there: no rules, no
- * uppercase, one weight below the body, and a hairline for the progress. */
+/* Deck chrome. */
 
 .meridian-theme :is([data-slide-header], [data-slide-footer]) {
   border-color: transparent;
-  opacity: 0.75;
 }
 
 .meridian-theme [data-slide-header-brand] {

@@ -1,6 +1,8 @@
 import { act } from "react"
-import { createRoot, type Root } from "react-dom/client"
+import type { Root } from "react-dom/client"
+import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { page } from "vitest/browser"
 import type { SlideSummary } from "../deck/types"
 import { pushed } from "./__fixtures__/next-navigation"
 import { DeckControls, resetDeckControlsMemory } from "./deck-controls"
@@ -123,6 +125,10 @@ function button(label: string) {
   return node
 }
 
+function presenterWindow(href: string) {
+  return { focus: vi.fn(), location: { href } } as unknown as Window
+}
+
 function handle() {
   return container.querySelector<HTMLButtonElement>(
     '[data-deck-controls] button[aria-label$="deck controls"]'
@@ -216,23 +222,52 @@ describe("DeckControls", () => {
     ).toBeNull()
   })
 
-  it("opens the presenter route owned by the deck", () => {
-    const open = vi.spyOn(window, "open").mockReturnValue(null)
+  it("loads the deck's presenter route into a new window", () => {
+    const opened = presenterWindow("about:blank")
+    vi.spyOn(window, "open").mockReturnValue(opened)
+    mountControls({ presenterHref: "/review/presenter" })
+
+    button("Open presenter view").click()
+
+    expect(opened.location.href).toBe("/review/presenter")
+    expect(opened.focus).toHaveBeenCalled()
+  })
+
+  it.each(["https://deck.example/not-the-presenter", "chrome-error://page"])(
+    "loads the presenter route over a window left on %s",
+    (current) => {
+      const opened = presenterWindow(current)
+      vi.spyOn(window, "open").mockReturnValue(opened)
+      mountControls({ presenterHref: "/review/presenter" })
+
+      button("Open presenter view").click()
+
+      expect(opened.location.href).toBe("/review/presenter")
+    }
+  )
+
+  // Loading the route again restarts the talk timer.
+  it("brings an open presenter window forward without loading it again", () => {
+    const current = "https://deck.example/review/presenter"
+    const opened = presenterWindow(current)
+    const open = vi.spyOn(window, "open").mockReturnValue(opened)
     mountControls({ presenterHref: "/review/presenter" })
 
     button("Open presenter view").click()
 
     expect(open).toHaveBeenCalledWith(
-      "/review/presenter",
+      "",
       "slideshow-presenter",
       expect.any(String)
     )
+    expect(opened.location.href).toBe(current)
+    expect(opened.focus).toHaveBeenCalled()
   })
 
   it("reveals the cluster when a control takes focus", async () => {
     mountControls()
 
-    button("Open slide command center").focus()
+    button("Go to slide").focus()
 
     await vi.waitUntil(isRevealed)
 
@@ -377,6 +412,24 @@ describe("DeckControls", () => {
     )
 
     await vi.waitUntil(isRevealed)
+  })
+
+  it("names the slide list and its search field", async () => {
+    mountControls()
+    button("Go to slide").click()
+
+    await expect
+      .element(page.getByRole("dialog", { name: "Test deck" }))
+      .toBeInTheDocument()
+    await expect
+      .element(page.getByRole("combobox", { name: "Go to slide" }))
+      .toBeInTheDocument()
+  })
+
+  it("adds no heading to the page while the slide list is closed", () => {
+    mountControls()
+
+    expect(document.querySelector("h2")).toBeNull()
   })
 
   it("gives a hybrid machine the handle and the pointer reveal", async () => {

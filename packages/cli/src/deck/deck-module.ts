@@ -1,11 +1,13 @@
+import fs from "node:fs"
 import type { Deck } from "@thebuilder/deckard-core"
 import type { Plugin } from "vite"
 import { createServer } from "vite"
 
-import { projectRoot } from "../project.ts"
+import { projectPath, projectRoot } from "../project.ts"
+import { deckSourcePath } from "./deck-source.ts"
 
 const serverOnlyStubId = "\0deckard-server-only"
-const appAliasPattern = /^@\//
+const appAliasPattern = /^@\//u
 
 // server-only throws outside a react-server condition, and the deck imports it to keep the array off the client.
 function stubServerOnly(): Plugin {
@@ -24,6 +26,12 @@ function stubServerOnly(): Plugin {
 // The deck array is TSX with an import.meta.glob, a path alias, and asset imports, so node cannot import it on its own. A throwaway Vite server can, in under a second, without a Next build.
 // The two Deckard packages are bundled rather than externalized: their compiled output is written for a bundler, extensionless specifiers and a css import included, which node's own ESM resolver cannot follow.
 export async function loadDeck(): Promise<Deck> {
+  if (!fs.existsSync(projectPath(deckSourcePath))) {
+    throw new Error(
+      `No ${deckSourcePath} here. Run this from the deck root, next to package.json.`
+    )
+  }
+
   const server = await createServer({
     appType: "custom",
     configFile: false,

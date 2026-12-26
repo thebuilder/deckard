@@ -22,7 +22,7 @@ const manifests = [
 ]
 
 // No prerelease suffix: npm would publish it as latest without a --tag.
-const versionPattern = /^\d+\.\d+\.\d+$/
+const versionPattern = /^\d+\.\d+\.\d+$/u
 
 // The first "version" key is the package's own, near the top of the file. A
 // line edit keeps the file byte-for-byte otherwise, so the formatter has

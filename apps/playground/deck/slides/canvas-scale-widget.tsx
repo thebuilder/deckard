@@ -32,8 +32,8 @@ function ScreenButton({
   return (
     <Button
       aria-pressed={isSelected}
+      className="h-14 px-6 text-[length:var(--slide-support-size)]"
       onClick={handleClick}
-      size="sm"
       type="button"
       variant={isSelected ? "default" : "outline"}
     >
@@ -42,25 +42,14 @@ function ScreenButton({
   )
 }
 
-function Readout({
-  note,
-  term,
-  value,
-}: {
-  note: string
-  term: string
-  value: string
-}) {
+function Readout({ term, value }: { term: string; value: string }) {
   return (
-    <div className="border-[var(--slide-surface-border)] border-t pt-3">
-      <dt className="font-semibold text-[length:var(--slide-label-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]">
+    <div className="border-t border-[var(--slide-surface-border)] pt-3">
+      <dt className="text-muted-foreground leading-[1.4] text-[length:var(--slide-support-size)]">
         {term}
       </dt>
-      <dd className="mt-2 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-body-size)] tabular-nums">
+      <dd className="mt-1 font-semibold text-[length:var(--slide-subheading-size)] tabular-nums">
         {value}
-      </dd>
-      <dd className="mt-1 text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.4]">
-        {note}
       </dd>
     </div>
   )
@@ -68,12 +57,12 @@ function Readout({
 
 function describeLetterbox(barX: number, barY: number) {
   if (barX < 1 && barY < 1) {
-    return { note: "The window is exactly the canvas ratio", value: "none" }
+    return { term: "Empty bars", value: "None" }
   }
 
   return barX > barY
-    ? { note: "Bars down each side", value: `${Math.round(barX)}px` }
-    : { note: "Bars above and below", value: `${Math.round(barY)}px` }
+    ? { term: "Bars down each side", value: `${Math.round(barX)}px` }
+    : { term: "Bars above and below", value: `${Math.round(barY)}px` }
 }
 
 export function CanvasScaleCalculator({
@@ -88,7 +77,6 @@ export function CanvasScaleCalculator({
   const [selectedId, setSelectedId] = useState(screens[0].id)
   const screen = screens.find((item) => item.id === selectedId) ?? screens[0]
 
-  // The whole of contain fit: one min() over the two ratios.
   const scale = Math.min(
     screen.width / canvasWidth,
     screen.height / canvasHeight
@@ -120,31 +108,21 @@ export function CanvasScaleCalculator({
 
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-10">
         <dl className="grid grid-cols-2 gap-x-8 gap-y-5">
+          <Readout term="Scale" value={`${(scale * 100).toFixed(1)}%`} />
           <Readout
-            note={`${screen.width} by ${screen.height} device pixels`}
-            term="Scale"
-            value={`${(scale * 100).toFixed(1)}%`}
-          />
-          <Readout
-            note="What the room actually sees"
-            term="Painted"
+            term="Slide size on that screen"
             value={`${Math.round(paintedWidth)} x ${Math.round(paintedHeight)}`}
           />
           <Readout
-            note={`An authored ${sampleTypeSize}px heading, at this scale`}
-            term="Type"
+            term={`A ${sampleTypeSize}px heading`}
             value={`${(sampleTypeSize * scale).toFixed(1)}px`}
           />
-          <Readout
-            note={letterbox.note}
-            term="Letterbox"
-            value={letterbox.value}
-          />
+          <Readout term={letterbox.term} value={letterbox.value} />
         </dl>
 
         <figure className="m-0">
           <div
-            className="flex items-center justify-center"
+            className="flex items-center justify-start"
             style={{ height: diagramHeight, width: diagramWidth }}
           >
             <div
@@ -152,7 +130,7 @@ export function CanvasScaleCalculator({
               style={{ height: screen.height * fit, width: screen.width * fit }}
             >
               <div
-                className="border border-primary bg-primary/25"
+                className="border-primary bg-primary/25 border"
                 style={{
                   height: paintedHeight * fit,
                   width: paintedWidth * fit,
@@ -160,7 +138,7 @@ export function CanvasScaleCalculator({
               />
             </div>
           </div>
-          <figcaption className="mt-2 text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.4]">
+          <figcaption className="text-muted-foreground mt-2 leading-[1.4] text-[length:var(--slide-support-size)]">
             The outer rectangle is the window. The tinted one is this canvas.
           </figcaption>
         </figure>

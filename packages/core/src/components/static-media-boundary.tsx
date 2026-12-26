@@ -1,7 +1,8 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import { type ReactNode, useEffect, useRef } from "react"
+import type { ReactNode } from "react"
+import { useEffect, useRef } from "react"
 import { useIsPresenterPreview } from "./slide-context"
 
 interface StaticMediaBoundaryProps {
@@ -11,19 +12,18 @@ interface StaticMediaBoundaryProps {
   enabled?: boolean
 }
 
-function freezeMedia(root: HTMLElement) {
-  const mediaNodes = root.querySelectorAll<HTMLMediaElement>("video, audio")
+function findMedia(root: HTMLElement) {
+  return [...root.querySelectorAll<HTMLMediaElement>("video, audio")]
+}
 
-  for (const media of mediaNodes) {
+function freezeMedia(root: HTMLElement) {
+  for (const media of findMedia(root)) {
     media.muted = true
     media.autoplay = false
     media.pause()
 
     if (media instanceof HTMLVideoElement) {
       media.playsInline = true
-      if (!media.hasAttribute("controls")) {
-        media.controls = false
-      }
     }
   }
 }
@@ -43,7 +43,6 @@ export function StaticMediaBoundary({
   useEffect(() => {
     const root = rootRef.current
 
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: TypeScript types ref.current as nullable, so the guard is required to compile
     if (!root) {
       return
     }
@@ -72,12 +71,31 @@ export function StaticMediaBoundary({
   }, [activePath, isFrozen, pathname])
 
   useEffect(() => {
+    let interrupted: HTMLMediaElement[] = []
+
     function handleVisibilityChange() {
-      if (!(document.hidden && rootRef.current)) {
+      const root = rootRef.current
+
+      if (!root) {
         return
       }
 
-      freezeMedia(rootRef.current)
+      if (document.hidden) {
+        interrupted = findMedia(root).filter((media) => !media.paused)
+
+        for (const media of interrupted) {
+          media.pause()
+        }
+
+        return
+      }
+
+      for (const media of interrupted) {
+        // The browser can refuse to play. The media stays paused then.
+        media.play().catch(() => undefined)
+      }
+
+      interrupted = []
     }
 
     document.addEventListener("visibilitychange", handleVisibilityChange)

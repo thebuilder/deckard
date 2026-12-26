@@ -1,16 +1,13 @@
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
-
-import { booleanFlag, numberFlag, type ParsedArgs } from "../args.ts"
-import {
-  type CanvasSession,
-  openSlide,
-  pdfProfile,
-  withCanvasSession,
-} from "../deck/preview.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, numberFlag } from "../args.ts"
+import type { CanvasSession } from "../deck/preview.ts"
+import { openSlide, pdfProfile, withCanvasSession } from "../deck/preview.ts"
 import { loadPdfLib } from "../deck/tooling.ts"
-import { type ColorMode, write } from "../output.ts"
+import type { ColorMode } from "../output.ts"
+import { write } from "../output.ts"
 import { projectRoot } from "../project.ts"
 
 function pxToPt(px: number): number {
@@ -32,13 +29,13 @@ export function runExportPdf(args: ParsedArgs): Promise<void> {
   )
   const skipBuild = booleanFlag(args, "skip-build")
 
-  async function exportPdf({ baseUrl, canvas, ids, page }: CanvasSession) {
+  async function exportPdf({ baseUrl, canvas, page, slides }: CanvasSession) {
     const { PDFDocument } = await loadPdfLib()
     const pdf = await PDFDocument.create()
 
-    for (const id of ids) {
+    for (const { href, id } of slides) {
       // biome-ignore lint/performance/noAwaitInLoops: slides are captured one at a time on a single page
-      await openSlide(page, baseUrl, id, colorMode)
+      await openSlide(page, baseUrl, href, colorMode)
 
       const imageBuffer = await page.locator("[data-slide-canvas]").screenshot({
         animations: "disabled",

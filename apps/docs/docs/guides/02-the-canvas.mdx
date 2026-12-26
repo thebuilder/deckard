@@ -1,6 +1,6 @@
 ---
 title: The canvas
-description: Every slide is authored in one fixed 1920x1080 coordinate space. What that buys, what it costs, and how to handle content that does not fit.
+description: Every slide is authored in one fixed 1920x1080 coordinate space. How to size content inside it, and what to do when it does not fit.
 sidebar:
   icon: frame
 ---
@@ -8,10 +8,6 @@ sidebar:
 Every slide is authored in one fixed coordinate space, 1920x1080 by default. `SlideViewport` measures the browser window, scales the canvas to fit, and centers it. `SlideCanvas` holds the header, footer, background, and slide body inside that space.
 
 A slide looks the same on a laptop, a projector, a phone, and in the PDF. Only the scale changes.
-
-## Why fixed
-
-A presentation is shown once, at one size, to a room. Responsive layout inside a slide makes every venue a layout you did not rehearse.
 
 The fit is measured in the browser and published as `--deckard-scale`. Slide content stays server rendered, and the canvas stays hidden until the first measurement lands, so it never flashes at the wrong size.
 
@@ -29,7 +25,7 @@ canvas: {
 
 `margin` is the gap in browser pixels between the canvas and the window edge. At the default `0`, a window with the canvas aspect ratio shows the canvas edge to edge. Raise it if a deck wants the canvas to float inside the window.
 
-Content spacing is a slide concern, not a canvas one: the default frame keeps slide bodies off the canvas edges, and `layout: "fullscreen"` hands the whole canvas to the slide so media can bleed to every edge.
+The default frame keeps slide bodies off the canvas edges. `layout: "fullscreen"` hands the whole canvas to the slide so media can bleed to every edge.
 
 `resolveCanvas` throws when `width` or `height` is not a positive number, or when `margin` is negative.
 
@@ -38,26 +34,27 @@ Content spacing is a slide concern, not a canvas one: the default frame keeps sl
 Size slide content against the canvas, with `h-full`, percentages, and fixed values.
 
 :::warning
-`svh`, `vh`, `vw`, and responsive breakpoints (`sm:`, `lg:`) react to the browser window, not to the slide. Inside the canvas they are measuring the wrong box.
+`svh`, `vh`, `vw`, and responsive breakpoints (`sm:`, `lg:`) react to the browser window, not to the slide, so they change the layout from screen to screen.
 :::
 
-The same goes for colors and type sizes. Style with semantic tokens (`bg-card`, `text-muted-foreground`, `border-border`) or slide tokens (`--slide-title-size`, `--slide-code-size`, `--slide-surface`), never a hardcoded color and never a raw font size where a token exists. Changing how something looks is a `theme.css` edit, not a component edit. See the [token contract](/reference/tokens).
+Style with semantic tokens (`bg-card`, `text-muted-foreground`, `border-border`) or slide tokens (`--slide-title-size`, `--slide-code-size`, `--slide-surface`), never a hardcoded color and never a raw font size where a token exists. Changing how something looks is a `theme.css` edit, not a component edit. See the [token contract](/reference/tokens).
 
-Outside the canvas the rules invert: the deck controls, command center, presenter console, and dialogs keep the app tokens from `app/globals.css`, so they stay readable whatever the deck looks like.
+Outside the canvas, the deck controls, slide list, overview, presenter console, and dialogs keep the app tokens from `app/globals.css`, so they stay readable whatever the deck looks like.
 
 ## Overflow
 
-A slide loses content three ways, and only one of them reaches the canvas edge. Content can run past the canvas, it can sit inside the canvas and run under the header or the footer, and it can be cut off inside a box that hides its own overflow. All three are silent, and all three are measured:
+A slide loses content when it runs past the canvas, when it runs under the header or the footer, and when a box inside the slide hides its own overflow. The canvas clips all of it without a visible error, so Deckard measures for each:
 
 <Steps>
   <Step title="Development">
     `next dev` draws an amber outline around the slide and logs a warning
-    naming the part, what it ran into, and by how many canvas pixels.
+    naming the part, what it ran into, and by how many canvas pixels. It
+    measures the step on screen.
   </Step>
   <Step title="The overflow check">
     `deckard check-overflow` builds the deck, opens every slide, and exits
-    non-zero with the same findings. It runs the same measurement the amber
-    ring does, so the gate and the browser cannot disagree.
+    non-zero with the same findings. It runs the same measurement as the
+    amber ring, with every step revealed.
   </Step>
   <Step title="The contact sheet">
     `deckard screenshots` then `deckard contact-sheet` puts the whole deck in
@@ -65,13 +62,13 @@ A slide loses content three ways, and only one of them reaches the canvas edge. 
   </Step>
 </Steps>
 
-Two things are exempt, because in both the content is meant to leave its box: anything inside a [`SlideScrollArea`](#slidescrollarea), and a slide whose `layout` is `"fullscreen"`, which is handed the whole canvas with the chrome out of the way.
+Two things are exempt. Content inside a [`SlideScrollArea`](#slidescrollarea) can outgrow its box, and a slide whose `layout` is `"fullscreen"` can run under the header and footer.
 
 The usual fix is deleting a sentence.
 
 ## SlideScrollArea
 
-When content genuinely has to scroll, wrap it. `SlideScrollArea` keeps wheel, touch, and key scrolling inside itself, so scrolling never steps the deck:
+When content has to scroll, wrap it. `SlideScrollArea` keeps wheel, touch, and key scrolling inside itself, so scrolling never steps the deck:
 
 ```tsx
 import { SlideScrollArea } from "@thebuilder/deckard-core/components"
@@ -92,10 +89,8 @@ import { SlideScrollArea } from "@thebuilder/deckard-core/components"
 
 ## Where the chrome lives
 
-Chrome splits in two.
+**Inside the canvas** sit the deck header and footer. They scale with the deck, appear in the PDF export and the presenter preview, and take their look from the theme.
 
-**Inside the canvas** sit the deck header and footer. They scale with the deck, print into the PDF export, show up in a presenter preview, and belong to the theme.
+**Outside the canvas** sit the deck controls: the slide list, the overview, the presenter popout, the color mode toggle, and compact previous and next buttons. They keep their own size and hit targets at any scale, down to a phone.
 
-**Outside the canvas** sit the deck controls: the command center trigger, the presenter popout, the color mode toggle, and compact previous and next buttons. They keep their own size and hit targets at any scale, down to a phone.
-
-`--slide-header-space` and `--slide-footer-space` decide how much of the canvas the chrome gets; the [token reference](/reference/tokens#chrome) carries their defaults. The frame reserves them as padding, and a fullscreen slide republishes them as `--slide-chrome-top` and `--slide-chrome-bottom`, the inset a bleeding layout has to clear. A theme that redesigns the chrome to a different height sets those two and the slide content moves with it. `phosphor` does exactly that for its thinner status bar.
+`--slide-header-space` and `--slide-footer-space` decide how much of the canvas the chrome gets; the [token reference](/reference/tokens#chrome) carries their defaults. The frame reserves them as padding, and a fullscreen slide republishes them as `--slide-chrome-top` and `--slide-chrome-bottom`, the inset a bleeding layout has to clear. A theme that redesigns the chrome to a different height sets those two and the slide content moves with it.

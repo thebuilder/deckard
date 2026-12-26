@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import { defineDeck } from "../deck/define-deck"
 import {
   createDeckSitemap,
+  createOverviewPage,
   createPresenterPage,
   createSlideRoute,
 } from "./routes"
@@ -28,6 +29,17 @@ describe("createSlideRoute", () => {
     const { Page } = createPresenterPage(deck)
 
     expect(Page().props.slidesPath).toBe("/example")
+  })
+})
+
+describe("createOverviewPage", () => {
+  it("hands every slide to the grid, and stays out of search results", () => {
+    const { Page, metadata } = createOverviewPage(deck)
+    const { slides } = Page().props
+
+    expect(slides).toHaveLength(1)
+    expect(slides[0]).toMatchObject({ href: "/example/opening", number: 1 })
+    expect(metadata.robots.index).toBe(false)
   })
 })
 

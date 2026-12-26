@@ -7,38 +7,32 @@ export const meta: SlideMeta = {
   title: "Ordering",
 }
 
-export const notes = `Point at the three filenames while you talk: 2-ordering, 10-interactive, 20-discovery.
+export const notes = `Point at the filenames while you talk: 2-ordering, 10-interactive, 20-discovery.
 
-The discovery slide is 20- and still came first, because it carries order: 1. This one and the interactive slide have no order, so they fall back to filename order, and 2 beats 10 because the compare is numeric.
+The discovery slide starts with 20 and still comes first, because it sets order: 1.
 
-The fourth option is not on the slide: pass your own comparator and it gets the path and the metadata of both slides. Mention it only if someone asks.
-
-Finish on the last bullet. Nothing a module writes can move the group out of the slot the array gave it.`
+If someone asks: you can also pass your own comparator.`
 
 export default function OrderingSlide() {
   return (
-    <OpenContentSlide
-      description="Discovery sorts the group before the array spreads it."
-      eyebrow="Ordering"
-      title="Filenames sort, metadata overrides"
-    >
+    <OpenContentSlide title="How slide files are ordered">
       <BulletList
         items={[
           <>
-            <code>sort: "path"</code> compares filenames naturally, so{" "}
-            <code>2-ordering</code> lands before <code>10-interactive</code>
+            <code>sort: "path"</code> sorts by filename, and{" "}
+            <code>2-ordering</code> comes before <code>10-interactive</code>
           </>,
           <>
-            <code>sort: "order"</code> reads <code>meta.order</code> first,
-            which is how <code>20-discovery</code> leads this group
+            <code>sort: "order"</code> reads <code>meta.order</code> first, so{" "}
+            <code>20-discovery</code> comes before both
           </>,
           <>
             A module with no <code>meta.order</code> falls back to filename
             order
           </>,
           <>
-            The array still wins: <code>meta.order</code> never moves the group
-            past a manual slide
+            The group stays where the array spreads it, whatever{" "}
+            <code>meta.order</code> says
           </>,
         ]}
       />

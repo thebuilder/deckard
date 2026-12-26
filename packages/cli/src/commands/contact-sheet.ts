@@ -1,14 +1,13 @@
 import fs from "node:fs"
 import path from "node:path"
-
-import { numberFlag, type ParsedArgs } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { numberFlag } from "../args.ts"
 import { launchBrowser } from "../deck/preview.ts"
-import {
-  readManifest,
-  type ScreenshotEntry,
-  type ScreenshotManifest,
-  screenshotDirectory,
+import type {
+  ScreenshotEntry,
+  ScreenshotManifest,
 } from "../deck/screenshot-store.ts"
+import { readManifest, screenshotDirectory } from "../deck/screenshot-store.ts"
 import { write } from "../output.ts"
 import { projectPath } from "../project.ts"
 
@@ -27,7 +26,7 @@ function escapeHtml(value: string) {
 function composeCell(slide: ScreenshotEntry) {
   return `<figure>
       <img alt="${escapeHtml(slide.title)}" src="./${encodeURIComponent(slide.file)}" />
-      <figcaption><b>${slide.number}</b> ${escapeHtml(slide.title)} <span>/slides/${escapeHtml(slide.id)}</span></figcaption>
+      <figcaption><b>${slide.number}</b> ${escapeHtml(slide.title)} <span>${escapeHtml(slide.href)}</span></figcaption>
     </figure>`
 }
 

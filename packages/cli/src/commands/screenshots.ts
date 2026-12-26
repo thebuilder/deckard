@@ -1,21 +1,22 @@
 import path from "node:path"
 
 import type { Page } from "playwright"
-
-import { booleanFlag, numberFlag, type ParsedArgs } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, numberFlag } from "../args.ts"
+import type { CanvasSession, SlideRoute } from "../deck/preview.ts"
 import {
-  type CanvasSession,
   openSlide,
   previewProfile,
   withCanvasSession,
 } from "../deck/preview.ts"
+import type { ScreenshotEntry } from "../deck/screenshot-store.ts"
 import {
   resetScreenshotDirectory,
-  type ScreenshotEntry,
   screenshotDirectory,
   writeManifest,
 } from "../deck/screenshot-store.ts"
-import { type ColorMode, write } from "../output.ts"
+import type { ColorMode } from "../output.ts"
+import { write } from "../output.ts"
 
 // The route title is the slide title, run through the metadata template.
 function slideTitle(documentTitle: string) {
@@ -25,11 +26,11 @@ function slideTitle(documentTitle: string) {
 async function captureSlide(
   page: Page,
   baseUrl: string,
-  id: string,
+  { href, id }: SlideRoute,
   number: number,
   colorMode: ColorMode
 ): Promise<ScreenshotEntry> {
-  await openSlide(page, baseUrl, id, colorMode)
+  await openSlide(page, baseUrl, href, colorMode)
 
   const file = `${id}.png`
 
@@ -39,7 +40,7 @@ async function captureSlide(
     type: "png",
   })
 
-  return { file, id, number, title: slideTitle(await page.title()) }
+  return { file, href, id, number, title: slideTitle(await page.title()) }
 }
 
 export function runScreenshots(args: ParsedArgs): Promise<void> {
@@ -48,27 +49,38 @@ export function runScreenshots(args: ParsedArgs): Promise<void> {
   const skipBuild = booleanFlag(args, "skip-build")
   const max = numberFlag(args, "max", Number.POSITIVE_INFINITY)
 
-  async function captureSlides({ baseUrl, canvas, ids, page }: CanvasSession) {
+  async function captureSlides({
+    baseUrl,
+    canvas,
+    page,
+    slides,
+  }: CanvasSession) {
     resetScreenshotDirectory()
 
-    const slides: ScreenshotEntry[] = []
+    const captured: ScreenshotEntry[] = []
 
-    for (const [index, id] of ids.slice(0, max).entries()) {
+    for (const [index, slide] of slides.slice(0, max).entries()) {
       // biome-ignore lint/performance/noAwaitInLoops: slides are captured one at a time on a single page
-      const entry = await captureSlide(page, baseUrl, id, index + 1, colorMode)
+      const entry = await captureSlide(
+        page,
+        baseUrl,
+        slide,
+        index + 1,
+        colorMode
+      )
 
-      slides.push(entry)
+      captured.push(entry)
       write(`Captured ${entry.file}`)
     }
 
     writeManifest({
       canvas: { height: canvas.height, width: canvas.width },
       colorMode,
-      slides,
+      slides: captured,
     })
 
     write(
-      `${slides.length} slides at ${canvas.width}x${canvas.height} in ${screenshotDirectory}`
+      `${captured.length} slides at ${canvas.width}x${canvas.height} in ${screenshotDirectory}`
     )
   }
 

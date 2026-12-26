@@ -3,16 +3,14 @@
 Presentations built out of React components: fixed layouts, speaker notes,
 themes, and PDF export.
 
-A slide is a React component. A chart, a live demo, a
-form, or an awaited database query goes on a slide the same way it goes in an
-app, because a deck is a Next.js app: routes, Server Components, your
-components, your styles.
+A deck is a Next.js app, and a slide is a React component. A chart, a live demo,
+a form, or an awaited database query goes on a slide the same way it goes on a
+page.
 
-Deckard supplies the parts a presentation needs and an app does not. A fixed
-1920x1080 canvas that scales to whatever screen it lands on, so a slide looks
-the same on a laptop, a projector, and in the exported PDF. Keyboard and
-swipe navigation, step reveals, a command menu, and a presenter window carrying your
-notes. Themes you can take ownership of the moment you want to.
+Deckard adds what a presentation needs: a fixed 1920x1080 canvas that looks the
+same on a laptop, a projector, and in the exported PDF, keyboard and swipe
+navigation, step reveals, an overview of every slide, a presenter window with your notes,
+and themes you can edit.
 
 ![A slide from the reference deck](assets/deck.png)
 
@@ -26,14 +24,13 @@ cd my-talk
 npm run dev
 ```
 
-That writes a Next.js app, installs it, commits it, and typechecks it. Open
-`deck/slides.tsx`, where the sample deck is yours to delete.
+That writes a Next.js app, installs it, commits it, and typechecks it. The
+slides are in `deck/slides.tsx`.
 
-`init` takes `--theme <name>` for any built-in, `--empty` to skip the sample
-deck, and `--no-install` or `--no-git`. Run `deckard --help` for the names, or
-read the [theme gallery](https://deckard.thebuilder.dk/themes). It asks no
-questions. It installs with whichever package manager ran it, and writes no
-`packageManager` field, so nobody who clones your deck is locked to your choice.
+`init` takes `--theme <name>` for any theme in the
+[gallery](https://deckard.thebuilder.dk/themes) and `--empty` to skip the sample
+deck. The CLI installs into the deck, so run its other commands from there with
+`npx deckard <command>`, or through scripts such as `npm run deck:validate`.
 
 ## What a deck looks like
 
@@ -43,8 +40,8 @@ export const slides: SlideDefinition[] = [
   {
     slug: "intro",
     title: "What we shipped",
-    notes: "Speaker-only. Reaches the presenter window, never the room.",
-    body: <HeroSlide eyebrow="Q1 review" />,
+    notes: "Start with the outage. Everyone remembers it.",
+    body: <HeroSlide />,
   },
   {
     title: "Adoption",
@@ -53,36 +50,27 @@ export const slides: SlideDefinition[] = [
 ]
 ```
 
-An array of objects with a `body`. Everything else is optional. The fourth
-slide is served at `/slides/4` unless you give it a `slug`, and a slide that
-outgrows the array moves to `deck/slides/<name>.slide.tsx`, where it can await
-data before it renders. Discovery picks those files up. The array still decides
-the order.
+Only `body` is required. The fourth slide is served at `/slides/4` unless you
+give it a `slug`. A slide that outgrows the array moves to
+`deck/slides/<name>.slide.tsx`, and discovery adds it to the array.
 
 ## The packages
 
-| Package | What it holds |
-| --- | --- |
-| `@thebuilder/deckard-core` | the deck contract, the canvas, the shell, navigation, presenter mode, the route adapters |
-| `@thebuilder/deckard-themes` | the built-in themes, imported rather than installed, ejected into your repo when you want to edit one |
-| `@thebuilder/deckard-cli` | the `deckard` binary: scaffold, validate, screenshot, export |
+| Package                      | What it holds                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `@thebuilder/deckard-core`   | the deck contract, the canvas, the shell, navigation, presenter mode, the route adapters |
+| `@thebuilder/deckard-themes` | the built-in themes, ejected into your repo when you want to edit one                    |
+| `@thebuilder/deckard-cli`    | the `deckard` binary: scaffold, validate, screenshot, export                             |
 
-A theme is one import. Write `theme: nexus` in `deck/deck.ts` and the deck is a
-flight console; run `deckard add theme phosphor` and it is a green CRT.
-`deckard eject theme` copies the source into `deck/theme/` and it is yours from
-then on.
+`deck/deck.ts` imports the theme. To switch themes, change the import or run
+`deckard add theme phosphor`. To edit one, run `deckard eject theme`, which
+copies its source into `deck/theme/`.
 
-A theme that comes from a design set in a real face carries that face: Chivo and
-Azeret Mono for blueprint, Source Serif 4 and Public Sans for ledger, Schibsted
-Grotesk for meridian, Orbitron and IBM Plex for nexus, JetBrains Mono for
-phosphor, the IBM Plex family for quorum. Every one is SIL Open Font
-License 1.1 and ships inside the package, subset and self-hosted, so a deck
-renders offline and never calls a font host. A theme on a system stack downloads
-nothing, and a deck only pays for the theme it uses.
+Built-in themes ship their fonts, subset and self-hosted, under the SIL Open
+Font License.
 
-Slide blocks are the other half, and they work the other way around. Those
-install as source through the shadcn registry, because a layout is something
-you edit.
+Slide blocks install into the deck as source through the shadcn registry, so you
+can edit the layouts.
 
 ## Documentation
 
@@ -93,22 +81,20 @@ The docs site is [deckard.thebuilder.dk](https://deckard.thebuilder.dk), built f
 pnpm --filter docs dev
 ```
 
-It covers writing slides, the canvas, presenting, themes and the token
-contract, the CLI, and the deck config. `AGENTS.md` and
-`.claude/skills/slide-authoring/SKILL.md` are the same material written for
-coding agents.
+Coding agents should start from `AGENTS.md` and
+`.claude/skills/slide-authoring/SKILL.md`.
 
 ## Working on Deckard
 
-A pnpm workspace on Turborepo. Node 20.9 or newer, the floor the packages
-declare in `engines` and `deckard doctor` checks. CI runs Node 24.
+A pnpm workspace on Turborepo. Node 20.19 or newer in the 20 line, or 22.12 or newer,
+which is what `deckard doctor` checks. CI runs Node 24.
 
-| Path | What it is |
-| --- | --- |
-| `packages/core`, `packages/themes`, `packages/cli` | the published packages |
-| `apps/playground` | the deck. It exercises every feature, so it is a test surface rather than a template |
-| `apps/docs` | the documentation site, which also serves the block registry |
-| `tools/*` | smoke tests that pack the packages and build scratch apps against them |
+| Path                                               | What it is                                                             |
+| -------------------------------------------------- | ---------------------------------------------------------------------- |
+| `packages/core`, `packages/themes`, `packages/cli` | the published packages                                                 |
+| `apps/playground`                                  | the reference deck, which exercises every feature                      |
+| `apps/docs`                                        | the documentation site, which also serves the block registry           |
+| `tools/*`                                          | smoke tests that pack the packages and build scratch apps against them |
 
 ```bash
 pnpm install
@@ -124,20 +110,18 @@ pnpm typecheck
 pnpm test                # node and browser projects, on chromium, firefox, and webkit
 pnpm build
 pnpm validate            # the deck resolves, the theme is coherent, registry paths exist
-pnpm check-overflow      # fails naming any slide the canvas clips
+pnpm check-overflow      # fails naming any slide that loses content
 pnpm release:pack        # build, pack, inspect, then scaffold a deck from the tarballs
 ```
 
-`pnpm deck:contact-sheet` puts every slide in one image, which is the fastest
-way to see what a change did to a deck. `pnpm deck:screenshots` and
-`pnpm export:pdf` do the obvious things.
+To review a change by eye, run `pnpm deck:screenshots`, which writes one PNG per
+slide into `apps/playground/out/screenshots`, then `pnpm deck:contact-sheet`,
+which puts them in one image. `pnpm export:pdf` writes
+`apps/playground/out/slides.pdf`.
 
-Slides added to the playground demonstrate the framework. They are nobody's
-presentation and they ship to nobody.
-
-Set `routes.slides` when a site hosts more than one deck. Set
-`routes.presenter` to its matching presenter page, or to `false` when that deck
-does not expose presenter mode.
+`registry.json` publishes the slide blocks. `pnpm registry:build` compiles it
+into `apps/docs/public/r`, and the docs site serves each item at
+`/r/<name>.json`. Edit the blocks in `apps/playground/app/slides/blocks`.
 
 ## License
 

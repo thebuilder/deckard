@@ -35,17 +35,17 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "shadcn": "^4.19.1",
-    "vite": "^8.2.2"
+    "shadcn": "^4.24.1",
+    "vite": "^8.4.6"
   },
   "devDependencies": {
     "@thebuilder/deckard-core": "workspace:*",
     "@thebuilder/deckard-themes": "workspace:*",
-    "@types/node": "^26.4.0",
+    "@types/node": "^26.6.12",
     "pdf-lib": "^1.17.1",
-    "playwright": "^1.62.1",
-    "typescript": "^7.0.2",
-    "vitest": "^4.1.11"
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@thebuilder/deckard-core": ">=0.0.1",
@@ -64,7 +64,7 @@
     }
   },
   "engines": {
-    "node": ">=20.9"
+    "node": "^20.19.0 || >=22.12.0"
   },
   "publishConfig": {
     "access": "public"

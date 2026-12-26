@@ -3,11 +3,13 @@
 import { MonitorUp } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import type { SlideSummary } from "../deck/types"
-import {
-  PRESENTER_CHANNEL_NAME,
-  type PresenterChannelMessage,
-  type PresenterSlideState,
+import { deckId } from "../lib/deck-id"
+import { isTypingTarget } from "../lib/event-target"
+import type {
+  PresenterChannelMessage,
+  PresenterSlideState,
 } from "../types/presenter"
+import { PRESENTER_CHANNEL_NAME } from "../types/presenter"
 import { Button } from "../ui/button"
 import { useSlideStepper } from "./slide-stepper"
 
@@ -66,17 +68,26 @@ function buildPresenterState({
   }
 }
 
-export function PresenterSync(props: PresenterSyncProps) {
+export function PresenterSync({
+  enabled,
+  next,
+  notes,
+  slide,
+  slides,
+}: PresenterSyncProps) {
   const stepper = useSlideStepper()
   const channelRef = useRef<BroadcastChannel | null>(null)
   const currentStep = stepper?.currentStep ?? 0
   const state = useMemo(
     () =>
       buildPresenterState({
-        ...props,
         currentStep,
+        next,
+        notes,
+        slide,
+        slides,
       }),
-    [currentStep, props]
+    [currentStep, next, notes, slide, slides]
   )
   const stateRef = useRef(state)
 
@@ -85,14 +96,7 @@ export function PresenterSync(props: PresenterSyncProps) {
   }, [state])
 
   useEffect(() => {
-    if (!props.enabled) {
-      return
-    }
-
-    if (
-      typeof window === "undefined" ||
-      typeof BroadcastChannel === "undefined"
-    ) {
+    if (!enabled || typeof BroadcastChannel === "undefined") {
       return
     }
 
@@ -105,6 +109,8 @@ export function PresenterSync(props: PresenterSyncProps) {
       }
 
       channel.postMessage({
+        from: deckId,
+        isAnswer: true,
         payload: stateRef.current,
         type: "slide-state",
       } satisfies PresenterChannelMessage)
@@ -117,43 +123,53 @@ export function PresenterSync(props: PresenterSyncProps) {
       channel.close()
       channelRef.current = null
     }
-  }, [props.enabled])
+  }, [enabled])
 
   useEffect(() => {
-    if (!(props.enabled && channelRef.current)) {
+    if (!(enabled && channelRef.current)) {
       return
     }
 
     channelRef.current.postMessage({
+      from: deckId,
       payload: state,
       type: "slide-state",
     } satisfies PresenterChannelMessage)
-  }, [props.enabled, state])
+  }, [enabled, state])
 
   return null
 }
 
+// A window opened a moment ago is on about:blank. One that shows an error page or
+// another site does not say where it is.
+function isShowing(target: Window, href: string) {
+  try {
+    const { pathname } = new URL(href, window.location.href)
+
+    return new URL(target.location.href).pathname === pathname
+  } catch {
+    return false
+  }
+}
+
+// An empty address finds the open presenter window without loading it again,
+// which keeps its timer running.
 function openPresenterWindow(href: string) {
   const presenterWindow = window.open(
-    href,
+    "",
     "slideshow-presenter",
     "popup=yes,width=1420,height=920,left=80,top=60"
   )
 
-  presenterWindow?.focus()
-}
-
-export function isTypingTarget(target: EventTarget | null) {
-  if (!(target instanceof HTMLElement)) {
-    return false
+  if (!presenterWindow) {
+    return
   }
 
-  return (
-    target.isContentEditable ||
-    target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    target instanceof HTMLSelectElement
-  )
+  if (!isShowing(presenterWindow, href)) {
+    presenterWindow.location.href = href
+  }
+
+  presenterWindow.focus()
 }
 
 export function PresenterKeyboardShortcut({
@@ -202,7 +218,7 @@ export function PresenterPopoutButton({
   return (
     <Button
       aria-label="Open presenter view"
-      className="border-border/70 bg-background/80 text-muted-foreground backdrop-blur-sm hover:bg-accent/70 hover:text-foreground"
+      className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
       onClick={open}
       size="icon-sm"
       title="Open presenter view"

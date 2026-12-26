@@ -8,7 +8,11 @@ export {
   resolveSlides,
 } from "./deck/resolve-slides"
 export { deckSiteUrl } from "./deck/site-url"
-export { toSlideSummaries, toSlideSummary } from "./deck/slide-summary"
+export {
+  toOverviewSlides,
+  toSlideSummaries,
+  toSlideSummary,
+} from "./deck/slide-summary"
 export type { ResolvedBackground } from "./deck/theme"
 export {
   canSwitchColorMode,
@@ -28,6 +32,7 @@ export type {
   DeckPresentation,
   DeckRoutes,
   DeckRoutesConfig,
+  OverviewSlide,
   ResolvedSlide,
   SlideColorMode,
   SlideComponent,

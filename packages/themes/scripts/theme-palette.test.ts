@@ -7,9 +7,9 @@ import {
   toCardColor,
 } from "./theme-palette.ts"
 
-const colorMixError = /Theme "demo" sets --primary to color-mix/
-const unparsedError = /Theme "demo" sets --primary to oklch\(0\.5 wide 20\)/
-const opaqueHex = /^#[\da-f]{6}$/
+const colorMixError = /Theme "demo" sets --primary to color-mix/u
+const unparsedError = /Theme "demo" sets --primary to oklch\(0\.5 wide 20\)/u
+const opaqueHex = /^#[\da-f]{6}$/u
 
 describe("oklchToHex", () => {
   it("converts the sRGB primaries and the extremes", () => {

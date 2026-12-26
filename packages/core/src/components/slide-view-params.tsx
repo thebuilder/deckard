@@ -3,7 +3,9 @@
 import { useSearchParams } from "next/navigation"
 import { Suspense, useEffect, useSyncExternalStore } from "react"
 
-export interface SlideViewParams {
+interface SlideViewParams {
+  /** The slide these were read for. A slide that is mounting still sees the last one's. */
+  href?: string
   isPresenterPreview: boolean
   isResolved: boolean
   step: number
@@ -36,6 +38,7 @@ function getServerSnapshot() {
 
 function publish(next: SlideViewParams) {
   if (
+    next.href === currentParams.href &&
     next.isPresenterPreview === currentParams.isPresenterPreview &&
     next.isResolved === currentParams.isResolved &&
     next.step === currentParams.step
@@ -71,22 +74,22 @@ export function useSlideViewParams() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
 
-function SlideViewParamsReader() {
+function SlideViewParamsReader({ href }: { href?: string }) {
   const searchParams = useSearchParams()
   const isPresenterPreview = searchParams.get("presenterPreview") === "1"
   const step = parseStep(searchParams.get("step"))
 
   useEffect(() => {
-    publish({ isPresenterPreview, isResolved: true, step })
-  }, [isPresenterPreview, step])
+    publish({ href, isPresenterPreview, isResolved: true, step })
+  }, [href, isPresenterPreview, step])
 
   return null
 }
 
-export function SlideViewParamsBoundary() {
+export function SlideViewParamsBoundary({ href }: { href?: string }) {
   return (
     <Suspense fallback={null}>
-      <SlideViewParamsReader />
+      <SlideViewParamsReader href={href} />
     </Suspense>
   )
 }

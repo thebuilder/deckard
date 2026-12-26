@@ -16,6 +16,7 @@ import type { SlideSummary } from "../deck/types"
 import { cn } from "../lib/utils"
 import { Button } from "../ui/button"
 import { SlideshowColorModeToggle } from "./color-mode-toggle"
+import { OverviewButton } from "./overview-controls"
 import { PresenterPopoutButton } from "./presenter-controls"
 import { SlideCommandCenter } from "./slide-command-center"
 import { useSlideStepper } from "./slide-stepper"
@@ -220,6 +221,7 @@ interface DeckControlsProps {
   currentNumber: number
   deckTitle: string
   next?: SlideSummary
+  overviewHref?: string
   presenterHref?: string
   previous?: SlideSummary
   showColorModeToggle: boolean
@@ -231,6 +233,7 @@ export function DeckControls({
   currentNumber,
   deckTitle,
   next,
+  overviewHref,
   presenterHref,
   previous,
   showColorModeToggle,
@@ -256,10 +259,10 @@ export function DeckControls({
 
   const previousHref = previous?.href
   const nextHref = next?.href
+  const currentSlide = slides[currentNumber - 1]
 
   const goPrevious = useCallback(() => {
-    if (stepper?.canRetreat) {
-      stepper.retreat()
+    if (stepper?.previous()) {
       return
     }
 
@@ -269,8 +272,7 @@ export function DeckControls({
   }, [previousHref, router, stepper])
 
   const goNext = useCallback(() => {
-    if (stepper?.canAdvance) {
-      stepper.advance()
+    if (stepper?.next()) {
       return
     }
 
@@ -292,7 +294,7 @@ export function DeckControls({
     <nav
       aria-label="Deck controls"
       className={cn(
-        "pointer-events-none pointer-coarse:static absolute right-0 bottom-0 z-50 flex items-center pointer-coarse:justify-end gap-2 p-3 sm:p-4",
+        "pointer-events-none absolute right-0 bottom-0 z-50 flex items-center gap-2 p-3 sm:p-4 print:hidden pointer-coarse:static pointer-coarse:justify-end",
         controlsHiddenClass
       )}
       data-deck-controls=""
@@ -303,7 +305,7 @@ export function DeckControls({
         <Button
           aria-expanded={isRevealed}
           aria-label={isRevealed ? "Hide deck controls" : "Show deck controls"}
-          className="pointer-events-auto pointer-coarse:hidden border-border/70 bg-background/80 text-muted-foreground backdrop-blur-sm"
+          className="border-border/70 bg-background/80 text-muted-foreground pointer-events-auto backdrop-blur-sm pointer-coarse:hidden"
           onClick={togglePinned}
           size="icon-sm"
           type="button"
@@ -323,7 +325,7 @@ export function DeckControls({
           "flex items-center gap-2 transition-[opacity,transform] duration-150 ease-out motion-reduce:translate-y-0 motion-reduce:transition-none",
           isRevealed
             ? "pointer-events-auto translate-y-0 opacity-100"
-            : "pointer-events-none pointer-coarse:pointer-events-auto pointer-coarse:translate-y-0 translate-y-2 opacity-0 pointer-coarse:opacity-100"
+            : "pointer-events-none translate-y-2 opacity-0 pointer-coarse:pointer-events-auto pointer-coarse:translate-y-0 pointer-coarse:opacity-100"
         )}
         data-deck-controls-cluster=""
       >
@@ -334,12 +336,15 @@ export function DeckControls({
           onOpenChange={setIsCommandOpen}
           slides={slides}
         />
+        {overviewHref && currentSlide ? (
+          <OverviewButton href={overviewHref} slideId={currentSlide.id} />
+        ) : null}
         {presenterHref ? <PresenterPopoutButton href={presenterHref} /> : null}
         {showColorModeToggle ? <SlideshowColorModeToggle /> : null}
 
         <Button
           aria-label="Previous slide"
-          className="border-border/70 bg-background/80 text-muted-foreground backdrop-blur-sm hover:bg-accent/70 hover:text-foreground"
+          className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
           disabled={!hasPrevious}
           onClick={goPrevious}
           size="icon-sm"

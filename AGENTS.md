@@ -60,25 +60,25 @@ there, against their own `deck/` directory.
 
 All of these run from the root.
 
-| Command                    | What it does                                                |
-| -------------------------- | ----------------------------------------------------------- |
-| `pnpm dev`                 | playground on :3000                                          |
-| `pnpm build`               | builds every app                                             |
-| `pnpm typecheck`           | `tsc` across the workspace                                   |
-| `pnpm test`                | vitest, node and browser projects                            |
-| `pnpm lint`                | ultracite fix, warnings are errors                           |
-| `pnpm analyze`             | fallow dead code, duplication, health                        |
+| Command                    | What it does                                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------------------------- |
+| `pnpm dev`                 | playground on :3000                                                                            |
+| `pnpm build`               | builds every app                                                                               |
+| `pnpm typecheck`           | `tsc` across the workspace                                                                     |
+| `pnpm test`                | vitest, node and browser projects                                                              |
+| `pnpm lint`                | ultracite fix, warnings are errors                                                             |
+| `pnpm analyze`             | fallow dead code, duplication, health                                                          |
 | `pnpm cli:build`           | builds `@thebuilder/deckard-core`, `@thebuilder/deckard-themes`, and `@thebuilder/deckard-cli` |
-| `pnpm deck:validate`       | deck resolves, theme is coherent, registry paths exist       |
-| `pnpm deck:doctor`         | node, package resolution, stylesheet import, deck, routes    |
-| `pnpm deck:check-overflow` | fails listing slides that lose content to the canvas edge, the chrome, or a clipped box |
-| `pnpm deck:screenshots`    | one PNG per slide at canvas size, `--light` for light mode   |
-| `pnpm deck:contact-sheet`  | every screenshot in one grid image for review                |
-| `pnpm export:pdf`          | one PDF page per slide at canvas size                        |
-| `pnpm registry:build`      | compiles `registry.json` into `apps/docs/public/r`           |
-| `pnpm smoke:package`       | packs `@thebuilder/deckard-core` and builds a scratch app against it    |
-| `pnpm smoke:registry`      | installs the registry into a scratch app and builds it       |
-| `pnpm smoke:cli`           | `deckard init` from the packed CLI on pnpm and npm, then build, validate, shoot it |
+| `pnpm deck:validate`       | deck resolves, theme is coherent, registry paths exist                                         |
+| `pnpm deck:doctor`         | node, package resolution, stylesheet import, deck, routes                                      |
+| `pnpm deck:check-overflow` | fails listing slides that lose content to the canvas edge, the chrome, or a clipped box        |
+| `pnpm deck:screenshots`    | one PNG per slide at canvas size, `--light` for light mode                                     |
+| `pnpm deck:contact-sheet`  | every screenshot in one grid image for review                                                  |
+| `pnpm export:pdf`          | one PDF page per slide at canvas size                                                          |
+| `pnpm registry:build`      | compiles `registry.json` into `apps/docs/public/r`                                             |
+| `pnpm smoke:package`       | packs `@thebuilder/deckard-core` and builds a scratch app against it                           |
+| `pnpm smoke:registry`      | installs the registry into a scratch app and builds it                                         |
+| `pnpm smoke:cli`           | `deckard init` from the packed CLI on pnpm and npm, then build, validate, shoot it             |
 
 `deck:validate` takes about a second. Run it after any structural change: a new
 slug, a moved slide module, a theme edit, a registry path. Run
@@ -148,7 +148,7 @@ is what generates it, so a change to that shape belongs in
 - The runtime depends on the token contract, never on a preset. Presets live in `@thebuilder/deckard-themes`, a theme is data the deck chooses, and `packages/core` must not reference it: the dependency runs one way, `@thebuilder/deckard-themes` takes `SlideTheme` from `@thebuilder/deckard-core` as a type-only import and names it a peer, so nothing crosses at runtime. A theme's stylesheet is copied into `dist` next to its compiled module by `scripts/copy-theme-assets.ts`, which is why importing the module carries its CSS.
 - New runtime code goes in `packages/core` and gets an export. New deck content goes in `apps/playground`. If a component names the deck, a color, or a slide, it is deck content.
 - A new export means adding it to the matching index file, and a new subpath means adding it to the `exports` map in `packages/core/package.json`, where every entry points at `dist`. `packages/core/src/index.ts`, `src/components/index.ts`, and `src/ui/index.ts` are the only barrels, and biome allows barrels only there.
-- Route files belong to `@thebuilder/deckard-core/next`. An app's `app/slides/[id]/page.tsx`, `app/presenter/page.tsx`, `app/sitemap.ts`, and `app/page.tsx` are re-exports of `createSlideRoute`, `createPresenterPage`, `createDeckSitemap`, and `createFirstSlideRedirect`. `app/slides/[id]/opengraph-image.tsx` re-exports `createSlideShareCard` from `@thebuilder/deckard-core/share-card`, an entry of its own because `next/og` loads a WebAssembly renderer. The share card route is optional, so `deckard doctor` does not require it. Every absolute URL a deck publishes, the sitemap and the `metadataBase` in the root layout and the slide route, comes from `deckSiteUrl()` in `@thebuilder/deckard-core`. `apps/playground` is the one exception: its two decks, `/slides` and `/example`, render the slide page themselves so the theme picker can hand the canvas another built-in, and still take `generateMetadata` and `generateStaticParams` from `createSlideRoute`. The switch is in `apps/playground/components/theme-switch/`, and `deckard init` writes the re-export. A slide URL takes `?theme=<id>` and `?mode=light|dark`, and a page that frames the deck hides the in-deck picker and can post `{ type: "deckard:view", theme, mode }` to it, which is how the docs site drives its embedded decks.
+- Route files belong to `@thebuilder/deckard-core/next`. An app's `app/slides/[id]/page.tsx`, `app/presenter/page.tsx`, `app/overview/page.tsx`, `app/sitemap.ts`, and `app/page.tsx` are re-exports of `createSlideRoute`, `createPresenterPage`, `createOverviewPage`, `createDeckSitemap`, and `createFirstSlideRedirect`. `app/slides/[id]/opengraph-image.tsx` re-exports `createSlideShareCard` from `@thebuilder/deckard-core/share-card`, an entry of its own because `next/og` loads a WebAssembly renderer. The share card route is optional, so `deckard doctor` does not require it. Every absolute URL a deck publishes, the sitemap and the `metadataBase` in the root layout and the slide route, comes from `deckSiteUrl()` in `@thebuilder/deckard-core`. `apps/playground` is the one exception: its two decks, `/slides` and `/example`, render the slide page and the overview themselves so the theme picker can hand the canvas another built-in, and still take `generateMetadata` and `generateStaticParams` from `createSlideRoute`. The switch is in `apps/playground/components/theme-switch/`, and `deckard init` writes the re-export. A slide URL takes `?theme=<id>` and `?mode=light|dark`, and a page that frames the deck hides the in-deck picker and can post `{ type: "deckard:view", theme, mode }` to it, which is how the docs site drives its embedded decks.
 - The slide route is static. Nothing in it may read the request: `presenterPreview` and `step` are read on the client, so the whole deck prerenders.
 - Nothing heavy or async belongs in the components barrel. `CodeBlock` sits behind its own entry point because shiki loads WebAssembly, and a discovered slide module that reaches it through the barrel would throw.
 - Adding a dependency to the runtime means adding it to `packages/core/package.json`, not the app's. `pnpm smoke:package` catches the ones that only work because the workspace hoisted them.
@@ -174,7 +174,8 @@ is what generates it, so a change to that shape belongs in
 - Read the Next.js docs for the pinned version in `node_modules/next/dist/docs/`
   before writing App Router code. The APIs move fast, and `next dev` is
   configured not to inject its own agent-rules block into this file
-  (`agentRules: false` in each app's `next.config.ts`).
+  (`agentRules: false` in each app's `next.config.ts`, with
+  `experimental.agentUpgrade: false` for its upgrade reminders).
 
 ## Writing
 

@@ -42,11 +42,11 @@ function SlideCommandOption({
       onSelect={handleSelect}
       value={`${slide.number} ${slide.title} ${slide.id}`}
     >
-      <span className="inline-flex min-w-10 text-muted-foreground tabular-nums">
+      <span className="text-muted-foreground inline-flex min-w-10 tabular-nums">
         {slideCountLabel(slide, 2)}
       </span>
       <span className="truncate">{slide.title}</span>
-      <span className="hidden truncate text-muted-foreground text-xs md:inline">
+      <span className="text-muted-foreground hidden truncate text-xs md:inline">
         {slide.id}
       </span>
       {isCurrent ? <CommandShortcut>Current</CommandShortcut> : null}
@@ -99,11 +99,11 @@ export function SlideCommandCenter({
   return (
     <>
       <Button
-        aria-label="Open slide command center"
-        className="border-border/70 bg-background/80 text-muted-foreground backdrop-blur-sm hover:bg-accent/70 hover:text-foreground"
+        aria-label="Go to slide"
+        className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
         onClick={openDialog}
         size="icon-sm"
-        title="Open slide command center (Cmd K)"
+        title="Go to slide (Cmd K)"
         type="button"
         variant="outline"
       >
@@ -117,7 +117,7 @@ export function SlideCommandCenter({
         open={isOpen}
         title={deckTitle}
       >
-        <Command>
+        <Command label="Go to slide">
           <CommandInput placeholder="Go to slide by number, title, or id..." />
           <CommandList>
             <CommandEmpty>No slides found.</CommandEmpty>

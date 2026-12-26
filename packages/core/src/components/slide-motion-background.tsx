@@ -4,6 +4,7 @@ import { useEffect, useRef, useSyncExternalStore } from "react"
 import { isCapturing } from "../deck/capture"
 import type { MotionFieldHandle } from "../lib/motion-field"
 import type { SlideMotionField } from "../types/slides"
+import { useIsPresenterPreview } from "./slide-context"
 import { useSlideViewParams } from "./slide-view-params"
 
 interface SlideMotionBackgroundProps {
@@ -69,8 +70,10 @@ export function SlideMotionBackground({
   frozen = false,
 }: SlideMotionBackgroundProps) {
   const params = useSlideViewParams()
+  // A thumbnail in the overview is a preview the URL knows nothing about.
+  const isPreview = useIsPresenterPreview() || params.isPresenterPreview
 
-  if (!params.isResolved || params.isPresenterPreview) {
+  if (!params.isResolved || isPreview) {
     return null
   }
 
@@ -100,7 +103,6 @@ function MotionFieldCanvas({
     const canvas = canvasRef.current
     let cancelled = false
 
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: TypeScript types ref.current as nullable, so the guard is required to compile
     if (!canvas) {
       return
     }

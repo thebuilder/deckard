@@ -50,7 +50,7 @@ export function SlideCanvas({
   return (
     <div
       className={cn(
-        "relative overflow-hidden bg-background text-foreground",
+        "bg-background text-foreground relative overflow-hidden",
         theme.className
       )}
       data-canvas-height={canvas.height}

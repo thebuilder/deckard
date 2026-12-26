@@ -1,5 +1,6 @@
 import fs from "node:fs"
 import process from "node:process"
+import type { Deck, DeckRoutes } from "@thebuilder/deckard-core"
 
 import { loadDeck } from "../deck/deck-module.ts"
 import { toolingPackages } from "../deck/tooling.ts"
@@ -18,16 +19,50 @@ interface Check {
   ok: boolean
 }
 
-const minimumNode = "20.9.0"
+// The range vite declares, which loads the deck for validate and doctor. Each
+// entry is a floor inside its own major, and the last one is open ended.
+const nodeFloors = ["20.19.0", "22.12.0"]
+const nodeRange = "node 20.19 or newer in the 20 line, or node 22.12 or newer"
 const styleImport = '@import "@thebuilder/deckard-core/styles.css"'
-const versionPattern = /^(\d+)\.(\d+)\.(\d+)/
+const versionPattern = /^(\d+)\.(\d+)\.(\d+)/u
 
-const routeAdapters = [
-  { adapter: "createSlideRoute", file: "app/slides/[id]/page.tsx" },
-  { adapter: "createPresenterPage", file: "app/presenter/page.tsx" },
-  { adapter: "createDeckSitemap", file: "app/sitemap.ts" },
-  { adapter: "createFirstSlideRedirect", file: "app/page.tsx" },
-]
+const defaultRoutes: DeckRoutes = {
+  overview: false,
+  presenter: "/presenter",
+  slides: "/slides",
+}
+
+interface RouteAdapter {
+  adapter: string
+  file: string
+}
+
+/** The files a deck needs for the routes it configures. */
+export function routeAdapters({
+  overview,
+  presenter,
+  slides,
+}: DeckRoutes): RouteAdapter[] {
+  return [
+    { adapter: "createSlideRoute", file: `app${slides}/[id]/page.tsx` },
+    ...(presenter
+      ? [
+          {
+            adapter: "createPresenterPage",
+            file: `app${presenter}/page.tsx`,
+          },
+        ]
+      : []),
+    ...(overview
+      ? [{ adapter: "createOverviewPage", file: `app${overview}/page.tsx` }]
+      : []),
+    { adapter: "createDeckSitemap", file: "app/sitemap.ts" },
+    // A deck that moves off /slides usually shares the app with a page at /.
+    ...(slides === defaultRoutes.slides
+      ? [{ adapter: "createFirstSlideRedirect", file: "app/page.tsx" }]
+      : []),
+  ]
+}
 
 function read(relativePath: string): string | null {
   try {
@@ -43,7 +78,6 @@ function parts(version: string): number[] {
   return [Number(major ?? 0), Number(minor ?? 0), Number(patch ?? 0)]
 }
 
-// 20.9.0 is a floor, not a major: node 20.5 fails it and node 20.9 passes.
 export function meetsMinimum(version: string, minimum: string): boolean {
   const actual = parts(version)
   const wanted = parts(minimum)
@@ -57,12 +91,22 @@ export function meetsMinimum(version: string, minimum: string): boolean {
   return true
 }
 
+export function isSupportedNode(version: string): boolean {
+  const [major] = parts(version)
+
+  return nodeFloors.some((floor, index) => {
+    const isLast = index === nodeFloors.length - 1
+
+    return meetsMinimum(version, floor) && (isLast || parts(floor)[0] === major)
+  })
+}
+
 function checkNode(): Check {
   return {
     detail: `node ${process.versions.node}`,
-    fix: `Next 16 needs node ${minimumNode} or newer. This repository runs node 24.`,
+    fix: `Deckard needs ${nodeRange}.`,
     name: "node",
-    ok: meetsMinimum(process.versions.node, minimumNode),
+    ok: isSupportedNode(process.versions.node),
   }
 }
 
@@ -149,8 +193,9 @@ function checkStylesheet(): Check {
   }
 }
 
-function checkRoutes(): Check {
-  const missing = routeAdapters.filter((route) => {
+function checkRoutes(routes: DeckRoutes): Check {
+  const adapters = routeAdapters(routes)
+  const missing = adapters.filter((route) => {
     const source = read(route.file)
 
     return !source?.includes(route.adapter)
@@ -159,7 +204,7 @@ function checkRoutes(): Check {
   return {
     detail:
       missing.length === 0
-        ? `${routeAdapters.length} route files re-export their adapter`
+        ? `${adapters.length} route files re-export their adapter`
         : missing
             .map((route) => `${route.file} does not use ${route.adapter}`)
             .join("\n"),
@@ -169,21 +214,26 @@ function checkRoutes(): Check {
   }
 }
 
-async function checkDeck(): Promise<Check> {
+async function checkDeck(): Promise<{ check: Check; deck?: Deck }> {
   try {
     const deck = await loadDeck()
 
     return {
-      detail: `deck/deck.ts loads ${deck.slides.length} slides for "${deck.title}"`,
-      name: "deck",
-      ok: true,
+      check: {
+        detail: `deck/deck.ts loads ${deck.slides.length} slides for "${deck.title}"`,
+        name: "deck",
+        ok: true,
+      },
+      deck,
     }
   } catch (error) {
     return {
-      detail: error instanceof Error ? error.message : String(error),
-      fix: "deckard validate reports the same failure with the slide counts around it.",
-      name: "deck",
-      ok: false,
+      check: {
+        detail: error instanceof Error ? error.message : String(error),
+        fix: "The other checks assume the default routes until the deck loads.",
+        name: "deck",
+        ok: false,
+      },
     }
   }
 }
@@ -207,13 +257,14 @@ function print(checks: Check[]): void {
 }
 
 export async function runDoctor(): Promise<void> {
+  const { check: deckCheck, deck } = await checkDeck()
   const checks = [
     checkNode(),
     checkCore(),
     checkTooling(),
     checkStylesheet(),
-    checkRoutes(),
-    await checkDeck(),
+    checkRoutes(deck?.routes ?? defaultRoutes),
+    deckCheck,
   ]
 
   print(checks)

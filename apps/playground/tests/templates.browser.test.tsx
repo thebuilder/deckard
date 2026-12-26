@@ -1,7 +1,8 @@
 import { SlideStep } from "@thebuilder/deckard-core/components"
 import type { ReactNode } from "react"
 import { act } from "react"
-import { createRoot, type Root } from "react-dom/client"
+import type { Root } from "react-dom/client"
+import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { ContentSlideCard } from "@/app/slides/blocks/templates"
 
@@ -22,9 +23,7 @@ function renderCard(children: ReactNode) {
   act(() => {
     root.render(
       <div data-slide-canvas="">
-        <ContentSlideCard eyebrow="Eyebrow" title="A slide">
-          {children}
-        </ContentSlideCard>
+        <ContentSlideCard title="A slide">{children}</ContentSlideCard>
       </div>
     )
   })

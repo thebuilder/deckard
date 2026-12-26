@@ -2,7 +2,7 @@
 
 import { findSwitchableTheme, themeStorageKey } from "./deck-themes"
 
-export interface ThemeSwitchState {
+interface ThemeSwitchState {
   /**
    * Set when another page frames the deck: a presenter preview, or the docs
    * site's live deck, which brings its own theme controls.
@@ -68,7 +68,7 @@ export function selectThemeId(themeId: string) {
  * and a blocked store both throw, and a deck that cannot remember the choice
  * still switches.
  */
-export function readStoredThemeId(): string | null {
+function readStoredThemeId(): string | null {
   try {
     const stored = window.localStorage.getItem(themeStorageKey)
 

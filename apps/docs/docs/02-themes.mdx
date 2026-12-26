@@ -25,7 +25,7 @@ Or switch an existing deck with `deckard add theme meridian`. See the [themes gu
 
 `defaultColorMode: "system"`, both modes. This is the theme a new deck opens in.
 
-The quietest theme here. A near-white blue-gray in light mode and a cool near-black in dark, flat surfaces with a hairline border and softly rounded corners, no shadow in either mode. A white card on a white sheet with no shadow asks a lot of its border. If a deck of yours reads flat rather than calm, that is the thing to put back.
+The neutral default: a near-white sheet in light mode, a cool near-black in dark, flat cards with a hairline border, and one blue accent. Use it when the content already has color in it.
 
 <ThemePalette theme="meridian" />
 
@@ -35,15 +35,13 @@ The quietest theme here. A near-white blue-gray in light mode and a cool near-bl
 
 `defaultColorMode: "dark"`, both modes.
 
-A live field behind the slides that open, break, state, and close a deck. The four slide roles paint in a WebGL canvas rather than in CSS: `hero` and `breaker` take banded curtains, `closing` an undulating band, and `statement` a soft noise wash. A slide asks for one with its `background`, and on any other theme the same role falls back to a background that theme paints, so the deck keeps working when you switch away.
+Northern lights over a dark blue-green sheet. Slides that open, break, state, or close a deck get slanted curtains of green and teal light, and every other slide is flat. A slide asks for one of the [slide roles](/guides/themes#roles) with its `background`. In a theme that does not paint the role, the slide falls back to a background it does paint.
 
 ```tsx deck/slides.tsx
 { title: "What we shipped in Q1", background: "hero", body: <HeroSlide /> }
 ```
 
-Under every canvas the theme paints a gradient of the same colours, and that gradient is the slide while the runtime loads, on a machine with no WebGL, after a lost context, and in the presenter window's previews. Reduced motion and a capture hold the field on one fixed frame, so two screenshots of a slide are the same image.
-
-Dark is home. Light mode carries its own field colours rather than the dark ones lightened, and both sets sit in `theme.css` beside the rest of the paint. Body copy runs light in Manrope under tightly tracked Space Grotesk display type.
+The curtains move in a WebGL canvas. The theme paints a still gradient in the same colors underneath, which is what shows without WebGL and in the presenter window's previews. Reduced motion and the capture commands hold one fixed frame.
 
 <ThemePalette theme="aurora" />
 
@@ -53,7 +51,7 @@ Dark is home. Light mode carries its own field colours rather than the dark ones
 
 `defaultColorMode: "dark"`, both modes.
 
-A drafting sheet. The background variant that carries the theme is `grid`, which draws a cell pitch and a division pitch over each other from the same corner. Nothing is rounded and nothing is tinted: a section number sits boxed in three strokes of the accent, a card grid is butted together over a field of the line colour so the gutters read as drawn divisions, and an opener's meta row becomes the title block along the foot of the sheet. Body copy runs a weight under regular in both modes, which is what keeps a slide reading as a drawing rather than as a web page.
+A technical drawing: near-white on prussian blue in dark mode, blue on white in light. Faint division lines run behind every slide, and `background: "grid"` adds the small cells between them. Corners are square, and cards share their borders.
 
 <ThemePalette theme="blueprint" />
 
@@ -63,7 +61,7 @@ A drafting sheet. The background variant that carries the theme is `grid`, which
 
 `defaultColorMode: "system"`, both modes.
 
-A bound report. Nothing is rounded and nothing is raised; rules carry the structure a shadow would carry elsewhere. Three families on one slide, each with exactly one job: serif says what the section is, sans argues it, mono numbers it. The accent is oxblood on paper and a warmer rust after dark.
+A printed report. Rules separate the content, corners are square, and there are no shadows. Headings and figures are in Source Serif 4, body copy in Public Sans. The accent is oxblood on paper and a lighter red in dark mode.
 
 <ThemePalette theme="ledger" />
 
@@ -73,7 +71,7 @@ A bound report. Nothing is rounded and nothing is raised; rules carry the struct
 
 `defaultColorMode: "dark"`, both modes.
 
-A flight console. Dark is home. Every heading is capitalised with a hair of positive tracking, and `h1`, `h2`, and the `StatGrid` figure carry an accent halo through `--slide-halo`. The halo is `none` in light mode, so light mode reads as the printed version of the same document rather than as a second theme.
+An instrument panel: blue-black with an amber accent in dark mode, cool gray with burnt orange in light. Headings and figures are in Orbitron, which is wide, so keep headlines short.
 
 <ThemePalette theme="nexus" />
 
@@ -83,7 +81,7 @@ A flight console. Dark is home. Every heading is capitalised with a hair of posi
 
 `defaultColorMode: "dark"`, both modes.
 
-A green CRT. One monospace family for every word on the slide, scanlines painted across every background variant, and a phosphor bloom on display headings. It also runs a thinner status bar than the rest, taking `--slide-footer-space` below the contract default, which hands the space back to the slide. Light mode turns the tube off, for handouts and for printing.
+A terminal. Every word is in JetBrains Mono, and the footer is a solid status bar. Dark mode adds faint scanlines and a soft glow on headings; light mode has neither, so use it for print. A monospaced face fits fewer characters on a line, so run `deckard check-overflow` when you switch an existing deck to it.
 
 <ThemePalette theme="phosphor" />
 
@@ -93,7 +91,7 @@ A green CRT. One monospace family for every word on the slide, scanlines painted
 
 `defaultColorMode: "system"`, both modes.
 
-A print poster. `--slide-rule` and `--slide-surface-border` are both the foreground, so every line on the slide is full-strength ink at the theme's own 4px measure rather than a tint at one. Headings are Archivo capitals at the heaviest weight the face carries, and the display size runs well past every other theme here. Grid cells and the highlighted table row are flooded with the accent and flip their ink rather than taking a tint. Nothing is rounded and nothing is raised.
+A printed poster. One heavy stroke width draws every rule, corners are square, and the highlighted card is filled with signal red. Headings are Archivo capitals, which run wide: a long headline can take an extra line here.
 
 <ThemePalette theme="atelier" />
 
@@ -103,7 +101,7 @@ A print poster. `--slide-rule` and `--slide-surface-border` are both the foregro
 
 `defaultColorMode: "system"`, both modes.
 
-The other pole from atelier. Body copy is Outfit at weight 300, headings are Bricolage Grotesque with its optical size axis mapped rather than pinned, and the corners are the largest in the gallery. `--slide-accent-soft` carries the tinted card, the metrics panel and the filled capsule; the accent itself is kept for the breaker, the closing plate and the dots. `--slide-surface-shadow` is the one lift in the theme, and only `data-slide-panel` reads it, so a slide raises at most one surface however many blocks it composes.
+Soft and warm: pale peach in light mode, dark brown in dark, with a terracotta accent and large corners. Most cards have a fill in place of a border. Headings are in Bricolage Grotesque, body copy in Outfit.
 
 <ThemePalette theme="cotton" />
 
@@ -113,7 +111,7 @@ The other pole from atelier. Body copy is Outfit at weight 300, headings are Bri
 
 `defaultColorMode: "dark"`, both modes.
 
-A fashion lookbook. Every rule is one pixel, the opener, the breaker, the statement and the quote all centre their content, and Cormorant Garamond sets the display at weight 300 with the italic kept for the statement and the quotation. There is no monospace family: `--slide-font-mono` carries the body sans, and tracked capitals up to `--slide-track` stand where another theme sets mono. Code keeps a monospaced stack of its own so a sample still lines up.
+Black and champagne, with wide margins, hairlines, and large, light headlines in Cormorant Garamond. The opener, the breaker, the statement, and the quote are centered. Use it for a deck with few words to a slide.
 
 <ThemePalette theme="noir" />
 
@@ -123,10 +121,10 @@ A fashion lookbook. Every rule is one pixel, the opener, the breaker, the statem
 
 `defaultColorMode: "light"`, both modes.
 
-A board pack. A short type scale inside a short frame, which is what lets a segment table and a five-figure band sit on one slide without shrinking. Figures and pull quotes are set in a serif and everything else in the sans, so a number being reported reads differently from a number being described. Cards hang off a stroke on their leading edge rather than sitting in a box. `background: "accent"` inverts the sheet rather than flooding it with the accent, in both colour modes.
+A board pack, with a navy accent and a type scale small enough for wide tables and dense slides. Figures and quotes are in a serif, everything else in IBM Plex Sans. `background: "accent"` inverts the sheet in place of filling it with the accent.
 
 <ThemePalette theme="quorum" />
 
 ## About the swatches
 
-Each palette above is read out of the theme's stylesheet when this page builds: the sheet, the card, the muted surface, the border, the accent, and the text. A theme is a hundred-odd declarations and its own `THEME.md` explaining them, so this is a small slice. The preview shows you what the theme looks like; the swatches tell you what to type when you want that green.
+Each palette above is read out of the theme's stylesheet when this page builds: the sheet, the card, the muted surface, the border, the accent, and the text. These are the main colors. `THEME.md` documents the rest.

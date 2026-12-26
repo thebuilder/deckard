@@ -5,7 +5,26 @@ sidebar:
   icon: settings
 ---
 
-`defineDeck` takes a `DeckConfig` and returns a resolved `Deck`. It resolves the canvas, resolves every slide into an id, a number, a URL and its chrome defaults, and validates the theme.
+## defineDeck
+
+```ts
+import { defineDeck } from "@thebuilder/deckard-core"
+
+function defineDeck(config: DeckConfig): Deck
+```
+
+Fills in the canvas, the routes, and every slide's defaults, and validates the theme. The one argument is a [`DeckConfig`](#deckconfig). It returns a [`Deck`](#what-definedeck-returns).
+
+**Errors.** `defineDeck` throws when the module loads, so `deckard validate` and the build both report it:
+
+- a slug that is empty, numeric, duplicated, or not safe in a URL path
+- a canvas `width` or `height` that is not positive, or a negative `margin`
+- a route that does not start with `/` or that names the site root
+- a theme with no `id`, with a `defaultColorMode` missing from its `colorModes`, with a `motion` field that does not exist, or with a share card color that is not hex or `rgb()`
+
+[Troubleshooting](/guides/troubleshooting) lists the messages.
+
+**Example.**
 
 ```ts deck/deck.ts
 import { defineDeck } from "@thebuilder/deckard-core"
@@ -22,6 +41,8 @@ export const deck = defineDeck({
   title: "Deckard",
 })
 ```
+
+**Related.** [Slide metadata](/reference/slide-metadata) for the entries in `slides`, [Themes](/guides/themes#the-slidetheme-object) for the theme object, [Route adapters](/reference/core#route-adapters) for what takes the `Deck`.
 
 ## DeckConfig
 
@@ -68,8 +89,8 @@ export const deck = defineDeck({
     },
     routes: {
       type: "DeckRoutesConfig",
-      description: "Route prefixes for slides and presenter mode. Set presenter to false when the deck has no presenter page.",
-      default: '{ slides: "/slides", presenter: "/presenter" }',
+      description: "Where the slides, the presenter window, and the overview are served.",
+      default: '{ slides: "/slides", presenter: "/presenter", overview: false }',
     },
   }}
 />
@@ -89,8 +110,6 @@ export const deck = defineDeck({
     },
   }}
 />
-
-`resolveCanvas` throws naming the field when `width` or `height` is not a positive number, or when `margin` is negative.
 
 ## header
 
@@ -132,7 +151,7 @@ export const deck = defineDeck({
     progress: {
       type: "boolean",
       default: "true",
-      description: "Whether the progress element exists at all. Setting false drops the element rather than hiding it, so no theme can paint it back.",
+      description: "Whether the progress element exists at all. false removes the element.",
     },
   }}
 />
@@ -145,19 +164,21 @@ footer: { mode: "visible", progress: false }
 
 ## theme
 
-See [Themes](/guides/themes) for the full object. `defineDeck` validates it: `defaultColorMode: "system"` needs both modes in `colorModes`, and a theme listing one mode pins the canvas to it and hides the light/dark toggle.
+See [Themes](/guides/themes#the-slidetheme-object) for the full object. A theme listing one color mode pins the canvas to it and hides the light/dark toggle.
 
 ## routes
 
-`routes.slides` sets the prefix used by every resolved slide URL and presenter preview. `routes.presenter` sets the popout destination; `false` removes the presenter control and keyboard shortcut. Paths start with `/` and cannot be the site root.
+`routes.slides` sets the prefix used by every resolved slide URL and presenter preview. `routes.presenter` sets the popout destination; `false` removes the presenter control and keyboard shortcut. `routes.overview` is the path of the [overview](/guides/presenting#the-overview), and setting it adds the control and the `O` key. It is `false` until you set it, because the app needs [a route file](/reference/core#route-adapters) at that path. Paths start with `/` and cannot be the site root.
 
 ```ts
-routes: { slides: "/example", presenter: false }
+routes: { slides: "/example", overview: "/example/overview", presenter: false }
 ```
+
+Set `routes.slides` when a site hosts more than one deck, and put that deck's route files under the same path.
 
 ## What defineDeck returns
 
-`Deck` is `DeckConfig` with `canvas`, `slides`, and `theme` resolved. Each slide becomes a `ResolvedSlide`:
+`Deck` is `DeckConfig` with `canvas`, `routes`, `slides`, and `theme` resolved. Each slide becomes a `ResolvedSlide`:
 
 | Field | What it holds |
 | --- | --- |
@@ -169,17 +190,17 @@ routes: { slides: "/example", presenter: false }
 | `countedNumber` | How many counted slides there are up to and including this one. What the counter shows. |
 | `countedTotal` | How many counted slides the deck has. What the counter shows as the total. |
 | `title` | The authored title, or the generated `Slide 4` fallback. |
-| `authoredTitle` | Set only when the author gave the slide a title. The fallback in `title` names a slide in chrome but must never render as its own heading. |
+| `authoredTitle` | Set only when the author gave the slide a title. Blocks read it for their heading, so the generated fallback appears only in the chrome. |
 | `header` `footer` `layout` `background` `motion` | The slide's own value, or the deck default. |
 | `stepCount` | Defaults to `0`. |
 | `notes` `slug` `sourcePath` | As authored. |
 | `body` | The slide's React node. |
 
-Only `SlideSummary` (`id`, `number`, `title`, `authoredTitle`, `href`, `stepCount`, and the optional `counted`, `countedNumber`, `countedTotal`) crosses into client components, because it has to survive `BroadcastChannel` serialization for presenter mode. The rendered slide body crosses only as `children`.
+Only `SlideSummary` (`id`, `number`, `title`, `authoredTitle`, `href`, `stepCount`, and the optional `counted`, `countedNumber`, `countedTotal`) crosses into client components. The rendered slide body crosses as `children`.
 
 ## Deck chrome
 
-The header and footer are painted inside the canvas, so they scale with the deck, print into the PDF, and show up in a presenter preview. The runtime renders the structure and the theme decides the look:
+The header and footer are painted inside the canvas, so they scale with the deck and appear in the PDF. The runtime renders the structure and the theme styles it:
 
 ```html
 <header data-slide-header>
@@ -198,6 +219,6 @@ The header and footer are painted inside the canvas, so they scale with the deck
 </footer>
 ```
 
-The title renders only for a slide that has one, and the meta line only when the deck sets `header.meta`. `--slide-progress` is the position in the deck as a fraction, which is what a theme reads to paint a bar, a row of dots, or nothing at all.
+The title renders only for a slide that has one, and the meta line only when the deck sets `header.meta`. `--slide-progress` is the position in the deck as a fraction, for a theme that paints a bar or a row of dots.
 
-The header row is one line inside a canvas that cannot grow. Every part clips itself rather than running off the edge, and the slide title carries by far the largest shrink factor, so it truncates before the brand loses any of itself. Both overflow checks measure the header and footer alongside the frame, so a deck finds out when its chrome asks for more room than it has.
+The header is one line. A long slide title truncates before the brand does.

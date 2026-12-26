@@ -9,9 +9,13 @@ import {
   HeroSlide,
   OpenContentSlide,
 } from "@/app/slides/blocks/templates"
-import { Eyebrow, SlideHeading } from "@/app/slides/blocks/typography"
-import signalImage from "@/assets/incoming-signal.webp"
-import { exampleOutline } from "@/deck/example-outline"
+import { SlideHeading } from "@/app/slides/blocks/typography"
+import checkoutImage from "@/assets/checkout.png"
+import { exampleOutline, exampleSlideOrder } from "@/deck/example-outline"
+
+function slideNumber(key: keyof typeof exampleOutline) {
+  return String(exampleSlideOrder.indexOf(key) + 1)
+}
 
 export const exampleSlides: SlideDefinition[] = [
   {
@@ -19,22 +23,22 @@ export const exampleSlides: SlideDefinition[] = [
     background: "hero",
     body: (
       <HeroSlide
-        description="The quarter got faster, quieter, and easier to review."
-        eyebrow="Engineering all-hands"
-        meta={["Use ← → to navigate", "⌘K to jump"]}
+        description="The new checkout is live, and CI runs take half as long."
+        meta={["Engineering all-hands", "Priya Nair", "2 April"]}
       />
     ),
-    notes: "Name the outcome. Leave the implementation for the next slide.",
+    notes: "Two results. Checkout first, because everyone here has used it.",
   },
   {
     ...exampleOutline.agenda,
     body: (
-      <OpenContentSlide eyebrow="Run of show">
+      <OpenContentSlide>
         <ContentsList
           items={[
-            { folio: "03", title: "The numbers" },
-            { folio: "04", title: "The decision" },
-            { folio: "06", title: "What changes next" },
+            { folio: slideNumber("figures"), title: "Delivery numbers" },
+            { folio: slideNumber("decision"), title: "How we ship now" },
+            { folio: slideNumber("fieldNotes"), title: "The new checkout" },
+            { folio: slideNumber("roadmap"), title: "Plan for Q2" },
           ]}
         />
       </OpenContentSlide>
@@ -43,37 +47,40 @@ export const exampleSlides: SlideDefinition[] = [
   {
     ...exampleOutline.figures,
     body: (
-      <OpenContentSlide eyebrow="Quarter in review">
+      <OpenContentSlide>
         <StatGrid
           items={[
-            { caption: "Median build time", value: "6.2s" },
-            { caption: "Slides fixed after export", unit: "%", value: "0" },
-            { caption: "Decks shipped", value: "31" },
+            {
+              caption: "Median CI run, down from 12.8",
+              unit: "min",
+              value: "6.2",
+            },
+            { caption: "Deploys a week, up from 19", value: "31" },
+            { caption: "Rollbacks, down from 11", value: "4" },
           ]}
         />
       </OpenContentSlide>
     ),
-    notes:
-      "Pause on export fixes. It is the quality signal, not the speed figure.",
+    notes: "Rollbacks fell while deploys went up. Pause on that.",
   },
   {
     ...exampleOutline.decision,
     body: (
-      <OpenContentSlide eyebrow="Decision">
+      <OpenContentSlide>
         <CardGrid
           columns={3}
           items={[
             {
-              description: "Typed slide data and ordinary React.",
+              description: "Every merge to main deploys.",
               title: "Keep",
             },
             {
               accent: true,
-              description: "Start authors from intent, not package names.",
+              description: "Integration tests run in the merge queue.",
               title: "Change",
             },
             {
-              description: "Copied styling from the deck definition.",
+              description: "The nightly staging reset.",
               title: "Remove",
             },
           ]}
@@ -86,15 +93,14 @@ export const exampleSlides: SlideDefinition[] = [
     body: (
       <ImageShowcaseSlide
         image={{
-          alt: "A signal visualization used in the prototype",
-          caption: "The first test run, captured before the review.",
-          src: signalImage,
+          alt: "The checkout page, with the address, delivery, and payment steps on one screen beside the order summary",
+          caption: "Live for every customer since 18 March.",
+          src: checkoutImage,
         }}
       >
-        <Eyebrow>Field notes</Eyebrow>
         <SlideHeading
-          description="One image, its context, and the decision it changed."
-          title="The prototype in use"
+          description="Address, delivery, and payment are on one page, so customers no longer lose their basket between steps."
+          title={exampleOutline.fieldNotes.title}
         />
       </ImageShowcaseSlide>
     ),
@@ -102,20 +108,29 @@ export const exampleSlides: SlideDefinition[] = [
   {
     ...exampleOutline.roadmap,
     body: (
-      <OpenContentSlide eyebrow="Plan">
+      <OpenContentSlide>
         <Timeline
           items={[
             {
-              date: "April",
-              detail: "Test the authoring flow.",
+              date: "March",
+              detail: "Live for every customer.",
               done: true,
-              label: "Prototype",
+              label: "Checkout",
             },
-            { date: "May", detail: "Run two real talks.", label: "Pilot" },
+            {
+              date: "April",
+              detail: "Support can refund without asking us.",
+              label: "Refunds",
+            },
+            {
+              date: "May",
+              detail: "Saved cards and addresses.",
+              label: "Accounts",
+            },
             {
               date: "June",
-              detail: "Publish the stable contract.",
-              label: "Release",
+              detail: "The old checkout service is turned off.",
+              label: "Cleanup",
             },
           ]}
         />
@@ -127,8 +142,8 @@ export const exampleSlides: SlideDefinition[] = [
     body: (
       <QuoteSlide
         attribution="Maya Chen"
-        quote="The useful part is that I can still read the source after the demo."
-        source="Design review"
+        quote="I used to open two tickets to refund one order. Now I open none."
+        source="Customer support, refunds pilot"
       />
     ),
   },
@@ -136,10 +151,7 @@ export const exampleSlides: SlideDefinition[] = [
     ...exampleOutline.close,
     background: "closing",
     body: (
-      <BreakerSlide
-        description="Keep the source readable when the presentation becomes real."
-        eyebrow="Next quarter"
-      />
+      <BreakerSlide description="The pilot opens to all of support on 14 April. Questions go to #checkout." />
     ),
   },
 ]

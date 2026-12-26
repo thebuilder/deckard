@@ -19,13 +19,13 @@ const bothModes: SlideTheme = {
   id: "test",
 }
 
-const idError = /non-empty id/
-const unknownFieldError = /The fields are aurora, waves, wash/
-const noneVariantError = /renders no background at all/
-const emptyModesError = /at least one color mode/
-const duplicateModeError = /same color mode twice/
-const systemError = /defaults to "system"/
-const unsupportedDefaultError = /defaults to "light"/
+const idError = /non-empty id/u
+const unknownFieldError = /The fields are aurora, waves, wash/u
+const noneVariantError = /renders no background at all/u
+const emptyModesError = /at least one color mode/u
+const duplicateModeError = /same color mode twice/u
+const systemError = /defaults to "system"/u
+const unsupportedDefaultError = /defaults to "light"/u
 const oklchCardError =
   /Slide theme "test" sets card.colors.light.accent to "oklch\(0.5 0.1 20\)"/
 const varCardError =

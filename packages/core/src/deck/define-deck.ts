@@ -3,7 +3,7 @@ import { resolveSlides } from "./resolve-slides"
 import { resolveTheme } from "./theme"
 import type { Deck, DeckConfig, DeckRoutes, SlideDefaults } from "./types"
 
-const trailingSlash = /\/$/
+const trailingSlash = /\/$/u
 
 function routePath(path: string, field: string) {
   if (!(path.startsWith("/") && path !== "/")) {
@@ -15,6 +15,7 @@ function routePath(path: string, field: string) {
 
 function resolveRoutes(config: DeckConfig["routes"]): DeckRoutes {
   return {
+    overview: config?.overview ? routePath(config.overview, "overview") : false,
     presenter:
       config?.presenter === false
         ? false

@@ -2,10 +2,11 @@ import { spawn, spawnSync } from "node:child_process"
 import { EventEmitter } from "node:events"
 import process from "node:process"
 
+import type { Page } from "playwright"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { resolveFromProject } from "../project.ts"
-import { previewProfile, withCanvasSession } from "./preview.ts"
+import { openSlide, previewProfile, withCanvasSession } from "./preview.ts"
 
 vi.mock("node:child_process", () => ({
   spawn: vi.fn(),
@@ -29,6 +30,18 @@ afterEach(() => {
   vi.restoreAllMocks()
   vi.resetAllMocks()
   vi.unstubAllGlobals()
+})
+
+describe("openSlide", () => {
+  it("fails on a slide the build does not have", async () => {
+    const page = {
+      goto: () => Promise.resolve({ ok: () => false, status: () => 404 }),
+    } as unknown as Page
+
+    await expect(
+      openSlide(page, "http://localhost:3412", "/slides/new", "dark")
+    ).rejects.toThrow("/slides/new answered 404")
+  })
 })
 
 describe("Next process launch", () => {

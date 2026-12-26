@@ -93,6 +93,17 @@ export interface SlideSummary {
   title: string
 }
 
+// What the overview needs to draw a slide's thumbnail. The body crosses to the
+// client component as rendered output, the way a slide's children do.
+export interface OverviewSlide extends SlideSummary {
+  background: SlideBackgroundMode
+  body: ReactNode
+  footer: SlideFooterMode
+  header: SlideHeaderMode
+  layout: SlideLayoutMode
+  notes?: string
+}
+
 // The logical coordinate space every slide is authored in. Crosses to client components, so it stays serializable.
 export interface DeckCanvasConfig {
   fit: "contain"
@@ -162,11 +173,15 @@ export interface DeckFooterConfig {
 }
 
 export interface DeckRoutesConfig {
+  // The page that shows every slide in a grid. Off until a deck names a path,
+  // because the app has to carry the route file.
+  overview?: false | string
   presenter?: false | string
   slides?: string
 }
 
 export interface DeckRoutes {
+  overview: false | string
   presenter: false | string
   slides: string
 }
@@ -200,6 +215,7 @@ export interface Deck {
 export interface DeckPresentation {
   canvas: DeckCanvasConfig
   meta?: string
+  overviewHref?: string
   presenterHref?: string
   showProgress: boolean
   theme: SlideTheme

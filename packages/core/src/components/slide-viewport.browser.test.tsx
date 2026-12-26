@@ -1,5 +1,6 @@
 import { act } from "react"
-import { createRoot, type Root } from "react-dom/client"
+import type { Root } from "react-dom/client"
+import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { page } from "vitest/browser"
 import { resolveCanvas } from "../deck/canvas"
@@ -67,7 +68,10 @@ async function settledRect(
   const fitted = config.width * expectedScale(boxWidth, boxHeight, config)
 
   await vi.waitUntil(
-    () => Math.abs(stage.getBoundingClientRect().width - fitted) < 0.5
+    () => Math.abs(stage.getBoundingClientRect().width - fitted) < 0.5,
+    // The observer reports on a painted frame, and a busy CI machine can hold
+    // WebKit's back for longer than the default second.
+    { timeout: 5000 }
   )
 
   return stage.getBoundingClientRect()

@@ -75,10 +75,21 @@ jobs:
       - run: pnpm release:pack --version "${{ steps.version.outputs.version }}"
 
       # Core first: themes and the CLI name it as a peer, and init resolves the
-      # caret range from the registry.
-      - run: npm publish ./dist-tarballs/thebuilder-deckard-core.tgz --access public --provenance
-      - run: npm publish ./dist-tarballs/thebuilder-deckard-themes.tgz --access public --provenance
-      - run: npm publish ./dist-tarballs/thebuilder-deckard-cli.tgz --access public --provenance
+      # caret range from the registry. npm refuses a version it already has, so
+      # a retry skips the packages an earlier run published.
+      - name: Publish
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          for name in core themes cli; do
+            package="@thebuilder/deckard-$name"
+            if [ "$(npm view "$package@$VERSION" version 2>/dev/null || true)" = "$VERSION" ]; then
+              echo "::notice::$package $VERSION is already on npm"
+              continue
+            fi
+
+            npm publish "./dist-tarballs/thebuilder-deckard-$name.tgz" --access public --provenance
+          done
 
   # After npm has the release, main records the version it shipped, so a
   # workspace build and `deckard --version` report it. This runs after the

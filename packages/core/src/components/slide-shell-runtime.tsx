@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react"
 import type { SlideSummary } from "../deck/types"
+import { OverviewShortcut } from "./overview-controls"
 import { PresenterKeyboardShortcut, PresenterSync } from "./presenter-controls"
 import { SlideContextProvider } from "./slide-context"
 import { SlideStepper } from "./slide-stepper"
@@ -17,6 +18,7 @@ interface SlideShellRuntimeProps {
   initialStep?: number
   next?: SlideSummary
   notes?: string
+  overviewHref?: string
   presenterEnabled?: boolean
   presenterHref?: string
   previous?: SlideSummary
@@ -32,6 +34,7 @@ export function SlideShellRuntime({
   initialStep = 0,
   next,
   notes,
+  overviewHref,
   presenterEnabled = true,
   presenterHref = "/presenter",
   previous,
@@ -42,11 +45,13 @@ export function SlideShellRuntime({
   const params = useSlideViewParams()
   const isPreview = params.isPresenterPreview
   const isReadOnly = readOnly || isPreview || !params.isResolved
+  const urlStep = params.href === slide.href ? params.step : 0
   const isPresenterLive = presenterEnabled && !isReadOnly
 
   return (
     <SlideStepper
-      initialStep={isPreview ? params.step : initialStep}
+      href={slide.href}
+      initialStep={urlStep || initialStep}
       nextHref={next?.href}
       previousHref={previous?.href}
       readOnly={isReadOnly}
@@ -61,10 +66,10 @@ export function SlideShellRuntime({
             The root drops its sideways overscroll, which Chrome turns into a
             history step on a touchscreen, so a swipe pages the deck once. */}
         <div
-          className="group/shell relative pointer-coarse:flex h-svh w-full pointer-coarse:flex-col pointer-coarse:justify-center overflow-hidden bg-background text-foreground [:root:has(&)]:overscroll-x-none"
+          className="group/shell bg-background text-foreground relative h-svh w-full overflow-hidden pointer-coarse:flex pointer-coarse:flex-col pointer-coarse:justify-center [:root:has(&)]:overscroll-x-none"
           data-slide-chrome={isPreview || controlsHidden ? "hidden" : undefined}
         >
-          <SlideViewParamsBoundary />
+          <SlideViewParamsBoundary href={slide.href} />
           <PresenterSync
             enabled={isPresenterLive}
             next={next}
@@ -76,6 +81,9 @@ export function SlideShellRuntime({
             enabled={isPresenterLive}
             href={presenterHref}
           />
+          {overviewHref && !isReadOnly ? (
+            <OverviewShortcut href={overviewHref} slideId={slide.id} />
+          ) : null}
 
           {children}
 

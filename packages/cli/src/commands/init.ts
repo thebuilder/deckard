@@ -2,26 +2,17 @@ import { spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
-
-import {
-  booleanFlag,
-  choiceFlag,
-  type ParsedArgs,
-  stringFlag,
-} from "../args.ts"
-import {
-  type BuiltInTheme,
-  builtInThemes,
-  defaultTheme,
-} from "../deck/theme-source.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, choiceFlag, stringFlag } from "../args.ts"
+import type { BuiltInTheme } from "../deck/theme-source.ts"
+import { builtInThemes, defaultTheme } from "../deck/theme-source.ts"
 import { scaffold } from "../init/scaffold.ts"
 import { write } from "../output.ts"
+import type { DetectedManager, PackageManager } from "../package-manager.ts"
 import {
-  type DetectedManager,
   detectPackageManager,
   execCommand,
   isPackageManager,
-  type PackageManager,
   packageManagers,
   runScript,
 } from "../package-manager.ts"
@@ -34,7 +25,7 @@ function toPackageName(directory: string): string {
     .basename(path.resolve(directory))
     .toLowerCase()
     .replaceAll(namePattern, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^-+|-+$/gu, "")
 
   return name.length > 0 ? name : "deck"
 }
@@ -46,12 +37,13 @@ function toTitle(name: string): string {
   return [first[0].toUpperCase() + first.slice(1), ...words.slice(1)].join(" ")
 }
 
-function assertEmptyTarget(target: string): void {
+export function assertEmptyTarget(target: string): void {
   if (!fs.existsSync(target)) {
     return
   }
 
-  const entries = fs.readdirSync(target)
+  // A repository created first and cloned here has nothing in it to lose.
+  const entries = fs.readdirSync(target).filter((entry) => entry !== ".git")
 
   if (entries.length > 0) {
     throw new Error(
@@ -198,7 +190,7 @@ export function runInit(args: ParsedArgs, cliVersion: string): void {
   })
 
   write(`Created ${name} in ${target}`)
-  write(`  ${theme} theme, ${sample ? "sample deck" : "two empty slides"}`)
+  write(`  ${theme} theme, ${sample ? "sample deck" : "a deck to fill in"}`)
   write(`  ${manager} is the package manager for this deck`)
 
   const installed = booleanFlag(args, "install", true)

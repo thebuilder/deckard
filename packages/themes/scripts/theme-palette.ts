@@ -5,14 +5,14 @@
 // No relative imports: the docs site imports this file across the repository,
 // and node runs the card generator against it directly.
 
-export interface CssRule {
+interface CssRule {
   body: string
   selector: string
 }
 
 export type Palette<Token extends string> = Partial<Record<Token, string>>
 
-const tokenReference = /^var\(\s*--([a-z0-9-]+)\s*\)$/
+const tokenReference = /^var\(\s*--([a-z0-9-]+)\s*\)$/u
 
 /*
  * The rule bodies of a stylesheet, paired with their selector, by brace
@@ -20,7 +20,7 @@ const tokenReference = /^var\(\s*--([a-z0-9-]+)\s*\)$/
  * the accent variant included, so a reader has to take the one rule it means
  * rather than the last match in the file.
  */
-export function readRules(css: string): CssRule[] {
+function readRules(css: string): CssRule[] {
   const rules: CssRule[] = []
   let depth = 0
   let start = 0
@@ -62,7 +62,7 @@ function selectorParts(selector: string) {
 // The palette rules: the theme class on its own, and the same class qualified
 // only by a color mode. Anything with a descendant, a background variant, or a
 // part attribute is styling, not the palette.
-export function isPaletteSelector(
+function isPaletteSelector(
   selector: string,
   themeClass: string,
   dark: boolean
@@ -85,7 +85,7 @@ export function isPaletteSelector(
 }
 
 /** The last value a rule body declares for `--<token>`, or nothing. */
-export function readToken(body: string, token: string): string | undefined {
+function readToken(body: string, token: string): string | undefined {
   const matches = [
     ...body.matchAll(new RegExp(`(?:^|;)\\s*--${token}:\\s*([^;]+);`, "g")),
   ]
@@ -185,11 +185,11 @@ export function readThemePalettes<Token extends string>(
   return { dark, light }
 }
 
-const hexColor = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i
+const hexColor = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/iu
 const rgbColor = /^rgba?\([^()]*\)$/i
 const oklchColor = /^oklch\(\s*([^()]*?)\s*\)$/i
-const oklchParts = /[\s/]+/
-const degreeSuffix = /deg$/
+const oklchParts = /[\s/]+/u
+const degreeSuffix = /deg$/u
 
 function channel(value: string, percentScale: number, name: string) {
   const number = value.endsWith("%")
@@ -299,5 +299,5 @@ export function firstFontFamily(value: string | undefined): string | undefined {
     return undefined
   }
 
-  return first.replace(/^["']|["']$/g, "")
+  return first.replace(/^["']|["']$/gu, "")
 }

@@ -19,6 +19,6 @@ function vercelUrl(): string | undefined {
  */
 export function deckSiteUrl(siteUrl?: string): string {
   return (
-    siteUrl ?? process.env.NEXT_PUBLIC_SITE_URL ?? vercelUrl() ?? defaultSiteUrl
+    siteUrl || process.env.NEXT_PUBLIC_SITE_URL || vercelUrl() || defaultSiteUrl
   )
 }

@@ -1,14 +1,13 @@
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
-
-import { type ParsedArgs, stringFlag } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { stringFlag } from "../args.ts"
+import type { RegistryItem, Section } from "../deck/deck-checks.ts"
 import {
   checkRegistry,
   checkSlides,
   checkTheme,
-  type RegistryItem,
-  type Section,
   themeBackgrounds,
 } from "../deck/deck-checks.ts"
 import { loadDeck } from "../deck/deck-module.ts"
@@ -34,6 +33,10 @@ function registryReader(registryPath: string) {
 }
 
 function readRegistryItems(registryPath: string): RegistryItem[] {
+  if (!fs.existsSync(registryPath)) {
+    throw new Error(`No registry file at ${registryPath}.`)
+  }
+
   const registry = JSON.parse(fs.readFileSync(registryPath, "utf8")) as {
     items?: RegistryItem[]
   }

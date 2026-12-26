@@ -29,7 +29,7 @@ const settleMs = 50
 // A face is named <family>[-<weight>][-italic]-<subset>.woff2 and its licence is
 // <family>.OFL.txt, so the family is whatever stands before the subset once the
 // weight, when it is a three digit one, and the slope are taken off.
-const faceVariant = /-(?:italic|\d{3})$/
+const faceVariant = /-(?:italic|\d{3})$/u
 
 function licenceSlug(file: string): string {
   const family = file.slice(0, file.indexOf("-latin"))
@@ -102,15 +102,17 @@ export function copyThemeAssets(): number {
 export function watchThemeAssets(onCopy: (copied: number) => void): void {
   let timer: NodeJS.Timeout | undefined
 
-  for (const theme of themeNames()) {
-    fs.watch(path.join(themesSource, theme), (_event, filename) => {
-      if (!(filename && assets.includes(path.basename(filename)))) {
-        return
-      }
+  function handleChange(_event: string, filename: string | null) {
+    if (!(filename && assets.includes(path.basename(filename)))) {
+      return
+    }
 
-      clearTimeout(timer)
-      timer = setTimeout(() => onCopy(copyThemeAssets()), settleMs)
-    })
+    clearTimeout(timer)
+    timer = setTimeout(() => onCopy(copyThemeAssets()), settleMs)
+  }
+
+  for (const theme of themeNames()) {
+    fs.watch(path.join(themesSource, theme), handleChange)
   }
 }
 

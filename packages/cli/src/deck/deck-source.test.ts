@@ -6,8 +6,8 @@ import {
   findThemeImport,
 } from "./deck-source.ts"
 
-const noThemePattern = /imports no theme/
-const noPropertyPattern = /does not pass a theme/
+const noThemePattern = /imports no theme/u
+const noPropertyPattern = /does not pass a theme/u
 
 const builtInDeck = `import { defineDeck } from "@thebuilder/deckard-core"
 import { meridian } from "@thebuilder/deckard-themes"

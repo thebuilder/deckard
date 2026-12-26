@@ -249,7 +249,7 @@ body:has([data-deck-controls-revealed]) [data-deck-theme-picker],
 html[data-pdf-export="true"] *,
 html[data-pdf-export="true"] *::before,
 html[data-pdf-export="true"] *::after {
-  animation: none !important;
-  transition: none !important;
   scroll-behavior: auto !important;
+  transition: none !important;
+  animation: none !important;
 }

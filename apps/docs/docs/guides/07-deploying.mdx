@@ -5,7 +5,7 @@ sidebar:
   icon: cloud-upload
 ---
 
-A deck is a Next.js app, so deploying it is deploying a Next.js app. This page covers the parts that are about the deck rather than about Next.
+A deck deploys like any other Next.js app. This page covers what a deck adds: the site URL, share cards, and who can read your notes.
 
 ## Build it
 
@@ -13,16 +13,16 @@ A deck is a Next.js app, so deploying it is deploying a Next.js app. This page c
 npm run build
 ```
 
-That is `next build`, the script [`deckard init`](/reference/cli#deckard-init) wrote. Every slide prerenders to static HTML, because the slide route reads nothing from the request.
+That is `next build`, the script [`deckard init`](/reference/cli#deckard-init) wrote. Every slide prerenders to static HTML.
 
-Check the deck before you build, not after:
+Check the deck first:
 
 ```bash
 deckard validate
 deckard check-overflow
 ```
 
-A duplicate slug fails the build with a message naming both slides. [Troubleshooting](/guides/troubleshooting) has that one and the rest.
+A duplicate slug fails the build with a message naming both slides. [Troubleshooting](/guides/troubleshooting) lists the messages.
 
 ## Vercel
 
@@ -60,7 +60,7 @@ That sitemap is also how `deckard screenshots`, `check-overflow`, and `export pd
 
 ## A custom domain
 
-Point the domain at the deployment, then set `NEXT_PUBLIC_SITE_URL` to the final address and rebuild. Nothing else in the deck holds a hostname.
+Point the domain at the deployment, then set `NEXT_PUBLIC_SITE_URL` to the final address and rebuild. 
 
 ## Sharing one slide
 
@@ -72,7 +72,7 @@ Give the slide a `slug` and link to `/slides/<slug>`.
 
 A slide with no slug is served at its 1-based position, so it is `/slides/4` until someone inserts a slide above it and it becomes `/slides/5`. A slug is the link that survives reordering. [Writing slides](/guides/writing-slides#slide-ids) covers the rules; slugs take lowercase letters, digits, and hyphens.
 
-`/` redirects to the first slide, so the bare domain is a fine thing to hand out.
+`/` redirects to the first slide, so you can share the bare domain.
 
 ## Share cards
 
@@ -87,7 +87,7 @@ A deck that wants no cards deletes the route file. `deckard doctor` does not req
 
 ## Speaker notes are public
 
-`notes` never render in the deck, and they do ship to the browser with the slide. They are in the prerendered HTML, so anyone who can open a slide can read them in the page source.
+`notes` do not render on the slide, but they are in its prerendered HTML. Anyone who can open a slide can read them in the page source.
 
 Write notes on the assumption that the audience can read them, or keep the deployment private until after the talk.
 
@@ -95,9 +95,9 @@ Write notes on the assumption that the audience can read them, or keep the deplo
 
 `/presenter` is an ordinary static route and deploys with the deck. Anyone who has the URL can open it.
 
-On its own it shows nothing. The two windows sync over a `BroadcastChannel`, which is same-origin and same-browser, so a stranger loading `/presenter` gets an empty console reading `Waiting for connection from the slideshow tab.` It never reaches your machine and never pulls your notes across the network.
+On its own it shows nothing. The two windows sync over a `BroadcastChannel`, which is same-origin and same-browser, so a stranger loading `/presenter` gets an empty console that asks them to open the deck.
 
-The exposure that matters is the one above: the notes are in the slide page, not in the presenter route. Blocking `/presenter` does not hide them.
+Blocking `/presenter` does not hide the notes.
 
 If you want the whole deck private, put the deployment behind the host's access control. On Vercel that is deployment protection on the project.
 
@@ -105,9 +105,9 @@ If you want the whole deck private, put the deployment behind the host's access 
 
 Files in `public/` are served from the site root, so `public/logo.svg` is `/logo.svg`. Reference them with a root-relative path; the deck holds no base path.
 
-The slides reach no font host. A built-in theme set in a real typeface ships it inside `@thebuilder/deckard-themes`, subset and self-hosted, and the rest use system stacks. The one font request is the [share card](#share-cards) build fetching its face from Google Fonts, at build time, not in a reader's browser. Adding a web font of your own is `next/font` in `app/layout.tsx`, the same as any Next app.
+Built-in themes self-host their fonts. The one font request is the [share card](#share-cards) build fetching its face from Google Fonts, at build time, not in a reader's browser. Adding a web font of your own is `next/font` in `app/layout.tsx`, the same as any Next app.
 
-Images in the media blocks go through `next/image`, which needs the optimizer the host runs. That is automatic on Vercel and on any Node host running `next start`. It is the one thing [static export](/reference/requirements#static-export) has to turn off.
+Images in the media blocks go through `next/image`, which needs the optimizer the host runs. That is automatic on Vercel and on any Node host running `next start`. A [static export](/reference/requirements#static-export) has to turn it off.
 
 ## What deploys and what does not
 
@@ -118,8 +118,6 @@ Images in the media blocks go through `next/image`, which needs the optimizer th
 | `/presenter` | yes | Empty until a deck window on the same origin syncs to it. |
 | `/slides/<id>/opengraph-image` | yes | One static PNG per slide, the slide's `og:image`. |
 | `/sitemap.xml` | yes | Absolute URLs from `deckSiteUrl()`. |
-
-The deck controls, the command center, and the presenter popout are client-side and need no server of their own.
 
 ## Handing out a PDF instead
 
