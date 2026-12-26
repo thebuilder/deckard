@@ -1,8 +1,8 @@
 # Cotton theme
 
 Soft and warm. The sheet is a pale peach in light mode and a dark brown in dark
-mode. Corners are large, and most cards have a fill in place of a
-border. The accent is terracotta.
+mode, with blocks of peach, butter, sage, and sky on it. Corners are large, and
+cards have a fill in place of a border. The accent is terracotta.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.cotton-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
@@ -37,19 +37,21 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 - `default`: the flat sheet.
 - `grid`: a square grid in `--slide-grid-color`.
-- `spotlight`: the card color, edge to edge.
-- `accent`: the accent color across the canvas, with the text in
-  `--primary-foreground`.
+- `spotlight`: sage with a large sky-blue block.
+- `accent`: the accent color across the canvas with a lighter block, and the text
+  in `--primary-foreground`.
 - `none`: nothing.
 
-`hero` and `statement` paint `default`, `breaker` paints `spotlight`, and
-`closing` paints `accent`.
+`breaker` paints `spotlight` and `closing` paints `accent`. `hero` is peach with a
+butter block, and `statement` is butter with a peach block.
 
 ## Blocks
 
 - `ContentsList` rows and a `DataTable` sit on rounded surfaces in
   `--slide-surface`.
-- `StatGrid` sits in one tinted panel.
+- Figures, cards, and columns are filled blocks that take peach, butter, sage, and
+  sky in turn. The accent card is filled with `--primary`.
+- `Timeline` steps are cards, and turn sage once they are done.
 - Each status in a `LogList` sits in a pill, colored by its tone.
 - A `StatementSlide` is centered.
 
@@ -68,6 +70,9 @@ is a rounded line along the bottom edge. `--slide-chrome-size` and
 ## Tokens only this theme has
 
 - `--slide-pill`: the radius of a pill.
+- `--cotton-peach`, `--cotton-butter`, `--cotton-sage`, `--cotton-sky`: the four
+  block colors. Body and muted text both clear 4.5:1 on each.
+- `--cotton-glow`: the block on `accent`.
 - `--cotton-ink`: a darker terracotta for small text.
 - `--cotton-alert-ink`: the text on an alert status in a `LogList`.
 

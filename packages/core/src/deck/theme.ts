@@ -1,4 +1,8 @@
-import type { SlideBackgroundMode, SlideMotionField } from "../types/slides"
+import type {
+  SlideBackgroundMode,
+  SlideBackgroundRole,
+  SlideMotionField,
+} from "../types/slides"
 import {
   cardFontWeights,
   slideBackgroundRoles,
@@ -154,37 +158,37 @@ export function motionField(
 export interface ResolvedBackground {
   /** Set when the theme paints this variant in a canvas rather than in CSS. */
   field?: SlideMotionField
+  /** The role the slide asked for, whatever variant it renders as. */
+  role?: SlideBackgroundRole
   /** The name the canvas and the background layer carry. */
   variant: SlideBackgroundMode
 }
 
 function isBackgroundRole(
   background: string
-): background is keyof typeof slideBackgroundRoles {
+): background is SlideBackgroundRole {
   return Object.hasOwn(slideBackgroundRoles, background)
 }
 
 /**
  * What a slide's `background` renders as under a theme. A variant the theme
  * paints in `motion` keeps its name and gets its field. A role the theme does
- * not paint in `motion` renders as the variant it falls back to. Anything else
- * passes through for the theme stylesheet to paint.
+ * not paint in `motion` renders as the variant it falls back to, and `role`
+ * still names it for the stylesheet. Anything else passes through for the theme
+ * stylesheet to paint.
  */
 export function resolveBackground(
   theme: SlideTheme,
   background: SlideBackgroundMode
 ): ResolvedBackground {
   const field = motionField(theme, background)
+  const role = isBackgroundRole(background) ? background : undefined
 
   if (field) {
-    return { field, variant: background }
+    return { field, role, variant: background }
   }
 
-  if (isBackgroundRole(background)) {
-    return { variant: slideBackgroundRoles[background] }
-  }
-
-  return { variant: background }
+  return { role, variant: role ? slideBackgroundRoles[role] : background }
 }
 
 /**

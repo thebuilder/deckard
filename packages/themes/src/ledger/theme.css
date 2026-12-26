@@ -169,7 +169,6 @@
   --slide-code-size: 1.9375rem;
   --slide-support-size: 1.75rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.18em;
 
   --slide-figure-size: 8.75rem;
   --slide-figure-unit-size: 3.5rem;
@@ -189,6 +188,7 @@
   --slide-grid-size: 2.5rem;
   --slide-rule: oklch(0.225 0.018 60 / 70%);
   --slide-margin-rule: oklch(0.475 0.145 28 / 32%);
+  --ledger-double: 6px double var(--foreground);
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
@@ -275,17 +275,11 @@
   content: "";
 }
 
-.ledger-theme .slide-background[data-slide-background="default"]::after {
-  inset: auto calc(var(--canvas-width) * 0.2) calc(var(--canvas-height) * 0.075);
-  height: 2px;
-  background-color: var(--slide-rule);
-}
-
 .ledger-theme .slide-background[data-slide-background="grid"] {
   background-image: linear-gradient(
     to bottom,
-    var(--slide-grid-color) 1px,
-    transparent 1px
+    var(--slide-grid-color) var(--slide-hairline, 1px),
+    transparent 0
   );
   background-size: 100% var(--slide-grid-size);
 }
@@ -300,12 +294,6 @@
 
 .ledger-theme .slide-background[data-slide-background="spotlight"] {
   background-color: var(--card);
-}
-
-.ledger-theme .slide-background[data-slide-background="spotlight"]::after {
-  inset: auto calc(var(--canvas-width) * 0.2) calc(var(--canvas-height) * 0.075);
-  height: 2px;
-  background-color: var(--slide-rule);
 }
 
 /* Block parts. */
@@ -348,13 +336,131 @@
   margin-block-end: 0;
 }
 
-.ledger-theme [data-slide-card] {
-  gap: 0.5rem;
-  padding-block: 1.25rem;
-}
-
 .ledger-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
   color: var(--foreground);
+}
+
+/* Layout. A page of accounts: a double rule closes the heading, columns are ruled
+ * from top to bottom, and a total stands between a single rule and a double one. */
+
+.ledger-theme [data-slide-intro] {
+  padding-block-end: 2rem;
+  border-block-end: var(--ledger-double);
+}
+
+.ledger-theme [data-slide-hero] {
+  padding-block-start: 3rem;
+  border-block-start: var(--ledger-double);
+}
+
+.ledger-theme [data-slide-hero-copy] {
+  margin-block: 0 auto;
+}
+
+.ledger-theme [data-slide-hero-meta] {
+  justify-content: space-between;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid var(--foreground);
+}
+
+.ledger-theme :is([data-slide-breaker], [data-slide-statement]) {
+  border-block: var(--ledger-double);
+}
+
+.ledger-theme [data-slide-content-body] > [data-slide-grid] {
+  block-size: 100%;
+}
+
+.ledger-theme :is([data-stat-grid], [data-slide-columns]) {
+  gap: 0;
+  align-content: stretch;
+  align-items: stretch;
+}
+
+.ledger-theme :is([data-stat-item], [data-slide-column]) {
+  padding-block: 0.5rem 0;
+  padding-inline: 2.25rem;
+  border: 0 solid var(--slide-surface-border);
+}
+
+.ledger-theme :is([data-stat-item], [data-slide-column]) + * {
+  border-inline-start-width: 1px;
+}
+
+/* The caption heads the column and the figure is its total. */
+
+.ledger-theme [data-stat-item] {
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ledger-theme [data-stat-caption] {
+  max-width: none;
+  margin-block-start: 0;
+}
+
+.ledger-theme [data-stat-value] {
+  position: relative;
+  padding-block: 1.75rem 1.5rem;
+  text-align: end;
+  border-block-start: 1px solid var(--foreground);
+  border-block-end: var(--ledger-double);
+}
+
+/* Over the total rather than under it, so every total is on one line. */
+
+.ledger-theme [data-stat-meter] {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline: 0;
+  margin-block: 0 1.25rem;
+}
+
+.ledger-theme [data-stat-grid]:has(> :nth-child(4)) [data-stat-value] {
+  font-size: calc(var(--slide-figure-size) * 0.75);
+}
+
+/* Cards share their rules. The clip takes the ones on the outer edge. */
+
+.ledger-theme [data-slide-grid] {
+  gap: 0;
+  clip-path: inset(2px 0 0 2px);
+}
+
+.ledger-theme [data-slide-card] {
+  gap: 1rem;
+  padding: 1.5rem 2.25rem;
+  background-color: transparent;
+  border: 0 solid var(--slide-surface-border);
+  border-block-start-width: 1px;
+  border-inline-start-width: 1px;
+}
+
+.ledger-theme [data-slide-card-accent] {
+  background-color: var(--slide-accent-soft);
+}
+
+.ledger-theme [data-slide-table] {
+  border-block-start: var(--ledger-double);
+}
+
+/* The heading's double rule is already over these. */
+
+.ledger-theme
+  [data-slide-content-body]
+  > :is([data-slide-contents], [data-slide-log], [data-slide-table]) {
+  border-block-start-width: 0;
+}
+
+.ledger-theme [data-slide-content] {
+  justify-content: flex-start;
+}
+
+.ledger-theme [data-slide-table-highlight] {
+  font-weight: 600;
+  background-color: transparent;
+  border-block-start: 1px solid var(--foreground);
+  border-block-end: var(--ledger-double);
 }
 
 /* The accent variant. The field is read on the canvas and the ink is remapped

@@ -22,6 +22,8 @@ export const localThemeDirectory = "deck/theme"
 
 export interface ThemeStylesheet {
   css: string | null
+  /** Where the file is, for the paths it names in url(). */
+  directory?: string
   source: string
 }
 
@@ -82,7 +84,11 @@ export function readThemeStylesheet(themeId: string): ThemeStylesheet {
   )
 
   if (kind === "local") {
-    return { css: readIfPresent(projectPath(local)), source: local }
+    return {
+      css: readIfPresent(projectPath(local)),
+      directory: projectPath(localThemeDirectory),
+      source: local,
+    }
   }
 
   if (!isBuiltInTheme(themeId)) {
@@ -91,6 +97,42 @@ export function readThemeStylesheet(themeId: string): ThemeStylesheet {
 
   return {
     css: readIfPresent(builtInThemePath(themeId, "theme.css")),
+    directory: builtInThemePath(themeId),
     source: `${themesPackage}/${themeId}`,
   }
+}
+
+const sourceDirectories = ["app", "components", "deck", "lib", "src"]
+const sourceFile = /\.(?:css|jsx?|mdx|tsx?)$/u
+
+/** The token contract of the runtime the deck installed. */
+export function readThemeContract(): string | null {
+  const file = resolveFromProject("@thebuilder/deckard-core/styles.css")
+
+  return file ? readIfPresent(file) : null
+}
+
+/**
+ * Everything the deck writes itself, its theme aside: a block of its own may
+ * render parts and read tokens the runtime knows nothing of.
+ */
+export function readDeckSources(): string {
+  const theme = projectPath(localThemeDirectory)
+
+  return sourceDirectories
+    .map((directory) => projectPath(directory))
+    .filter((directory) => fs.existsSync(directory))
+    .flatMap((directory) =>
+      fs
+        .readdirSync(directory, { recursive: true })
+        .map((entry) => path.join(directory, String(entry)))
+    )
+    .filter(
+      (file) =>
+        sourceFile.test(file) &&
+        !file.startsWith(`${theme}${path.sep}`) &&
+        !file.includes(`${path.sep}node_modules${path.sep}`)
+    )
+    .map((file) => fs.readFileSync(file, "utf8"))
+    .join("\n")
 }

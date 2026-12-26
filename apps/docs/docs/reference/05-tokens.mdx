@@ -91,6 +91,7 @@ The runtime and the blocks render these, and the theme styles them.
 | --- | --- |
 | `data-slide-canvas` | The canvas element, which also carries the theme class |
 | `data-slide-viewport` | The element that scales the canvas |
+| `data-slide-role` | `"hero"`, `"breaker"`, `"statement"`, or `"closing"`, on the canvas of a slide with that background |
 | `data-slide-frame` | The slide frame the overflow check measures |
 | `data-slide-background` | The background element, valued with the variant name |
 | `data-slide-motion` | The canvas inside it, valued with the field: `aurora`, `waves`, or `wash` |
@@ -104,7 +105,8 @@ The runtime and the blocks render these, and the theme styles them.
 | `data-slide-intro` | The heading block above a body |
 | `data-slide-title`, `data-slide-lead` | A slide's own headline and the sentence under it |
 | `data-slide-caption` | The line under a `FocusSlide` body |
-| `data-slide-hero`, `data-slide-hero-meta` | The opener and its credit row |
+| `data-slide-content`, `data-slide-content-body` | The layout with an intro above a body, and the body |
+| `data-slide-hero`, `data-slide-hero-copy`, `data-slide-hero-meta` | The opener, its headline and lead, and its credit row |
 | `data-slide-rail`, `-term`, `-detail` | The side column on `HeroSplitSlide` and `ProseSlide` |
 | `data-slide-breaker` | The section divider |
 | `data-slide-statement`, `-text`, `-source` | The one-sentence layout, its sentence, its attribution |

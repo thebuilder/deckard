@@ -133,7 +133,6 @@
   --slide-code-size: 2rem;
   --slide-support-size: 1.75rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.18em;
 
   --slide-figure-size: 8.25rem;
   --slide-figure-unit-size: 3.25rem;
@@ -153,6 +152,36 @@
   --slide-rule: oklch(0.535 0.155 48 / 45%);
   --slide-grid-size: 1.75rem;
   --slide-grid-major: oklch(0.45 0.05 258 / 16%);
+
+  /* A segment that is off, and the tick scale: a long tick every fifth. */
+  --nexus-track: oklch(0.45 0.03 258 / 20%);
+  --nexus-tick: oklch(0.45 0.03 258 / 55%);
+  --nexus-scale:
+    repeating-linear-gradient(
+      to right,
+      var(--nexus-tick) 0 2px,
+      transparent 2px 80px
+    )
+    top / 100% 100% no-repeat,
+    repeating-linear-gradient(
+      to right,
+      var(--nexus-tick) 0 2px,
+      transparent 2px 16px
+    )
+    top / 100% 45% no-repeat;
+  --nexus-scale-block:
+    repeating-linear-gradient(
+      to bottom,
+      var(--nexus-tick) 0 2px,
+      transparent 2px 80px
+    )
+    left / 100% 100% no-repeat,
+    repeating-linear-gradient(
+      to bottom,
+      var(--nexus-tick) 0 2px,
+      transparent 2px 16px
+    )
+    left / 45% 100% no-repeat;
   --slide-halo: none;
 
   --slide-chrome-foreground: var(--muted-foreground);
@@ -194,6 +223,8 @@
   --slide-grid-color: oklch(0.75 0.05 258 / 9%);
   --slide-rule: oklch(0.79 0.155 68 / 45%);
   --slide-grid-major: oklch(0.79 0.09 68 / 15%);
+  --nexus-track: oklch(0.75 0.05 258 / 18%);
+  --nexus-tick: oklch(0.75 0.05 258 / 50%);
   --slide-halo: none;
   color-scheme: dark;
 }
@@ -230,10 +261,26 @@
 
 .nexus-theme .slide-background[data-slide-background="grid"] {
   background-image:
-    linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to right, var(--slide-grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-major) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to right,
+      var(--slide-grid-major) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      var(--slide-grid-major) var(--slide-hairline, 1px),
+      transparent 0
+    );
   background-size:
     var(--slide-grid-size) var(--slide-grid-size),
     var(--slide-grid-size) var(--slide-grid-size),
@@ -249,10 +296,6 @@
 
 .nexus-theme [data-stat-unit] {
   font-family: var(--slide-font-mono);
-}
-
-.nexus-theme [data-stat-meter] {
-  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
 .nexus-theme
@@ -271,6 +314,111 @@
 
 .nexus-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
   color: var(--foreground);
+}
+
+/* Layout. An instrument panel: a compact title bar, then housings that fill the
+ * rest of the frame. The tick scale is the theme's one ornament. */
+
+.nexus-theme [data-slide-intro] > :has([data-slide-lead]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 4rem;
+  align-items: last baseline;
+}
+
+.nexus-theme [data-slide-intro] [data-slide-title] {
+  font-size: calc(var(--slide-heading-size) * 0.8);
+  line-height: 1.12;
+}
+
+.nexus-theme [data-slide-intro] [data-slide-lead] {
+  margin-block-start: 0;
+  margin-inline-start: auto;
+  font-size: var(--slide-support-size);
+  text-align: end;
+}
+
+.nexus-theme [data-slide-content-body] > [data-slide-grid] {
+  block-size: 100%;
+}
+
+.nexus-theme [data-stat-grid] {
+  gap: var(--slide-item-gap);
+  align-content: stretch;
+}
+
+.nexus-theme [data-stat-item] {
+  justify-content: space-between;
+  padding: 2rem 2.25rem 2.25rem;
+  background-color: var(--slide-surface);
+  border: 1px solid var(--slide-surface-border);
+  border-radius: var(--slide-radius);
+}
+
+/* The item is a reversed column, so its last child is the one on top. */
+
+.nexus-theme [data-stat-item]::after {
+  flex: none;
+  block-size: 1.75rem;
+  content: "";
+  background: var(--nexus-scale);
+}
+
+.nexus-theme [data-stat-value] {
+  flex: 1;
+  padding-block-start: 5rem;
+  color: var(--primary);
+}
+
+.nexus-theme [data-stat-grid]:has(> :nth-child(4)) [data-stat-value] {
+  font-size: calc(var(--slide-figure-size) * 0.72);
+}
+
+/* Segments, cut out of the bar and its track alike. */
+
+.nexus-theme :is([data-stat-meter], [data-slide-timeline-marker]) {
+  block-size: 2rem;
+  background-color: var(--nexus-track);
+  border-width: 0;
+  mask-image: repeating-linear-gradient(
+    to right,
+    black 0 14px,
+    transparent 14px 20px
+  );
+}
+
+.nexus-theme [data-slide-timeline-marker] {
+  block-size: 1.25rem;
+}
+
+.nexus-theme [data-slide-timeline-marker][data-slide-timeline-done] {
+  background-color: var(--primary);
+}
+
+.nexus-theme [data-slide-card] {
+  background-color: var(--slide-surface);
+  border-block-start: 6px solid var(--nexus-track);
+}
+
+.nexus-theme [data-slide-card-accent] {
+  background-color: var(--slide-accent-soft);
+  border-color: var(--primary);
+}
+
+.nexus-theme [data-slide-hero-meta] {
+  padding-block-start: 3.25rem;
+  background: var(--nexus-scale);
+  background-size:
+    100% 1.75rem,
+    100% 0.8rem;
+}
+
+.nexus-theme .slide-background[data-slide-background="spotlight"]::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  inline-size: 3rem;
+  content: "";
+  background: var(--nexus-scale-block);
 }
 
 /* The accent variant. The field is read on the canvas and the ink is remapped

@@ -59,6 +59,7 @@ export function SlideCanvas({
       data-slide-canvas=""
       data-slide-color-mode={forcedColorMode(theme)}
       data-slide-layout={layout}
+      data-slide-role={resolved.role}
       data-slide-theme={theme.id}
       style={canvasStyle}
     >

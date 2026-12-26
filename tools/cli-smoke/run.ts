@@ -169,6 +169,8 @@ function installCli(manager: string, directory: string, tarball: string) {
 
 // Ejecting turns the imported preset into three files the deck owns, and the
 // deck has to keep typechecking against the copy.
+const ejectedName = "smoke-talk"
+
 function assertEjected(directory: string) {
   for (const file of ["theme.css", "index.ts", "THEME.md"]) {
     const target = path.join(directory, "deck/theme", file)
@@ -188,8 +190,8 @@ function assertEjected(directory: string) {
   assert(
     fs
       .readFileSync(path.join(directory, "deck/theme/index.ts"), "utf8")
-      .includes(`id: "${defaultThemeId}"`),
-    "the ejected deck/theme/index.ts does not carry the theme it was ejected from"
+      .includes(`id: "${ejectedName}"`),
+    "the ejected deck/theme/index.ts does not carry the name eject was given"
   )
 }
 
@@ -243,6 +245,7 @@ function assertScreenshot(directory: string) {
 // The template files can only have come from inside the installed package.
 function assertScaffold(directory: string) {
   for (const file of [
+    "AGENTS.md",
     "app/globals.css",
     "app/slides/blocks/index.ts",
     "app/slides/[id]/page.tsx",
@@ -412,7 +415,7 @@ try {
   assertScreenshot(pnpmApp)
 
   time("pnpm: eject the theme, then validate and typecheck the copy", () => {
-    run(deckard, ["eject", "theme"], pnpmApp)
+    run(deckard, ["eject", "theme", "--as", ejectedName], pnpmApp)
     assertEjected(pnpmApp)
     run(deckard, ["validate"], pnpmApp)
     run("pnpm", ["run", "typecheck"], pnpmApp)

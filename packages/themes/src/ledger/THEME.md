@@ -1,8 +1,8 @@
 # Ledger theme
 
 A printed report. The sheet is warm paper in light mode and warm near-black in
-dark mode. Rules separate the content, corners are square, and there are no
-shadows. The accent is oxblood on paper and a lighter red in dark mode.
+dark mode. A double rule closes every heading, figures are set as totals at the
+foot of a ruled column, corners are square, and there are no shadows. The accent is oxblood on paper and a lighter red in dark mode.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.ledger-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
@@ -36,9 +36,9 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 ## Backgrounds
 
-- `default`: the flat sheet with a closing rule above the footer.
+- `default`: the flat sheet.
 - `grid`: ruled paper with a margin rule down the left in `--slide-margin-rule`.
-- `spotlight`: the card color with the closing rule.
+- `spotlight`: the card color, edge to edge.
 - `accent`: the accent color across the canvas, with the text in
   `--primary-foreground`.
 - `none`: nothing.
@@ -48,18 +48,27 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 ## Blocks
 
+- An opener has a double rule across the top. A divider and a statement have one
+  above and one below.
+- In a `StatGrid` the caption heads the column. The figure stands at its foot,
+  under a single rule and over a double one. A meter sits above the figure.
+- `CardGrid` and `FeatureGrid` cells share their rules, and the accent card has a
+  tint.
+- The highlighted row of a `DataTable` is a total: bold, under a single rule and
+  over a double one.
 - `BulletList` markers are short oxblood rules.
 - A quotation opens with a hanging quotation mark.
 - Completed `Timeline` markers are heavier than the ones still ahead.
 
 ## Header and footer
 
-The slide number is centered under the closing rule. This theme draws no
-progress bar. `--slide-chrome-size` and `--slide-chrome-foreground` set the size
+A rule closes the header. The slide number is centered in the footer, and this
+theme draws no progress bar. `--slide-chrome-size` and `--slide-chrome-foreground` set the size
 and color.
 
 ## Tokens only this theme has
 
+- `--ledger-double`: the double rule, as a `border` value.
 - `--slide-margin-rule`: the vertical rule on `grid`.
 
 ## Changing it

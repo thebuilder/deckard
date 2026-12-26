@@ -97,7 +97,6 @@
   --slide-code-size: 1.625rem;
   --slide-support-size: 1.625rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.2em;
 
   --slide-figure-size: 7.5rem;
   --slide-figure-unit-size: 2.75rem;
@@ -112,10 +111,16 @@
 
   /* A cell line, and a heavier division line every fifth cell. */
   --slide-grid-color: oklch(0.35 0.08 245 / 9%);
-  --slide-grid-major: oklch(0.35 0.08 245 / 18%);
+  --slide-grid-major: oklch(0.35 0.08 245 / 15%);
   --slide-grid-size: 3.75rem;
   --slide-rule: oklch(0.855 0.024 240);
   --slide-halo: none;
+
+  /* The margin outside the border, and the line that draws it. */
+  --blueprint-margin: 2rem;
+  --blueprint-line: oklch(0.35 0.08 245 / 60%);
+  --slide-header-space: 8.75rem;
+  --slide-footer-space: 7.25rem;
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
@@ -157,8 +162,9 @@
   --slide-surface-border: oklch(0.56 0.075 245);
   --slide-surface-shadow: none;
   --slide-grid-color: oklch(0.98 0.02 225 / 9%);
-  --slide-grid-major: oklch(0.98 0.02 225 / 18%);
+  --slide-grid-major: oklch(0.98 0.02 225 / 17%);
   --slide-rule: oklch(0.56 0.075 245);
+  --blueprint-line: oklch(0.98 0.02 225 / 62%);
   color-scheme: dark;
 }
 
@@ -196,20 +202,48 @@
 
 /* Every sheet shows its divisions. The grid variant adds the cells. */
 
-.blueprint-theme .slide-background[data-slide-background="default"] {
+.blueprint-theme .slide-background {
   background-image:
-    linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-color) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--slide-grid-major) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      var(--slide-grid-major) var(--slide-hairline, 1px),
+      transparent 0
+    );
   background-size: calc(var(--slide-grid-size) * 5)
     calc(var(--slide-grid-size) * 5);
 }
 
+.blueprint-theme .slide-background[data-slide-background="spotlight"] {
+  background-color: var(--card);
+}
+
 .blueprint-theme .slide-background[data-slide-background="grid"] {
   background-image:
-    linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to right, var(--slide-grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-major) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to right,
+      var(--slide-grid-major) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      var(--slide-grid-major) var(--slide-hairline, 1px),
+      transparent 0
+    );
   background-size:
     var(--slide-grid-size) var(--slide-grid-size),
     var(--slide-grid-size) var(--slide-grid-size),
@@ -217,22 +251,21 @@
     calc(var(--slide-grid-size) * 5) calc(var(--slide-grid-size) * 5);
 }
 
-.blueprint-theme .slide-background[data-slide-background="spotlight"] {
-  background-color: var(--card);
-  background-image:
-    linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-color) 1px, transparent 1px);
-  background-size: calc(var(--slide-grid-size) * 0.8)
-    calc(var(--slide-grid-size) * 0.8);
-}
-
-/* Block parts. The meta row is the title block along the bottom of an opener. */
+/* Block parts. The credits are the title block in the corner of an opener. */
 
 .blueprint-theme [data-slide-hero-meta] {
-  padding: 1.375rem 1.625rem;
-  background-color: var(--card);
-  border: 1px solid var(--slide-surface-border);
-  border-block-start: 3px solid var(--primary);
+  gap: 0;
+  align-self: flex-end;
+  background-color: var(--background);
+  border: 2px solid var(--blueprint-line);
+}
+
+.blueprint-theme [data-slide-hero-meta] > * {
+  padding: 1.25rem 2rem;
+}
+
+.blueprint-theme [data-slide-hero-meta] > * + * {
+  border-inline-start: 1px solid var(--blueprint-line);
 }
 
 .blueprint-theme
@@ -240,8 +273,7 @@
     [data-slide-columns] [data-slide-column],
     [data-slide-contents],
     [data-slide-log],
-    [data-slide-rail],
-    [data-stat-item]
+    [data-slide-rail]
   ) {
   border-block-start-color: var(--foreground);
 }
@@ -278,6 +310,103 @@
 .blueprint-theme [data-slide-quote-text] {
   font-weight: 500;
   letter-spacing: -0.025em;
+}
+
+/* Layout. A drawing sheet: a border with zone marks round the edge, the header and
+ * the footer as strips of cells inside it, and dimension lines over figures. */
+
+.blueprint-theme .slide-background::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      var(--blueprint-line) 0 2px,
+      transparent 2px 12.5%
+    ),
+    repeating-linear-gradient(
+      to right,
+      var(--blueprint-line) 0 2px,
+      transparent 2px 12.5%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--blueprint-line) 0 2px,
+      transparent 2px 25%
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      var(--blueprint-line) 0 2px,
+      transparent 2px 25%
+    );
+  background-repeat: no-repeat;
+  background-position: top, bottom, left, right;
+  background-size:
+    100% var(--blueprint-margin),
+    100% var(--blueprint-margin),
+    var(--blueprint-margin) 100%,
+    var(--blueprint-margin) 100%;
+}
+
+.blueprint-theme .slide-background::after {
+  position: absolute;
+  inset: var(--blueprint-margin);
+  content: "";
+  border: 2px solid var(--blueprint-line);
+}
+
+.blueprint-theme [data-slide-content-body] > [data-slide-grid] {
+  block-size: 100%;
+}
+
+.blueprint-theme [data-stat-item] {
+  padding-block-start: 0;
+  border-block-start-width: 0;
+}
+
+/* The item is a reversed column, so its last child is the one on top. */
+
+.blueprint-theme [data-stat-item]::after {
+  flex: none;
+  block-size: 1.75rem;
+  margin-block-end: 2rem;
+  content: "";
+  background:
+    linear-gradient(var(--primary), var(--primary)) center / 100% 2px no-repeat;
+  border-inline: 2px solid var(--primary);
+}
+
+.blueprint-theme [data-slide-timeline] {
+  column-gap: 0;
+}
+
+.blueprint-theme
+  [data-slide-timeline-item]
+  > :not([data-slide-timeline-marker]) {
+  padding-inline-end: 2rem;
+}
+
+.blueprint-theme [data-slide-timeline-marker] {
+  block-size: 2px;
+  margin-block-end: 1rem;
+}
+
+.blueprint-theme [data-slide-timeline-marker]::before {
+  display: block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  content: "";
+  background-color: var(--background);
+  border: 2px solid var(--blueprint-line);
+  border-radius: 999px;
+  translate: 0 calc(-50% + 1px);
+}
+
+.blueprint-theme
+  [data-slide-timeline-marker][data-slide-timeline-done]::before {
+  background-color: var(--primary);
+  border-color: var(--primary);
 }
 
 /* The accent variant. The field is read on the canvas and the ink is remapped
@@ -325,17 +454,58 @@
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. */
+.blueprint-theme[data-slide-background="accent"] {
+  --slide-grid-color: color-mix(
+    in oklab,
+    var(--primary-foreground) 12%,
+    transparent
+  );
+  --blueprint-line: color-mix(
+    in oklab,
+    var(--primary-foreground) 60%,
+    transparent
+  );
+}
+
+/* Deck chrome. Each strip is a row of cells inside the border. */
+
+.blueprint-theme :is([data-slide-header], [data-slide-footer]) {
+  --blueprint-cell: 1px solid var(--blueprint-line);
+
+  inset-inline: var(--blueprint-margin);
+  column-gap: 0;
+  min-block-size: 0;
+  padding: 0;
+  line-height: 4rem;
+}
+
+.blueprint-theme [data-slide-header] {
+  inset-block-start: var(--blueprint-margin);
+  border: 2px solid var(--blueprint-line);
+}
+
+.blueprint-theme [data-slide-footer] {
+  inset-block-end: var(--blueprint-margin);
+  line-height: 3.25rem;
+  border: 2px solid var(--blueprint-line);
+}
+
+.blueprint-theme [data-slide-header] > *,
+.blueprint-theme [data-slide-counter] {
+  padding-inline: 1.5rem;
+}
+
+.blueprint-theme :is([data-slide-header-brand], [data-slide-counter]) {
+  border-inline-end: var(--blueprint-cell);
+}
+
+.blueprint-theme [data-slide-header-meta] {
+  border-inline-start: var(--blueprint-cell);
+}
 
 .blueprint-theme [data-slide-header-brand] {
   font-weight: 500;
   color: var(--primary);
-}
-
-.blueprint-theme [data-slide-header-title]::before {
-  margin-inline-end: var(--slide-chrome-gap);
-  color: var(--slide-chrome-border);
-  content: "/";
 }
 
 .blueprint-theme [data-slide-counter-current] {

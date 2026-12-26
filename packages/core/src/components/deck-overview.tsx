@@ -141,11 +141,14 @@ function OverviewCanvas({
       aria-hidden="true"
       className="pointer-events-none absolute top-0 left-0 origin-top-left select-none"
       inert
-      style={{
-        height: deck.canvas.height,
-        transform: "scale(var(--deck-overview-scale, 0))",
-        width: deck.canvas.width,
-      }}
+      style={
+        {
+          "--deckard-scale": "var(--deck-overview-scale, 0)",
+          height: deck.canvas.height,
+          transform: "scale(var(--deck-overview-scale, 0))",
+          width: deck.canvas.width,
+        } as CSSProperties
+      }
     >
       <SlideContextProvider isPresenterPreview title={slide.authoredTitle}>
         <HeldSlideStep step={lastStepOf(slide)} stepCount={slide.stepCount}>

@@ -75,6 +75,10 @@ export const slideTokenNotes: Record<string, TokenNote> = {
     note: "The rule color for the `grid` variant",
   },
   "slide-grid-size": { group: "backgrounds", note: "The grid pitch" },
+  "slide-hairline": {
+    group: "backgrounds",
+    note: "The width of a line drawn in a gradient: `1px`, widened to one screen pixel when the canvas is scaled down",
+  },
   "slide-halo": {
     group: "backgrounds",
     note: "The `text-shadow` a theme puts behind display type",
@@ -98,10 +102,6 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   "slide-label-size": {
     group: "type",
     note: "Small type, such as an image credit",
-  },
-  "slide-label-tracking": {
-    group: "type",
-    note: "Letter spacing on those labels",
   },
   "slide-lead-size": { group: "type", note: "The sentence under a headline" },
   "slide-media-foreground": { group: "media", note: "Text over photography" },

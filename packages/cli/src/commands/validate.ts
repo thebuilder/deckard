@@ -3,7 +3,11 @@ import path from "node:path"
 import process from "node:process"
 import type { ParsedArgs } from "../args.ts"
 import { stringFlag } from "../args.ts"
-import type { RegistryItem, Section } from "../deck/deck-checks.ts"
+import type {
+  RegistryItem,
+  Section,
+  ThemeContext,
+} from "../deck/deck-checks.ts"
 import {
   checkRegistry,
   checkSlides,
@@ -11,7 +15,12 @@ import {
   themeBackgrounds,
 } from "../deck/deck-checks.ts"
 import { loadDeck } from "../deck/deck-module.ts"
-import { readThemeStylesheet } from "../deck/theme-source.ts"
+import type { ThemeStylesheet } from "../deck/theme-source.ts"
+import {
+  readDeckSources,
+  readThemeContract,
+  readThemeStylesheet,
+} from "../deck/theme-source.ts"
 import { write } from "../output.ts"
 import { projectPath, projectRoot } from "../project.ts"
 
@@ -44,6 +53,22 @@ function readRegistryItems(registryPath: string): RegistryItem[] {
   return registry.items ?? []
 }
 
+function themeContext({
+  directory,
+}: ThemeStylesheet): ThemeContext | undefined {
+  const contract = readThemeContract()
+
+  return contract === null
+    ? undefined
+    : {
+        contract,
+        deckSource: readDeckSources(),
+        hasFile: directory
+          ? (file) => fs.existsSync(path.join(directory, file))
+          : undefined,
+      }
+}
+
 async function deckSections(): Promise<Section[]> {
   try {
     const deck = await loadDeck()
@@ -55,7 +80,7 @@ async function deckSections(): Promise<Section[]> {
         hasSlideModule,
         themeBackgrounds(deck.theme, stylesheet)
       ),
-      checkTheme(deck.theme, stylesheet),
+      checkTheme(deck.theme, stylesheet, themeContext(stylesheet)),
     ]
   } catch (error) {
     return [

@@ -150,6 +150,10 @@
   --slide-font-figure: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --quorum-positive: oklch(0.545 0.12 155);
 
+  /* The title's column, and the space between it and the content. */
+  --quorum-column: 27rem;
+  --quorum-gutter: 5rem;
+
   --slide-font-heading:
     "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto,
     "Helvetica Neue", sans-serif;
@@ -164,7 +168,7 @@
   --slide-padding-block: 4.5rem;
   --slide-content-gap: 2.25rem;
   --slide-item-gap: 1.25rem;
-  --slide-rail-size: 24rem;
+  --slide-rail-size: 22rem;
 
   --slide-title-size: 6rem;
   --slide-heading-size: 3.625rem;
@@ -174,7 +178,6 @@
   --slide-code-size: 1.5625rem;
   --slide-support-size: 1.625rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.16em;
 
   --slide-figure-size: 5.75rem;
   --slide-figure-unit-size: 2.375rem;
@@ -281,8 +284,16 @@
 
 .quorum-theme .slide-background[data-slide-background="grid"] {
   background-image:
-    linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-color) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    );
   background-size: var(--slide-grid-size) var(--slide-grid-size);
 }
 
@@ -305,25 +316,12 @@
   letter-spacing: -0.01em;
 }
 
-.quorum-theme [data-slide-card] {
-  background-color: var(--card);
-  border-color: transparent;
-}
-
-.quorum-theme [data-slide-card-accent] {
-  background-color: var(--accent);
-}
-
 .quorum-theme [data-slide-column] {
   border-block-start-width: 3px;
 }
 
 .quorum-theme :is([data-slide-contents], [data-slide-log], [data-stat-item]) {
   border-block-start-color: var(--foreground);
-}
-
-.quorum-theme [data-slide-timeline-marker] {
-  block-size: 5px;
 }
 
 .quorum-theme [data-slide-timeline-marker][data-slide-timeline-done] {
@@ -359,6 +357,189 @@
 .quorum-theme
   :is([data-slide-table-cell], [data-slide-table-heading]):last-child {
   padding-inline-end: 0;
+}
+
+/* Layout. Every slide is a page of a paper: the title in a narrow column on the
+ * left, and the content in a wide one beside it under the same rule. */
+
+.quorum-theme
+  :is(
+    [data-slide-content],
+    [data-slide-prose],
+    [data-slide-hero]:has([data-slide-hero-copy]),
+    [data-slide-quote]
+  ) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: var(--quorum-column) minmax(0, 1fr);
+  gap: 0 var(--quorum-gutter);
+}
+
+.quorum-theme
+  :is(
+    [data-slide-content],
+    [data-slide-prose],
+    [data-slide-hero]:has([data-slide-hero-copy]),
+    [data-slide-quote],
+    [data-slide-breaker],
+    [data-slide-statement]
+  ) {
+  padding-block-start: 2.25rem;
+  border-block-start: 3px solid var(--foreground);
+}
+
+.quorum-theme :is([data-slide-content], [data-slide-prose]) [data-slide-title] {
+  font-size: calc(var(--slide-heading-size) * 0.8);
+  line-height: 1.12;
+}
+
+.quorum-theme [data-slide-intro] [data-slide-lead] {
+  font-size: var(--slide-body-size);
+}
+
+.quorum-theme [data-slide-panel] {
+  align-self: start;
+}
+
+/* The credits take the title's column on an opener, and the title the wide one. */
+
+.quorum-theme [data-slide-hero-copy] {
+  grid-column: 2;
+  margin-block-start: 0;
+}
+
+.quorum-theme
+  [data-slide-hero]:has([data-slide-hero-copy])
+  > [data-slide-hero-meta] {
+  flex-direction: column;
+  grid-row: 1;
+  grid-column: 1;
+  gap: 0.75rem;
+  margin-block-start: 0;
+}
+
+.quorum-theme
+  [data-slide-hero]:has([data-slide-hero-copy])
+  > [data-slide-rail] {
+  grid-row: 1;
+  grid-column: 1;
+  align-content: start;
+  padding-block-start: 0;
+  margin-block-start: 0;
+  border-block-start-width: 0;
+}
+
+.quorum-theme :is([data-slide-breaker], [data-slide-statement]) {
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-inline-start: calc(var(--quorum-column) + var(--quorum-gutter));
+  text-align: start;
+}
+
+.quorum-theme [data-slide-quote-text] {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.quorum-theme [data-slide-quote-attribution] {
+  flex-direction: column;
+  grid-row: 1;
+  grid-column: 1;
+  align-items: flex-start;
+  align-self: start;
+  padding-block-start: 0;
+  border-block-start-width: 0;
+}
+
+/* Sets of things are rows, read down the page. */
+
+.quorum-theme :is([data-stat-grid], [data-slide-grid], [data-slide-timeline]) {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  justify-content: flex-start;
+}
+
+.quorum-theme [data-slide-columns] {
+  align-content: start;
+}
+
+.quorum-theme [data-stat-item] {
+  flex-direction: row-reverse;
+  gap: 3rem;
+  align-items: baseline;
+  justify-content: flex-end;
+  padding-block: 2rem;
+  border-block-start: 1px solid var(--slide-surface-border);
+}
+
+.quorum-theme [data-stat-value] {
+  flex: 0 0 21rem;
+}
+
+.quorum-theme [data-stat-caption] {
+  flex: 1;
+  max-width: none;
+  margin-block-start: 0;
+}
+
+.quorum-theme [data-slide-card] {
+  display: grid;
+  grid-template-columns: 19rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: baseline;
+  padding: 1.75rem 0;
+  background-color: transparent;
+  border: 0 solid var(--slide-surface-border);
+  border-block-start-width: 1px;
+  border-radius: 0;
+}
+
+.quorum-theme [data-slide-card-accent] {
+  padding-inline: 1.5rem;
+  margin-inline: -1.5rem;
+  background-color: var(--slide-accent-soft);
+}
+
+.quorum-theme [data-slide-timeline-item] {
+  display: grid;
+  grid-template-columns: 1.125rem 13.5rem 15rem minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: baseline;
+  padding-block: 1.75rem;
+  border-block-start: 1px solid var(--slide-surface-border);
+}
+
+.quorum-theme [data-slide-timeline-label] {
+  grid-column: 3;
+}
+
+.quorum-theme [data-slide-timeline-date] {
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.quorum-theme [data-slide-timeline-marker] {
+  block-size: 1.125rem;
+}
+
+/* The rule over the page is the first row's own. */
+
+.quorum-theme
+  :is([data-stat-grid], [data-slide-grid], [data-slide-timeline])
+  > :first-child {
+  padding-block-start: 0;
+  border-block-start-width: 0;
+}
+
+.quorum-theme [data-slide-card-accent]:first-child {
+  padding-block-start: 1.75rem;
+}
+
+.quorum-theme
+  [data-slide-content-body]
+  > :is([data-slide-contents], [data-slide-log]) {
+  border-block-start-width: 0;
 }
 
 /* The accent variant is the negative of the sheet in both color modes. The ink is

@@ -24,28 +24,28 @@ const galleryCopy = {
     summary: "Curtains of green light behind the opener and the breaks.",
   },
   blueprint: {
-    summary: "A technical drawing in white on prussian blue.",
+    summary: "A drawing sheet. Border, grid, and dimension lines.",
   },
   cotton: {
-    summary: "Soft and warm. Peach, terracotta, and large corners.",
+    summary: "Big soft blocks of peach, butter, sage, and sky.",
   },
   ledger: {
-    summary: "A printed report. Serif headings and thin rules.",
+    summary: "An annual report. Double rules and figures as totals.",
   },
   meridian: {
-    summary: "The neutral default. Flat cards and one blue accent.",
+    summary: "The neutral default. Open space and one blue accent.",
   },
   nexus: {
-    summary: "An instrument panel. Blue-black, amber, and Orbitron.",
+    summary: "An instrument panel. Tick scales and segmented meters.",
   },
   noir: {
-    summary: "Black and champagne, with large, light serif headlines.",
+    summary: "Black and champagne. Centered, inside a thin frame.",
   },
   phosphor: {
     summary: "A green terminal. Monospace, with faint scanlines.",
   },
   quorum: {
-    summary: "A board pack. A small type scale for dense tables.",
+    summary: "A board pack. Titles on the left, rows on the right.",
   },
 } satisfies Record<string, GalleryCopy>
 

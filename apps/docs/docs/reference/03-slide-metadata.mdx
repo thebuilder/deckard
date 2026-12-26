@@ -87,6 +87,14 @@ A role names what a slide does in the talk, and each theme renders it its own wa
 
 The fallbacks are `slideBackgroundRoles` in `@thebuilder/deckard-core`, and `resolveBackground(theme, background)` is what applies them. A theme that lists a role in its `motion` map keeps the role's name on `data-slide-background` and paints its field, as described in [motion backgrounds](/reference/core#motion-backgrounds).
 
+The canvas carries the role on `data-slide-role` either way, so a stylesheet can treat the opener differently from any other `"default"` slide:
+
+```css deck/theme/theme.css
+.acme-theme[data-slide-role="hero"] .slide-background {
+  background-color: var(--card);
+}
+```
+
 ```tsx deck/slides.tsx
 { slug: "intro", background: "hero", body: <HeroSlide … /> },
 { slug: "part-two", background: "breaker", body: <BreakerSlide … /> },

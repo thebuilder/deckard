@@ -92,10 +92,18 @@ deckard validate --registry ../../registry.json
 Loads `deck/deck.ts`, without building the app, and reports on:
 
 - **deck**: the deck resolves, every slide has a body, every `sourcePath` is a file under `deck/`, and every slide's `background` is a name the runtime or the theme paints. A duplicate slug, an unsafe slug, or a module with no default export is one line naming the slide or the file.
-- **theme**: the theme class is a real selector in the stylesheet the deck renders, the dark block defines nothing the light block does not, and `colorModes` matches the blocks that stylesheet carries. It reads `deck/theme/theme.css` for an ejected theme and the copy inside the installed package for an imported one, and names which it read.
+- **theme**: the theme class is a real selector in the stylesheet the deck renders, the dark block defines nothing the light block does not, and `colorModes` matches the blocks that stylesheet carries. It reads `deck/theme/theme.css` for an ejected theme and the copy inside the installed package for an imported one, and names which it read. It then reports what a browser drops without a word:
+  - a pair of colors that is hard to read, such as `--muted-foreground` on `--card`, in each mode and on the `"accent"` background
+  - a `data-slide-*` or `data-stat-*` part that neither the runtime nor a block in the deck renders
+  - a `var()` that nothing defines, and a `--slide-*` token that looks like a misspelling
+  - a rule outside the theme's class
+  - a `[data-slide-background]` rule for a role the theme does not animate, which never matches
+  - a font or an image that is not at the path in `url()`
 - **registry**, only with `--registry`: every `items[].files[].path` exists, resolved against that file's own directory.
 
-Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read.
+Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read. A line that starts with `note:` does not fail the run: a share card color that no longer matches the stylesheet, or a token nothing reads.
+
+The contrast check needs 4.5:1 for text and 3:1 for the accent where it colors a list number. It reads `oklch()`, `oklab()`, `rgb()`, hex, and `color-mix()` in `oklab`, and skips a pair written any other way.
 
 Two slides that resolve to the same route, for instance:
 
@@ -258,10 +266,12 @@ Add one: { "registries": { "@deckard": "https://deckard.thebuilder.dk/r/{name}.j
 
 ```bash
 deckard eject theme
+deckard eject theme --as acme
 ```
 
 | Flag | Value | Default |
 | --- | --- | --- |
+| `--as <name>` | lowercase letters, digits, and hyphens, and not a built-in's name | the built-in's own name |
 | `--theme <name>` | a built-in theme name | the theme `deck/deck.ts` imports |
 
 Copies the theme the deck uses out of the installed `@thebuilder/deckard-themes` into `deck/theme/`:
@@ -271,6 +281,8 @@ Copies the theme the deck uses out of the installed `@thebuilder/deckard-themes`
 - `fonts/`, with the faces the stylesheet loads and their licences
 
 It then rewrites `deck/deck.ts` to `import { theme } from "@/deck/theme"`.
+
+`--as` names the copy: the class in `theme.css`, `className` and `id` in `index.ts`, and the heading of `THEME.md`.
 
 `--theme` names the theme when `deck/deck.ts` does not import it directly. It has to be the theme the deck renders. To eject another one, run `deckard add theme <name>` first.
 

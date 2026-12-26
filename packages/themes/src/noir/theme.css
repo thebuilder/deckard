@@ -124,9 +124,8 @@
   --slide-code-size: 1.625rem;
   --slide-support-size: 1.625rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.18em;
 
-  --slide-figure-size: 7.5rem;
+  --slide-figure-size: 11rem;
   --slide-figure-unit-size: 3rem;
   --slide-meter-size: 0.375rem;
 
@@ -149,10 +148,15 @@
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: var(--slide-rule);
+  --slide-chrome-border: transparent;
+  --slide-header-space: 8rem;
+  --slide-footer-space: 7.5rem;
+
+  /* The margin outside the frame, and the frame. */
+  --noir-mat: 4.5rem;
+  --noir-frame: oklch(0.52 0.075 68 / 55%);
+
   --slide-chrome-size: 1.5rem;
-  /* Read by nothing in this file. Kept for decks that set a label with it. */
-  --slide-track: 0.2em;
   --slide-chrome-tracking: 0;
   --slide-chrome-gap: 1.5rem;
   --slide-progress-track: transparent;
@@ -188,6 +192,7 @@
   --slide-accent-soft: oklch(0.265 0.01 60);
   --slide-grid-color: oklch(0.955 0.008 80 / 8%);
   --slide-rule: oklch(0.345 0.01 70);
+  --noir-frame: oklch(0.815 0.075 82 / 45%);
   color-scheme: dark;
 }
 
@@ -250,8 +255,8 @@
 .noir-theme .slide-background[data-slide-background="grid"] {
   background-image: linear-gradient(
     to right,
-    var(--slide-grid-color) 1px,
-    transparent 1px
+    var(--slide-grid-color) var(--slide-hairline, 1px),
+    transparent 0
   );
   background-size: var(--slide-grid-size) 100%;
 }
@@ -319,16 +324,10 @@
   justify-content: center;
 }
 
-/* The margin keeps the columns level with a 2px marker beside a 1px one. */
-
 .noir-theme [data-slide-timeline-marker] {
   height: 1px;
-  margin-block-end: 1px;
-}
-
-.noir-theme [data-slide-timeline-marker][data-slide-timeline-done] {
-  height: 2px;
-  margin-block-end: 0;
+  margin-block-end: 0.75rem;
+  background-color: var(--slide-surface-border);
 }
 
 .noir-theme
@@ -345,6 +344,98 @@
 
 .noir-theme [data-slide-media-frame] {
   border-width: 1px;
+}
+
+/* Layout. A thin frame runs round every sheet with the header and the footer in
+ * the margin outside it, and what is inside hangs on the center line. */
+
+.noir-theme .slide-background::after {
+  position: absolute;
+  inset: var(--noir-mat);
+  content: "";
+  border: 1px solid var(--noir-frame);
+}
+
+.noir-theme [data-slide-hero] > [data-slide-hero-copy] {
+  margin-block: auto;
+}
+
+.noir-theme [data-slide-intro],
+.noir-theme
+  :is(
+    [data-stat-item],
+    [data-slide-card],
+    [data-slide-column],
+    [data-slide-timeline-item]
+  ) {
+  text-align: center;
+}
+
+.noir-theme
+  :is(
+    [data-slide-intro] [data-slide-title],
+    [data-slide-intro] [data-slide-lead],
+    [data-stat-caption]
+  ) {
+  margin-inline: auto;
+}
+
+.noir-theme [data-slide-content-body] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.noir-theme :is([data-stat-item], [data-slide-column]) {
+  padding-block-start: 0;
+  border-block-start-width: 0;
+}
+
+.noir-theme [data-slide-card] {
+  background-color: transparent;
+}
+
+.noir-theme [data-slide-panel] {
+  text-align: center;
+}
+
+.noir-theme [data-slide-list] {
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+
+.noir-theme [data-slide-list-item] {
+  border-block-end-width: 0;
+}
+
+.noir-theme [data-slide-contents] {
+  inline-size: 72%;
+  margin-inline: auto;
+}
+
+.noir-theme [data-slide-timeline] {
+  column-gap: 0;
+}
+
+.noir-theme [data-slide-timeline-item] > :not([data-slide-timeline-marker]) {
+  padding-inline: 1.5rem;
+}
+
+.noir-theme [data-slide-timeline-marker]::after {
+  display: block;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  margin-inline: auto;
+  content: "";
+  background-color: var(--background);
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  translate: 0 -50%;
+}
+
+.noir-theme [data-slide-timeline-marker][data-slide-timeline-done]::after {
+  background-color: var(--primary);
 }
 
 /* The accent variant. The field is read on the canvas and the ink is remapped
@@ -376,15 +467,22 @@
   );
   --slide-chrome-foreground: var(--primary-foreground);
   --slide-chrome-emphasis: var(--primary-foreground);
-  --slide-chrome-border: color-mix(
-    in oklab,
-    var(--primary-foreground) 28%,
-    transparent
-  );
+  --slide-chrome-border: transparent;
   --slide-progress-fill: var(--primary-foreground);
 }
 
-/* Deck chrome. */
+.noir-theme[data-slide-background="accent"] {
+  --noir-frame: color-mix(in oklab, var(--primary-foreground) 55%, transparent);
+}
+
+/* Deck chrome. Both strips are as tall as the margin outside the frame. */
+
+.noir-theme :is([data-slide-header], [data-slide-footer]) {
+  block-size: var(--noir-mat);
+  min-block-size: 0;
+  padding-block: 0;
+  padding-inline: var(--noir-mat);
+}
 
 .noir-theme [data-slide-header-brand] {
   font-weight: 400;

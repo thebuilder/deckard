@@ -122,7 +122,6 @@
   --slide-code-size: 1.75rem;
   --slide-support-size: 1.75rem;
   --slide-label-size: 1.5rem;
-  --slide-label-tracking: 0.16em;
 
   --slide-figure-size: 8.75rem;
   --slide-figure-unit-size: 3.5rem;
@@ -255,8 +254,16 @@
 
 .atelier-theme .slide-background[data-slide-background="grid"] {
   background-image:
-    linear-gradient(to right, var(--slide-grid-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--slide-grid-color) 1px, transparent 1px);
+    linear-gradient(
+      to right,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    ),
+    linear-gradient(
+      to bottom,
+      var(--slide-grid-color) var(--slide-hairline, 1px),
+      transparent 0
+    );
   background-size: var(--slide-grid-size) var(--slide-grid-size);
 }
 
