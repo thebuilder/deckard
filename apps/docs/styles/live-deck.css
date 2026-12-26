@@ -36,6 +36,11 @@
   object-fit: cover;
 }
 
+:root[data-theme="dark"] .live-deck-poster[data-mode="light"],
+:root:not([data-theme="dark"]) .live-deck-poster[data-mode="dark"] {
+  display: none;
+}
+
 .live-deck-frame {
   opacity: 0;
   transition: opacity 400ms ease;
