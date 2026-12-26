@@ -7,6 +7,8 @@ sidebar:
 
 PDF export and screenshots build the app, serve it on a spare port, and open a browser at canvas scale. The contact-sheet command arranges screenshots that already exist.
 
+A slide with `stepCount` is captured with every step revealed.
+
 ## PDF
 
 ```bash
@@ -14,9 +16,7 @@ pnpm exec playwright install chromium
 deckard export pdf
 ```
 
-One page per slide at the deck's canvas size, captured from the canvas element. `1920x1080` becomes `1440x810pt`, which is the same thing at 96dpi. The page size comes from the `canvas` config in `deck/deck.ts`, the same config the deck renders with.
-
-Output lands at `out/slides.pdf` in the deck's own directory.
+One page per slide at the deck's canvas size, captured from the canvas element. The page size comes from the `canvas` config in `deck/deck.ts`. Output lands at `out/slides.pdf` in the deck's own directory.
 
 | Flag | Default | What it does |
 | --- | --- | --- |
@@ -24,18 +24,14 @@ Output lands at `out/slides.pdf` in the deck's own directory.
 | `--skip-build` | off | Reuse whatever is in `.next`. |
 | `--port <n>` | `3410`, or `PDF_EXPORT_PORT` | Move the temporary server off a busy port. |
 
-Pass `--dark` when the PDF is for a screen rather than for print.
+Pass `--dark` when the PDF is for a screen rather than for print. The export stops animations and transitions, leaves out the deck controls, and keeps the header and footer.
 
-In export mode the build runs with `NEXT_PUBLIC_PDF_EXPORT=1`, which:
-
-- disables animations and transitions
-- drops the deck controls
-- keeps the deck header and footer, exactly as each slide's own modes say
+Each page is an image of the slide, so its text cannot be selected or searched. [Accessibility](/guides/accessibility#html-or-pdf) covers what that means for the reader.
 
 Set `PDF_EXPORT_OUTPUT` to write somewhere other than `out/slides.pdf`. It resolves against the deck directory.
 
 :::note
-The export uses its own build profile, separate from the one the screenshot and overflow commands share, because it needs the export environment variables compiled in. Expect a build the first time even after running `deckard screenshots`.
+The export needs its own build, separate from the one the screenshot and overflow commands share. Expect a build the first time even after running `deckard screenshots`.
 :::
 
 ## Screenshots
@@ -54,9 +50,9 @@ One PNG per slide at canvas size, written to `out/screenshots/<id>.png`, plus a 
 | `--skip-build` | off | Reuse whatever is in `.next`. |
 | `--port <n>` | `3411` | Move the temporary server off a busy port. |
 
-The directory is wiped and recreated on each run, so the manifest and the PNGs never disagree.
+The directory is wiped and recreated on each run.
 
-Every capture asserts the applied color mode matches the one requested, and throws naming the slide rather than writing a mislabelled PNG. A theme that pins itself to dark still shoots light when you ask, because the harness seeds the color-mode storage key before the page loads.
+A theme that defaults to dark still captures in light with `--light`. If a slide renders in the other mode, the command stops and names the slide.
 
 ## Contact sheet
 
@@ -69,14 +65,14 @@ Composes the existing screenshots into `out/contact-sheet.png`, a labelled grid 
 
 `--columns <n>` sets the grid width and defaults to `4`.
 
-Three slides in a row that all end above the halfway line, or the same numbered list twice back to back, are invisible one slide at a time and obvious in a grid.
+Look for the same layout several times in a row, and for slides that all end above the halfway line.
 
 ## Build reuse
 
-The screenshot, overflow, and PDF commands share one harness. It stamps `.next/deckard-build.json` after a build and compares that timestamp against the newest file under `app/`, `assets/`, `components/`, `deck/`, `hooks/`, `lib/`, and `public/`, plus `components.json`, `next.config.*`, `package.json`, `postcss.config.*`, `tsconfig.json`, and the resolved `@thebuilder/deckard-core` and its `src/`. A stale stamp triggers `next build`.
+The screenshot, overflow, and PDF commands share one harness. It stamps `.next/deckard-build.json` after a build and compares that timestamp against the newest file under `app/`, `assets/`, `components/`, `deck/`, `hooks/`, `lib/`, and `public/`, plus `components.json`, `next.config.*`, `package.json`, `postcss.config.*`, `tsconfig.json`, and the installed `@thebuilder/deckard-core` and `@thebuilder/deckard-themes`. A stale stamp triggers `next build`.
 
 `--skip-build` reuses whatever is there regardless. `--port <n>` moves off the default when something else has the port; the harness refuses to start if anything already answers on it.
 
 ## Slide discovery
 
-The harness reads slide ids from the app's own `/sitemap.xml`, which is `app/sitemap.ts` re-exporting `createDeckSitemap(deck)`. Export and screenshots stay aligned with your published slide paths, and an app that dropped that route gets an error naming it.
+The harness loads `deck/deck.ts` and opens each slide at the path the deck gives it, so a deck that sets another [`routes.slides`](/reference/deck-config#routes) needs no flag.

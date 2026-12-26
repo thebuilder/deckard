@@ -4,11 +4,11 @@ import { Code } from "astro:components"
 import data from "blume:data"
 import PageLayout from "blume/components/layout/PageLayout.astro"
 import presenterImage from "../assets/presenter.png"
-import HeroBackground from "../components/HeroBackground.astro"
+import HeroIris from "../components/HeroIris.astro"
 import LiveDeck from "../components/LiveDeck.astro"
 import SlidePatterns from "../components/SlidePatterns.astro"
 import ThemeGrid from "../components/ThemeGrid.astro"
-import { canvas, cliCode, demoCode, demoSteps, installCode } from "../lib/landing"
+import { canvas, cliCode, demoCode, demoSteps, installCode, landingPatterns, skillCode } from "../lib/landing"
 import { playgroundUrl } from "../lib/playground"
 import { previewSrc } from "../lib/preview-src"
 import { themePreviewPath } from "../lib/slide-previews"
@@ -19,10 +19,9 @@ const { config } = data
 const canvasSize = `${canvas.width}x${canvas.height}`
 
 /* The theme the example deck opens in at the top of the page. */
-const stageTheme = "aurora"
+const stageTheme = "meridian"
 
-/* The walkthrough and the canvas demonstration show the deck in the default
- * theme, which is the one a new deck starts in. */
+/* The code samples and the canvas pictures use the theme a new deck starts in. */
 const walkthroughTheme = "meridian"
 
 const presenterAlt =
@@ -42,9 +41,7 @@ const numberLines = {
   name: "deckard-line-number",
 }
 
-const lineStep = 26
-
-const stateRules = demoSteps
+const pageRules = demoSteps
   .map((step, index) => {
     const id = `#demo-step-${index + 1}`
     const range = `:nth-child(n + ${step.from}):nth-child(-n + ${step.to})`
@@ -52,7 +49,7 @@ const stateRules = demoSteps
     const active = `.demo:has(${id}:checked)`
 
     return [
-      `${active} .line:not(${range}) { opacity: 0.38 }`,
+      `${active} .line:not(${range}) { opacity: 0.6 }`,
       `${active} .demo-slide[data-step="${index + 1}"] { display: block }`,
       // visibility, not display: the captions are stacked in one grid cell, so
       // the hidden ones are what hold the slide above them still.
@@ -60,23 +57,6 @@ const stateRules = demoSteps
     ].join("\n")
   })
   .join("\n")
-
-// The reveal lives inside the motion query rather than being switched off by a
-// later rule, because the generated selectors below outrank anything static.
-const motionRules = demoSteps
-  .map((step, index) =>
-    Array.from(
-      { length: step.to - step.from + 1 },
-      (_, offset) =>
-        `.demo:has(#demo-step-${index + 1}:checked) .line:nth-child(${step.from + offset}) { animation-name: demo-line-in; animation-delay: ${offset * lineStep}ms }`
-    ).join("\n")
-  )
-  .join("\n")
-
-const pageRules = `${stateRules}
-@media (prefers-reduced-motion: no-preference) {
-${motionRules}
-}`
 ---
 
 <PageLayout
@@ -86,7 +66,7 @@ ${motionRules}
   navigation={data.navigation}
   ogEnabled={config.og.enabled}
   ogImage={`${config.site}/social/home.png`}
-  ogImageAlt="Deckard. Slides are React components, beside the example deck in three themes."
+  ogImageAlt="Deckard. Slides are React components, beside an iris made of slides in every theme."
   ogImageSize={{ height: 630, width: 1200 }}
   page={{
     description: `Build presentations in React from editable slide patterns, with a fixed ${canvasSize} canvas, presenter tools, themes, and PDF export.`,
@@ -100,22 +80,16 @@ ${motionRules}
   <style is:inline set:html={pageRules}></style>
 
   <div class="landing">
-    <section class="hero" data-hero-state="idle">
-      <HeroBackground />
+    <section class="hero">
+      <HeroIris />
 
       <div class="hero-inner">
-        <p class="hero-eyebrow">A presentation framework for Next.js</p>
         <h1 class="hero-title">Slides are React components</h1>
         <p class="hero-lead">
-          Write the deck in TypeScript with the components you already have.
-          Present it from the browser, export the PDF, and hand the same source
-          to your coding agent.
+          Deckard is a Next.js framework for presentations. Write slides in
+          TypeScript with your own components, present them from the browser with
+          speaker notes, and export a PDF.
         </p>
-
-        <div class="hero-actions">
-          <a class="button button-primary" href="/quickstart">Create a deck</a>
-          <a class="button button-quiet" href="/introduction">Read the docs</a>
-        </div>
 
         <div class="install">
           <fieldset class="install-tabs">
@@ -196,13 +170,13 @@ ${motionRules}
 
           <div class="install-notes">
             <p class="install-note" data-install="terminal">
-              Writes a Next.js app with a sample deck in it, installs it, and makes
-              the first commit. Deckard is in preview: the API can still move
-              before 1.0.
+              Creates a Next.js app with a sample deck. Deckard is in preview, and
+              the API can change before 1.0. <a href="/quickstart">Follow the
+              quickstart</a>.
             </p>
             <p class="install-note" data-install="agent">
-              Paste it into Claude Code, Cursor, or Codex. The agent runs the
-              scaffold and picks up the deck from there.
+              Paste this into Claude Code, Cursor, or Codex. <a
+                href="#agents">What an agent can use</a>.
             </p>
           </div>
         </div>
@@ -215,18 +189,15 @@ ${motionRules}
 
     <section class="section" id="write">
       <div class="section-head">
-        <p class="section-eyebrow">Author</p>
         <h2>Write slides in React</h2>
         <p>
-          A deck is an array of slides in <code>deck/slides.tsx</code>. Each one
-          is a React element: a layout Deckard ships, a chart you built, a
-          running demo, or data a Server Component loaded. This is the deck
-          above.
+          A deck is an array in <code>deck/slides.tsx</code>. A slide's body can
+          be a layout from Deckard, a chart you built, a running demo, or data a
+          Server Component loaded. These are four slides from the deck above.
         </p>
       </div>
 
       <div class="demo">
-        <div class="demo-viewer">
           <fieldset class="demo-steps">
             <legend class="sr-only">Slide</legend>
             {
@@ -241,7 +212,6 @@ ${motionRules}
                     type="radio"
                     value={String(index + 1)}
                   />
-                  <span class="demo-step-number">{index + 1}</span>
                   {step.label}
                 </label>
               ))
@@ -250,7 +220,6 @@ ${motionRules}
 
           <div class="demo-panels">
             <figure class="demo-code">
-              <figcaption>deck/slides.tsx</figcaption>
               <Code
                 code={demoCode}
                 defaultColor={false}
@@ -288,77 +257,56 @@ ${motionRules}
               </div>
             </div>
           </div>
-        </div>
-
-        {/*
-         * One block per step, and between them the height the walkthrough
-         * scrolls through. The script observes these and checks the matching
-         * radio as each block reaches the middle of the screen; the panels above
-         * stay put while they pass. The compact layout drops the track and its
-         * height with it.
-         */}
-        <div aria-hidden="true" class="demo-track">
-          {
-            demoSteps.map((_step, index) => (
-              <div class="demo-beat" data-step={String(index + 1)} />
-            ))
-          }
-        </div>
       </div>
     </section>
 
     <section class="section" id="patterns">
       <div class="section-head">
-        <p class="section-eyebrow">Compose</p>
         <h2>Start from a slide pattern</h2>
         <p>
-          Pick by what the slide has to do. Every block installs into your app as
-          source, so the markup is yours to change.
+          Pick by what the slide has to do. The blocks are copied into your app
+          as source, so you can change the markup.
         </p>
       </div>
 
-      <SlidePatterns columns={3} />
+      <SlidePatterns columns={3} names={landingPatterns} />
 
       <p class="section-footnote">
-        <a href="/slide-patterns">The pattern guide</a> maps every job to its
-        blocks. Each picture opens that slide in the <a href={playgroundUrl}
-          >feature deck</a
+        <a href="/slide-patterns">See every pattern</a>, or open the <a
+          href={playgroundUrl}>feature deck</a
         >.
       </p>
     </section>
 
     <section class="section" id="themes">
       <div class="section-head">
-        <p class="section-eyebrow">Style</p>
         <h2>Change the whole look with one import</h2>
         <p>
-          A theme is one stylesheet on the canvas: type, spacing, surfaces, and
-          backgrounds, in light and dark. Pick one to see it on the deck at the
-          top of the page. Eject it when you want to edit the CSS.
+          A theme sets the type, spacing, surfaces, and backgrounds. Pick one to
+          see it on the deck at the top of the page. Eject it when you want to
+          edit the CSS.
         </p>
       </div>
 
       <ThemeGrid />
 
       <p class="section-footnote">
-        <a href="/themes">The theme gallery</a> has every slide of the example in
-        each theme, and the palette each one reads.
+        <a href="/themes">The theme gallery</a> shows each theme in light and
+        dark, with its palette.
       </p>
     </section>
 
     <section class="section" id="canvas">
       <div class="feature">
         <div class="feature-copy">
-          <p class="section-eyebrow">Canvas</p>
           <h2>One canvas on every screen</h2>
           <p>
             Every slide is drawn on a fixed {canvasSize} canvas that scales to
-            fit. Nothing inside it reflows, so the laptop, the projector, the
-            phone, and the PDF show the same layout.
+            fit. Nothing inside it reflows, so a laptop, a projector, a phone,
+            and the PDF show the same layout.
           </p>
           <p>
-            <code>deckard export pdf</code> prints that canvas through the same
-            routes the deck runs on, one page per slide.
+            <code>deckard export pdf</code> writes one page per slide.
           </p>
         </div>
 
@@ -392,12 +340,11 @@ ${motionRules}
     <section class="section" id="present">
       <div class="feature feature-flip">
         <div class="feature-copy">
-          <p class="section-eyebrow">Present</p>
           <h2>Presenter mode in a second window</h2>
           <p>
-            <kbd>P</kbd> opens your notes, a timer, the slide you are on, and the
-            next step, in a window the room never sees. Arrow keys walk the
-            reveal steps on a slide before they move to the next one.
+            Press <kbd>P</kbd> to open your notes, a timer, the current slide,
+            and the next step. Both windows stay on the same slide, whichever
+            one you use.
           </p>
         </div>
 
@@ -417,17 +364,15 @@ ${motionRules}
     <section class="section" id="export">
       <div class="feature">
         <div class="feature-copy">
-          <p class="section-eyebrow">Ship</p>
-          <h2>Checks before the room sees it</h2>
+          <h2>Find clipped slides before you present</h2>
           <p>
             A fixed canvas does not scroll, so content that does not fit is
-            clipped. Find those slides, review the deck as one contact sheet,
-            and write the PDF.
+            cut off. One command lists those slides, and another puts the whole
+            deck in a single image to review.
           </p>
         </div>
 
         <figure class="code-figure">
-          <figcaption>terminal</figcaption>
           <Code
             code={cliCode}
             defaultColor={false}
@@ -440,50 +385,27 @@ ${motionRules}
 
     <section class="section" id="agents">
       <div class="section-head">
-        <p class="section-eyebrow">Automate</p>
-        <h2>Hand the deck to an agent</h2>
+        <h2>Edit the deck with a coding agent</h2>
         <p>
-          A deck is a TypeScript array in a Next.js app, so an agent edits it the
-          way it edits the rest of your code, and you review the change as a
-          diff.
+          Your deck is a TypeScript file in a Next.js app, so an agent can edit
+          it and you can review the diff. The skill below teaches it the blocks,
+          the canvas, and the theme tokens. <code>deckard validate</code> and
+          <code>deckard check-overflow</code> tell it which slides to fix, and
+          <a href="/llms-full.txt">/llms-full.txt</a> has every docs page in one
+          file.
         </p>
       </div>
 
-      <div class="agent-grid">
-        <div class="agent-item">
-          <h3>A skill</h3>
-          <p>
-            <code>npx skills add thebuilder/deckard</code> installs the
-            slide-authoring skill: the blocks, when a slide earns its own file,
-            the Server Component boundary, canvas sizing, and the token contract.
-          </p>
-        </div>
-        <div class="agent-item">
-          <h3>The docs in one file</h3>
-          <p>
-            <a href="/llms.txt">/llms.txt</a> indexes the site and <a
-              href="/llms-full.txt">/llms-full.txt</a> carries every page, so
-            the whole reference fits in a context window.
-          </p>
-        </div>
-        <div class="agent-item">
-          <h3>Checks it can run</h3>
-          <p>
-            <code>deckard validate</code> and <code>check-overflow</code> exit
-            non-zero and name the slide. <code>contact-sheet</code> writes every
-            slide into one image an agent can read back before you look.
-          </p>
-        </div>
-      </div>
+      <figure class="code-figure code-figure-fit">
+        <Code
+          code={skillCode}
+          defaultColor={false}
+          lang="bash"
+          themes={codeThemes}
+        />
+      </figure>
     </section>
 
-    <section class="closing">
-      <h2>Write the first slide</h2>
-      <div class="hero-actions">
-        <a class="button button-primary" href="/quickstart">Get started</a>
-        <a class="button button-quiet" href="/introduction">Read the docs</a>
-      </div>
-    </section>
   </div>
 
   <footer class="landing-footer" slot="footer">
@@ -499,38 +421,8 @@ ${motionRules}
 </PageLayout>
 
 <script>
-  /*
-   * The stepped demo advances as the reader scrolls through it.
-   *
-   * The radio group stays the control. This writes `checked` and nothing else,
-   * so the rules the page already generates do the switching, and a reader with
-   * no script gets the same stepper. Nothing here moves focus.
-   *
-   * The query is the one the stylesheet lays the scroll track out under, third
-   * condition included: without a script there is no track, so there is nothing
-   * to observe and nothing to scroll through either.
-   */
-  const layout = matchMedia(
-    "(min-width: 64rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled)"
-  )
-
-  /* The middle tenth of the screen. A block is most of a screen tall, so one
-   * covers that band at a time, and the one covering it is the step. */
-  const band = "-45% 0px -45% 0px"
-
-  const covering = new Set<Element>()
-
-  let observer: IntersectionObserver | null = null
-
-  const disconnect = () => {
-    observer?.disconnect()
-    observer = null
-    covering.clear()
-  }
-
-  /* The array is taller than its panel on most screens, so the panel scrolls
-   * the lit entry near its top whenever the step changes. */
-  const reveal = (demo: Element) => {
+  /* The code panel scrolls the entry for the chosen slide into view. */
+  function reveal(demo: Element) {
     const checked = demo.querySelector<HTMLInputElement>(
       ".demo-steps input:checked"
     )
@@ -551,76 +443,14 @@ ${motionRules}
     })
   }
 
-  const connect = () => {
-    const demo = document.querySelector(".demo")
-    const beats = demo?.querySelectorAll<HTMLElement>(".demo-beat")
+  document.addEventListener("change", (event) => {
+    const target = event.target instanceof Element ? event.target : null
+    const demo = target?.closest(".demo-steps")?.closest(".demo")
 
-    if (demo == null || beats == null || beats.length === 0) {
-      return
+    if (demo) {
+      reveal(demo)
     }
-
-    const steps = demo.querySelector(".demo-steps")
-
-    observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            covering.add(entry.target)
-          } else {
-            covering.delete(entry.target)
-          }
-        }
-
-        /* A reader who has just picked a step with the keyboard keeps it until
-         * they leave the group. Scrolling never moves focus, and it does not
-         * overrule someone who has it either. */
-        if (steps?.contains(document.activeElement)) {
-          return
-        }
-
-        /* Two beats meet inside the band for one frame at the handover. The
-         * upper one holds it until it has left, so the step does not flicker. */
-        for (const beat of beats) {
-          if (covering.has(beat)) {
-            const radio = demo.querySelector<HTMLInputElement>(
-              `#demo-step-${beat.dataset.step}`
-            )
-
-            if (radio != null && !radio.checked) {
-              radio.checked = true
-              reveal(demo)
-            }
-
-            return
-          }
-        }
-      },
-      { rootMargin: band }
-    )
-
-    for (const beat of beats) {
-      observer.observe(beat)
-    }
-  }
-
-  const sync = () => {
-    disconnect()
-
-    const demo = document.querySelector<HTMLElement>(".demo")
-
-    if (demo && demo.dataset.wired !== "true") {
-      demo.dataset.wired = "true"
-      demo.querySelector(".demo-steps")?.addEventListener("change", () => {
-        reveal(demo)
-      })
-    }
-
-    if (layout.matches) {
-      connect()
-    }
-  }
-
-  layout.addEventListener("change", sync)
+  })
 
   /* The install panels copy their text and say so for a moment. */
   const copiedMs = 1600
@@ -643,9 +473,4 @@ ${motionRules}
       () => undefined
     )
   })
-
-  // The client router swaps the document without re-running this module.
-  document.addEventListener("astro:page-load", sync)
-
-  sync()
 </script>

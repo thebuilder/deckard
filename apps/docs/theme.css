@@ -84,22 +84,12 @@
   --blume-code-word-border: #14f1d98c;
 }
 
-/*
- * Orbitron is a wide display face. The base theme tracks every heading at
- * -0.05em, which is tuned for a text family promoted to headings and closes
- * Orbitron's counters up until the caps collide. h1 and the wordmark get it
- * open instead.
- */
+/* The display face carries h1. The headings under it use the body face. */
 h1,
 .prose :where(h1) {
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 
-/*
- * Orbitron stops at h1. At h2 and below the wide, even-width letterforms stop
- * reading as a scannable hierarchy and start reading as a second h1, so the
- * body sans takes over with the base theme's own tracking.
- */
 h2,
 h3,
 h4,
@@ -139,6 +129,14 @@ h6,
   --deckard-icon-ink: #e2e8f0;
 }
 
+/* Orbitron, cut down to the letters in the wordmark. */
+@font-face {
+  font-family: "Deckard Wordmark";
+  font-weight: 400 900;
+  src: url("/fonts/deckard-wordmark.woff2") format("woff2");
+  font-display: swap;
+}
+
 /*
  * The brand mark, styled on Blume's own logo markup rather than through the
  * layout.Logo override. PageLayout does not forward layout overrides, so a
@@ -155,7 +153,7 @@ h6,
 }
 
 [data-blume-header] a > span:not(:has(svg)) {
-  font-family: var(--blume-font-display);
+  font-family: "Deckard Wordmark", var(--blume-font-display);
   font-size: 0.95rem;
   letter-spacing: 0.04em;
 }

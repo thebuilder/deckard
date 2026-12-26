@@ -36,57 +36,57 @@ const entries: Array<Omit<DemoStep, "from" | "to"> & { code: string }> = [
     slug: "opening",
     title: "What we shipped in Q1",
     background: "hero",
-    notes: "Name the outcome. Leave the how for later.",
+    notes: "Two results. Checkout first.",
     body: (
       <HeroSlide
-        eyebrow="Engineering all-hands"
-        description="The quarter got faster, quieter, and easier to review."
+        description="The new checkout is live, and CI runs take half as long."
+        meta={["Engineering all-hands", "Priya Nair", "2 April"]}
       />
     ),
   },`,
-    label: "The opener",
+    label: "Opening",
     slide: "opening",
     summary:
-      "A hero layout. The title comes from the slide, the notes stay off the canvas.",
+      "HeroSlide shows the slide's title. The notes appear only in the presenter window.",
   },
   {
     code: `  {
     slug: "figures",
-    title: "The numbers that moved",
+    title: "Delivery numbers",
     body: (
-      <OpenContentSlide eyebrow="Quarter in review">
+      <OpenContentSlide>
         <StatGrid items={figures} />
       </OpenContentSlide>
     ),
   },`,
-    label: "The numbers",
+    label: "Numbers",
     slide: "figures",
-    summary: "A stat grid inside an open frame. The figures are plain data.",
+    summary: "A stat grid on an open slide. The figures are an array.",
   },
   {
     code: `  {
     slug: "decision",
-    title: "What we kept, changed, and removed",
+    title: "How we ship now",
     body: (
-      <OpenContentSlide eyebrow="Decision">
+      <OpenContentSlide>
         <CardGrid columns={3} items={decisions} />
       </OpenContentSlide>
     ),
   },`,
-    label: "The decision",
+    label: "Decision",
     slide: "decision",
-    summary: "The same frame with a card grid in it instead.",
+    summary: "The same layout with a card grid.",
   },
   {
     code: `  {
     slug: "close",
-    title: "Make the first edit smaller",
+    title: "Q2 starts with refunds",
     background: "closing",
-    body: <BreakerSlide eyebrow="Next quarter" description={nextStep} />,
+    body: <BreakerSlide description={nextStep} />,
   },`,
-    label: "The close",
+    label: "Closing",
     slide: "close",
-    summary: "A breaker on the theme's closing background.",
+    summary: "A section divider on the theme's closing background.",
   },
 ]
 
@@ -108,17 +108,25 @@ export const demoSteps: DemoStep[] = entries.map(({ code, ...step }) => {
   return { ...step, from, to: nextLine - 1 }
 })
 
-/*
- * The two ways in, shown as a toggle under the hero. The first is the command
- * the quickstart walks through. The second is the same start phrased for a
- * coding agent: one line to paste that names the outcome and the command.
- */
+/* The command under the hero, and the same start as a prompt for an agent. */
 export const installCode = {
   agent:
     "Set up a new Deckard presentation in ./my-talk with npx @thebuilder/deckard-cli init",
   terminal: "npx @thebuilder/deckard-cli init my-talk",
 } as const
 
-export const cliCode = `deckard check-overflow    # fails, naming the slides the canvas clips
-deckard contact-sheet     # every slide in one grid image
-deckard export pdf        # one page per slide`
+export const cliCode = `npx deckard check-overflow    # lists the slides that lose content
+npx deckard contact-sheet     # every slide in one image
+npx deckard export pdf        # one page per slide`
+
+export const skillCode = "npx skills add thebuilder/deckard"
+
+/* The patterns the landing page shows. The pattern guide shows all of them. */
+export const landingPatterns = [
+  "Opener",
+  "Argument",
+  "Option comparison",
+  "Key figures",
+  "Roadmap",
+  "Image and context",
+] as const

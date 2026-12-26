@@ -7,12 +7,12 @@ sidebar:
 
 A slide is an object with a `body` and some optional metadata. The array in `deck/slides.tsx` is the deck, in order.
 
-If you know the job the slide has to do but not the component name, start with the [slide patterns gallery](/slide-patterns).
+If you know the job but not the component name, start with the [slide patterns gallery](/slide-patterns). The [props each block needs](/guides/blocks-and-the-registry#what-each-block-needs) are in the blocks guide.
 
 ```tsx deck/slides.tsx
 export const slides: SlideDefinition[] = [
-  { slug: "intro", title: "Deckard", body: <HeroSlide eyebrow="A talk" /> },
-  { title: "The problem", body: <OpenContentSlide eyebrow="Context"><BulletList items={points} /></OpenContentSlide> },
+  { slug: "intro", title: "Deckard", body: <HeroSlide /> },
+  { title: "Builds got slow in March", body: <OpenContentSlide><BulletList items={points} /></OpenContentSlide> },
 ]
 ```
 
@@ -24,23 +24,23 @@ The blocks install into `app/slides/blocks/` as source you own. Compose from the
 | --- | --- | --- |
 | `HeroSlide` | `templates.tsx` | The opener. One headline, oversized. |
 | `HeroSplitSlide` | `templates.tsx` | The opener with its facts in a side rail. |
-| `HeroCenteredSlide` | `templates.tsx` | The centered opener, with an optional pill badge. |
+| `HeroCenteredSlide` | `templates.tsx` | The centered opener. |
 | `BreakerSlide` | `templates.tsx` | A section divider, left aligned. |
-| `MinimalBreakerSlide` | `templates.tsx` | A rule and a title, centered, with no index. |
+| `MinimalBreakerSlide` | `templates.tsx` | A centered title. |
 | `StatementSlide` | `templates.tsx` | One sentence at display size. |
-| `CodeSplitSlide` | `templates.tsx` | A block one side, numbered notes the other. |
+| `CodeSplitSlide` | `templates.tsx` | A block one side, notes the other. |
 | `ContentSlideCard` | `templates.tsx` | Intro copy above a bordered panel. |
 | `OpenContentSlide` | `templates.tsx` | The same intro, no panel. |
 | `FocusSlide` | `templates.tsx` | One block, no heading. |
-| `BulletList` | `collections.tsx` | Four to six numbered points. |
+| `BulletList` | `collections.tsx` | Three to six points. `ordered` numbers them. |
 | `RevealList` | `collections.tsx` | Points revealed in order, with the step wrappers inside the block. |
-| `ContentsList` | `collections.tsx` | An agenda: numeral, section, folio. |
-| `ColumnGrid` | `collections.tsx` | Parallel points as ruled, numbered columns. |
+| `ContentsList` | `collections.tsx` | An agenda: each section and the slide it starts on. |
+| `ColumnGrid` | `collections.tsx` | Parallel points as ruled columns. |
 | `FeatureGrid` | `collections.tsx` | Three parallel cards. |
 | `CardGrid` | `collections.tsx` | Cards on two or three columns, one of them tinted. |
 | `StatGrid` | `metrics.tsx` | Two to four figures with their comparisons. |
 | `QuoteSlide` | `prose.tsx` | Someone else's sentence, attributed on a rule. |
-| `ProseSlide` | `prose.tsx` | A label rail beside running copy. |
+| `ProseSlide` | `prose.tsx` | Running copy, with short notes beside it. |
 | `DataTable` | `tables.tsx` | Columns of figures, one row highlighted. |
 | `Timeline` | `tables.tsx` | Milestones as columns on one rule. |
 | `LogList` | `tables.tsx` | Timestamped rows with a status. |
@@ -48,25 +48,29 @@ The blocks install into `app/slides/blocks/` as source you own. Compose from the
 | `MediaPair` | `media.tsx` | Two captioned frames side by side. |
 | `MediaGallery` | `media.tsx` | Captioned frames on a grid. |
 | `FullscreenMediaSlide` | `media.tsx` | Image or video bleeding to every canvas edge. |
-| `Eyebrow`, `SlideHeading` | `typography.tsx` | Your own layout, with the deck's type rhythm. |
+| `SlideHeading` | `typography.tsx` | Your own layout, with the deck's type rhythm. |
 
-Every one of them is left aligned and fills the padded frame. `HeroCenteredSlide` and `MinimalBreakerSlide` are the two that centre.
+Blocks are left aligned and fill the padded frame. `HeroCenteredSlide` and `MinimalBreakerSlide` are centered.
 
-Counts are yours. `FeatureGrid` is three across, but `CardGrid`, `ColumnGrid`, `Timeline`, `ContentsList`, `MediaGallery`, and `DataTable` all take as many items as you give them. Two blocks say no in the type: `StatGrid` takes two to four, and `MediaPair` takes exactly two.
+`StatGrid` takes two to four items and `MediaPair` takes two. The other collections take any number.
 
-Pick between `ContentSlideCard`, `OpenContentSlide`, and `FocusSlide` by what the content brings. Flat content takes the panel. Content with its own border takes the open frame. A single block that should fill the frame at the normal type scale takes `FocusSlide`.
+Blocks with a title fall back to the slide's own `title`, so write it once, in the metadata.
 
 ### One surface per slide
 
-A slide is either a framed panel holding flat content, or an open frame holding content that brings its own border. Never a bordered panel full of bordered cards.
+Put at most one bordered surface on a slide, and pick the frame by what the content brings:
 
-Blocks that paint their own surface carry `data-slide-surface`. `ContentSlideCard`'s panel carries `data-slide-panel` and always paints its card, so putting a surfaced block inside one gives you a frame inside a frame plus a development console warning naming `OpenContentSlide` and `FocusSlide`. Switch to one of those.
+- **Flat content**, such as prose or a definition list, goes in `ContentSlideCard`, which draws the panel.
+- **Content with its own border**, such as `FeatureGrid`, `StatGrid`, or `CodeBlock`, goes in `OpenContentSlide`.
+- **One block that is the whole slide** goes in `FocusSlide`, with no heading.
+
+Blocks that paint their own surface carry `data-slide-surface`. Put one inside `ContentSlideCard` and you get a frame inside a frame, and a development console warning that names `OpenContentSlide` and `FocusSlide`.
 
 If you write a block that paints a border or a background, put `data-slide-surface` on its outer element so a card wrapped around it says so.
 
 ## Inline, or its own file
 
-Keep a slide in the array while it is metadata plus one block. Move it to `deck/slides/<name>.slide.tsx` once it loads data, brings a client widget, or carries speaker notes longer than the slide body.
+Keep a slide in the array while it is metadata plus one block. Move it to `deck/slides/<name>.slide.tsx` once it loads data, brings a client widget, or carries speaker notes longer than the slide body. Both forms load the same way, so choose the one that is easier to edit.
 
 A slide module exports the component as `default`, plus `meta` and `notes` as plain values so the deck can title and order it without rendering it:
 
@@ -81,10 +85,6 @@ export default async function PricingSlide() {
 }
 ```
 
-:::note
-Extraction buys editing room, not loading speed. The discovery glob is eager, so both forms ship identical bundles.
-:::
-
 ## Server components
 
 Slide entry modules are Server Components. A body can be `async` and await its own data before it renders:
@@ -94,14 +94,14 @@ async function ReleaseSlide() {
   const releases = await loadReleases()
 
   return (
-    <OpenContentSlide eyebrow="Releases" title="Shipped this quarter">
+    <OpenContentSlide title="Shipped this quarter">
       <FeatureGrid items={releases} />
     </OpenContentSlide>
   )
 }
 ```
 
-Never put `"use client"` at the top of `deck/slides.tsx` or a `*.slide.tsx` file. Interactivity goes one level down, in a nested client component the slide renders. The repository's decks guard this with a `deck/slides.test.ts` that fails on the directive.
+Keep `"use client"` out of `deck/slides.tsx` and every `*.slide.tsx` file, and put interactivity in a client component the slide renders. The generated `deck/slides.tsx` imports `server-only`, so the build fails on the directive there.
 
 A slide that throws under `next dev` renders an inline error card with the slide id and the message, and navigation keeps working. In a production build a Server Component that throws is fatal to the route, so Next serves its own error page.
 
@@ -118,9 +118,9 @@ const discovered = discoverSlides(
 )
 
 export const slides: SlideDefinition[] = [
-  { slug: "intro", title: "Deckard", body: <HeroSlide eyebrow="A talk" /> },
+  { slug: "intro", title: "Deckard", body: <HeroSlide /> },
   ...discovered,
-  { title: "Questions", body: <HeroSlide eyebrow="Thanks" /> },
+  { title: "Questions", body: <MinimalBreakerSlide /> },
 ]
 ```
 
@@ -140,13 +140,13 @@ Sorting never reads the enumeration order of the glob object.
 
 ### Two limits
 
-**A discovered module has to be synchronous.** If it or anything it imports uses top-level await or WebAssembly, the eager glob hands back a promise instead of the exports and discovery throws naming the file. `CodeBlock` is the case that bites: shiki loads a WebAssembly regex engine, which is why it ships from `@thebuilder/deckard-core/code-block` rather than the components barrel. A slide that shows highlighted code belongs in the array, wired with `slideFromModule` if you want it in a file anyway:
+**A discovered module has to be synchronous.** If it or anything it imports uses top-level await or WebAssembly, the eager glob hands back a promise instead of the exports and discovery throws naming the file. `CodeBlock` does this, because its highlighter loads WebAssembly. Put a slide that shows highlighted code in the array. To keep it in its own file, wire it with [`slideFromModule`](/reference/core#slidefrommodule), passing the path relative to `deck/`, and give the file a name the glob does not match:
 
 ```tsx
-import * as pricingSlide from "@/deck/slides/pricing.slide"
+import * as pricingSlide from "@/deck/slides/pricing"
 import { slideFromModule } from "@thebuilder/deckard-core/slide-from-module"
 
-slideFromModule(pricingSlide, "deck/slides/pricing.slide.tsx")
+slideFromModule(pricingSlide, "slides/pricing.tsx")
 ```
 
 **Adding or deleting a matched file while `next dev` runs leaves page routes serving stale modules.** Restart the dev server after adding a slide file.
@@ -160,7 +160,7 @@ Every slide gets an id, and the id is the URL.
 
 Slugs take lowercase letters, digits, and hyphens. The deck fails to build on a duplicate slug, an empty slug, a slug with characters unsafe in a URL path, or a slug made only of digits.
 
-Titles never become slugs. A slide with no `title` falls back to `Slide 4` in the header, the command center, and the presenter flow.
+Titles never become slugs. A slide with no `title` falls back to `Slide 4` in the header, the slide list, and the presenter flow.
 
 [Slide metadata](/reference/slide-metadata) has the full field list, including the chrome and layout overrides a single slide can set.
 
@@ -168,10 +168,10 @@ Titles never become slugs. A slide with no `title` falls back to `Slide 4` in th
 
 ```bash
 deckard validate        # the deck resolves, slugs are unique, the theme is coherent
-deckard check-overflow  # every slide fits the canvas
+deckard check-overflow  # every slide fits the canvas, with every step revealed
 deckard contact-sheet   # every slide in one grid, after deckard screenshots
 ```
 
-Run `validate` after a structural change, `check-overflow` after changing copy, and read the contact sheet before calling a deck done. It catches the things no checker can, like three slides in a row that all end above the halfway line.
+Run `validate` after a structural change, `check-overflow` after changing copy, and read the contact sheet before calling a deck done. The grid shows what the checks do not measure, such as three slides in a row that all end above the halfway line.
 
-Every flag on all three is in the [CLI reference](/reference/cli), and [Exporting](/guides/exporting) covers what they produce.
+The [CLI reference](/reference/cli) lists the flags, and [Exporting](/guides/exporting) covers the output.

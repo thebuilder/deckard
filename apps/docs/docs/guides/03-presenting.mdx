@@ -1,21 +1,42 @@
 ---
 title: Presenting
-description: Keyboard and swipe navigation, the command center, the presenter window, speaker notes, step reveals, and the deck controls cluster.
+description: Keyboard and swipe navigation, the overview, the presenter window, speaker notes, step reveals, and the deck controls cluster.
 sidebar:
   icon: presentation
 ---
+
+## Before you present
+
+<Steps>
+  <Step title="Check the slides">
+    Run `deckard check-overflow`, and again with `--light` if you present in light mode. It opens every slide with every step revealed and names the ones that lose content.
+  </Step>
+  <Step title="Run the production build">
+    Open the deployed deck, or run `npm run build` and `npm run start`. The development overlays do not appear there.
+  </Step>
+  <Step title="Open both windows">
+    Open the deck on the shared screen and press `P`. Allow popups if nothing opens. Move the presenter window to your own screen. Both windows have to be in the same browser.
+  </Step>
+  <Step title="Go fullscreen">
+    Use the browser's own fullscreen on the deck window: `F11` on Windows and Linux, `Ctrl+Cmd+F` on macOS. Deckard has no fullscreen key.
+  </Step>
+  <Step title="Confirm the color mode">
+    A theme that opens in the system's mode follows the machine you present from. Press `D` in the deck window to switch.
+  </Step>
+</Steps>
 
 ## Keyboard
 
 | Keys | What happens |
 | --- | --- |
 | `→` `↓` `PageDown` `Space` | Next step, then next slide |
-| `←` `↑` `PageUp` | Previous step, then previous slide |
-| `Cmd/Ctrl + K` | Toggle the command center |
+| `←` `↑` `PageUp` | Previous step, then the last step of the previous slide |
+| `O` | Show every slide in a grid |
+| `Cmd/Ctrl + K` | Open or close the slide list |
 | `P` | Open the presenter window |
 | `D` | Switch the canvas between light and dark |
 
-Navigation keys are ignored while you are typing in a field, when the event already had `preventDefault` called on it, and when a modifier is held, so browser zoom (`Cmd +`, `Cmd -`) still zooms.
+Navigation keys are ignored while focus is in a text field, in a dialog, or inside anything marked `data-step-ignore-click="true"`, and while a modifier is held. `Space` on a focused link or button presses it.
 
 On a stepped slide the arrow keys walk the steps first and only then move to the next slide, so one key drives the whole deck.
 
@@ -31,25 +52,45 @@ A swipe counts when it is mostly horizontal, at least 50 browser pixels long, an
 - near the left or right edge of the screen, where the phone runs its own back gesture
 - while the page is pinch-zoomed, or once a second finger lands
 
-The thresholds live in `packages/core/src/components/slide-stepper.tsx`. The deck page also turns off sideways overscroll on the root element, so Chrome on a touchscreen does not step browser history on the same swipe.
+## The overview
 
-## The command center
+Press `O`, or the grid button in the controls, to see every slide as a thumbnail. Click one to open it. The arrow keys move between them and `Enter` opens one. `O` or `Escape` goes back to the slide and step you came from.
+
+A thumbnail is the slide itself, rendered small: its theme, its layout, and every step revealed. Video and motion backgrounds are held still, and [`useIsPresenterPreview()`](#detecting-the-preview) returns `true` in a thumbnail, so a component that skips work in the preview skips it here too.
+
+The presenter window stays connected while the overview is open. The audience sees the overview, so open it on a slide change rather than mid-sentence.
+
+`deckard init` writes the page. To add it to an existing deck, set the route and write the file:
+
+```ts deck/deck.ts
+routes: { overview: "/overview" },
+```
+
+```tsx app/overview/page.tsx
+import { createOverviewPage } from "@thebuilder/deckard-core/next"
+import { deck } from "@/deck/deck"
+
+const { Page, metadata } = createOverviewPage(deck)
+
+export { metadata }
+export default Page
+```
+
+The page renders every slide at build time and is excluded from search engines.
+
+## The slide list
 
 `Cmd/Ctrl + K` opens a searchable list of every slide by number and title. Pick one and the deck navigates. It opens whether or not the controls cluster is showing.
 
 ## The deck controls
 
-The command center trigger, presenter popout, color mode toggle, and compact previous and next buttons sit in one cluster in the bottom right corner, outside the canvas.
+The slide list, overview, presenter popout, color mode toggle, and previous and next buttons sit in one cluster in the bottom right corner, outside the canvas.
 
-The cluster shows for a couple of seconds when the deck first loads, then hides. Moving the pointer anywhere in the window brings it back, and it hides again once the pointer has been still for the same couple of seconds, unless the pointer rests near the corner, something inside the cluster has focus, the command dialog is open, or it has been pinned open. The first-load reveal happens once per page load, not on every slide, and never while a `deckard` capture command is photographing the page or inside a presenter preview.
+Move the pointer to show the controls. They hide again when it has been still for a moment. On a phone or tablet they sit under the slide. A laptop with a touchscreen also gets a handle in the corner that pins them open.
 
-A phone or a tablet, where `(pointer: coarse)` matches, docks the cluster in a row directly under the slide and keeps it showing. The slide shrinks to leave the row room, so the controls never cover the footer.
+While hidden, the buttons stay in the tab order, and tabbing into them shows the cluster. The presenter preview and the PDF export leave the cluster out.
 
-Any other device matching `(any-pointer: coarse)` gets a handle in the corner that pins the cluster open on tap, and touch movement leaves the cluster alone. The pointer reveal is on wherever `(any-pointer: fine)` or `(hover: hover)` matches. These queries ask per capability rather than about the primary pointer, so a hybrid laptop with a trackpad and a touchscreen gets both affordances.
-
-`SlideShell` takes a `controlsAccessory`, a deck's own control rendered first in the cluster. It reveals and docks with the rest of the cluster.
-
-Hidden means transparent, not absent. The buttons stay in the accessibility tree and tabbing into them reveals the cluster. A presenter preview and a PDF export drop the cluster entirely and keep the header and footer.
+To add a control of your own to the cluster, pass [`controlsAccessory`](/reference/core#slideshell) to `SlideShell`.
 
 ## The presenter window
 
@@ -62,14 +103,14 @@ What it shows:
 - The current slide's position and title, and the slide itself
 - A preview of what comes next, aware of reveal steps, so the preview advances with them
 - Speaker notes for the current slide, with font-size controls
-- A timer that starts when the deck connects, with buttons to pause, resume, and reset it, and a 24-hour clock. Reset zeroes the timer and leaves it running or paused as it was.
-- A flow window: the current slide with a little of the deck behind it and more of it ahead, by title. Click any of them to jump the deck there.
+- A timer that starts when the deck connects, with buttons to pause, resume, and reset it, and a 24-hour clock. The timer carries on when you press `P` again or reload the window.
+- The slides around the current one, by title. Click one to jump the deck there.
 
-The navigation keys in either window drive both. In the presenter window they work wherever focus is, except in a text field, and `Space` on a focused button presses the button.
+The navigation keys in either window drive both. When the deck window closes, the presenter window says so and connects again once a deck is open.
 
 ### Notes
 
-`notes` is speaker-only text on a slide. It never renders in the deck.
+`notes` is speaker-only text on a slide. It does not render on the slide, but it does ship in the page source. [Deploying](/guides/deploying#speaker-notes-are-public) covers what that means for a public deck.
 
 ```tsx
 {
@@ -85,11 +126,9 @@ In a slide module, export it:
 export const notes = "They will ask about the enterprise tier."
 ```
 
-Notes written the way a speaker writes them run three or four paragraphs. That is the usual reason a slide earns its own file.
-
 ### Detecting the preview
 
-The presenter preview renders slide routes with `?presenterPreview=1`. A client component inside a slide can detect it:
+The presenter preview renders slide routes with `?presenterPreview=1`. The [overview](#the-overview) counts as a preview too. A client component inside a slide can detect both:
 
 ```tsx
 "use client"
@@ -101,11 +140,9 @@ export function Chart() {
 }
 ```
 
-Use it to skip autoplay, audio, canvas work, or anything else expensive inside the preview iframe. The built-in video primitive already suppresses autoplay there, and a theme's motion background mounts no canvas there, so the preview shows the background the theme paints underneath it.
+Use it to skip autoplay, audio, canvas work, or anything else expensive inside the preview iframe. `SlideMediaVideo` already skips autoplay there, and a theme's motion background falls back to the still background under it.
 
-The preview frames also turn autoplay off for themselves and every frame nested in them, so in browsers that support the `autoplay` permission policy, audio a slide starts on its own, including Web Audio in an embedded page, stays silent in the presenter window. Checking `useIsPresenterPreview()` before starting the sound covers every browser and saves the work.
-
-The slide route itself never reads the query. `?presenterPreview=1` and `?step=` are read on the client inside a Suspense boundary that holds nothing but the reader, which is what lets every slide prerender as static HTML.
+The preview frames also block autoplay in browsers that support the `autoplay` permission policy. Check `useIsPresenterPreview()` before starting a sound to cover the others.
 
 ## Step reveals
 
@@ -116,7 +153,7 @@ Set `stepCount` on the slide and wrap each phase in `SlideStep`:
   title: "The argument",
   stepCount: 3,
   body: (
-    <OpenContentSlide eyebrow="Three parts" title="The argument">
+    <OpenContentSlide>
       <SlideStep step={0}>Everyone agrees on the premise.</SlideStep>
       <SlideStep step={1}>Almost nobody acts on it.</SlideStep>
       <SlideStep step={2}>Here is what that costs.</SlideStep>
@@ -125,24 +162,24 @@ Set `stepCount` on the slide and wrap each phase in `SlideStep`:
 }
 ```
 
-`step` is zero-based. A step is visible once the current step reaches it, so step `0` shows immediately.
+`step` is zero-based. A step is visible once the current step reaches it, so step `0` shows immediately. Add `?step=2` to a slide's URL to open it on that step.
 
 :::note
-Hidden steps stay in the layout, so a stepped slide takes its full height from the first step and nothing reflows as it reveals. [`check-overflow`](/reference/cli#deckard-check-overflow) therefore measures the fully revealed slide.
+Hidden steps stay in the layout, so nothing reflows as a slide reveals. `check-overflow`, `screenshots`, `contact-sheet`, and `export pdf` all capture a stepped slide with every step revealed, `mountOnReveal` content included. The amber ring under `next dev` measures the step on screen.
 :::
 
 | Prop | Default | What it does |
 | --- | --- | --- |
 | `step` | required | The zero-based index this content appears at. |
-| `mountOnReveal` | `false` | Render an empty placeholder until the step arrives, instead of a hidden copy. Use it for something expensive. |
+| `mountOnReveal` | `false` | Render an empty placeholder until the step arrives, instead of a hidden copy. Use it for something expensive. The content takes no space until then, so walk to that step to see the ring measure it. |
 | `className` | | Applied to the step wrapper. |
 
 `SlideStepAdvanceArea` wraps content in a click-to-advance surface. A click moves on the way the right arrow does, through the slide's steps and then to the next slide. Clicks on links, buttons, inputs, and anything marked `data-step-ignore-click="true"` pass through untouched, and a swipe that starts on one of them does not page the deck.
 
-`useSlideStepper()` returns the current step, the count, and `advance` / `retreat` / `next` / `canAdvance` / `canRetreat` / `isReadOnly`, for a slide that wants to drive its own reveal. It returns `null` outside a stepper.
+`useSlideStepper()` returns the current step, the count, and `advance` / `retreat` / `next` / `previous` / `canAdvance` / `canRetreat` / `isReadOnly`, for a slide that wants to drive its own reveal. It returns `null` outside a stepper.
 
 ## Color mode
 
 A theme declares which color modes it carries and what a browser opens on. `defaultColorMode: "system"` needs both modes listed. A theme that lists one pins the canvas to it and hides the light/dark toggle in the controls. There is no runtime switching between named themes.
 
-`defaultColorMode` decides what a browser opens on, not what the checks capture. `--light` and the light PDF export force the mode they name, and a capture that came out in the other mode fails naming the slide rather than being written.
+The capture commands pick their own mode. [Exporting](/guides/exporting) lists each default and the flag that changes it.

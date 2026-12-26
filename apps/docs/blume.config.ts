@@ -1,4 +1,3 @@
-import { wgslVitePlugin } from "@vgpu/wgsl/loader-vite"
 import { defineConfig } from "blume"
 import { orama } from "blume/search"
 
@@ -20,16 +19,6 @@ export default defineConfig({
     owner: "thebuilder",
     repo: "deckard",
   },
-  integrations: [
-    {
-      hooks: {
-        "astro:config:setup": ({ updateConfig }) => {
-          updateConfig({ vite: { plugins: [wgslVitePlugin()] } })
-        },
-      },
-      name: "wgsl",
-    },
-  ],
   logo: {
     image: "/icon.svg",
     text: "Deckard",
@@ -43,6 +32,9 @@ export default defineConfig({
     },
   },
   navigation: {
+    actions: [
+      { href: "https://github.com/thebuilder/deckard", label: "GitHub" },
+    ],
     sidebar: {
       display: "flat",
     },
@@ -92,7 +84,11 @@ export default defineConfig({
   theme: {
     accent: "teal",
     fonts: {
-      display: { name: "Orbitron", provider: "google", weights: [500, 700] },
+      display: {
+        name: "Schibsted Grotesk",
+        provider: "google",
+        weights: [500, 600, 700],
+      },
     },
     mode: "system",
     radius: "md",

@@ -20,15 +20,15 @@ An entry in the array. `body` is required, everything else is optional.
     },
     slug: {
       type: "string",
-      description: "Fixes the URL at /slides/<slug>. Lowercase letters, digits, and hyphens, unique across the deck, never all digits. Without one the slide is served at its 1-based position.",
+      description: "Fixes the URL at /slides/<slug>. Lowercase letters, digits, and hyphens, unique across the deck, with at least one letter. Without one the slide is served at its 1-based position.",
     },
     title: {
       type: "string",
-      description: "Names the slide in the header, the command center, and the presenter flow. A slide without one shows \"Slide 4\". Never becomes a slug.",
+      description: "Names the slide in the header, the slide list, and the presenter flow. A slide without one shows \"Slide 4\". Never becomes a slug.",
     },
     notes: {
       type: "string",
-      description: "Speaker-only text. Reaches the presenter window and never renders in the deck.",
+      description: "Speaker-only text, shown in the presenter window. It ships in the slide's HTML, so anyone who can open the slide can read it.",
     },
     stepCount: {
       type: "number",
@@ -67,22 +67,22 @@ An entry in the array. `body` is required, everything else is optional.
     },
     sourcePath: {
       type: "string",
-      description: "Set by slideFromModule and discoverSlides. deckard validate checks it is a file on disk.",
+      description: "The module's path relative to deck/. Set by slideFromModule and discoverSlides, and deckard validate checks that the file exists.",
     },
   }}
 />
 
-Use `layout`, `header`, `footer`, and `background` to change the frame for one slide, rather than special-casing the route.
+Use `layout`, `header`, `footer`, and `background` to change the frame for one slide.
 
 ### Background roles
 
-A role names the moment a slide is. Mark the cover, the section breaks, the one sentence, and the last slide with their role, and each theme renders them its own way.
+A role names what a slide does in the talk, and each theme renders it its own way.
 
 | Role | Use it on | Without a motion field it renders as |
 | --- | --- | --- |
 | `"hero"` | The opening slide | `"default"` |
 | `"breaker"` | A section break | `"spotlight"` |
-| `"statement"` | The one sentence a deck is built around | `"default"` |
+| `"statement"` | The main claim | `"default"` |
 | `"closing"` | The last slide | `"accent"` |
 
 The fallbacks are `slideBackgroundRoles` in `@thebuilder/deckard-core`, and `resolveBackground(theme, background)` is what applies them. A theme that lists a role in its `motion` map keeps the role's name on `data-slide-background` and paints its field, as described in [motion backgrounds](/reference/core#motion-backgrounds).
@@ -101,7 +101,7 @@ What a slide module exports as `meta`. Same fields as `SlideDefinition` minus `b
   type={{
     order: {
       type: "number",
-      description: "Sorts this module inside the discovered group when discoverSlides runs with sort: \"order\". It cannot move the group. discoverSlides consumes it and leaves it off the definition, so a module can never push itself past a manual slide.",
+      description: "Sorts this module inside the discovered group when discoverSlides runs with sort: \"order\". It does not move the group past slides you list by hand.",
     },
   }}
 />
@@ -123,9 +123,7 @@ A module has to export its component as `default`. Discovery throws naming the f
 
 ## Slide ids
 
-The `slides` array defines deck order. `resolveSlides` never reorders it, so moving a slide in the array is the only way to move it in the deck.
-
-Ids are matched exactly. A slugged slide is served only at its slug and never at its position, so there is one URL per slide.
+The `slides` array defines deck order. A slide with a slug is served at its slug and not at its position.
 
 The deck fails to build on a duplicate slug, an empty slug, a slug with characters unsafe in a URL path, or a slug made only of digits.
 
@@ -138,7 +136,7 @@ Mark the slides kept after the close with `counted: false`, so the count the roo
 { slug: "backup-pricing", title: "Backup: pricing", counted: false, body: <PricingTable /> },
 ```
 
-With twelve presented slides and two backups, the closing slide reads "12 of 12" and the backups show no counter.
+The backups show no counter, and the total counts only the slides before them.
 
 ## Step reveals
 
@@ -147,7 +145,7 @@ With twelve presented slides and two backups, the closing slide reads "12 of 12"
   title: "The argument",
   stepCount: 3,
   body: (
-    <OpenContentSlide eyebrow="Three parts" title="The argument">
+    <OpenContentSlide>
       <SlideStep step={0}>Everyone agrees on the premise.</SlideStep>
       <SlideStep step={1}>Almost nobody acts on it.</SlideStep>
       <SlideStep step={2}>Here is what that costs.</SlideStep>
@@ -156,6 +154,4 @@ With twelve presented slides and two backups, the closing slide reads "12 of 12"
 }
 ```
 
-`step` is zero-based, and a step shows once the current step reaches it. Hidden steps stay in the layout, so a stepped slide takes its full height from the first step and `deckard check-overflow` measures it fully revealed.
-
-The current step also rides in the URL as `?step=`, read on the client, which is how the presenter preview stays in sync without making the route dynamic.
+`step` is zero-based, and a step shows once the current step reaches it. Hidden steps stay in the layout, so nothing reflows as the slide reveals. The overflow check, the screenshots, and the PDF capture the slide with every step revealed. [Presenting](/guides/presenting#step-reveals) covers the `SlideStep` props.

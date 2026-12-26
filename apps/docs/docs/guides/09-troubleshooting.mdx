@@ -5,14 +5,14 @@ sidebar:
   icon: life-buoy
 ---
 
-Two commands answer most of it before you read further.
+Start with these. From the deck's directory, run them through `npx`, as in `npx deckard validate`.
 
 ```bash
 deckard validate   # the slides changed
 deckard doctor     # a deck that used to work stopped
 ```
 
-`validate` loads the deck and checks its slides and its theme. `doctor` checks the app around it: Node, whether `@thebuilder/deckard-core` resolves, whether the stylesheet is imported, whether the four route files still re-export their adapter, and whether `deck/deck.ts` loads. Both exit 1 on a problem, and `doctor` keeps going so you see all of them at once.
+`validate` loads the deck and checks its slides and its theme. `doctor` checks the app around it: Node, the packages, the stylesheet import, the routes, and that the deck loads. Both exit 1 on a problem and print what to change.
 
 ## A slide does not appear
 
@@ -30,13 +30,7 @@ A file is picked up only if it is under `deck/slides/` and its name ends in `.sl
 
 **Fix.** Check the name and the directory, then restart `next dev`. Adding or deleting a matched file while the dev server runs leaves the page routes serving the modules they had at boot, so a correctly named file can still be missing until you restart.
 
-`deckard validate` prints the count it actually resolved:
-
-```text
-deck   6 slides: 4 inline, 2 discovered
-```
-
-If the discovered number is not what you expect, it is the glob. If it is right and the browser disagrees, it is the dev server.
+`deckard validate` prints how many slides it discovered. If that number is wrong, fix the file name or directory. If it is right and the browser disagrees, restart the dev server.
 
 ## Discovered slide "…" has no default export
 
@@ -55,7 +49,7 @@ export const meta: SlideMeta = { slug: "roadmap", title: "Roadmap" }
 export const notes = "Skip the middle row if time is short."
 
 export default function RoadmapSlide() {
-  return <OpenContentSlide title="Roadmap">{/* … */}</OpenContentSlide>
+  return <OpenContentSlide>{/* … */}</OpenContentSlide>
 }
 ```
 
@@ -69,25 +63,25 @@ Discovered slide "slides/api.slide.tsx" is an async module, so the glob handed b
 
 **Cause.** The module, or something it imports, uses top-level await or WebAssembly. The eager glob then returns a promise instead of the exports.
 
-`CodeBlock` is the usual one. Shiki loads a WebAssembly regex engine, which is why it ships from `@thebuilder/deckard-core/code-block` and not from the components barrel. A discovered slide that imports it becomes async.
+`CodeBlock` is the usual one, because its highlighter loads WebAssembly.
 
-**Fix.** Take that slide out of discovery and wire it into the array by hand:
+**Fix.** Rename the file to `api.tsx` so the glob stops matching it, and add it to the array:
 
 ```tsx deck/slides.tsx
-import * as apiSlide from "@/deck/slides/api.slide"
+import * as apiSlide from "@/deck/slides/api"
 import { slideFromModule } from "@thebuilder/deckard-core/slide-from-module"
 
 export const slides: SlideDefinition[] = [
   ...discovered,
-  slideFromModule(apiSlide, "deck/slides/api.slide.tsx"),
+  slideFromModule(apiSlide, "slides/api.tsx"),
 ]
 ```
 
-The file keeps its name and its place, and stops going through the glob.
+The second argument is the file's path relative to `deck/`.
 
 ## Duplicate or invalid slug
 
-All four fail the deck at load, so they surface from `deckard validate`, from `doctor`, and from the build.
+These fail the deck at load, so `deckard validate`, `doctor`, and the build all report them.
 
 **Two slides on one slug.**
 
@@ -122,31 +116,22 @@ Slide 3 has an empty slug. Give it a value or drop the slug so the slide is serv
 **Symptom, in the browser.** An amber ring around the canvas under `next dev`, and a console line:
 
 ```text
-Slide content runs 794px below the canvas and is clipped.
+Slide content runs 794px below the canvas.
 ```
 
 **Symptom, in CI.**
 
 ```text
 /slides/roadmap  slide content runs 794px below the canvas
-1 of 6 slides overflow the canvas and are clipped. Trim the content, or wrap the part that has to scroll in SlideScrollArea.
+/slides/results  [data-slide-table-row] runs 32px into the footer
+/slides/config  [data-slide-card] clips its own content: 18px vertically
 ```
 
-**Cause.** The canvas is a fixed box and it clips silently. The three measured regions are the slide frame, the header, and the footer, so `the header` or `the footer` in that line means the chrome grew, not the body.
+**Cause.** The first line is content past the canvas edge. The second fits the canvas and runs under the footer. The third is a box that hides its own overflow. The name in brackets is the part of the block to look at.
 
-**Fix.** Cut a sentence. That is the right answer most of the time and the slide is usually better for it. When the content genuinely has to be there, wrap the part that can scroll:
+**Fix.** Cut a sentence, or wrap the part that has to scroll in `SlideScrollArea`. [The canvas](/guides/the-canvas#overflow) covers both.
 
-```tsx
-<SlideScrollArea label="Full configuration" maxHeight={360}>
-  <ConfigTable />
-</SlideScrollArea>
-```
-
-A stepped slide is measured fully revealed, because hidden steps keep their space in the layout. [The canvas](/guides/the-canvas#overflow) has the rest.
-
-:::warning
-The ring is development only. Run `deckard check-overflow` before you present, since a clipped slide looks fine right up until the room sees it.
-:::
+`check-overflow` measures a stepped slide with every step revealed. The ring measures the step on screen, so a slide can pass in the browser and fail the command.
 
 ## Slide "…" rendered no [data-slide-frame] element
 
@@ -166,7 +151,7 @@ The overflow check found the page but not the canvas. `app/slides/[id]/page.tsx`
 Theme "custom" sets className "custom-theme", but deck/theme/theme.css has no rule for .custom-theme. The canvas carries that class, so none of the theme reaches the slide.
 ```
 
-The canvas gets the class from the theme object. If the stylesheet has no rule for it, the deck renders in app defaults. Check for a typo on one side or the other.
+The canvas gets the class from the theme object. If the stylesheet has no rule for it, the deck renders in app defaults. Check for a typo in either name.
 
 **A dark mode the stylesheet never paints.**
 
@@ -202,29 +187,25 @@ Nothing validates that a theme defines any particular token. A theme missing `--
 
 ## The presenter window does not open
 
-**Symptom.** `P` or the popout button does nothing at all. No error, no console message.
+**Symptom.** `P` or the popout button does nothing, with no error.
 
-**Cause.** The browser blocked the popup. `window.open` returned nothing and the code does not report it.
+**Cause.** The browser blocked the popup.
 
 **Fix.** Allow popups for the deck's origin, then press `P` again.
 
-Also check the other two reasons the key does nothing: `P` is ignored while focus is in an input, textarea, select, or `contenteditable`, and while any modifier is held. And a slide loaded with `?presenterPreview=1` is read-only by design, so its keys do not fire.
+`P` is also ignored while focus is in a text field and while a modifier is held. A slide loaded with `?presenterPreview=1` is read-only, so its keys do not fire.
 
 ## The presenter window does not sync
 
-**Symptom.** The presenter window opens and stays on `Waiting for connection from the slideshow tab.`
+**Symptom.** The presenter window opens and stays on `Open the deck in this browser to connect.`
 
-**Cause.** The two windows talk over a `BroadcastChannel` named `slideshow-presenter-sync`, and that channel is same-origin and same-browser. Nothing routes through a server.
-
-So it will not connect when:
+**Cause.** The two windows talk over a `BroadcastChannel`, which works between windows of one browser on one origin. They do not connect when:
 
 - The deck and the presenter window are on different origins, including `localhost:3000` against `127.0.0.1:3000`, and http against https.
 - They are in different browsers, or one is in a private window.
-- The browser has no `BroadcastChannel`. The runtime checks for it and carries on without sync rather than failing.
+- The browser has no `BroadcastChannel`. The deck runs without sync.
 
 **Fix.** Open the presenter window from the deck itself, with `P` or the popout button, so it inherits the origin. Once the first message lands, the waiting line gives way to the slide's position and title.
-
-A presenter window opened by pasting the URL into a different browser will never connect, and that is the design rather than a fault.
 
 ## PDF export cannot find Chromium
 
@@ -255,10 +236,10 @@ playwright does not resolve from this deck. The capture commands load it from th
 ### The port is taken
 
 ```text
-Something is already serving http://localhost:3410. Stop it, or pass --port=<free port>.
+Something is already serving http://127.0.0.1:3410. Stop it, or pass --port=<free port>.
 ```
 
-The capture commands refuse to run against a server they did not start, because it might be serving a different build. Stop it or move.
+The capture commands refuse to run against a server they did not start, because it might be serving a different build.
 
 ### No screenshots to compose
 
@@ -268,25 +249,26 @@ No screenshots at /path/to/deck/out/screenshots. Run: pnpm run deck:screenshots
 
 `contact-sheet` reads the manifest that `screenshots` writes and builds nothing itself.
 
-### The sitemap has no slides
+### The deck has no slides
 
 ```text
-No slide routes in the sitemap. Check that app/sitemap.ts still lists /slides/* entries.
+The deck has no slides. Add one to deck/slides.tsx.
 ```
 
-The capture commands read the slide list from the deck's own `/sitemap.xml`. An app that dropped or rewrote that route breaks all three.
+The capture commands read the slide list from `deck/deck.ts`. Check that the array it passes to `defineDeck` has an entry.
 
 ## The registry cannot be reached
 
 **Symptom.**
 
 ```text
-The registry at https://deckard.thebuilder.dk/r/metrics.json did not answer.
+The registry at https://deckard.thebuilder.dk/r/block-metrics.json did not answer (HTTP 404).
+Check the block name and the "@deckard" entry in components.json, or pass another host with --registry <url>. The URL carries a {name} placeholder.
 ```
 
-**Cause.** The URL in `components.json` points at the Deckard docs site, which serves every registry item at `/r/{name}.json`. Either the site is unreachable or the URL was changed.
+**Cause.** The message names the URL it tried. An HTTP status means the host answered without that item, usually a misspelled block name. No status means the host is unreachable.
 
-**Fix.** Check the network, or point `deckard add block` somewhere else with `--registry <url>`. The URL carries a `{name}` placeholder.
+**Fix.** Check the name against the [registry items](/guides/blocks-and-the-registry#the-items), then the `@deckard` URL in `components.json`, then the network.
 
 **A different message, no registry configured at all:**
 
@@ -295,7 +277,7 @@ No @deckard registry in components.json and no --registry flag.
 Add one: { "registries": { "@deckard": "https://deckard.thebuilder.dk/r/{name}.json" } }
 ```
 
-The blocks are yours as source either way. `deckard add block` is for taking an update or undoing an edit, so a deck that never needs one never needs the registry. [Blocks and the registry](/guides/blocks-and-the-registry) has the details.
+A deck from `deckard init` already has every block as source, so you need the registry only to fetch one again.
 
 ## Styles are missing
 
@@ -308,16 +290,9 @@ FAIL styles  app/globals.css never imports @import "@thebuilder/deckard-core/sty
              Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens and registers the runtime's own Tailwind source.
 ```
 
-The check is a literal substring test, so the import has to read exactly `@import "@thebuilder/deckard-core/styles.css"`.
+The import has to read exactly `@import "@thebuilder/deckard-core/styles.css"`, double quotes included.
 
-If the import is there and the deck is still unstyled, the theme class is the next thing to check. `deckard validate` prints the stylesheet it read and the token counts:
-
-```text
-theme  meridian (.meridian-theme): light and dark, default system
-       57 tokens in the light block, 25 dark overrides, from @thebuilder/deckard-themes/meridian
-```
-
-Zero tokens, or a stylesheet path you did not expect, is the answer.
+If the import is there and the deck is still unstyled, check the theme. `deckard validate` prints the stylesheet it read and how many tokens it found in it. Zero tokens, or a path you did not expect, is the cause.
 
 ## Other messages
 
@@ -329,12 +304,8 @@ Zero tokens, or a stylesheet path you did not expect, is the answer.
 Unknown flag --help. This command takes: --light, --port, --skip-build.
 ```
 
-**`deckard eject theme` run twice** refuses, because there is a local theme it will not overwrite. It is a one-way door.
+**`deckard eject theme` run twice** refuses, because it does not overwrite `deck/theme/`. Run `deckard add theme <name>` to switch back to a built-in.
 
 **`node` fails in `doctor`:**
 
-```text
-Next 16 needs node 20.9.0 or newer.
-```
-
-[Requirements](/reference/requirements) has the full version table.
+Update Node to the version the message names. [Requirements](/reference/requirements) has the version table.

@@ -8,13 +8,13 @@ sidebar:
 
 Deckard builds presentations out of React components. A slide is a `body` and some metadata, the deck is an array of those, and everything the audience sees is painted inside one fixed 1920x1080 canvas that scales to whatever screen it lands on.
 
-That last part is the trade. You give up responsive layout inside a slide and you get back certainty: the deck looks the same on your laptop, the venue projector, a phone, and in the exported PDF. Only the scale changes.
+You give up responsive layout inside a slide. In return the deck looks the same on a laptop, a projector, a phone, and in the PDF. Only the scale changes.
 
 ## Who it is for
 
-People who already write React and would rather not leave it to make slides. If a slide needs a live chart, a running demo, a table pulled from an API, or a code sample with real syntax highlighting, it is a component like any other component, and it awaits its own data before it renders.
+People who already write React. A slide that needs a live chart, a running demo, a table pulled from an API, or a highlighted code sample is a component, and it can await its own data before it renders.
 
-If your deck is bullet points and a photo, Deckard will do that too, but so will Keynote, and Keynote will not ask you to run `pnpm install`.
+For a deck of bullet points and photos, Keynote takes less setup.
 
 ## What a deck looks like
 
@@ -23,19 +23,19 @@ import type { SlideDefinition } from "@thebuilder/deckard-core"
 import { FocusSlide, HeroSlide, StatGrid } from "@/app/slides/blocks"
 
 const quarterly = [
-  { value: "6.2s", caption: "Median build time" },
-  { value: "0", unit: "%", caption: "Slides fixed after export" },
+  { value: "6.2s", caption: "Median build, down from 11.4s" },
+  { value: "99.9", unit: "%", caption: "Uptime, up from 99.4%" },
 ] as const
 
 export const slides: SlideDefinition[] = [
   {
     slug: "intro",
     title: "Deckard",
-    body: <HeroSlide eyebrow="A talk" />,
+    body: <HeroSlide />,
   },
   {
     title: "The numbers",
-    notes: "Pause here. The middle figure is the one they will ask about.",
+    notes: "Pause here. They will ask about the build time.",
     body: (
       <FocusSlide>
         <StatGrid items={quarterly} />
@@ -60,7 +60,7 @@ export const deck = defineDeck({
 })
 ```
 
-The array is the deck order. `defineDeck` resolves it: every slide gets an id, a number, a URL, and its chrome defaults filled in. Nothing reorders your array, so moving a slide in it is the only way to move it in the deck.
+The array is the deck order, so move a slide in the array to move it in the deck. `defineDeck` gives every slide an id, a number, a URL, and its chrome defaults.
 
 ## The packages
 
@@ -79,7 +79,7 @@ The array is the deck order. `defineDeck` resolves it: every slide gets an id, a
   </Card>
 </CardGroup>
 
-Slide blocks are the other piece, and not a package. They install into your app as source through a shadcn registry, and you edit them from then on.
+Slide blocks install into your app as source through a shadcn registry, and you edit them there.
 
 ## Where to go next
 
@@ -97,6 +97,6 @@ Slide blocks are the other piece, and not a package. They install into your app 
     What a fixed 1920x1080 means for the CSS inside a slide.
   </Card>
   <Card title="Theme gallery" href="/themes" icon="swatch-book">
-    Every built-in as a live slide canvas, painted by its own stylesheet.
+    The example deck in every built-in theme, light and dark.
   </Card>
 </CardGroup>

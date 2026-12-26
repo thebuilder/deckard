@@ -70,14 +70,6 @@ const modes: PreviewColorMode[] = ["light", "dark"]
               data-live-deck-theme={name}
               type="button"
             >
-              <img
-                alt=""
-                class="live-deck-chip-cover"
-                decoding="async"
-                height="720"
-                src={previewSrc(themePreviewPath(name, "opening", home))}
-                width="1280"
-              />
               {name}
             </button>
           )
@@ -124,10 +116,10 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     </div>
   </figcaption>
 
-  <p class="live-deck-hint">
-    Click the slide, then <kbd>←</kbd> <kbd>→</kbd> to move through the deck
-    and <kbd>⌘K</kbd> to jump. Move the pointer over it for the controls.
+  <p class="live-deck-hint live-deck-hint-keys">
+    Click the slide, then use <kbd>←</kbd> and <kbd>→</kbd>.
   </p>
+  <p class="live-deck-hint live-deck-hint-touch">Swipe to change slides.</p>
 </figure>
 
 <script>
@@ -214,7 +206,6 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     for (const root of roots) {
       root.dataset.wired = ""
 
-      // A pick made before the frame finished loading is sent again once it has.
       root.querySelector(".live-deck-frame")?.addEventListener("load", () => {
         root.dataset.state = "live"
         post(root)
@@ -230,6 +221,25 @@ const modes: PreviewColorMode[] = ["light", "dark"]
       }
     }
   }
+
+  // The deck says when it is listening. A pick made before that is sent again.
+  function handleMessage(event: MessageEvent) {
+    if (event.data?.type !== "deckard:ready") {
+      return
+    }
+
+    for (const root of document.querySelectorAll<HTMLElement>(
+      "[data-live-deck]"
+    )) {
+      const frame = root.querySelector<HTMLIFrameElement>(".live-deck-frame")
+
+      if (frame?.contentWindow === event.source) {
+        post(root)
+      }
+    }
+  }
+
+  window.addEventListener("message", handleMessage)
 
   // Capture, so a theme card is claimed before the client router follows it.
   document.addEventListener("click", handleClick, { capture: true })
