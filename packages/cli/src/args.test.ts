@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest"
 
-import { parseArgs } from "./args.ts"
+import { listFlag, parseArgs } from "./args.ts"
 
 const spec = {
   booleans: ["light"],
@@ -42,5 +42,20 @@ describe("parseArgs", () => {
     expect(() => parseArgs(["--port", "-h"], spec)).toThrow(
       "--port needs a value"
     )
+  })
+
+  it("adds up a list flag, repeated or split by commas", () => {
+    const args = parseArgs(["--slide", "a, b", "--slide=c"], {
+      lists: ["slide"],
+    })
+
+    expect(listFlag(args, "slide")).toEqual(["a", "b", "c"])
+    expect(listFlag(parseArgs([], spec), "slide")).toBeUndefined()
+  })
+
+  it("rejects a list flag that names nothing", () => {
+    expect(() =>
+      listFlag(parseArgs(["--slide=,"], { lists: ["slide"] }), "slide")
+    ).toThrow("--slide needs a value")
   })
 })

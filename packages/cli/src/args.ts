@@ -1,5 +1,7 @@
 export interface FlagSpec {
   booleans?: string[]
+  /** Strings that add up, so --slide a --slide b reads the same as --slide a,b. */
+  lists?: string[]
   /** Booleans that are on already, so the flag worth passing is --no-<name>. */
   onByDefault?: string[]
   strings?: string[]
@@ -10,11 +12,12 @@ export interface ParsedArgs {
   positionals: string[]
 }
 
-const flagPattern = /^--([\w-]+)(=(.*))?$/s
+const flagPattern = /^--([\w-]+)(=([\s\S]*))?$/
 
 function knownFlags(spec: FlagSpec): string[] {
   return [
     ...(spec.booleans ?? []),
+    ...(spec.lists ?? []),
     ...(spec.onByDefault ?? []).map((name) => `no-${name}`),
     ...(spec.strings ?? []),
   ]
@@ -56,11 +59,16 @@ function joinValueFlags(argv: string[], strings: Set<string>): string[] {
   return joined
 }
 
+function addToList(earlier: boolean | string, value = ""): string {
+  return earlier ? `${earlier},${value}` : value
+}
+
 // One parser for every subcommand: --flag, --flag=value, --flag value, --no-flag.
 export function parseArgs(argv: string[], spec: FlagSpec): ParsedArgs {
   const { booleans: offByDefault = [], onByDefault = [] } = spec
   const booleans = new Set([...offByDefault, ...onByDefault])
-  const strings = new Set(spec.strings ?? [])
+  const lists = new Set(spec.lists ?? [])
+  const strings = new Set([...(spec.strings ?? []), ...lists])
   const flags: Record<string, boolean | string> = {}
   const positionals: string[] = []
 
@@ -80,7 +88,7 @@ export function parseArgs(argv: string[], spec: FlagSpec): ParsedArgs {
     }
 
     if (strings.has(name)) {
-      flags[name] = inline ?? ""
+      flags[name] = addToList(lists.has(name) && flags[name], inline)
       continue
     }
 
@@ -105,6 +113,26 @@ export function stringFlag(args: ParsedArgs, name: string): string | undefined {
   const value = args.flags[name]
 
   return typeof value === "string" && value.length > 0 ? value : undefined
+}
+
+/** The entries of a list flag, or undefined when it was not given. */
+export function listFlag(args: ParsedArgs, name: string): string[] | undefined {
+  const value = args.flags[name]
+
+  if (typeof value !== "string") {
+    return undefined
+  }
+
+  const entries = value
+    .split(",")
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+
+  if (entries.length === 0) {
+    throw new Error(`--${name} needs a value.`)
+  }
+
+  return entries
 }
 
 export function booleanFlag(

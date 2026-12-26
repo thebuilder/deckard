@@ -21,9 +21,9 @@ Every command except `init` treats the current directory as the deck. The CLI is
 | `deckard init <dir>`     | Write a new deck                                                      |
 | `deckard validate`       | The deck loads, and its slides and theme are valid                    |
 | `deckard doctor`         | Node, package resolution, the stylesheet import, the deck, the routes |
-| `deckard check-overflow` | Exits 1 naming any slide that loses content                           |
-| `deckard screenshots`    | One PNG per slide at canvas size                                      |
-| `deckard contact-sheet`  | Every slide in one grid image                                         |
+| `deckard check-overflow` | Exits 1 naming any slide that loses content, in light or dark         |
+| `deckard screenshots`    | One PNG per slide at canvas size, `--sheet` for one grid image too    |
+| `deckard contact-sheet`  | The existing screenshots in one grid image                            |
 | `deckard export pdf`     | One page per slide at canvas size                                     |
 | `deckard add <item>`     | Install a block or switch to a built-in theme                         |
 | `deckard eject theme`    | Copy the theme's source into the deck                                 |

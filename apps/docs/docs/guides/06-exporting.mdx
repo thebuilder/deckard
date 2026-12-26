@@ -5,7 +5,7 @@ sidebar:
   icon: image-down
 ---
 
-PDF export and screenshots build the app, serve it on a spare port, and open a browser at canvas scale. The contact-sheet command arranges screenshots that already exist.
+PDF export and screenshots build the app, serve it on a spare port, and open a browser at canvas scale. The `contact-sheet` command arranges screenshots that already exist.
 
 A slide with `stepCount` is captured with every step revealed.
 
@@ -38,7 +38,7 @@ The export needs its own build, separate from the one the screenshot and overflo
 
 ```bash
 deckard screenshots
-deckard screenshots --light --max 5
+deckard screenshots --light --slide intro,roadmap
 ```
 
 One PNG per slide at canvas size, written to `out/screenshots/<id>.png`, plus a `manifest.json` recording the canvas size, the color mode, and every slide's file, id, number, and title.
@@ -46,22 +46,25 @@ One PNG per slide at canvas size, written to `out/screenshots/<id>.png`, plus a 
 | Flag | Default | What it does |
 | --- | --- | --- |
 | `--light` | off, so **dark** | Capture light mode. |
+| `--slide <ids>` | all | Capture these slides, named by id. |
 | `--max <n>` | all | Stop after n slides. |
+| `--out <dir>` | `out/screenshots` | Write the set to another directory. |
+| `--sheet` | off | Compose the contact sheet from the set. |
 | `--skip-build` | off | Reuse whatever is in `.next`. |
 | `--port <n>` | `3411` | Move the temporary server off a busy port. |
 
-The directory is wiped and recreated on each run.
+`out/screenshots` is wiped and recreated on each run. To compare two versions of a deck, give each its own directory: `deckard screenshots --out out/before --sheet`, then `--out out/after` once you have made the change.
 
 A theme that defaults to dark still captures in light with `--light`. If a slide renders in the other mode, the command stops and names the slide.
 
 ## Contact sheet
 
 ```bash
-deckard screenshots
+deckard screenshots --sheet
 deckard contact-sheet --columns 5
 ```
 
-Composes the existing screenshots into `out/contact-sheet.png`, a labelled grid of the whole deck. It does not build or serve anything; it reads `out/screenshots/manifest.json` and fails telling you to run the screenshots first if that file is missing. The color mode comes from the manifest.
+`--sheet` captures and composes in one run. `contact-sheet` composes the existing screenshots into `out/contact-sheet.png`, a labelled grid of the whole deck. It does not build or serve anything; it reads `out/screenshots/manifest.json` and fails telling you to run the screenshots first if that file is missing. `--from <dir>` reads a set that `--out` wrote. The color mode comes from the manifest.
 
 `--columns <n>` sets the grid width and defaults to `4`.
 

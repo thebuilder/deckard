@@ -89,6 +89,7 @@ jobs:
       - run: pnpm cli:build
       - run: pnpm validate
       - run: pnpm check-overflow
+      - run: pnpm deck:check-themes
 
   smokes:
     name: Package and registry smokes

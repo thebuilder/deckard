@@ -1,5 +1,6 @@
 import { spawn, spawnSync } from "node:child_process"
 import fs from "node:fs"
+import { availableParallelism } from "node:os"
 import path from "node:path"
 import process from "node:process"
 
@@ -53,17 +54,29 @@ interface CanvasGeometry {
 export interface SlideRoute {
   href: string
   id: string
+  /** Its place in the deck, counted from 1, however few slides were asked for. */
+  number: number
 }
 
 export interface CanvasSession {
-  baseUrl: string
   canvas: CanvasGeometry
-  page: Page
+  /**
+   * Opens each slide in one color mode, a few pages at a time, and hands it to
+   * `run`. The results come back in the order of `slides`.
+   */
+  eachSlide: <Result>(
+    slides: readonly SlideRoute[],
+    colorMode: ColorMode,
+    run: (page: Page, slide: SlideRoute) => Promise<Result>
+  ) => Promise<Result[]>
   slides: SlideRoute[]
+  /** The color modes the deck's theme carries. */
+  themeModes: readonly ColorMode[]
 }
 
 interface SessionOptions {
-  colorMode: ColorMode
+  /** The slides to open, by id. Every slide when it is left out. */
+  only?: string[]
   port: number
   profile: BuildProfile
   skipBuild: boolean
@@ -313,6 +326,23 @@ async function readCanvasGeometry(page: Page): Promise<CanvasGeometry> {
   return geometry
 }
 
+async function probeCanvas(
+  browser: Browser,
+  url: URL
+): Promise<CanvasGeometry> {
+  const page = await browser.newPage({
+    viewport: { height: 1080, width: 1920 },
+  })
+
+  try {
+    await page.goto(url.href, { waitUntil: "load" })
+
+    return await readCanvasGeometry(page)
+  } finally {
+    await page.close()
+  }
+}
+
 export async function launchBrowser(): Promise<Browser> {
   const { chromium } = await loadPlaywright()
 
@@ -336,9 +366,11 @@ export async function openSlide(
   href: string,
   colorMode: ColorMode
 ): Promise<void> {
-  const response = await page.goto(`${baseUrl}${href}?step=${lastStep}`, {
-    waitUntil: "networkidle",
-  })
+  const url = new URL(href, baseUrl)
+
+  url.searchParams.set("step", String(lastStep))
+
+  const response = await page.goto(url.href, { waitUntil: "networkidle" })
 
   // The slides come from deck/deck.ts and the pages from the build, so an old
   // build can be missing one. Its 404 page would pass for the slide.
@@ -395,11 +427,90 @@ async function seedColorMode(
   )
 }
 
-// Build, serve, and open one page sized so the canvas renders at scale 1, which is what every capture below needs.
+// Each page is a full deck render, so more of them than this slows every one down.
+const maxPages = 4
+
+// Results land by index, so the order is the deck's and not the order the pages
+// finished in.
+async function runLanes<Item, Result>(
+  items: readonly Item[],
+  lanes: number,
+  run: (item: Item, lane: number) => Promise<Result>
+): Promise<Result[]> {
+  const results: Result[] = []
+  const queue = [...items.entries()]
+
+  async function work(lane: number) {
+    for (let next = queue.shift(); next; next = queue.shift()) {
+      const [index, item] = next
+
+      // biome-ignore lint/performance/noAwaitInLoops: one lane is one page, which holds one slide at a time
+      results[index] = await run(item, lane)
+    }
+  }
+
+  await Promise.all(Array.from({ length: lanes }, (_, lane) => work(lane)))
+
+  return results
+}
+
+async function openContext(
+  browser: Browser,
+  colorMode: ColorMode,
+  viewport: { height: number; width: number }
+): Promise<BrowserContext> {
+  const context = await browser.newContext({ colorScheme: colorMode, viewport })
+
+  await seedColorMode(context, colorMode)
+  await markAsCapture(context)
+
+  return context
+}
+
+/** The slides `only` names, in deck order. A name the deck does not have is an error. */
+export function selectSlides(
+  slides: readonly SlideRoute[],
+  only?: readonly string[]
+): SlideRoute[] {
+  if (!only) {
+    return [...slides]
+  }
+
+  const missing = only.filter((id) => !slides.some((slide) => slide.id === id))
+
+  if (missing.length > 0) {
+    throw new Error(
+      `No slide ${missing.map((id) => `"${id}"`).join(" or ")} in this deck. It has: ${slides.map((slide) => slide.id).join(", ")}.`
+    )
+  }
+
+  return slides.filter((slide) => only.includes(slide.id))
+}
+
+// Read before the build, so a misspelled slide fails in a second.
+async function readSlides(only?: readonly string[]) {
+  const { slides, theme } = await loadDeck()
+
+  if (slides.length === 0) {
+    throw new Error("The deck has no slides. Add one to deck/slides.tsx.")
+  }
+
+  const routes = slides.map(({ href, id }, index) => ({
+    href,
+    id,
+    number: index + 1,
+  }))
+
+  return { slides: selectSlides(routes, only), themeModes: theme.colorModes }
+}
+
+// Build, serve, and open pages sized so the canvas renders at scale 1, which is what every capture below needs.
 export async function withCanvasSession<T>(
   options: SessionOptions,
   run: (session: CanvasSession) => Promise<T>
 ): Promise<T> {
+  const { slides, themeModes } = await readSlides(options.only)
+
   ensureBuild(options.profile, options.skipBuild)
 
   const baseUrl = `http://127.0.0.1:${options.port}`
@@ -411,36 +522,43 @@ export async function withCanvasSession<T>(
   try {
     await waitForServer(baseUrl, server)
 
-    const { slides } = await loadDeck()
-
-    if (slides.length === 0) {
-      throw new Error("The deck has no slides. Add one to deck/slides.tsx.")
-    }
-
     const browser = await launchBrowser()
 
     try {
-      const context = await browser.newContext({
-        colorScheme: options.colorMode,
-        viewport: { height: 1080, width: 1920 },
-      })
-
-      await seedColorMode(context, options.colorMode)
-      await markAsCapture(context)
-
-      const page = await context.newPage()
-
-      await openSlide(page, baseUrl, slides[0].href, options.colorMode)
-
-      const canvas = await readCanvasGeometry(page)
+      const canvas = await probeCanvas(
+        browser,
+        new URL(slides[0].href, baseUrl)
+      )
       const gutter = canvas.margin * 2
-
-      await page.setViewportSize({
+      const viewport = {
         height: canvas.height + gutter,
         width: canvas.width + gutter,
-      })
+      }
 
-      return await run({ baseUrl, canvas, page, slides })
+      const eachSlide: CanvasSession["eachSlide"] = async (
+        chosen,
+        colorMode,
+        runSlide
+      ) => {
+        const context = await openContext(browser, colorMode, viewport)
+        const lanes = Math.min(maxPages, availableParallelism(), chosen.length)
+
+        try {
+          const pages = await Promise.all(
+            Array.from({ length: lanes }, () => context.newPage())
+          )
+
+          return await runLanes(chosen, lanes, async (slide, lane) => {
+            await openSlide(pages[lane], baseUrl, slide.href, colorMode)
+
+            return await runSlide(pages[lane], slide)
+          })
+        } finally {
+          await context.close()
+        }
+      }
+
+      return await run({ canvas, eachSlide, slides, themeModes })
     } finally {
       await browser.close()
     }

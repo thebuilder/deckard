@@ -240,6 +240,10 @@ function assertScreenshot(directory: string) {
 
   assert(fs.existsSync(png), `the manifest names ${png}, which is not a file`)
   assert(fs.statSync(png).size > 0, `${png} is empty`)
+  assert(
+    fs.existsSync(path.join(directory, "out/contact-sheet.png")),
+    "deckard screenshots --sheet wrote no contact sheet"
+  )
 }
 
 // The template files can only have come from inside the installed package.
@@ -402,16 +406,31 @@ try {
 
   // check-overflow loads its measurement out of the deck's own @thebuilder/deckard-core, so
   // it is the one command that only proves itself against an installed deck.
-  time("pnpm: validate, doctor, check-overflow, one screenshot", () => {
-    run(deckard, ["validate"], pnpmApp)
-    run(deckard, ["doctor"], pnpmApp)
-    run(deckard, ["check-overflow", "--skip-build", "--port", "3415"], pnpmApp)
-    run(
-      deckard,
-      ["screenshots", "--max", "1", "--skip-build", "--port", "3414"],
-      pnpmApp
-    )
-  })
+  time(
+    "pnpm: validate, doctor, check-overflow, one screenshot and its sheet",
+    () => {
+      run(deckard, ["validate"], pnpmApp)
+      run(deckard, ["doctor"], pnpmApp)
+      run(
+        deckard,
+        ["check-overflow", "--skip-build", "--port", "3415"],
+        pnpmApp
+      )
+      run(
+        deckard,
+        [
+          "screenshots",
+          "--max",
+          "1",
+          "--sheet",
+          "--skip-build",
+          "--port",
+          "3414",
+        ],
+        pnpmApp
+      )
+    }
+  )
   assertScreenshot(pnpmApp)
 
   time("pnpm: eject the theme, then validate and typecheck the copy", () => {

@@ -298,10 +298,10 @@ If the import is there and the deck is still unstyled, check the theme. `deckard
 
 **A slide that throws under `next dev`** renders an inline card reading `Slide <id> threw while rendering`, and the rest of the deck keeps working. In a production build the same throw is fatal to the route and Next serves its own error page, so fix it before you build.
 
-**`deckard <command> --help`** is an error rather than help. `--help` lives at the top level only.
+**A flag the command does not have** is an error that lists the ones it does. `deckard --help` prints every command with its flags.
 
 ```text
-Unknown flag --help. This command takes: --light, --port, --skip-build.
+Unknown flag --slides. This command takes: --dark, --light, --port, --skip-build, --slide.
 ```
 
 **`deckard eject theme` run twice** refuses, because it does not overwrite `deck/theme/`. Run `deckard add theme <name>` to switch back to a built-in.

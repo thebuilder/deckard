@@ -1,78 +1,35 @@
-import { pathToFileURL } from "node:url"
-
-import type { SlideLayoutFinding } from "@thebuilder/deckard-core/layout"
-import type { Page } from "playwright"
 import type { ParsedArgs } from "../args.ts"
-import { booleanFlag, numberFlag } from "../args.ts"
-import type { CanvasSession, SlideRoute } from "../deck/preview.ts"
-import {
-  openSlide,
-  previewProfile,
-  withCanvasSession,
-} from "../deck/preview.ts"
-import type { ColorMode } from "../output.ts"
+import { booleanFlag, listFlag, numberFlag } from "../args.ts"
+import { requestedColorModes } from "../deck/color-mode.ts"
+import type { OverflowFinding } from "../deck/overflow.ts"
+import { loadLayout, measureSlide, overflowLines } from "../deck/overflow.ts"
+import type { CanvasSession } from "../deck/preview.ts"
+import { previewProfile, withCanvasSession } from "../deck/preview.ts"
 import { write } from "../output.ts"
-import { resolveFromProject } from "../project.ts"
-
-interface SlideFinding extends SlideLayoutFinding {
-  href: string
-}
-
-type LayoutModule = typeof import("@thebuilder/deckard-core/layout")
-
-// The deck's own copy of the measurement, which is also what SlideOverflowGuard
-// draws its amber ring from in next dev.
-async function loadLayout(): Promise<LayoutModule> {
-  const resolved = resolveFromProject("@thebuilder/deckard-core/layout")
-
-  if (!resolved) {
-    throw new Error(
-      "This deck's @thebuilder/deckard-core does not export the layout measurement this check runs. Update @thebuilder/deckard-core, then run deckard doctor if it still does not resolve."
-    )
-  }
-
-  return (await import(pathToFileURL(resolved).href)) as LayoutModule
-}
-
-async function checkSlide(
-  page: Page,
-  baseUrl: string,
-  { href, id }: SlideRoute,
-  colorMode: ColorMode,
-  layout: LayoutModule
-): Promise<SlideFinding[]> {
-  await openSlide(page, baseUrl, href, colorMode)
-
-  // No canvas handed in: the route serves one slide, so the measurement finds
-  // the canvas itself, exactly as the guard does when it runs in the page.
-  const report = await page.evaluate(layout.measureSlideLayout, null)
-
-  if (!report.framed) {
-    throw new Error(
-      `Slide ${id} rendered no [data-slide-frame] element. Check that the route still renders SlideShell.`
-    )
-  }
-
-  return report.findings.map((finding) => ({ ...finding, href }))
-}
 
 export function runCheckOverflow(args: ParsedArgs): Promise<void> {
-  const colorMode: ColorMode = booleanFlag(args, "light") ? "light" : "dark"
+  const only = listFlag(args, "slide")
   const port = numberFlag(args, "port", 3412)
   const skipBuild = booleanFlag(args, "skip-build")
 
-  async function checkSlides({ baseUrl, canvas, page, slides }: CanvasSession) {
+  async function checkSlides(session: CanvasSession) {
+    const { canvas, eachSlide, slides, themeModes } = session
     const layout = await loadLayout()
-    const found: SlideFinding[] = []
+    const modes = requestedColorModes(args, themeModes)
+    const found: OverflowFinding[] = []
 
-    for (const slide of slides) {
-      // biome-ignore lint/performance/noAwaitInLoops: slides are measured one at a time on a single page
-      found.push(...(await checkSlide(page, baseUrl, slide, colorMode, layout)))
+    for (const mode of modes) {
+      // biome-ignore lint/performance/noAwaitInLoops: each mode already fills every page the harness opens
+      const findings = await eachSlide(slides, mode, (page, slide) =>
+        measureSlide(page, slide, mode, layout)
+      )
+
+      found.push(...findings.flat())
     }
 
     if (found.length === 0) {
       write(
-        `${slides.length} slides fit the ${canvas.width}x${canvas.height} canvas in ${colorMode} mode, clear of the chrome and clipping nothing.`
+        `${slides.length} ${slides.length === 1 ? "slide fits" : "slides fit"} the ${canvas.width}x${canvas.height} canvas in ${modes.join(" and ")} mode, clear of the chrome and clipping nothing.`
       )
       return
     }
@@ -81,17 +38,14 @@ export function runCheckOverflow(args: ParsedArgs): Promise<void> {
 
     throw new Error(
       [
-        ...found.map(
-          (finding) =>
-            `${finding.href}  ${layout.describeSlideLayoutFinding(finding)}`
-        ),
+        ...overflowLines(found, modes),
         `${clipped.size} of ${slides.length} slides lose content to the canvas edge, the chrome, or a box that hides it. Trim the content, or wrap the part that has to scroll in SlideScrollArea.`,
       ].join("\n")
     )
   }
 
   return withCanvasSession(
-    { colorMode, port, profile: previewProfile, skipBuild },
+    { only, port, profile: previewProfile, skipBuild },
     checkSlides
   )
 }

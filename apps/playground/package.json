@@ -6,6 +6,7 @@
   "scripts": {
     "build": "next build",
     "deck:check-overflow": "deckard check-overflow",
+    "deck:check-themes": "node scripts/check-themes.ts",
     "deck:contact-sheet": "deckard contact-sheet",
     "deck:doctor": "deckard doctor",
     "deck:screenshots": "deckard screenshots",

@@ -167,9 +167,9 @@ Titles never become slugs. A slide with no `title` falls back to `Slide 4` in th
 ## Check the work
 
 ```bash
-deckard validate        # the deck resolves, slugs are unique, the theme is coherent
-deckard check-overflow  # every slide fits the canvas, with every step revealed
-deckard contact-sheet   # every slide in one grid, after deckard screenshots
+deckard validate             # the deck resolves, slugs are unique, the theme is coherent
+deckard check-overflow       # every slide fits the canvas, with every step revealed
+deckard screenshots --sheet  # every slide in one grid, out/contact-sheet.png
 ```
 
 Run `validate` after a structural change, `check-overflow` after changing copy, and read the contact sheet before calling a deck done. The grid shows what the checks do not measure, such as three slides in a row that all end above the halfway line.

@@ -1,4 +1,5 @@
 import fs from "node:fs"
+import process from "node:process"
 import type { Deck } from "@thebuilder/deckard-core"
 import type { Plugin } from "vite"
 import { createServer } from "vite"
@@ -23,6 +24,16 @@ function stubServerOnly(): Plugin {
   }
 }
 
+// Vite sets NODE_ENV to development for this whole process, and a next build
+// started afterwards would inherit it and fail.
+function restoreNodeEnv(value: string | undefined): void {
+  if (value === undefined) {
+    Reflect.deleteProperty(process.env, "NODE_ENV")
+  } else {
+    Reflect.set(process.env, "NODE_ENV", value)
+  }
+}
+
 // The deck array is TSX with an import.meta.glob, a path alias, and asset imports, so node cannot import it on its own. A throwaway Vite server can, in under a second, without a Next build.
 // The two Deckard packages are bundled rather than externalized: their compiled output is written for a bundler, extensionless specifiers and a css import included, which node's own ESM resolver cannot follow.
 export async function loadDeck(): Promise<Deck> {
@@ -32,6 +43,7 @@ export async function loadDeck(): Promise<Deck> {
     )
   }
 
+  const nodeEnv = process.env.NODE_ENV
   const server = await createServer({
     appType: "custom",
     configFile: false,
@@ -66,5 +78,6 @@ export async function loadDeck(): Promise<Deck> {
     return loaded.deck
   } finally {
     await server.close()
+    restoreNodeEnv(nodeEnv)
   }
 }

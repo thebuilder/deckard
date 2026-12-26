@@ -72,7 +72,8 @@ All of these run from the root.
 | `pnpm deck:validate`       | deck resolves, theme is coherent, registry paths exist                                         |
 | `pnpm deck:doctor`         | node, package resolution, stylesheet import, deck, routes                                      |
 | `pnpm deck:check-overflow` | fails listing slides that lose content to the canvas edge, the chrome, or a clipped box        |
-| `pnpm deck:screenshots`    | one PNG per slide at canvas size, `--light` for light mode                                     |
+| `pnpm deck:check-themes`   | the same check for every built-in theme, on both of the playground's decks                     |
+| `pnpm deck:screenshots`    | one PNG per slide at canvas size, `--light` for light mode, `--sheet` for the grid too         |
 | `pnpm deck:contact-sheet`  | every screenshot in one grid image for review                                                  |
 | `pnpm export:pdf`          | one PDF page per slide at canvas size                                                          |
 | `pnpm registry:build`      | compiles `registry.json` into `apps/docs/public/r`                                             |
@@ -82,8 +83,9 @@ All of these run from the root.
 
 `deck:validate` takes about a second. Run it after any structural change: a new
 slug, a moved slide module, a theme edit, a registry path. Run
-`deck:check-overflow` after changing slide content, and read a fresh
-`deck:contact-sheet` before calling a deck done.
+`deck:check-overflow` after changing slide content, `deck:check-themes` after
+changing a theme or a block, and read a fresh `deck:contact-sheet` before calling
+a deck done.
 
 `deck:check-overflow` and the amber ring `next dev` draws share one measurement,
 `measureSlideLayout` in `packages/core/src/lib/slide-layout.ts`, exported as
@@ -134,8 +136,9 @@ is what generates it, so a change to that shape belongs in
 - The themes: `packages/themes/src/<name>/`, each a `theme.css`, an
   `index.ts` exporting one `SlideTheme`, and a `THEME.md`. `SlideCanvas` puts
   the theme class on the canvas, so the theme reaches the slide and nothing
-  else. The playground imports its theme from `@thebuilder/deckard-themes` rather than
-  ejecting a copy, so `deck:check-overflow` can sweep it across every one.
+  else. `deck:check-overflow` measures the one theme `deck.ts` names.
+  `deck:check-themes` measures all of them, through the playground's theme
+  switch, and CI runs it.
 - Color mode: `packages/core/src/components/color-mode-provider.tsx`. It is
   light and dark only. The deck theme is static config and never switches at
   runtime.

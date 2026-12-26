@@ -1,18 +1,21 @@
 import fs from "node:fs"
 import path from "node:path"
 import type { ParsedArgs } from "../args.ts"
-import { numberFlag } from "../args.ts"
+import { numberFlag, stringFlag } from "../args.ts"
 import { launchBrowser } from "../deck/preview.ts"
 import type {
   ScreenshotEntry,
   ScreenshotManifest,
 } from "../deck/screenshot-store.ts"
-import { readManifest, screenshotDirectory } from "../deck/screenshot-store.ts"
+import {
+  contactSheetPath,
+  readManifest,
+  resolveScreenshotDirectory,
+} from "../deck/screenshot-store.ts"
 import { write } from "../output.ts"
-import { projectPath } from "../project.ts"
 
-const outputPath = projectPath("out", "contact-sheet.png")
-const pagePath = path.join(screenshotDirectory, "contact-sheet.html")
+export const defaultColumns = 4
+
 const thumbnailWidth = 520
 
 function escapeHtml(value: string) {
@@ -67,9 +70,13 @@ ${cells}
 `
 }
 
-export async function runContactSheet(args: ParsedArgs): Promise<void> {
-  const columns = numberFlag(args, "columns", 4)
-  const manifest = readManifest()
+export async function composeContactSheet(
+  directory: string,
+  columns: number
+): Promise<void> {
+  const manifest = readManifest(directory)
+  const outputPath = contactSheetPath(directory)
+  const pagePath = path.join(directory, "contact-sheet.html")
 
   fs.writeFileSync(pagePath, composeHtml(manifest, columns))
 
@@ -86,7 +93,6 @@ export async function runContactSheet(args: ParsedArgs): Promise<void> {
 
     await page.goto(`file://${pagePath}`, { waitUntil: "networkidle" })
 
-    fs.mkdirSync(path.dirname(outputPath), { recursive: true })
     await page.screenshot({ fullPage: true, path: outputPath, type: "png" })
   } finally {
     await browser.close()
@@ -95,5 +101,12 @@ export async function runContactSheet(args: ParsedArgs): Promise<void> {
 
   write(
     `Contact sheet with ${manifest.slides.length} slides written to ${outputPath}`
+  )
+}
+
+export async function runContactSheet(args: ParsedArgs): Promise<void> {
+  await composeContactSheet(
+    resolveScreenshotDirectory(stringFlag(args, "from")),
+    numberFlag(args, "columns", defaultColumns)
   )
 }
