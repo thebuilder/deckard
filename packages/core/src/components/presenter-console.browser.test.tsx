@@ -1,11 +1,10 @@
 import { act } from "react"
-import { createRoot, type Root } from "react-dom/client"
+import type { Root } from "react-dom/client"
+import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { SlideSummary } from "../deck/types"
-import {
-  PRESENTER_CHANNEL_NAME,
-  type PresenterChannelMessage,
-} from "../types/presenter"
+import type { PresenterChannelMessage } from "../types/presenter"
+import { PRESENTER_CHANNEL_NAME } from "../types/presenter"
 import { PresenterConsole } from "./presenter-console"
 
 const canvas = {

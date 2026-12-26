@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation"
 import { Suspense, useEffect, useSyncExternalStore } from "react"
 
-export interface SlideViewParams {
+interface SlideViewParams {
   isPresenterPreview: boolean
   isResolved: boolean
   step: number

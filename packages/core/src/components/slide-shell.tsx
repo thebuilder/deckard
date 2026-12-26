@@ -181,7 +181,7 @@ export function SlideShell({
           inset, so a window taller than the canvas got a stage pinned to the
           top and the slide centred in that instead of in the window. */}
       <div
-        className="absolute pointer-coarse:relative inset-0 pointer-coarse:aspect-(--slide-stage-ratio) pointer-coarse:min-h-0 pointer-coarse:w-full"
+        className="absolute inset-0 pointer-coarse:relative pointer-coarse:aspect-(--slide-stage-ratio) pointer-coarse:min-h-0 pointer-coarse:w-full"
         data-slide-stage=""
         style={
           {

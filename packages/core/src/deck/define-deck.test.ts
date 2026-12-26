@@ -21,7 +21,7 @@ function config(overrides: Partial<DeckConfig> = {}): DeckConfig {
   }
 }
 
-const systemError = /defaults to "system"/
+const systemError = /defaults to "system"/u
 
 describe("defineDeck", () => {
   it("falls back to the app tokens when a deck declares no theme", () => {

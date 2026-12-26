@@ -3,8 +3,8 @@ import fs from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 import process from "node:process"
-
-import { booleanFlag, type ParsedArgs, stringFlag } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, stringFlag } from "../args.ts"
 import {
   applyBuiltInTheme,
   deckSourcePath,

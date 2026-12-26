@@ -4,7 +4,8 @@ import type { SlideTheme } from "@thebuilder/deckard-core"
 import { Button } from "@thebuilder/deckard-core/ui"
 import { cn } from "@thebuilder/deckard-core/utils"
 import { ChevronDown } from "lucide-react"
-import { type ChangeEvent, useCallback } from "react"
+import type { ChangeEvent } from "react"
+import { useCallback } from "react"
 import { useDeckTheme, useThemeSwitch } from "./deck-theme"
 import { switchableThemes } from "./deck-themes"
 import { selectThemeId } from "./theme-store"
@@ -24,7 +25,7 @@ function ThemeButton({
     <Button
       aria-pressed={isCurrent}
       className={cn(
-        "font-medium text-xs",
+        "text-xs font-medium",
         !isCurrent && "border-border/70 bg-background/80 backdrop-blur-sm"
       )}
       onClick={select}
@@ -55,7 +56,7 @@ export function DeckThemePicker({ deckTheme }: { deckTheme: SlideTheme }) {
 
   return (
     <fieldset
-      className="fixed bottom-0 left-0 z-50 flex pointer-coarse:hidden flex-wrap items-center gap-1.5 p-3 sm:p-4"
+      className="fixed bottom-0 left-0 z-50 flex flex-wrap items-center gap-1.5 p-3 sm:p-4 pointer-coarse:hidden"
       data-deck-theme-picker=""
     >
       <legend className="sr-only">Deck theme</legend>
@@ -90,10 +91,10 @@ export function DeckThemeSelect({ deckTheme }: { deckTheme: SlideTheme }) {
   }
 
   return (
-    <div className="relative pointer-coarse:block hidden">
+    <div className="relative hidden pointer-coarse:block">
       <select
         aria-label="Deck theme"
-        className="h-7 appearance-none rounded-[min(var(--radius-md),12px)] border border-border/70 bg-background/80 py-0 pr-7 pl-2.5 font-medium text-base text-foreground backdrop-blur-sm"
+        className="border-border/70 bg-background/80 text-foreground h-7 appearance-none rounded-[min(var(--radius-md),12px)] border py-0 pr-7 pl-2.5 text-base font-medium backdrop-blur-sm"
         onChange={select}
         value={current.id}
       >
@@ -105,7 +106,7 @@ export function DeckThemeSelect({ deckTheme }: { deckTheme: SlideTheme }) {
       </select>
       <ChevronDown
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-muted-foreground"
+        className="text-muted-foreground pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2"
       />
     </div>
   )

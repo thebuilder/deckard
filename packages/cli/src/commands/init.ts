@@ -2,26 +2,17 @@ import { spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
-
-import {
-  booleanFlag,
-  choiceFlag,
-  type ParsedArgs,
-  stringFlag,
-} from "../args.ts"
-import {
-  type BuiltInTheme,
-  builtInThemes,
-  defaultTheme,
-} from "../deck/theme-source.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, choiceFlag, stringFlag } from "../args.ts"
+import type { BuiltInTheme } from "../deck/theme-source.ts"
+import { builtInThemes, defaultTheme } from "../deck/theme-source.ts"
 import { scaffold } from "../init/scaffold.ts"
 import { write } from "../output.ts"
+import type { DetectedManager, PackageManager } from "../package-manager.ts"
 import {
-  type DetectedManager,
   detectPackageManager,
   execCommand,
   isPackageManager,
-  type PackageManager,
   packageManagers,
   runScript,
 } from "../package-manager.ts"
@@ -34,7 +25,7 @@ function toPackageName(directory: string): string {
     .basename(path.resolve(directory))
     .toLowerCase()
     .replaceAll(namePattern, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^-+|-+$/gu, "")
 
   return name.length > 0 ? name : "deck"
 }

@@ -1,7 +1,7 @@
 export function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p
-      className="font-semibold text-[length:var(--slide-label-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]"
+      className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
       data-slide-eyebrow=""
     >
       {children}
@@ -25,7 +25,7 @@ export function SlideHeading({
     <div className="space-y-5">
       {title ? (
         <h1
-          className="max-w-[1500px] text-balance font-semibold text-[length:var(--slide-heading-size)] leading-[1.06] tracking-tight"
+          className="max-w-[1500px] leading-[1.06] font-semibold tracking-tight text-balance text-[length:var(--slide-heading-size)]"
           data-slide-title=""
         >
           {title}
@@ -33,7 +33,7 @@ export function SlideHeading({
       ) : null}
       {description ? (
         <p
-          className="max-w-[1100px] text-pretty text-[length:var(--slide-lead-size)] text-muted-foreground leading-[1.35]"
+          className="text-muted-foreground max-w-[1100px] leading-[1.35] text-pretty text-[length:var(--slide-lead-size)]"
           data-slide-lead=""
         >
           {description}

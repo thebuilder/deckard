@@ -232,7 +232,7 @@ function MediaFigure({ panel }: { panel: MediaPanel }) {
       </div>
       {panel.caption ? (
         <figcaption
-          className="text-pretty text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.4]"
+          className="text-muted-foreground leading-[1.4] text-pretty text-[length:var(--slide-support-size)]"
           data-slide-media-caption=""
         >
           {panel.caption}
@@ -240,7 +240,7 @@ function MediaFigure({ panel }: { panel: MediaPanel }) {
       ) : null}
       {panel.credit ? (
         <p
-          className="text-[length:var(--slide-label-size)] text-muted-foreground uppercase tracking-[var(--slide-label-tracking)]"
+          className="text-muted-foreground tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
           data-slide-media-credit=""
         >
           {panel.credit}
@@ -368,7 +368,7 @@ export function ImageShowcaseSlide({
         </div>
         {caption ? (
           <figcaption
-            className="text-pretty text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.5]"
+            className="text-muted-foreground leading-[1.5] text-pretty text-[length:var(--slide-support-size)]"
             data-slide-media-caption=""
           >
             {caption}
@@ -376,7 +376,7 @@ export function ImageShowcaseSlide({
         ) : null}
         {credit ? (
           <p
-            className="text-[length:var(--slide-label-size)] text-muted-foreground uppercase tracking-[var(--slide-label-tracking)]"
+            className="text-muted-foreground tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
             data-slide-media-credit=""
           >
             {credit}

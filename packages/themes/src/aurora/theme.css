@@ -247,7 +247,7 @@
  * statement, and a pulled quote. */
 
 .aurora-theme
-:is([data-stat-value], [data-slide-statement-text], [data-slide-quote-text]) {
+  :is([data-stat-value], [data-slide-statement-text], [data-slide-quote-text]) {
   font-family: var(--slide-font-heading);
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -297,10 +297,10 @@
  */
 
 .aurora-theme
-.slide-background:is(
-  [data-slide-background="hero"],
-  [data-slide-background="breaker"]
-) {
+  .slide-background:is(
+    [data-slide-background="hero"],
+    [data-slide-background="breaker"]
+  ) {
   background-image: linear-gradient(
     to top,
     var(--slide-motion-color-1) 0%,

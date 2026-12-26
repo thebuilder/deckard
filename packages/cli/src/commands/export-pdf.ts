@@ -1,16 +1,13 @@
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
-
-import { booleanFlag, numberFlag, type ParsedArgs } from "../args.ts"
-import {
-  type CanvasSession,
-  openSlide,
-  pdfProfile,
-  withCanvasSession,
-} from "../deck/preview.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, numberFlag } from "../args.ts"
+import type { CanvasSession } from "../deck/preview.ts"
+import { openSlide, pdfProfile, withCanvasSession } from "../deck/preview.ts"
 import { loadPdfLib } from "../deck/tooling.ts"
-import { type ColorMode, write } from "../output.ts"
+import type { ColorMode } from "../output.ts"
+import { write } from "../output.ts"
 import { projectRoot } from "../project.ts"
 
 function pxToPt(px: number): number {

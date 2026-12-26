@@ -1,8 +1,12 @@
+import { wgslVitePlugin } from "@vgpu/wgsl/loader-vite"
 import { defineConfig } from "blume"
+import { orama } from "blume/search"
 
 export default defineConfig({
-  ai: {
+  agents: {
     llmsTxt: true,
+  },
+  ai: {
     openInChat: ["claude", "chatgpt", "cursor"],
   },
   deployment: {
@@ -16,12 +20,22 @@ export default defineConfig({
     owner: "thebuilder",
     repo: "deckard",
   },
+  integrations: [
+    {
+      hooks: {
+        "astro:config:setup": ({ updateConfig }) => {
+          updateConfig({ vite: { plugins: [wgslVitePlugin()] } })
+        },
+      },
+      name: "wgsl",
+    },
+  ],
   logo: {
     image: "/icon.svg",
     text: "Deckard",
   },
   markdown: {
-    codeBlocks: {
+    code: {
       theme: {
         dark: "github-dark-high-contrast",
         light: "github-light-high-contrast",
@@ -58,7 +72,7 @@ export default defineConfig({
       { href: "/reference/cli", icon: "terminal", label: "CLI reference" },
       { href: "/themes", icon: "palette", label: "Theme gallery" },
     ],
-    provider: "orama",
+    provider: orama(),
   },
   seo: {
     // The share cards take the site's dark palette. The landing page carries

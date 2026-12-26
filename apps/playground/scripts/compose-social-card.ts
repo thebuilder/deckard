@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { chromium } from "playwright"
-import {
-  type PreviewColorMode,
-  type ThemePreviewSlide,
-  themePreviewPath,
+import type {
+  PreviewColorMode,
+  ThemePreviewSlide,
 } from "../../docs/lib/slide-previews.ts"
+import { themePreviewPath } from "../../docs/lib/slide-previews.ts"
 
 /*
  * The landing page's share card: the brand on the left and three captures of

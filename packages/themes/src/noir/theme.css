@@ -303,14 +303,14 @@
  */
 
 .noir-theme
-:is(
-  [data-slide-rail],
-  [data-slide-contents],
-  [data-slide-column],
-  [data-slide-log],
-  [data-slide-quote-attribution],
-  [data-stat-item]
-) {
+  :is(
+    [data-slide-rail],
+    [data-slide-contents],
+    [data-slide-column],
+    [data-slide-log],
+    [data-slide-quote-attribution],
+    [data-stat-item]
+  ) {
   border-block-start-width: 1px;
 }
 
@@ -337,12 +337,12 @@
  * hero this does not reach. */
 
 .noir-theme
-:is(
-  [data-slide-hero]:not(:has([data-slide-rail])),
-  [data-slide-breaker],
-  [data-slide-statement],
-  [data-slide-quote]
-) {
+  :is(
+    [data-slide-hero]:not(:has([data-slide-rail])),
+    [data-slide-breaker],
+    [data-slide-statement],
+    [data-slide-quote]
+  ) {
   align-items: center;
   text-align: center;
 }
@@ -435,19 +435,19 @@
  */
 
 .noir-theme
-:is(
-  [data-slide-eyebrow],
-  [data-slide-badge],
-  [data-slide-kicker],
-  [data-slide-rail-term],
-  [data-slide-column-label],
-  [data-slide-card-label],
-  [data-slide-statement-source],
-  [data-slide-table-heading],
-  [data-slide-timeline-date],
-  [data-slide-media-credit],
-  [data-slide-log-status]
-) {
+  :is(
+    [data-slide-eyebrow],
+    [data-slide-badge],
+    [data-slide-kicker],
+    [data-slide-rail-term],
+    [data-slide-column-label],
+    [data-slide-card-label],
+    [data-slide-statement-source],
+    [data-slide-table-heading],
+    [data-slide-timeline-date],
+    [data-slide-media-credit],
+    [data-slide-log-status]
+  ) {
   font-family: var(--slide-font-body);
   font-weight: 400;
   text-transform: uppercase;

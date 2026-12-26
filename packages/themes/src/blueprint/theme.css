@@ -278,13 +278,13 @@
  * slide is about. No cards anywhere but the grids below. */
 
 .blueprint-theme
-:is(
-  [data-slide-columns] [data-slide-column],
-  [data-slide-contents],
-  [data-slide-log],
-  [data-slide-rail],
-  [data-stat-item]
-) {
+  :is(
+    [data-slide-columns] [data-slide-column],
+    [data-slide-contents],
+    [data-slide-log],
+    [data-slide-rail],
+    [data-stat-item]
+  ) {
   border-block-start-color: var(--foreground);
 }
 
@@ -296,13 +296,13 @@
  * so a part number reads as one string. */
 
 .blueprint-theme
-:is(
-  [data-slide-list-marker],
-  [data-slide-timeline-date],
-  [data-slide-rail-term],
-  [data-slide-card-label],
-  [data-slide-column-label]
-) {
+  :is(
+    [data-slide-list-marker],
+    [data-slide-timeline-date],
+    [data-slide-rail-term],
+    [data-slide-card-label],
+    [data-slide-column-label]
+  ) {
   font-family: var(--slide-font-mono);
   font-weight: 500;
   letter-spacing: 0.06em;

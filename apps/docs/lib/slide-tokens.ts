@@ -1,11 +1,12 @@
 import fs from "node:fs"
 import { resolveRepoFile } from "./repo-file"
-import { slideTokenNotes, type TokenGroup } from "./slide-token-notes"
+import type { TokenGroup } from "./slide-token-notes"
+import { slideTokenNotes } from "./slide-token-notes"
 
 const stylesheet = "packages/core/styles.css"
 const specifier = "@thebuilder/deckard-core/styles.css"
 
-export interface SlideTokenRow {
+interface SlideTokenRow {
   /** The custom property, without the leading dashes. */
   name: string
   /** What the token controls, and which part of the runtime reads it. */
@@ -63,9 +64,9 @@ function readTokens() {
     (match) => ({
       name: match[1],
       value: match[2]
-        .replace(/\s+/g, " ")
-        .replace(/\(\s+/g, "(")
-        .replace(/\s+\)/g, ")")
+        .replace(/\s+/gu, " ")
+        .replace(/\(\s+/gu, "(")
+        .replace(/\s+\)/gu, ")")
         .trim(),
     })
   )
@@ -120,10 +121,7 @@ export function slideTokenRows(group: TokenGroup): SlideTokenRow[] {
   return rows
 }
 
-/** How many tokens the contract declares, for prose that has to say. */
-export const slideTokenCount = tokens.length
-
-export interface NotePart {
+interface NotePart {
   code: boolean
   text: string
 }

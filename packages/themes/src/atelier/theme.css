@@ -302,13 +302,13 @@
  */
 
 .atelier-theme
-:is(
-  [data-slide-rail],
-  [data-slide-contents],
-  [data-slide-column],
-  [data-slide-log],
-  [data-stat-item]
-) {
+  :is(
+    [data-slide-rail],
+    [data-slide-contents],
+    [data-slide-column],
+    [data-slide-log],
+    [data-stat-item]
+  ) {
   border-block-start-width: var(--slide-poster-rule);
 }
 
@@ -363,7 +363,7 @@
 /* The highlighted row is flooded rather than tinted, so the ink flips with it. */
 
 .atelier-theme
-:is([data-slide-table-highlight], [data-slide-table-highlight] *) {
+  :is([data-slide-table-highlight], [data-slide-table-highlight] *) {
   color: var(--primary-foreground);
 }
 
@@ -411,21 +411,21 @@
  * spaced out, which is where the source design puts all of its metadata. */
 
 .atelier-theme
-:is(
-  [data-slide-eyebrow],
-  [data-slide-badge],
-  [data-slide-kicker],
-  [data-slide-rail-term],
-  [data-slide-column-label],
-  [data-slide-card-label],
-  [data-slide-media-caption],
-  [data-slide-media-credit],
-  [data-slide-statement-source],
-  [data-slide-table-heading],
-  [data-slide-timeline-date],
-  [data-slide-quote-source],
-  [data-slide-log-status]
-) {
+  :is(
+    [data-slide-eyebrow],
+    [data-slide-badge],
+    [data-slide-kicker],
+    [data-slide-rail-term],
+    [data-slide-column-label],
+    [data-slide-card-label],
+    [data-slide-media-caption],
+    [data-slide-media-credit],
+    [data-slide-statement-source],
+    [data-slide-table-heading],
+    [data-slide-timeline-date],
+    [data-slide-quote-source],
+    [data-slide-log-status]
+  ) {
   font-family: var(--slide-font-mono);
   font-weight: 700;
   text-transform: uppercase;

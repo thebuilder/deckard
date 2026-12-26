@@ -5,7 +5,7 @@ import { createServer } from "vite"
 import { projectRoot } from "../project.ts"
 
 const serverOnlyStubId = "\0deckard-server-only"
-const appAliasPattern = /^@\//
+const appAliasPattern = /^@\//u
 
 // server-only throws outside a react-server condition, and the deck imports it to keep the array off the client.
 function stubServerOnly(): Plugin {

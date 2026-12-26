@@ -100,7 +100,6 @@ function MotionFieldCanvas({
     const canvas = canvasRef.current
     let cancelled = false
 
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: TypeScript types ref.current as nullable, so the guard is required to compile
     if (!canvas) {
       return
     }

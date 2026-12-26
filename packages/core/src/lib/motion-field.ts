@@ -22,10 +22,10 @@ export interface MotionFieldHandle {
 }
 
 /** What the canvas element reports, so a test and a theme can both read it. */
-export type MotionFieldState = "frozen" | "running" | "unavailable"
+type MotionFieldState = "frozen" | "running" | "unavailable"
 
-export const motionFieldAttribute = "data-slide-motion"
-export const motionFieldStateAttribute = "data-slide-motion-state"
+const motionFieldAttribute = "data-slide-motion"
+const motionFieldStateAttribute = "data-slide-motion-state"
 
 const colorTokens = [
   "--slide-motion-color-1",

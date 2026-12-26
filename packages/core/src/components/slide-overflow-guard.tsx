@@ -1,11 +1,10 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-
+import type { SlideLayoutFinding } from "../lib/slide-layout"
 import {
   describeSlideLayoutFinding,
   measureSlideLayout,
-  type SlideLayoutFinding,
 } from "../lib/slide-layout"
 
 // The frame is the slide, the chrome is painted inside the same canvas, and a
@@ -100,7 +99,7 @@ export function SlideOverflowGuard() {
           <div className="absolute right-3 bottom-3 space-y-1 text-right">
             {findings.map((finding) => (
               <p
-                className="inline-block rounded-full bg-amber-500/90 px-3 py-1 font-medium text-[11px] text-amber-950"
+                className="inline-block rounded-full bg-amber-500/90 px-3 py-1 text-[11px] font-medium text-amber-950"
                 key={key(finding)}
               >
                 {describe(finding)}

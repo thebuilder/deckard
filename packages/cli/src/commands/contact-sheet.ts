@@ -1,14 +1,13 @@
 import fs from "node:fs"
 import path from "node:path"
-
-import { numberFlag, type ParsedArgs } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { numberFlag } from "../args.ts"
 import { launchBrowser } from "../deck/preview.ts"
-import {
-  readManifest,
-  type ScreenshotEntry,
-  type ScreenshotManifest,
-  screenshotDirectory,
+import type {
+  ScreenshotEntry,
+  ScreenshotManifest,
 } from "../deck/screenshot-store.ts"
+import { readManifest, screenshotDirectory } from "../deck/screenshot-store.ts"
 import { write } from "../output.ts"
 import { projectPath } from "../project.ts"
 

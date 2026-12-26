@@ -1,9 +1,7 @@
 import type { SlideMeta } from "@thebuilder/deckard-core"
 import { OpenContentSlide } from "@/app/slides/blocks/templates"
-import {
-  type ChromePreset,
-  ChromePresetPlayground,
-} from "@/deck/slides/interactive-demo-widget"
+import type { ChromePreset } from "@/deck/slides/interactive-demo-widget"
+import { ChromePresetPlayground } from "@/deck/slides/interactive-demo-widget"
 
 export const meta: SlideMeta = {
   background: "grid",

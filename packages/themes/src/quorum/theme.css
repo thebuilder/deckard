@@ -399,14 +399,14 @@
 /* Numbering and metadata are mono, at the size the block set them. */
 
 .quorum-theme
-:is(
-  [data-slide-contents-index],
-  [data-slide-list-marker],
-  [data-slide-note-index],
-  [data-slide-contents-folio],
-  [data-slide-quote-source],
-  [data-slide-statement-source]
-) {
+  :is(
+    [data-slide-contents-index],
+    [data-slide-list-marker],
+    [data-slide-note-index],
+    [data-slide-contents-folio],
+    [data-slide-quote-source],
+    [data-slide-statement-source]
+  ) {
   font-family: var(--slide-font-mono);
   text-transform: none;
   letter-spacing: 0.04em;

@@ -11,14 +11,15 @@
     "typecheck": "blume check"
   },
   "dependencies": {
-    "blume": "^1.5.3",
-    "vgpu": "0.3.1"
+    "blume": "^2.3.2",
+    "vgpu": "0.7.1"
   },
   "devDependencies": {
     "@thebuilder/deckard-core": "workspace:*",
     "@thebuilder/deckard-themes": "workspace:*",
-    "@types/node": "^26.4.0",
-    "astro": "7.2.10",
-    "typescript": "^7.0.2"
+    "@types/node": "^26.6.12",
+    "@vgpu/wgsl": "0.7.1",
+    "astro": "7.5.3",
+    "typescript": "^7.1.2"
   }
 }

@@ -1,7 +1,8 @@
 "use client"
 
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
-import { type ReactNode, useEffect } from "react"
+import type { ReactNode } from "react"
+import { useEffect } from "react"
 
 import type { SlideColorMode, SlideTheme } from "../deck/types"
 

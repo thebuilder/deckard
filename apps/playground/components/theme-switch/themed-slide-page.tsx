@@ -1,5 +1,5 @@
+import type { Deck } from "@thebuilder/deckard-core"
 import {
-  type Deck,
   getSlideById,
   isPdfExport,
   toDeckPresentation,

@@ -1,11 +1,9 @@
 "use client"
 
 import { useRouter } from "next/navigation"
+import type { MouseEvent, PointerEvent, ReactNode } from "react"
 import {
   createContext,
-  type MouseEvent,
-  type PointerEvent,
-  type ReactNode,
   useCallback,
   useContext,
   useEffect,
@@ -14,11 +12,13 @@ import {
   useState,
 } from "react"
 import { cn } from "../lib/utils"
+import type {
+  PresenterChannelMessage,
+  PresenterPreviewStepMessage,
+} from "../types/presenter"
 import {
   PRESENTER_CHANNEL_NAME,
   PRESENTER_PREVIEW_STEP_MESSAGE,
-  type PresenterChannelMessage,
-  type PresenterPreviewStepMessage,
 } from "../types/presenter"
 
 interface SlideStepContextValue {

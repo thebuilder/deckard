@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest"
 
 import { resolveCanvas } from "./canvas"
 
-const widthError = /width/
-const heightError = /height/
-const marginError = /margin/
+const widthError = /width/u
+const heightError = /height/u
+const marginError = /margin/u
 
 describe("resolveCanvas", () => {
   it("defaults to a 1920x1080 contained canvas with no margin", () => {

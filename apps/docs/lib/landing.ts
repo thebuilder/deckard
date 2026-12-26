@@ -5,7 +5,7 @@ import type { ThemePreviewSlide } from "./slide-previews"
  * so the copy and the previews move together if the default ever changes. */
 export const canvas = resolveCanvas()
 
-export interface DemoStep {
+interface DemoStep {
   /* 1-based line numbers into demoCode, computed below. */
   from: number
   label: string

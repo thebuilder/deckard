@@ -342,15 +342,15 @@
  * numeral, a folio, and a status count as chrome. */
 
 .nexus-theme
-:is(
-  [data-slide-contents-index],
-  [data-slide-column-index],
-  [data-slide-note-index],
-  [data-slide-rail-term],
-  [data-slide-statement-source],
-  [data-slide-table-heading],
-  [data-slide-log-status]
-) {
+  :is(
+    [data-slide-contents-index],
+    [data-slide-column-index],
+    [data-slide-note-index],
+    [data-slide-rail-term],
+    [data-slide-statement-source],
+    [data-slide-table-heading],
+    [data-slide-log-status]
+  ) {
   font-family: var(--slide-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -360,12 +360,12 @@
  * rules a group off at the top. */
 
 .nexus-theme
-:is(
-  [data-slide-column],
-  [data-slide-contents],
-  [data-slide-log],
-  [data-slide-rail]
-) {
+  :is(
+    [data-slide-column],
+    [data-slide-contents],
+    [data-slide-log],
+    [data-slide-rail]
+  ) {
   border-block-start-color: color-mix(
     in oklab,
     var(--primary) 55%,

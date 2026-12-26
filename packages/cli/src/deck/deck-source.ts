@@ -1,18 +1,18 @@
 export type ThemeImportKind = "builtin" | "local"
 
-export interface ThemeImport {
+interface ThemeImport {
   binding: string
   kind: ThemeImportKind
   name: string | null
 }
 
 export const deckSourcePath = "deck/deck.ts"
-export const themesSpecifier = "@thebuilder/deckard-themes"
-export const localThemeSpecifier = "@/deck/theme"
+const themesSpecifier = "@thebuilder/deckard-themes"
+const localThemeSpecifier = "@/deck/theme"
 
 const importLinePattern = /^import\s.+?\sfrom\s+"([^"]+)"\r?\n/gm
-const namedImportPattern = /\{\s*([\w$]+)(?:\s+as\s+([\w$]+))?\s*\}/
-const themePropertyPattern = /^(\s*)theme(?::\s*[\w$]+)?,$/m
+const namedImportPattern = /\{\s*([\w$]+)(?:\s+as\s+([\w$]+))?\s*\}/u
+const themePropertyPattern = /^(\s*)theme(?::\s*[\w$]+)?,$/mu
 const specifierPattern = /\sfrom\s+"([^"]+)"/
 
 interface ImportLine {

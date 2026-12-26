@@ -1,7 +1,8 @@
 "use client"
 
 import { useSlideTitle } from "@thebuilder/deckard-core/components"
-import { type RefObject, useEffect, useRef } from "react"
+import type { RefObject } from "react"
+import { useEffect, useRef } from "react"
 import { Eyebrow, SlideHeading } from "@/app/slides/blocks/typography"
 
 interface SlideIntroProps {
@@ -126,7 +127,7 @@ export function FocusSlide({
       </div>
       {kicker ? (
         <p
-          className="mt-12 shrink-0 font-semibold text-[length:var(--slide-label-size)] text-muted-foreground uppercase tracking-[var(--slide-label-tracking)]"
+          className="text-muted-foreground mt-12 shrink-0 font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
           data-slide-kicker=""
         >
           {kicker}
@@ -163,7 +164,7 @@ export function HeroSlide({
       <div className="mt-auto space-y-8">
         {resolvedTitle ? (
           <h1
-            className="max-w-[1500px] text-balance font-bold text-[length:var(--slide-title-size)] leading-[1.02] tracking-[-0.025em]"
+            className="max-w-[1500px] leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"
             data-slide-title=""
           >
             {resolvedTitle}
@@ -171,7 +172,7 @@ export function HeroSlide({
         ) : null}
         {description ? (
           <p
-            className="max-w-[1100px] text-pretty text-[length:var(--slide-lead-size)] text-muted-foreground leading-[1.35]"
+            className="text-muted-foreground max-w-[1100px] leading-[1.35] text-pretty text-[length:var(--slide-lead-size)]"
             data-slide-lead=""
           >
             {description}
@@ -181,7 +182,7 @@ export function HeroSlide({
 
       {meta && meta.length > 0 ? (
         <div
-          className="mt-[var(--slide-content-gap)] flex gap-14 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)] text-muted-foreground"
+          className="text-muted-foreground mt-[var(--slide-content-gap)] flex gap-14 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)]"
           data-slide-hero-meta=""
         >
           {meta.map((entry) => (
@@ -222,7 +223,7 @@ export function HeroSplitSlide({
         <div className="mt-auto space-y-8">
           {resolvedTitle ? (
             <h1
-              className="text-balance font-bold text-[length:var(--slide-title-size)] leading-[1.02] tracking-[-0.025em]"
+              className="leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"
               data-slide-title=""
             >
               {resolvedTitle}
@@ -230,7 +231,7 @@ export function HeroSplitSlide({
           ) : null}
           {description ? (
             <p
-              className="text-pretty text-[length:var(--slide-lead-size)] text-muted-foreground leading-[1.35]"
+              className="text-muted-foreground leading-[1.35] text-pretty text-[length:var(--slide-lead-size)]"
               data-slide-lead=""
             >
               {description}
@@ -240,7 +241,7 @@ export function HeroSplitSlide({
       </div>
 
       <dl
-        className="mt-auto grid min-w-0 content-end gap-7 border-[var(--slide-surface-border)] border-t-2 pt-9 font-[family-name:var(--slide-font-mono)]"
+        className="mt-auto grid min-w-0 content-end gap-7 border-t-2 border-[var(--slide-surface-border)] pt-9 font-[family-name:var(--slide-font-mono)]"
         data-slide-rail=""
       >
         {/* min-w-0 because a grid item's automatic minimum is its longest
@@ -249,13 +250,13 @@ export function HeroSplitSlide({
         {rail.map((entry) => (
           <div className="min-w-0" key={entry.term}>
             <dt
-              className="text-[length:var(--slide-label-size)] text-muted-foreground uppercase tracking-[var(--slide-label-tracking)]"
+              className="text-muted-foreground tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
               data-slide-rail-term=""
             >
               {entry.term}
             </dt>
             <dd
-              className="mt-2 break-words text-[length:var(--slide-support-size)] text-foreground"
+              className="text-foreground mt-2 break-words text-[length:var(--slide-support-size)]"
               data-slide-rail-detail=""
             >
               {entry.detail}
@@ -292,7 +293,7 @@ export function HeroCenteredSlide({
     >
       {badge ? (
         <span
-          className="rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] px-7 py-2 font-semibold text-[length:var(--slide-label-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]"
+          className="text-primary rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] px-7 py-2 font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
           data-slide-badge=""
         >
           {badge}
@@ -300,7 +301,7 @@ export function HeroCenteredSlide({
       ) : null}
       {resolvedTitle ? (
         <h1
-          className="max-w-[1500px] text-balance font-bold text-[length:var(--slide-title-size)] leading-[1.02] tracking-[-0.025em]"
+          className="max-w-[1500px] leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"
           data-slide-title=""
         >
           {resolvedTitle}
@@ -308,7 +309,7 @@ export function HeroCenteredSlide({
       ) : null}
       {description ? (
         <p
-          className="max-w-[1100px] text-pretty text-[length:var(--slide-lead-size)] text-muted-foreground leading-[1.35]"
+          className="text-muted-foreground max-w-[1100px] leading-[1.35] text-pretty text-[length:var(--slide-lead-size)]"
           data-slide-lead=""
         >
           {description}
@@ -316,7 +317,7 @@ export function HeroCenteredSlide({
       ) : null}
       {meta && meta.length > 0 ? (
         <div
-          className="mt-4 flex gap-14 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)] text-muted-foreground"
+          className="text-muted-foreground mt-4 flex gap-14 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)]"
           data-slide-hero-meta=""
         >
           {meta.map((entry) => (
@@ -348,7 +349,7 @@ export function BreakerSlide({
     >
       {index ? (
         <p
-          className="font-[family-name:var(--slide-font-heading)] font-bold text-[length:var(--slide-title-size)] text-primary leading-[0.82] tracking-tight"
+          className="text-primary font-[family-name:var(--slide-font-heading)] leading-[0.82] font-bold tracking-tight text-[length:var(--slide-title-size)]"
           data-slide-breaker-index=""
         >
           {index}
@@ -357,14 +358,14 @@ export function BreakerSlide({
       <Eyebrow>{eyebrow}</Eyebrow>
       {resolvedTitle ? (
         <h1
-          className="max-w-[1500px] text-balance font-semibold text-[length:var(--slide-title-size)] leading-[1.02] tracking-tight"
+          className="max-w-[1500px] leading-[1.02] font-semibold tracking-tight text-balance text-[length:var(--slide-title-size)]"
           data-slide-title=""
         >
           {resolvedTitle}
         </h1>
       ) : null}
       <p
-        className="max-w-[1100px] text-[length:var(--slide-lead-size)] text-muted-foreground leading-[1.35]"
+        className="text-muted-foreground max-w-[1100px] leading-[1.35] text-[length:var(--slide-lead-size)]"
         data-slide-lead=""
       >
         {description}
@@ -387,12 +388,12 @@ export function MinimalBreakerSlide({ title }: { title?: React.ReactNode }) {
       data-slide-breaker=""
     >
       <span
-        className="block h-[3px] w-[120px] bg-primary"
+        className="bg-primary block h-[3px] w-[120px]"
         data-slide-accent-rule=""
       />
       {resolvedTitle ? (
         <h1
-          className="max-w-[1400px] text-balance font-semibold text-[length:var(--slide-title-size)] leading-[1.02] tracking-tight"
+          className="max-w-[1400px] leading-[1.02] font-semibold tracking-tight text-balance text-[length:var(--slide-title-size)]"
           data-slide-title=""
         >
           {resolvedTitle}
@@ -422,18 +423,18 @@ export function StatementSlide({
       data-slide-statement=""
     >
       <span
-        className="block h-[3px] w-[120px] bg-primary"
+        className="bg-primary block h-[3px] w-[120px]"
         data-slide-accent-rule=""
       />
       <p
-        className="max-w-[1560px] text-balance font-semibold text-[length:var(--slide-title-size)] leading-[1.06] tracking-[-0.02em]"
+        className="max-w-[1560px] leading-[1.06] font-semibold tracking-[-0.02em] text-balance text-[length:var(--slide-title-size)]"
         data-slide-statement-text=""
       >
         {statement}
       </p>
       {source ? (
         <p
-          className="font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)] text-muted-foreground uppercase tracking-[var(--slide-label-tracking)]"
+          className="text-muted-foreground font-[family-name:var(--slide-font-mono)] tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
           data-slide-statement-source=""
         >
           {source}
@@ -470,19 +471,19 @@ export function CodeSplitSlide({
         <ol className="grid content-center gap-6" data-slide-split-aside="">
           {notes.map((note, index) => (
             <li
-              className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-6 border-[var(--slide-surface-border)] border-t pt-6"
+              className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-6 border-t border-[var(--slide-surface-border)] pt-6"
               data-slide-note=""
               // biome-ignore lint/suspicious/noArrayIndexKey: authored note nodes have no stable identity and the rail never reorders
               key={index}
             >
               <span
-                className="font-semibold text-[length:var(--slide-support-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]"
+                className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-support-size)] uppercase"
                 data-slide-note-index=""
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <p
-                className="text-pretty text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.45]"
+                className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
                 data-slide-note-text=""
               >
                 {note}
@@ -494,7 +495,7 @@ export function CodeSplitSlide({
 
       {kicker ? (
         <p
-          className="mt-10 shrink-0 font-semibold text-[length:var(--slide-label-size)] text-muted-foreground uppercase tracking-[var(--slide-label-tracking)]"
+          className="text-muted-foreground mt-10 shrink-0 font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
           data-slide-kicker=""
         >
           {kicker}

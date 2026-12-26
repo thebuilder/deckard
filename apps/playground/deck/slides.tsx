@@ -32,10 +32,8 @@ import deckViewImage from "@/assets/deck-view.png"
 import incomingSignalImage from "@/assets/incoming-signal.webp"
 import presenterWindowImage from "@/assets/presenter-window.png"
 import { canvas } from "@/deck/canvas"
-import {
-  CanvasScaleCalculator,
-  type Screen,
-} from "@/deck/slides/canvas-scale-widget"
+import type { Screen } from "@/deck/slides/canvas-scale-widget"
+import { CanvasScaleCalculator } from "@/deck/slides/canvas-scale-widget"
 import "server-only"
 
 import type { SlideDefinition } from "@thebuilder/deckard-core"
@@ -55,10 +53,10 @@ interface RevealCardProps {
 function RevealCardBody({ children, label }: RevealCardProps) {
   return (
     <>
-      <p className="font-semibold text-[length:var(--slide-label-size)] uppercase tracking-[0.2em]">
+      <p className="font-semibold tracking-[0.2em] text-[length:var(--slide-label-size)] uppercase">
         {label}
       </p>
-      <p className="mt-2 text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.4]">
+      <p className="text-muted-foreground mt-2 leading-[1.4] text-[length:var(--slide-support-size)]">
         {children}
       </p>
     </>
@@ -68,7 +66,7 @@ function RevealCardBody({ children, label }: RevealCardProps) {
 function RevealCard({ children, label }: RevealCardProps) {
   return (
     <div
-      className="rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface-muted)] p-5 text-muted-foreground"
+      className="text-muted-foreground rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface-muted)] p-5"
       data-slide-surface=""
     >
       <RevealCardBody label={label}>{children}</RevealCardBody>
@@ -79,7 +77,7 @@ function RevealCard({ children, label }: RevealCardProps) {
 function RevealLandingCard({ children, label }: RevealCardProps) {
   return (
     <div
-      className="rounded-[var(--slide-radius)] border border-primary/40 bg-primary/8 p-5 text-primary"
+      className="border-primary/40 bg-primary/8 text-primary rounded-[var(--slide-radius)] border p-5"
       data-slide-surface=""
     >
       <RevealCardBody label={label}>{children}</RevealCardBody>
@@ -515,10 +513,10 @@ Third click: hold here. The temptation is to shrink the type, and shrinking the 
         }}
       >
         <Eyebrow>Split layout</Eyebrow>
-        <h2 className="font-semibold text-[length:var(--slide-subheading-size)] tracking-tight">
+        <h2 className="font-semibold tracking-tight text-[length:var(--slide-subheading-size)]">
           A picture and the sentence it needs
         </h2>
-        <p className="text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.5]">
+        <p className="text-muted-foreground leading-[1.5] text-[length:var(--slide-support-size)]">
           The copy column takes the measure and the media column takes the rest.
           Both sit inside the frame padding, so the image never runs off the
           canvas edge.
@@ -599,10 +597,10 @@ Third click: hold here. The temptation is to shrink the type, and shrinking the 
         }}
       >
         <Eyebrow>Fullscreen</Eyebrow>
-        <h1 className="mt-3 text-balance font-semibold text-[length:var(--slide-heading-size)] text-[var(--slide-media-foreground)] tracking-tight">
+        <h1 className="mt-3 font-semibold tracking-tight text-balance text-[length:var(--slide-heading-size)] text-[var(--slide-media-foreground)]">
           One image, every pixel of the canvas
         </h1>
-        <p className="mt-3 max-w-3xl text-[length:var(--slide-lead-size)] text-[var(--slide-media-foreground-muted)] leading-[1.5]">
+        <p className="mt-3 max-w-3xl leading-[1.5] text-[length:var(--slide-lead-size)] text-[var(--slide-media-foreground-muted)]">
           The frame drops its padding and the chrome goes with it. The copy sits
           on a scrim so it stays readable over whatever the shot is doing.
         </p>

@@ -1,8 +1,8 @@
 import type { SlideFooterMode, SlideFooterModeInput } from "../types/slides"
 import type { ResolvedSlide, SlideDefaults, SlideDefinition } from "./types"
 
-const slugPattern = /^[a-z0-9-]+$/
-const numericPattern = /^\d+$/
+const slugPattern = /^[a-z0-9-]+$/u
+const numericPattern = /^\d+$/u
 
 const fallbackDefaults: SlideDefaults = {
   background: "default",

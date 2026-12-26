@@ -259,12 +259,12 @@
  * draws one. Everything the source design rounds all the way is listed here. */
 
 .meridian-theme
-:is(
-  [data-slide-badge],
-  [data-slide-quote-portrait],
-  [data-slide-timeline-marker],
-  [data-slide-accent-rule]
-) {
+  :is(
+    [data-slide-badge],
+    [data-slide-quote-portrait],
+    [data-slide-timeline-marker],
+    [data-slide-accent-rule]
+  ) {
   border-radius: 999px;
 }
 

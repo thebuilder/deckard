@@ -40,10 +40,10 @@ export function DataTable({
       data-slide-table=""
     >
       <thead data-slide-table-head="">
-        <tr className="border-[var(--slide-surface-border)] border-b-2">
+        <tr className="border-b-2 border-[var(--slide-surface-border)]">
           {columns.map((column) => (
             <th
-              className={`${cellClassName(column)} font-semibold text-[length:var(--slide-label-size)] text-muted-foreground uppercase tracking-[var(--slide-label-tracking)]`}
+              className={`${cellClassName(column)} text-muted-foreground font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase`}
               data-slide-table-heading=""
               key={column.label}
               scope="col"
@@ -58,8 +58,8 @@ export function DataTable({
           <tr
             className={
               row.highlight
-                ? "border-[var(--slide-surface-border)] border-b bg-[var(--slide-accent-soft)] last:border-b-0"
-                : "border-[var(--slide-surface-border)] border-b last:border-b-0"
+                ? "border-b border-[var(--slide-surface-border)] bg-[var(--slide-accent-soft)] last:border-b-0"
+                : "border-b border-[var(--slide-surface-border)] last:border-b-0"
             }
             data-slide-table-highlight={row.highlight ? "" : undefined}
             data-slide-table-row=""
@@ -115,27 +115,27 @@ export function Timeline({ items }: { items: readonly TimelineEntry[] }) {
           <span
             className={
               item.done
-                ? "block h-[6px] bg-primary"
+                ? "bg-primary block h-[6px]"
                 : "block h-[6px] bg-[var(--slide-surface-border)]"
             }
             data-slide-timeline-done={item.done ? "" : undefined}
             data-slide-timeline-marker=""
           />
           <span
-            className="font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]"
+            className="text-primary font-[family-name:var(--slide-font-mono)] tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
             data-slide-timeline-date=""
           >
             {item.date}
           </span>
           <h3
-            className="text-balance font-semibold text-[length:var(--slide-subheading-size)] leading-[1.15] tracking-tight"
+            className="leading-[1.15] font-semibold tracking-tight text-balance text-[length:var(--slide-subheading-size)]"
             data-slide-timeline-label=""
           >
             {item.label}
           </h3>
           {item.detail ? (
             <p
-              className="text-pretty text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.45]"
+              className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
               data-slide-timeline-detail=""
             >
               {item.detail}
@@ -170,32 +170,32 @@ const logToneClassName: Record<LogTone, string> = {
 export function LogList({ items }: { items: readonly LogEntry[] }) {
   return (
     <ol
-      className="grid content-start border-[var(--slide-surface-border)] border-t-2 font-[family-name:var(--slide-font-mono)]"
+      className="grid content-start border-t-2 border-[var(--slide-surface-border)] font-[family-name:var(--slide-font-mono)]"
       data-slide-log=""
       data-slide-surface=""
     >
       {items.map((item) => (
         <li
-          className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-8 border-[var(--slide-surface-border)] border-b py-5 last:border-b-0"
+          className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-8 border-b border-[var(--slide-surface-border)] py-5 last:border-b-0"
           data-slide-log-row=""
           data-slide-log-tone={item.tone ?? "note"}
           key={item.message}
         >
           <span
-            className="text-[length:var(--slide-support-size)] text-muted-foreground tabular-nums"
+            className="text-muted-foreground text-[length:var(--slide-support-size)] tabular-nums"
             data-slide-log-time=""
           >
             {item.time}
           </span>
           <span
-            className="text-pretty text-[length:var(--slide-support-size)] text-foreground"
+            className="text-foreground text-pretty text-[length:var(--slide-support-size)]"
             data-slide-log-message=""
           >
             {item.message}
           </span>
           {item.status ? (
             <span
-              className={`text-[length:var(--slide-label-size)] uppercase tracking-[var(--slide-label-tracking)] ${logToneClassName[item.tone ?? "note"]}`}
+              className={`tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase ${logToneClassName[item.tone ?? "note"]}`}
               data-slide-log-status=""
             >
               {item.status}

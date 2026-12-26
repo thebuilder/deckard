@@ -1,7 +1,8 @@
 "use client"
 
 import { SlideShell } from "@thebuilder/deckard-core/components"
-import { type ComponentProps, useMemo } from "react"
+import type { ComponentProps } from "react"
+import { useMemo } from "react"
 import { ThemeSwitchBoundary, useDeckTheme } from "./deck-theme"
 import { DeckThemePicker, DeckThemeSelect } from "./deck-theme-picker"
 

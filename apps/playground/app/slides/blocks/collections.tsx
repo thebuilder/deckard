@@ -14,20 +14,20 @@ export function RevealList({ items }: { items: readonly RevealEntry[] }) {
           <div
             className={
               item.accent
-                ? "rounded-[var(--slide-radius)] border border-primary bg-[var(--slide-accent-soft)] p-5"
+                ? "border-primary rounded-[var(--slide-radius)] border bg-[var(--slide-accent-soft)] p-5"
                 : "rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface-muted)] p-5"
             }
             data-slide-reveal-item=""
             data-slide-reveal-item-accent={item.accent ? "" : undefined}
           >
             <h3
-              className="font-semibold text-[length:var(--slide-subheading-size)] leading-[1.15] tracking-tight"
+              className="leading-[1.15] font-semibold tracking-tight text-[length:var(--slide-subheading-size)]"
               data-slide-reveal-title=""
             >
               {item.title}
             </h3>
             <p
-              className="mt-2 text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.45]"
+              className="text-muted-foreground mt-2 leading-[1.45] text-[length:var(--slide-support-size)]"
               data-slide-reveal-description=""
             >
               {item.description}
@@ -44,14 +44,14 @@ export function BulletList({ items }: { items: React.ReactNode[] }) {
     <div data-slide-list="" data-slide-surface="">
       {items.map((item, index) => (
         <div
-          className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-8 border-[var(--slide-surface-border)] border-b py-6 last:border-b-0"
+          className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-8 border-b border-[var(--slide-surface-border)] py-6 last:border-b-0"
           data-slide-list-item=""
           // biome-ignore lint/suspicious/noArrayIndexKey: authored bullet nodes have no stable identity and the list never reorders
           key={index}
         >
           <div className="block">
             <span
-              className="font-semibold text-[length:var(--slide-support-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]"
+              className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-support-size)] uppercase"
               data-slide-list-marker=""
             >
               {String(index + 1).padStart(2, "0")}
@@ -60,7 +60,7 @@ export function BulletList({ items }: { items: React.ReactNode[] }) {
           {/* ch, not px: the measure has to follow the type when a focus slide
               swaps the body size up. */}
           <p
-            className="max-w-[62ch] text-pretty text-[length:var(--slide-body-size)] text-foreground leading-[1.4]"
+            className="text-foreground max-w-[62ch] leading-[1.4] text-pretty text-[length:var(--slide-body-size)]"
             data-slide-list-text=""
           >
             {item}
@@ -86,30 +86,30 @@ export interface ContentsEntry {
 export function ContentsList({ items }: { items: readonly ContentsEntry[] }) {
   return (
     <ol
-      className="grid content-start border-[var(--slide-surface-border)] border-t-2"
+      className="grid content-start border-t-2 border-[var(--slide-surface-border)]"
       data-slide-contents=""
       data-slide-surface=""
     >
       {items.map((item, index) => (
         <li
-          className="grid grid-cols-[6.875rem_minmax(0,1fr)_7.5rem] items-baseline gap-8 border-[var(--slide-surface-border)] border-b py-5 last:border-b-0"
+          className="grid grid-cols-[6.875rem_minmax(0,1fr)_7.5rem] items-baseline gap-8 border-b border-[var(--slide-surface-border)] py-5 last:border-b-0"
           data-slide-contents-item=""
           key={item.title}
         >
           <span
-            className="font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)] text-primary"
+            className="text-primary font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)]"
             data-slide-contents-index=""
           >
             {item.index ?? String(index + 1).padStart(2, "0")}
           </span>
           <span
-            className="text-pretty text-[length:var(--slide-body-size)] text-foreground leading-[1.25]"
+            className="text-foreground leading-[1.25] text-pretty text-[length:var(--slide-body-size)]"
             data-slide-contents-title=""
           >
             {item.title}
           </span>
           <span
-            className="text-right font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)] text-muted-foreground tabular-nums"
+            className="text-muted-foreground text-right font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)] tabular-nums"
             data-slide-contents-folio=""
           >
             {item.folio}
@@ -144,32 +144,32 @@ export function ColumnGrid({ items }: { items: readonly ColumnEntry[] }) {
     >
       {items.map((item, index) => (
         <div
-          className="flex flex-col gap-4 border-[var(--slide-surface-border)] border-t-2 pt-8"
+          className="flex flex-col gap-4 border-t-2 border-[var(--slide-surface-border)] pt-8"
           data-slide-column=""
           key={item.title}
         >
           <span
-            className="font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)] text-primary"
+            className="text-primary font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)]"
             data-slide-column-index=""
           >
             {String(index + 1).padStart(2, "0")}
           </span>
           {item.label ? (
             <span
-              className="font-semibold text-[length:var(--slide-label-size)] text-muted-foreground uppercase tracking-[var(--slide-label-tracking)]"
+              className="text-muted-foreground font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
               data-slide-column-label=""
             >
               {item.label}
             </span>
           ) : null}
           <h3
-            className="text-balance font-semibold text-[length:var(--slide-subheading-size)] leading-[1.15] tracking-tight"
+            className="leading-[1.15] font-semibold tracking-tight text-balance text-[length:var(--slide-subheading-size)]"
             data-slide-column-title=""
           >
             {item.title}
           </h3>
           <p
-            className="text-pretty text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.45]"
+            className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
             data-slide-column-text=""
           >
             {item.text}
@@ -198,13 +198,13 @@ export function FeatureGrid({
           key={item.title}
         >
           <h3
-            className="text-balance font-semibold text-[length:var(--slide-subheading-size)] leading-[1.15] tracking-tight"
+            className="leading-[1.15] font-semibold tracking-tight text-balance text-[length:var(--slide-subheading-size)]"
             data-slide-card-title=""
           >
             {item.title}
           </h3>
           <p
-            className="text-pretty text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.45]"
+            className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
             data-slide-card-body=""
           >
             {item.description}
@@ -248,7 +248,7 @@ export function CardGrid({
         <div
           className={
             item.accent
-              ? "flex flex-col gap-4 rounded-[var(--slide-radius)] border border-primary bg-[var(--slide-accent-soft)] p-9"
+              ? "border-primary flex flex-col gap-4 rounded-[var(--slide-radius)] border bg-[var(--slide-accent-soft)] p-9"
               : "flex flex-col gap-4 rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface-muted)] p-9"
           }
           data-slide-card=""
@@ -257,20 +257,20 @@ export function CardGrid({
         >
           {item.label ? (
             <span
-              className="font-semibold text-[length:var(--slide-label-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]"
+              className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
               data-slide-card-label=""
             >
               {item.label}
             </span>
           ) : null}
           <h3
-            className="text-balance font-semibold text-[length:var(--slide-subheading-size)] leading-[1.15] tracking-tight"
+            className="leading-[1.15] font-semibold tracking-tight text-balance text-[length:var(--slide-subheading-size)]"
             data-slide-card-title=""
           >
             {item.title}
           </h3>
           <p
-            className="text-pretty text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.45]"
+            className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
             data-slide-card-body=""
           >
             {item.description}

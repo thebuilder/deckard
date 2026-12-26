@@ -32,13 +32,13 @@
     "validate": "pnpm deck:validate"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.11",
-    "@types/node": "^26.4.0",
-    "fallow": "^3.21.0",
-    "shadcn": "^4.19.1",
-    "turbo": "^2.10.12",
-    "typescript": "^7.0.2",
-    "ultracite": "7.10.7"
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^26.6.12",
+    "fallow": "^4.0.1",
+    "shadcn": "^4.24.1",
+    "turbo": "^2.11.17",
+    "typescript": "^7.1.2",
+    "ultracite": "8.4.2"
   },
-  "packageManager": "pnpm@10.18.1"
+  "packageManager": "pnpm@10.34.10"
 }

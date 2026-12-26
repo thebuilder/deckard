@@ -12,7 +12,7 @@
  * Backticks render as inline code.
  */
 
-export const tokenGroups = [
+const tokenGroups = [
   "type",
   "spacing",
   "figures",
@@ -24,7 +24,7 @@ export const tokenGroups = [
 
 export type TokenGroup = (typeof tokenGroups)[number]
 
-export interface TokenNote {
+interface TokenNote {
   group: TokenGroup
   note: string
 }

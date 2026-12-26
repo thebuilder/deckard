@@ -12,7 +12,7 @@ import type { PreviewColorMode } from "./slide-previews"
  * read off the theme object rather than restated here, and a built-in with no
  * entry fails the build.
  */
-export interface GalleryCopy {
+interface GalleryCopy {
   summary: string
 }
 
@@ -52,7 +52,7 @@ const galleryCopy = {
 
 export type ThemeName = keyof typeof galleryCopy
 
-export interface GalleryEntry extends GalleryCopy {
+interface GalleryEntry extends GalleryCopy {
   defaultColorMode: PreviewColorMode | "system"
   /* The mode the docs show the theme in: its own default, or light for a
    * theme that follows the system. */

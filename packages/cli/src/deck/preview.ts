@@ -37,12 +37,12 @@ function packageInputs(packagePath: string | null) {
   ]
 }
 
-export interface BuildProfile {
+interface BuildProfile {
   env: Record<string, string>
   id: string
 }
 
-export interface CanvasGeometry {
+interface CanvasGeometry {
   height: number
   margin: number
   width: number
@@ -55,7 +55,7 @@ export interface CanvasSession {
   page: Page
 }
 
-export interface SessionOptions {
+interface SessionOptions {
   colorMode: ColorMode
   port: number
   profile: BuildProfile

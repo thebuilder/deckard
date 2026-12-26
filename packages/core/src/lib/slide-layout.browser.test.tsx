@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react"
 import { act } from "react"
-import { createRoot, type Root } from "react-dom/client"
+import type { Root } from "react-dom/client"
+import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
 import { SlideCanvas } from "../components/slide-canvas"
@@ -12,7 +13,8 @@ import { SlideScrollArea } from "../components/slide-scroll-area"
 import { resolveCanvas } from "../deck/canvas"
 import { resolveTheme } from "../deck/theme"
 import type { SlideLayoutMode } from "../types/slides"
-import { measureSlideLayout, type SlideLayoutFinding } from "./slide-layout"
+import type { SlideLayoutFinding } from "./slide-layout"
+import { measureSlideLayout } from "./slide-layout"
 
 import "../../styles.css"
 import "../components/__fixtures__/canvas-layout.css"

@@ -5,11 +5,8 @@ import type { BuiltInThemeId } from "@thebuilder/deckard-themes/ids"
 
 import { projectPath, resolveFromProject } from "../project.ts"
 import { defaultThemeId, themeIds } from "./built-in-themes.ts"
-import {
-  deckSourcePath,
-  findThemeImport,
-  type ThemeImportKind,
-} from "./deck-source.ts"
+import type { ThemeImportKind } from "./deck-source.ts"
+import { deckSourcePath, findThemeImport } from "./deck-source.ts"
 
 // The names and the default are decided in @thebuilder/deckard-themes/ids and copied into
 // ./built-in-themes.ts by the build. Nothing the CLI ships imports the theme
@@ -23,7 +20,7 @@ export const defaultTheme: BuiltInTheme = defaultThemeId
 
 export const localThemeDirectory = "deck/theme"
 
-export interface ThemeStylesheet {
+interface ThemeStylesheet {
   css: string | null
   source: string
 }

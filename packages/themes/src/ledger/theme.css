@@ -390,14 +390,14 @@
  * is the difference between a report and a sign. */
 
 .ledger-theme
-:is(
-  [data-slide-rail-term],
-  [data-slide-statement-source],
-  [data-slide-table-heading],
-  [data-slide-column-label],
-  [data-slide-card-label],
-  [data-slide-badge]
-) {
+  :is(
+    [data-slide-rail-term],
+    [data-slide-statement-source],
+    [data-slide-table-heading],
+    [data-slide-column-label],
+    [data-slide-card-label],
+    [data-slide-badge]
+  ) {
   font-variant-caps: small-caps;
   text-transform: none;
   letter-spacing: 0.06em;

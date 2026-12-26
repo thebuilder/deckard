@@ -2,8 +2,8 @@ import fs from "node:fs"
 import path from "node:path"
 
 import type { SlideTheme } from "@thebuilder/deckard-core"
-
-import { type ParsedArgs, stringFlag } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { stringFlag } from "../args.ts"
 import { loadDeck } from "../deck/deck-module.ts"
 import {
   applyLocalTheme,
@@ -71,7 +71,7 @@ function assertNoLocalTheme(): void {
   )
 }
 
-const identifier = /^[A-Za-z_$][\w$]*$/
+const identifier = /^[A-Za-z_$][\w$]*$/u
 
 /**
  * Plain theme data as TypeScript source, the way a person would write it:
@@ -140,8 +140,8 @@ function copyAsset(name: string, asset: string): void {
 // A face is named <family>[-<weight>][-italic]-<subset>.woff2 and its licence is
 // <family>.OFL.txt, so the family is whatever stands before the subset once the
 // weight, when it is a three digit one, and the slope are taken off.
-const faceUrl = /url\("\.\.\/fonts\/([\w.-]+\.woff2)"\)/g
-const faceVariant = /-(?:italic|\d{3})$/
+const faceUrl = /url\("\.\.\/fonts\/([\w.-]+\.woff2)"\)/gu
+const faceVariant = /-(?:italic|\d{3})$/u
 
 function licenceFor(file: string): string {
   const family = file.slice(0, file.indexOf("-latin"))
@@ -149,7 +149,7 @@ function licenceFor(file: string): string {
   return `${family.replace(faceVariant, "")}.OFL.txt`
 }
 
-export interface FontPlan {
+interface FontPlan {
   css: string
   files: string[]
 }

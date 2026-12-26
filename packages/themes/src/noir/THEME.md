@@ -50,16 +50,16 @@ Italic appears in two places: `[data-slide-statement-text]` and
 
 | Token                      | Used by                               |
 | -------------------------- | ------------------------------------- |
-| `--slide-title-size`       | hero, breaker, statement headlines     |
-| `--slide-heading-size`     | the `h1` on a content slide            |
-| `--slide-subheading-size`  | an `h2` or `h3` inside a slide body    |
-| `--slide-lead-size`        | the sentence under a headline          |
-| `--slide-body-size`        | bullet copy, the main text of a slide  |
-| `--slide-code-size`        | the type inside a `CodeBlock`          |
-| `--slide-support-size`     | captions, grid copy, metadata rows     |
-| `--slide-label-size`       | eyebrows and other uppercase labels    |
-| `--slide-figure-size`      | the figure in a metrics block          |
-| `--slide-figure-unit-size` | the unit suffix beside that figure     |
+| `--slide-title-size`       | hero, breaker, statement headlines    |
+| `--slide-heading-size`     | the `h1` on a content slide           |
+| `--slide-subheading-size`  | an `h2` or `h3` inside a slide body   |
+| `--slide-lead-size`        | the sentence under a headline         |
+| `--slide-body-size`        | bullet copy, the main text of a slide |
+| `--slide-code-size`        | the type inside a `CodeBlock`         |
+| `--slide-support-size`     | captions, grid copy, metadata rows    |
+| `--slide-label-size`       | eyebrows and other uppercase labels   |
+| `--slide-figure-size`      | the figure in a metrics block         |
+| `--slide-figure-unit-size` | the unit suffix beside that figure    |
 
 Headings carry almost no negative tracking. A serif at display size does not need
 tightening, and pulling this one in is the fastest way to make the theme look

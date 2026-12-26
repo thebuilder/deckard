@@ -18,7 +18,7 @@ export interface DiscoverSlidesOptions {
   sort?: SlideSort
 }
 
-const relativePrefix = /^(?:\.\/)+/
+const relativePrefix = /^(?:\.\/)+/u
 const naturalCollator = new Intl.Collator("en", { numeric: true })
 
 function normalizePath(key: string) {

@@ -34,15 +34,13 @@ export const slideBackgroundRoles = {
 export type SlideBackgroundRole = keyof typeof slideBackgroundRoles
 
 export type BuiltInSlideBackgroundMode =
-  | PaintedSlideBackgroundMode
-  | SlideBackgroundRole
+  PaintedSlideBackgroundMode | SlideBackgroundRole
 
 // A theme may name backgrounds of its own and paint them from its stylesheet or
 // with a motion field, so a deck is not held to the list above. `deckard
 // validate` is what catches the misspelling this widening allows through.
 export type SlideBackgroundMode =
-  | BuiltInSlideBackgroundMode
-  | (string & NonNullable<unknown>)
+  BuiltInSlideBackgroundMode | (string & NonNullable<unknown>)
 
 // A deck that asks for a still frame gets the same still frame every time, not
 // whatever the last frame happened to be.

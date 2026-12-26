@@ -75,7 +75,7 @@ function assertMotion(theme: SlideTheme) {
   }
 }
 
-const hexColor = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i
+const hexColor = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/iu
 const rgbColor = /^rgba?\([^()]*\)$/i
 const cardColorFields = ["accent", "background", "foreground", "muted"] as const
 const colorModes = ["light", "dark"] as const

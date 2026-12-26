@@ -1,12 +1,11 @@
 /*
  * The contract between the hero and the effect drawn behind it.
  *
- * A variant is one module under ./variants exporting `effect`. The harness in
- * mount-hero.ts picks the module named by the hero's data attribute, checks
- * support, mounts it on the canvas, and drives pause, color mode, and teardown
- * from there. The variant owns everything inside the canvas: sizing to the
- * canvas's client box, the device pixel ratio cap, the render loop, and the
- * GPU resources it allocates.
+ * An effect is one module exporting `effect`. The harness in mount-hero.ts
+ * loads it, checks support, mounts it on the canvas, and drives pause, color
+ * mode, and teardown from there. The effect owns everything inside the canvas:
+ * sizing to the canvas's client box, the device pixel ratio cap, the render
+ * loop, and the GPU resources it allocates.
  */
 
 export type HeroColorMode = "dark" | "light"
@@ -37,30 +36,4 @@ export interface HeroEffect {
   mount: (context: HeroEffectContext) => Promise<HeroEffectHandle>
   /** Synchronous capability check, run before mount. No side effects. */
   supported: () => boolean
-}
-
-export interface HeroVariantEntry {
-  label: string
-  load: () => Promise<{ effect: HeroEffect }>
-  /** One sentence: what it draws and what it runs on. */
-  summary: string
-}
-
-export const heroVariants = {
-  "esper-scan": {
-    label: "Esper scan",
-    load: () => import("./variants/esper-scan"),
-    summary:
-      "An iris under analysis: concentric rings, a scan bar, phosphor grain. WebGPU through vgpu.",
-  },
-} satisfies Record<string, HeroVariantEntry>
-
-export type HeroVariantId = keyof typeof heroVariants
-
-export const heroVariantIds = Object.keys(heroVariants) as HeroVariantId[]
-
-export function isHeroVariantId(
-  value: string | undefined
-): value is HeroVariantId {
-  return value !== undefined && value in heroVariants
 }

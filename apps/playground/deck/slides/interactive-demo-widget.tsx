@@ -48,8 +48,8 @@ function PresetButton({
 
 function MetadataRow({ name, value }: { name: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-[var(--slide-surface-border)] border-b py-2 last:border-b-0">
-      <dt className="font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)] text-muted-foreground">
+    <div className="flex items-baseline justify-between gap-4 border-b border-[var(--slide-surface-border)] py-2 last:border-b-0">
+      <dt className="text-muted-foreground font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)]">
         {name}
       </dt>
       <dd className="font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-support-size)]">{`"${value}"`}</dd>
@@ -83,7 +83,7 @@ export function ChromePresetPlayground({
       </div>
 
       <div className="rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface-muted)] p-5">
-        <p className="text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.7]">
+        <p className="text-muted-foreground leading-[1.7] text-[length:var(--slide-support-size)]">
           {selected.summary}
         </p>
         <dl className="mt-4">

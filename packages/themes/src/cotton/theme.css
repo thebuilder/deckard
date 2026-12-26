@@ -270,7 +270,7 @@
  * them here. */
 
 .cotton-theme
-:is([data-slide-statement-text], [data-slide-quote-text], [data-stat-value]) {
+  :is([data-slide-statement-text], [data-slide-quote-text], [data-stat-value]) {
   font-family: var(--slide-font-heading);
   font-weight: 600;
   font-optical-sizing: auto;
@@ -313,13 +313,13 @@
  * alternates between. */
 
 .cotton-theme
-:is(
-  [data-slide-badge],
-  [data-slide-timeline-marker],
-  [data-slide-accent-rule],
-  [data-stat-meter],
-  [data-stat-meter] > *
-) {
+  :is(
+    [data-slide-badge],
+    [data-slide-timeline-marker],
+    [data-slide-accent-rule],
+    [data-stat-meter],
+    [data-stat-meter] > *
+  ) {
   border-radius: var(--slide-pill);
 }
 
@@ -491,15 +491,15 @@
  * numerals, captions and code, which is where the source design puts it. */
 
 .cotton-theme
-:is(
-  [data-slide-eyebrow],
-  [data-slide-badge],
-  [data-slide-kicker],
-  [data-slide-rail-term],
-  [data-slide-column-label],
-  [data-slide-card-label],
-  [data-slide-table-heading]
-) {
+  :is(
+    [data-slide-eyebrow],
+    [data-slide-badge],
+    [data-slide-kicker],
+    [data-slide-rail-term],
+    [data-slide-column-label],
+    [data-slide-card-label],
+    [data-slide-table-heading]
+  ) {
   font-family: var(--slide-font-body);
   font-weight: 500;
 }

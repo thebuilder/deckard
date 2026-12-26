@@ -1,13 +1,13 @@
 import { playgroundHref } from "./playground"
 import type { SlidePreviewRoute } from "./slide-previews"
 
-export type PatternGroup =
+type PatternGroup =
   | "Open and divide"
   | "Explain and argue"
   | "Show numbers and plans"
   | "Show evidence"
 
-export interface SlidePattern {
+interface SlidePattern {
   /* What the author writes, frame first. */
   component: string
   group: PatternGroup

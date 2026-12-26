@@ -1,9 +1,10 @@
 import { mkdir } from "node:fs/promises"
 import path from "node:path"
 import { themeIds } from "@thebuilder/deckard-themes/ids"
-import { type Browser, chromium } from "playwright"
+import type { Browser } from "playwright"
+import { chromium } from "playwright"
+import type { PreviewColorMode } from "../../docs/lib/slide-previews.ts"
 import {
-  type PreviewColorMode,
   slidePreviewPath,
   slidePreviewRoutes,
   themePreviewPath,

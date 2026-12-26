@@ -6,11 +6,12 @@ import { getSlideById } from "../deck/resolve-slides"
 import { homeColorMode } from "../deck/theme"
 import type { Deck, SlideTheme, SlideThemeCardColors } from "../deck/types"
 import type { CardFontWeight } from "../types/slides"
-import { type CardFontFace, loadCardFont } from "./share-card-font"
+import type { CardFontFace } from "./share-card-font"
+import { loadCardFont } from "./share-card-font"
+import type { ShareCardText } from "./share-card-layout"
 import {
   cardTitleSize,
   neutralCardColors,
-  type ShareCardText,
   shareCardAlt,
   shareCardSize,
   shareCardText,

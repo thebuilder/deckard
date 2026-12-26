@@ -61,11 +61,11 @@ the order.
 
 ## The packages
 
-| Package | What it holds |
-| --- | --- |
-| `@thebuilder/deckard-core` | the deck contract, the canvas, the shell, navigation, presenter mode, the route adapters |
+| Package                      | What it holds                                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `@thebuilder/deckard-core`   | the deck contract, the canvas, the shell, navigation, presenter mode, the route adapters              |
 | `@thebuilder/deckard-themes` | the built-in themes, imported rather than installed, ejected into your repo when you want to edit one |
-| `@thebuilder/deckard-cli` | the `deckard` binary: scaffold, validate, screenshot, export |
+| `@thebuilder/deckard-cli`    | the `deckard` binary: scaffold, validate, screenshot, export                                          |
 
 A theme is one import. Write `theme: nexus` in `deck/deck.ts` and the deck is a
 flight console; run `deckard add theme phosphor` and it is a green CRT.
@@ -103,12 +103,12 @@ coding agents.
 A pnpm workspace on Turborepo. Node 20.9 or newer, the floor the packages
 declare in `engines` and `deckard doctor` checks. CI runs Node 24.
 
-| Path | What it is |
-| --- | --- |
-| `packages/core`, `packages/themes`, `packages/cli` | the published packages |
-| `apps/playground` | the deck. It exercises every feature, so it is a test surface rather than a template |
-| `apps/docs` | the documentation site, which also serves the block registry |
-| `tools/*` | smoke tests that pack the packages and build scratch apps against them |
+| Path                                               | What it is                                                                           |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `packages/core`, `packages/themes`, `packages/cli` | the published packages                                                               |
+| `apps/playground`                                  | the deck. It exercises every feature, so it is a test surface rather than a template |
+| `apps/docs`                                        | the documentation site, which also serves the block registry                         |
+| `tools/*`                                          | smoke tests that pack the packages and build scratch apps against them               |
 
 ```bash
 pnpm install

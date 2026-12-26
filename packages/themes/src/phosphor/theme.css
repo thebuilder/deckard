@@ -343,10 +343,10 @@
  * that has landed and on the rule that opens a statement. */
 
 .phosphor-theme
-:is(
-  [data-slide-accent-rule],
-  [data-slide-timeline-marker][data-slide-timeline-done]
-) {
+  :is(
+    [data-slide-accent-rule],
+    [data-slide-timeline-marker][data-slide-timeline-done]
+  ) {
   box-shadow: var(--slide-halo);
 }
 

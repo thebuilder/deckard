@@ -9,9 +9,14 @@
     "packages/core/src/lib/utils.ts",
     "packages/core/src/ui/**",
     "packages/themes/src/index.ts",
-    "apps/playground/components/ui/**",
     "apps/playground/app/slides/blocks/**",
-    "packages/cli/src/index.ts"
+    "packages/cli/src/index.ts",
+    "apps/docs/pages/**",
+    "apps/docs/components.ts",
+    "apps/docs/docs/**",
+    "apps/docs/blume.config.ts",
+    "apps/docs/theme.css",
+    "packages/themes/scripts/fetch-fonts.ts"
   ],
   "ignorePatterns": [
     "tools/package-smoke/fixture/**",

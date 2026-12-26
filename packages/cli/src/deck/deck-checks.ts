@@ -13,7 +13,7 @@ export interface RegistryItem {
   name?: string
 }
 
-export type ReadFile = (relativePath: string) => string | null
+type ReadFile = (relativePath: string) => string | null
 
 // The variants the runtime hands every deck, then the roles, which every theme
 // renders: as a motion field when it paints one, as a built-in variant when it
@@ -130,7 +130,7 @@ function checkColorModes(
   return problems
 }
 
-export interface ThemeStylesheet {
+interface ThemeStylesheet {
   css: string | null
   source: string
 }

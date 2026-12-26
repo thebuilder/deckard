@@ -25,14 +25,14 @@ export function QuoteSlide({
       data-slide-quote=""
     >
       <blockquote
-        className="max-w-[1560px] text-balance font-medium text-[length:var(--slide-heading-size)] leading-[1.18]"
+        className="max-w-[1560px] leading-[1.18] font-medium text-balance text-[length:var(--slide-heading-size)]"
         data-slide-quote-text=""
       >
         {quote}
       </blockquote>
 
       <figcaption
-        className="flex items-center gap-7 border-[var(--slide-surface-border)] border-t-2 pt-8"
+        className="flex items-center gap-7 border-t-2 border-[var(--slide-surface-border)] pt-8"
         data-slide-quote-attribution=""
       >
         {portrait ? (
@@ -47,14 +47,14 @@ export function QuoteSlide({
         ) : null}
         <div>
           <p
-            className="font-semibold text-[length:var(--slide-support-size)] text-foreground"
+            className="text-foreground font-semibold text-[length:var(--slide-support-size)]"
             data-slide-quote-name=""
           >
             {attribution}
           </p>
           {source ? (
             <p
-              className="mt-1 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)] text-muted-foreground"
+              className="text-muted-foreground mt-1 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-label-size)]"
               data-slide-quote-source=""
             >
               {source}
@@ -91,18 +91,18 @@ export function ProseSlide({
       data-slide-prose=""
     >
       <div
-        className="min-w-0 border-[var(--slide-surface-border)] border-t-2 pt-8"
+        className="min-w-0 border-t-2 border-[var(--slide-surface-border)] pt-8"
         data-slide-rail=""
       >
         <p
-          className="font-semibold text-[length:var(--slide-label-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]"
+          className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase"
           data-slide-rail-term=""
         >
           {label}
         </p>
         {support?.map((line) => (
           <p
-            className="mt-4 text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.4]"
+            className="text-muted-foreground mt-4 leading-[1.4] text-[length:var(--slide-support-size)]"
             data-slide-rail-detail=""
             key={line}
           >
@@ -114,7 +114,7 @@ export function ProseSlide({
       <div className="min-w-0" data-slide-prose-body="">
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <h1
-          className="mt-4 max-w-[1200px] text-balance font-semibold text-[length:var(--slide-heading-size)] leading-[1.08] tracking-tight"
+          className="mt-4 max-w-[1200px] leading-[1.08] font-semibold tracking-tight text-balance text-[length:var(--slide-heading-size)]"
           data-slide-title=""
         >
           {title}
@@ -122,7 +122,7 @@ export function ProseSlide({
         <div className="mt-9 space-y-6">
           {paragraphs.map((paragraph) => (
             <p
-              className="max-w-[1100px] text-pretty text-[length:var(--slide-body-size)] text-muted-foreground leading-[1.45]"
+              className="text-muted-foreground max-w-[1100px] leading-[1.45] text-pretty text-[length:var(--slide-body-size)]"
               data-slide-prose-paragraph=""
               key={paragraph}
             >

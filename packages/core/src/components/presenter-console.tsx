@@ -9,22 +9,19 @@ import {
   Plus,
   RotateCcw,
 } from "lucide-react"
-import {
-  type CSSProperties,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react"
+import type { CSSProperties } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { slideCountLabel } from "../deck/slide-summary"
 import type { DeckCanvasConfig, SlideSummary } from "../deck/types"
+import type {
+  PresenterChannelMessage,
+  PresenterPreviewState,
+  PresenterPreviewStepMessage,
+  PresenterSlideState,
+} from "../types/presenter"
 import {
   PRESENTER_CHANNEL_NAME,
   PRESENTER_PREVIEW_STEP_MESSAGE,
-  type PresenterChannelMessage,
-  type PresenterPreviewState,
-  type PresenterPreviewStepMessage,
-  type PresenterSlideState,
 } from "../types/presenter"
 import { Button } from "../ui/button"
 import { isTypingTarget } from "./presenter-controls"
@@ -90,7 +87,7 @@ function FlowButton({
   return (
     <button
       aria-current={item.isCurrent ? "step" : undefined}
-      className={`flex w-full items-baseline gap-3 py-1 text-left outline-none transition-colors focus-visible:text-foreground ${
+      className={`focus-visible:text-foreground flex w-full items-baseline gap-3 py-1 text-left transition-colors outline-none ${
         item.isCurrent
           ? "text-foreground"
           : "text-muted-foreground hover:text-foreground"
@@ -153,6 +150,7 @@ function PreviewLayer({
     // is off for the frame and everything nested in it, so a slide that starts
     // its own sound, such as Web Audio in an embedded page, stays silent here
     // instead of playing alongside the deck and on after the deck moves on.
+    // biome-ignore lint/security/useIframeSandbox: the frame is the deck's own route, and a same-origin sandbox that allows scripts can remove itself
     // biome-ignore lint/a11y/noNoninteractiveElementInteractions: onLoad is a resource lifecycle event, not a user interaction
     <iframe
       allow="autoplay 'none'"
@@ -291,7 +289,7 @@ function PreviewFrame({
 
   if (!previewId) {
     return (
-      <div className="grid h-full place-items-center text-muted-foreground text-sm">
+      <div className="text-muted-foreground grid h-full place-items-center text-sm">
         {emptyLabel}
       </div>
     )
@@ -547,12 +545,12 @@ export function PresenterConsole({
   }, [])
 
   return (
-    <div className="flex min-h-svh flex-col bg-background text-foreground lg:h-svh lg:overflow-hidden">
-      <header className="flex flex-wrap items-center gap-x-6 gap-y-2 border-border/60 border-b px-5 py-3 sm:px-6">
+    <div className="bg-background text-foreground flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
+      <header className="border-border/60 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-5 py-3 sm:px-6">
         <div className="flex min-w-40 flex-1 items-center">
           {state ? (
             <p className="flex min-w-0 items-baseline gap-3">
-              <span className="shrink-0 text-muted-foreground text-sm tabular-nums">
+              <span className="text-muted-foreground shrink-0 text-sm tabular-nums">
                 {position}
               </span>
               <span className="truncate font-medium">{state.slide.title}</span>
@@ -566,7 +564,7 @@ export function PresenterConsole({
 
         <div className="flex items-center gap-1">
           <p
-            className={`mr-2 font-medium text-2xl tabular-nums tracking-tight transition-colors ${
+            className={`mr-2 text-2xl font-medium tracking-tight tabular-nums transition-colors ${
               isTimerRunning ? "text-foreground" : "text-muted-foreground"
             }`}
             title={isTimerRunning ? "Elapsed" : "Elapsed, paused"}
@@ -602,7 +600,7 @@ export function PresenterConsole({
           {formatClock(clock)}
         </p>
 
-        <div className="flex items-center gap-1 text-muted-foreground">
+        <div className="text-muted-foreground flex items-center gap-1">
           <Button
             aria-label="Decrease presenter notes font size"
             onClick={decreaseNotesFontSize}
@@ -635,9 +633,9 @@ export function PresenterConsole({
         <section className="flex flex-col lg:min-h-0">
           {/* On a wide screen the slide fits whatever the notes leave, measured
               off this box as a size container. */}
-          <div className="flex justify-center p-5 sm:p-6 lg:min-h-0 lg:flex-1 lg:[container-type:size]">
+          <div className="flex justify-center p-5 sm:p-6 lg:[container-type:size] lg:min-h-0 lg:flex-1">
             <div
-              className="relative w-full overflow-hidden bg-muted ring-1 ring-border/60 lg:w-[min(100cqw,calc(100cqh*var(--preview-aspect-ratio)))]"
+              className="bg-muted ring-border/60 relative w-full overflow-hidden ring-1 lg:w-[min(100cqw,calc(100cqh*var(--preview-aspect-ratio)))]"
               style={
                 {
                   "--preview-aspect-ratio": previewAspectRatio,
@@ -653,9 +651,9 @@ export function PresenterConsole({
             </div>
           </div>
 
-          <div className="min-h-48 border-border/60 border-t px-5 py-5 sm:px-6 lg:min-h-56 lg:basis-[30%] lg:overflow-y-auto">
+          <div className="border-border/60 min-h-48 border-t px-5 py-5 sm:px-6 lg:min-h-56 lg:basis-[30%] lg:overflow-y-auto">
             <p
-              className="max-w-[70ch] whitespace-pre-wrap text-foreground"
+              className="text-foreground max-w-[70ch] whitespace-pre-wrap"
               style={{
                 fontSize: `${notesFontSize}rem`,
                 lineHeight: `${notesLineHeight}rem`,
@@ -666,11 +664,11 @@ export function PresenterConsole({
           </div>
         </section>
 
-        <aside className="flex flex-col gap-8 border-border/60 border-t p-5 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
+        <aside className="border-border/60 flex flex-col gap-8 border-t p-5 sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:border-t-0 lg:border-l">
           <div>
             <p className="text-muted-foreground text-xs">Next</p>
             <div
-              className="relative mt-2 w-full overflow-hidden bg-muted ring-1 ring-border/60"
+              className="bg-muted ring-border/60 relative mt-2 w-full overflow-hidden ring-1"
               style={{ aspectRatio: previewAspectRatio }}
             >
               <NextStepPreview
@@ -680,7 +678,7 @@ export function PresenterConsole({
               />
             </div>
             {state?.preview ? (
-              <p className="mt-2 truncate text-muted-foreground text-sm">
+              <p className="text-muted-foreground mt-2 truncate text-sm">
                 {state.preview.id === state.slide.id
                   ? `Step ${state.preview.step + 1} of ${state.slide.stepCount}`
                   : state.preview.title}

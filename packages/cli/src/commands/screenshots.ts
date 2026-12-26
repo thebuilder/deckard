@@ -1,21 +1,22 @@
 import path from "node:path"
 
 import type { Page } from "playwright"
-
-import { booleanFlag, numberFlag, type ParsedArgs } from "../args.ts"
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag, numberFlag } from "../args.ts"
+import type { CanvasSession } from "../deck/preview.ts"
 import {
-  type CanvasSession,
   openSlide,
   previewProfile,
   withCanvasSession,
 } from "../deck/preview.ts"
+import type { ScreenshotEntry } from "../deck/screenshot-store.ts"
 import {
   resetScreenshotDirectory,
-  type ScreenshotEntry,
   screenshotDirectory,
   writeManifest,
 } from "../deck/screenshot-store.ts"
-import { type ColorMode, write } from "../output.ts"
+import type { ColorMode } from "../output.ts"
+import { write } from "../output.ts"
 
 // The route title is the slide title, run through the metadata template.
 function slideTitle(documentTitle: string) {

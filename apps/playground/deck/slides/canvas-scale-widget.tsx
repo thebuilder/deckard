@@ -52,14 +52,14 @@ function Readout({
   value: string
 }) {
   return (
-    <div className="border-[var(--slide-surface-border)] border-t pt-3">
-      <dt className="font-semibold text-[length:var(--slide-label-size)] text-primary uppercase tracking-[var(--slide-label-tracking)]">
+    <div className="border-t border-[var(--slide-surface-border)] pt-3">
+      <dt className="text-primary font-semibold tracking-[var(--slide-label-tracking)] text-[length:var(--slide-label-size)] uppercase">
         {term}
       </dt>
       <dd className="mt-2 font-[family-name:var(--slide-font-mono)] text-[length:var(--slide-body-size)] tabular-nums">
         {value}
       </dd>
-      <dd className="mt-1 text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.4]">
+      <dd className="text-muted-foreground mt-1 leading-[1.4] text-[length:var(--slide-support-size)]">
         {note}
       </dd>
     </div>
@@ -152,7 +152,7 @@ export function CanvasScaleCalculator({
               style={{ height: screen.height * fit, width: screen.width * fit }}
             >
               <div
-                className="border border-primary bg-primary/25"
+                className="border-primary bg-primary/25 border"
                 style={{
                   height: paintedHeight * fit,
                   width: paintedWidth * fit,
@@ -160,7 +160,7 @@ export function CanvasScaleCalculator({
               />
             </div>
           </div>
-          <figcaption className="mt-2 text-[length:var(--slide-support-size)] text-muted-foreground leading-[1.4]">
+          <figcaption className="text-muted-foreground mt-2 leading-[1.4] text-[length:var(--slide-support-size)]">
             The outer rectangle is the window. The tinted one is this canvas.
           </figcaption>
         </figure>

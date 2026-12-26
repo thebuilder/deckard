@@ -1,10 +1,8 @@
 /*
- * Mounts the hero effect and keeps it honest with the page around it.
- *
- * The harness owns what is the same for every variant: which module to load,
- * the support check, pausing when the hero is off-screen or the tab hidden,
- * following the site's light and dark toggle, honouring reduced motion, and
- * tearing down before the client router swaps the document. The variant owns
+ * Mounts the hero effect and keeps it in step with the page around it: loading
+ * the module, the support check, pausing when the hero is off-screen or the tab
+ * hidden, following the site's light and dark toggle, honouring reduced motion,
+ * and tearing down before the client router swaps the document. The effect owns
  * the pixels.
  *
  * The hero renders with data-hero-state="idle" and a CSS backdrop under the
@@ -13,12 +11,7 @@
  * is what the reader sees.
  */
 
-import {
-  type HeroColorMode,
-  type HeroEffectHandle,
-  heroVariants,
-  isHeroVariantId,
-} from "./hero-effect"
+import type { HeroColorMode, HeroEffectHandle } from "./hero-effect"
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)"
 const darkSchemeQuery = "(prefers-color-scheme: dark)"
@@ -39,9 +32,8 @@ interface Mounted {
 
 async function mount(root: HTMLElement): Promise<Mounted | null> {
   const canvas = root.querySelector("canvas")
-  const id = root.dataset.heroVariant
 
-  if (canvas === null || !isHeroVariantId(id)) {
+  if (canvas === null) {
     return null
   }
 
@@ -63,7 +55,7 @@ async function mount(root: HTMLElement): Promise<Mounted | null> {
   }
 
   try {
-    const { effect } = await heroVariants[id].load()
+    const { effect } = await import("./esper-scan")
 
     if (cancelled) {
       return null
@@ -86,7 +78,7 @@ async function mount(root: HTMLElement): Promise<Mounted | null> {
       return null
     }
   } catch (error) {
-    console.warn(`Hero effect "${id}" did not mount.`, error)
+    console.warn("The hero effect did not mount.", error)
     root.dataset.heroState = "unsupported"
     return null
   }
@@ -164,7 +156,7 @@ let queue: Promise<void> = Promise.resolve()
 
 function start() {
   queue = queue.then(async () => {
-    const root = document.querySelector<HTMLElement>("[data-hero-variant]")
+    const root = document.querySelector<HTMLElement>("[data-hero-state]")
 
     if (root !== null && root === currentRoot) {
       return

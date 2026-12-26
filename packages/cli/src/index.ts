@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 import fs from "node:fs"
 import process from "node:process"
-
-import { type FlagSpec, type ParsedArgs, parseArgs } from "./args.ts"
+import type { FlagSpec, ParsedArgs } from "./args.ts"
+import { parseArgs } from "./args.ts"
 import { runAdd } from "./commands/add.ts"
 import { runCheckOverflow } from "./commands/check-overflow.ts"
 import { runContactSheet } from "./commands/contact-sheet.ts"

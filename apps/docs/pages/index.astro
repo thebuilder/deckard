@@ -8,7 +8,6 @@ import HeroBackground from "../components/HeroBackground.astro"
 import LiveDeck from "../components/LiveDeck.astro"
 import SlidePatterns from "../components/SlidePatterns.astro"
 import ThemeGrid from "../components/ThemeGrid.astro"
-import type { HeroVariantId } from "../components/hero/hero-effect"
 import { canvas, cliCode, demoCode, demoSteps, installCode } from "../lib/landing"
 import { playgroundUrl } from "../lib/playground"
 import { previewSrc } from "../lib/preview-src"
@@ -17,8 +16,6 @@ import "../styles/landing.css"
 
 const { config } = data
 
-/* The effect behind the hero. */
-const heroVariant: HeroVariantId = "esper-scan"
 const canvasSize = `${canvas.width}x${canvas.height}`
 
 /* The theme the example deck opens in at the top of the page. */
@@ -103,8 +100,8 @@ ${motionRules}
   <style is:inline set:html={pageRules}></style>
 
   <div class="landing">
-    <section class="hero" data-hero-state="idle" data-hero-variant={heroVariant}>
-      <HeroBackground variant={heroVariant} />
+    <section class="hero" data-hero-state="idle">
+      <HeroBackground />
 
       <div class="hero-inner">
         <p class="hero-eyebrow">A presentation framework for Next.js</p>

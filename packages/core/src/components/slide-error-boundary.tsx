@@ -1,6 +1,7 @@
 "use client"
 
-import { Component, type ReactNode } from "react"
+import type { ReactNode } from "react"
+import { Component } from "react"
 
 interface SlideErrorBoundaryProps {
   children: ReactNode
@@ -30,20 +31,20 @@ function SlideErrorCard({
   return (
     <div className="flex h-full w-full items-center justify-center py-12">
       <div
-        className="w-full max-w-3xl space-y-4 rounded-[calc(var(--radius)*2)] border border-destructive/40 bg-destructive/5 p-6 shadow-sm backdrop-blur-sm"
+        className="border-destructive/40 bg-destructive/5 w-full max-w-3xl space-y-4 rounded-[calc(var(--radius)*2)] border p-6 shadow-sm backdrop-blur-sm"
         role="alert"
       >
-        <p className="font-semibold text-destructive text-sm uppercase tracking-[0.3em]">
+        <p className="text-destructive text-sm font-semibold tracking-[0.3em] uppercase">
           Slide error
         </p>
-        <h2 className="text-balance font-semibold text-3xl tracking-tight">
+        <h2 className="text-3xl font-semibold tracking-tight text-balance">
           Slide {slideId} threw while rendering
         </h2>
         <p className="text-muted-foreground text-sm leading-7">
           The rest of the deck still works. Keep presenting with the arrow keys
           or the command center, and fix this slide afterwards.
         </p>
-        <pre className="overflow-x-auto rounded-xl border border-border/70 bg-card/80 p-4 font-mono text-destructive text-sm">
+        <pre className="border-border/70 bg-card/80 text-destructive overflow-x-auto rounded-xl border p-4 font-mono text-sm">
           {message}
         </pre>
       </div>

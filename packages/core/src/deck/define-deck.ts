@@ -3,7 +3,7 @@ import { resolveSlides } from "./resolve-slides"
 import { resolveTheme } from "./theme"
 import type { Deck, DeckConfig, DeckRoutes, SlideDefaults } from "./types"
 
-const trailingSlash = /\/$/
+const trailingSlash = /\/$/u
 
 function routePath(path: string, field: string) {
   if (!(path.startsWith("/") && path !== "/")) {

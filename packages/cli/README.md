@@ -16,17 +16,17 @@ npm run dev
 
 Every command treats the current directory as the deck.
 
-| Command | What it does |
-| --- | --- |
-| `deckard init <dir>` | Write a new deck |
-| `deckard validate` | The deck resolves, the theme is coherent, registry paths exist |
-| `deckard doctor` | Node, package resolution, the stylesheet import, the deck, the routes |
-| `deckard check-overflow` | Exits 1 naming any slide the canvas clips |
-| `deckard screenshots` | One PNG per slide at canvas size |
-| `deckard contact-sheet` | Every slide in one grid image |
-| `deckard export pdf` | One page per slide at canvas size |
-| `deckard add <item>` | Install a block or switch to a built-in theme |
-| `deckard eject theme` | Copy the theme's source into the deck |
+| Command                  | What it does                                                          |
+| ------------------------ | --------------------------------------------------------------------- |
+| `deckard init <dir>`     | Write a new deck                                                      |
+| `deckard validate`       | The deck resolves, the theme is coherent, registry paths exist        |
+| `deckard doctor`         | Node, package resolution, the stylesheet import, the deck, the routes |
+| `deckard check-overflow` | Exits 1 naming any slide the canvas clips                             |
+| `deckard screenshots`    | One PNG per slide at canvas size                                      |
+| `deckard contact-sheet`  | Every slide in one grid image                                         |
+| `deckard export pdf`     | One page per slide at canvas size                                     |
+| `deckard add <item>`     | Install a block or switch to a built-in theme                         |
+| `deckard eject theme`    | Copy the theme's source into the deck                                 |
 
 `validate` and `check-overflow` exit non-zero and name the slide, so an agent can run them and act on the output.
 

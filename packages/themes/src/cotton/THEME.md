@@ -56,16 +56,16 @@ only fetched by a deck that sets a character in it.
 
 | Token                      | Used by                               |
 | -------------------------- | ------------------------------------- |
-| `--slide-title-size`       | hero, breaker, statement headlines     |
-| `--slide-heading-size`     | the `h1` on a content slide            |
-| `--slide-subheading-size`  | an `h2` or `h3` inside a slide body    |
-| `--slide-lead-size`        | the sentence under a headline          |
-| `--slide-body-size`        | bullet copy, the main text of a slide  |
-| `--slide-code-size`        | the type inside a `CodeBlock`          |
-| `--slide-support-size`     | captions, grid copy, metadata rows     |
-| `--slide-label-size`       | eyebrows and other uppercase labels    |
-| `--slide-figure-size`      | the figure in a metrics block          |
-| `--slide-figure-unit-size` | the unit suffix beside that figure     |
+| `--slide-title-size`       | hero, breaker, statement headlines    |
+| `--slide-heading-size`     | the `h1` on a content slide           |
+| `--slide-subheading-size`  | an `h2` or `h3` inside a slide body   |
+| `--slide-lead-size`        | the sentence under a headline         |
+| `--slide-body-size`        | bullet copy, the main text of a slide |
+| `--slide-code-size`        | the type inside a `CodeBlock`         |
+| `--slide-support-size`     | captions, grid copy, metadata rows    |
+| `--slide-label-size`       | eyebrows and other uppercase labels   |
+| `--slide-figure-size`      | the figure in a metrics block         |
+| `--slide-figure-unit-size` | the unit suffix beside that figure    |
 
 Labels are the body face at weight 500 rather than the mono one. The mono face is
 kept for the folio, the column index, the note number, the timeline date, the

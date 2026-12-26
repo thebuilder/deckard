@@ -10,11 +10,11 @@ import type { PreviewColorMode } from "./slide-previews"
 export const playgroundUrl = (
   process.env.DECKARD_PLAYGROUND_URL ??
   "https://deckard-playground.thebuilder.dk"
-).replace(/\/+$/, "")
+).replace(/\/+$/u, "")
 
 export const playgroundOrigin = new URL(playgroundUrl).origin
 
-export interface PlaygroundView {
+interface PlaygroundView {
   mode?: PreviewColorMode
   theme?: string
 }

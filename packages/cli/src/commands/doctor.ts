@@ -20,7 +20,7 @@ interface Check {
 
 const minimumNode = "20.9.0"
 const styleImport = '@import "@thebuilder/deckard-core/styles.css"'
-const versionPattern = /^(\d+)\.(\d+)\.(\d+)/
+const versionPattern = /^(\d+)\.(\d+)\.(\d+)/u
 
 const routeAdapters = [
   { adapter: "createSlideRoute", file: "app/slides/[id]/page.tsx" },

@@ -1,6 +1,6 @@
 const commentPattern = /\/\*[\s\S]*?\*\//g
-const customPropertyPattern = /(--[\w-]+)\s*:/g
-const darkPattern = /\bdark\b/
+const customPropertyPattern = /(--[\w-]+)\s*:/gu
+const darkPattern = /\bdark\b/u
 const backgroundPattern =
   /data-slide-background\s*[~^|*$]?=\s*["']([^"']+)["']/g
 
@@ -9,7 +9,7 @@ interface CssRule {
   selector: string
 }
 
-export interface ThemeCssReport {
+interface ThemeCssReport {
   /** Background variant names the stylesheet selects, whatever it paints them with. */
   backgrounds: string[]
   darkOnlyTokens: string[]

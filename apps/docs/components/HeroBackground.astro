@@ -8,13 +8,6 @@
  * hero copy readable whatever the effect is doing, and fades the bottom edge
  * into the page background so the section below continues from it.
  */
-import type { HeroVariantId } from "./hero/hero-effect"
-
-interface Props {
-  variant: HeroVariantId
-}
-
-const { variant } = Astro.props
 ---
 
 <div aria-hidden="true" class="hero-backdrop">

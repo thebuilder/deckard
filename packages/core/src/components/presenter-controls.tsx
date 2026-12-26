@@ -3,11 +3,11 @@
 import { MonitorUp } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import type { SlideSummary } from "../deck/types"
-import {
-  PRESENTER_CHANNEL_NAME,
-  type PresenterChannelMessage,
-  type PresenterSlideState,
+import type {
+  PresenterChannelMessage,
+  PresenterSlideState,
 } from "../types/presenter"
+import { PRESENTER_CHANNEL_NAME } from "../types/presenter"
 import { Button } from "../ui/button"
 import { useSlideStepper } from "./slide-stepper"
 
@@ -202,7 +202,7 @@ export function PresenterPopoutButton({
   return (
     <Button
       aria-label="Open presenter view"
-      className="border-border/70 bg-background/80 text-muted-foreground backdrop-blur-sm hover:bg-accent/70 hover:text-foreground"
+      className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
       onClick={open}
       size="icon-sm"
       title="Open presenter view"

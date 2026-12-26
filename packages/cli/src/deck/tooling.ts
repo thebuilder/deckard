@@ -10,7 +10,7 @@ import { projectRoot, resolveFromProject } from "../project.ts"
 // them.
 export const toolingPackages = ["playwright", "pdf-lib"] as const
 
-export type ToolingPackage = (typeof toolingPackages)[number]
+type ToolingPackage = (typeof toolingPackages)[number]
 
 async function loadFromDeck<T>(name: ToolingPackage): Promise<T> {
   const resolved = resolveFromProject(name)

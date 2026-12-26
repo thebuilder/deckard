@@ -24,35 +24,35 @@ size. `apps/playground/deck/deck.ts` names it, and its document sits in
 Compose the body from the blocks in `apps/playground/app/slides/blocks/`. Write
 new markup only when none of these fits.
 
-| Block                                     | Use it for                                        |
-| ----------------------------------------- | ------------------------------------------------- |
-| `HeroSlide` (templates.tsx)               | the opener, one headline and a credit row         |
-| `HeroSplitSlide` (templates.tsx)          | the opener with its facts stood up in a rail      |
-| `HeroCenteredSlide` (templates.tsx)       | the centered opener, with an optional pill badge  |
-| `BreakerSlide` (templates.tsx)            | a section divider, with an optional index         |
-| `MinimalBreakerSlide` (templates.tsx)     | a rule and a title, centered, with no index       |
-| `StatementSlide` (templates.tsx)          | one sentence at display size                      |
-| `CodeSplitSlide` (templates.tsx)          | a block one side, numbered notes the other        |
-| `ContentSlideCard` (templates.tsx)        | intro copy above a bordered panel                 |
-| `OpenContentSlide` (templates.tsx)        | the same intro with no panel                      |
-| `FocusSlide` (templates.tsx)              | one block, no heading                             |
-| `BulletList` (collections.tsx)            | four to six numbered points                       |
-| `RevealList` (collections.tsx)            | points revealed in order with `SlideStep`         |
-| `ContentsList` (collections.tsx)          | an agenda: numeral, section, folio                |
-| `ColumnGrid` (collections.tsx)            | parallel points as ruled, numbered columns        |
-| `FeatureGrid` (collections.tsx)           | three parallel cards                              |
-| `CardGrid` (collections.tsx)              | cards on two or three columns, one of them tinted |
-| `StatGrid` (metrics.tsx)                  | two to four figures with their comparisons        |
-| `QuoteSlide` (prose.tsx)                  | someone else's sentence, attributed on a rule     |
-| `ProseSlide` (prose.tsx)                  | a label rail beside running copy                  |
-| `DataTable` (tables.tsx)                  | columns of figures, one row highlighted           |
-| `Timeline` (tables.tsx)                   | milestones as columns on one rule                 |
-| `LogList` (tables.tsx)                    | timestamped rows with a status                    |
-| `ImageShowcaseSlide` (media.tsx)          | copy left, one image right, caption under it      |
-| `MediaPair` (media.tsx)                   | two captioned frames side by side                 |
-| `MediaGallery` (media.tsx)                | captioned frames on a grid                        |
-| `FullscreenMediaSlide` (media.tsx)        | an image or video bleeding to every canvas edge   |
-| `Eyebrow`, `SlideHeading` (typography.tsx)| your own layout, with the deck's type rhythm      |
+| Block                                      | Use it for                                        |
+| ------------------------------------------ | ------------------------------------------------- |
+| `HeroSlide` (templates.tsx)                | the opener, one headline and a credit row         |
+| `HeroSplitSlide` (templates.tsx)           | the opener with its facts stood up in a rail      |
+| `HeroCenteredSlide` (templates.tsx)        | the centered opener, with an optional pill badge  |
+| `BreakerSlide` (templates.tsx)             | a section divider, with an optional index         |
+| `MinimalBreakerSlide` (templates.tsx)      | a rule and a title, centered, with no index       |
+| `StatementSlide` (templates.tsx)           | one sentence at display size                      |
+| `CodeSplitSlide` (templates.tsx)           | a block one side, numbered notes the other        |
+| `ContentSlideCard` (templates.tsx)         | intro copy above a bordered panel                 |
+| `OpenContentSlide` (templates.tsx)         | the same intro with no panel                      |
+| `FocusSlide` (templates.tsx)               | one block, no heading                             |
+| `BulletList` (collections.tsx)             | four to six numbered points                       |
+| `RevealList` (collections.tsx)             | points revealed in order with `SlideStep`         |
+| `ContentsList` (collections.tsx)           | an agenda: numeral, section, folio                |
+| `ColumnGrid` (collections.tsx)             | parallel points as ruled, numbered columns        |
+| `FeatureGrid` (collections.tsx)            | three parallel cards                              |
+| `CardGrid` (collections.tsx)               | cards on two or three columns, one of them tinted |
+| `StatGrid` (metrics.tsx)                   | two to four figures with their comparisons        |
+| `QuoteSlide` (prose.tsx)                   | someone else's sentence, attributed on a rule     |
+| `ProseSlide` (prose.tsx)                   | a label rail beside running copy                  |
+| `DataTable` (tables.tsx)                   | columns of figures, one row highlighted           |
+| `Timeline` (tables.tsx)                    | milestones as columns on one rule                 |
+| `LogList` (tables.tsx)                     | timestamped rows with a status                    |
+| `ImageShowcaseSlide` (media.tsx)           | copy left, one image right, caption under it      |
+| `MediaPair` (media.tsx)                    | two captioned frames side by side                 |
+| `MediaGallery` (media.tsx)                 | captioned frames on a grid                        |
+| `FullscreenMediaSlide` (media.tsx)         | an image or video bleeding to every canvas edge   |
+| `Eyebrow`, `SlideHeading` (typography.tsx) | your own layout, with the deck's type rhythm      |
 
 Prefer an explicit variant component over a boolean prop. `ContentSlideCard`,
 `OpenContentSlide`, and `FocusSlide` are three components rather than one with a

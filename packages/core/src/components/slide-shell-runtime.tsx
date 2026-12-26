@@ -61,7 +61,7 @@ export function SlideShellRuntime({
             The root drops its sideways overscroll, which Chrome turns into a
             history step on a touchscreen, so a swipe pages the deck once. */}
         <div
-          className="group/shell relative pointer-coarse:flex h-svh w-full pointer-coarse:flex-col pointer-coarse:justify-center overflow-hidden bg-background text-foreground [:root:has(&)]:overscroll-x-none"
+          className="group/shell bg-background text-foreground relative h-svh w-full overflow-hidden pointer-coarse:flex pointer-coarse:flex-col pointer-coarse:justify-center [:root:has(&)]:overscroll-x-none"
           data-slide-chrome={isPreview || controlsHidden ? "hidden" : undefined}
         >
           <SlideViewParamsBoundary />

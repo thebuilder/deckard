@@ -1,7 +1,8 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import { type ReactNode, useEffect, useRef } from "react"
+import type { ReactNode } from "react"
+import { useEffect, useRef } from "react"
 import { useIsPresenterPreview } from "./slide-context"
 
 interface StaticMediaBoundaryProps {
@@ -43,7 +44,6 @@ export function StaticMediaBoundary({
   useEffect(() => {
     const root = rootRef.current
 
-    // biome-ignore lint/suspicious/noUnnecessaryConditions: TypeScript types ref.current as nullable, so the guard is required to compile
     if (!root) {
       return
     }

@@ -60,25 +60,25 @@ there, against their own `deck/` directory.
 
 All of these run from the root.
 
-| Command                    | What it does                                                |
-| -------------------------- | ----------------------------------------------------------- |
-| `pnpm dev`                 | playground on :3000                                          |
-| `pnpm build`               | builds every app                                             |
-| `pnpm typecheck`           | `tsc` across the workspace                                   |
-| `pnpm test`                | vitest, node and browser projects                            |
-| `pnpm lint`                | ultracite fix, warnings are errors                           |
-| `pnpm analyze`             | fallow dead code, duplication, health                        |
+| Command                    | What it does                                                                                   |
+| -------------------------- | ---------------------------------------------------------------------------------------------- |
+| `pnpm dev`                 | playground on :3000                                                                            |
+| `pnpm build`               | builds every app                                                                               |
+| `pnpm typecheck`           | `tsc` across the workspace                                                                     |
+| `pnpm test`                | vitest, node and browser projects                                                              |
+| `pnpm lint`                | ultracite fix, warnings are errors                                                             |
+| `pnpm analyze`             | fallow dead code, duplication, health                                                          |
 | `pnpm cli:build`           | builds `@thebuilder/deckard-core`, `@thebuilder/deckard-themes`, and `@thebuilder/deckard-cli` |
-| `pnpm deck:validate`       | deck resolves, theme is coherent, registry paths exist       |
-| `pnpm deck:doctor`         | node, package resolution, stylesheet import, deck, routes    |
-| `pnpm deck:check-overflow` | fails listing slides that lose content to the canvas edge, the chrome, or a clipped box |
-| `pnpm deck:screenshots`    | one PNG per slide at canvas size, `--light` for light mode   |
-| `pnpm deck:contact-sheet`  | every screenshot in one grid image for review                |
-| `pnpm export:pdf`          | one PDF page per slide at canvas size                        |
-| `pnpm registry:build`      | compiles `registry.json` into `apps/docs/public/r`           |
-| `pnpm smoke:package`       | packs `@thebuilder/deckard-core` and builds a scratch app against it    |
-| `pnpm smoke:registry`      | installs the registry into a scratch app and builds it       |
-| `pnpm smoke:cli`           | `deckard init` from the packed CLI on pnpm and npm, then build, validate, shoot it |
+| `pnpm deck:validate`       | deck resolves, theme is coherent, registry paths exist                                         |
+| `pnpm deck:doctor`         | node, package resolution, stylesheet import, deck, routes                                      |
+| `pnpm deck:check-overflow` | fails listing slides that lose content to the canvas edge, the chrome, or a clipped box        |
+| `pnpm deck:screenshots`    | one PNG per slide at canvas size, `--light` for light mode                                     |
+| `pnpm deck:contact-sheet`  | every screenshot in one grid image for review                                                  |
+| `pnpm export:pdf`          | one PDF page per slide at canvas size                                                          |
+| `pnpm registry:build`      | compiles `registry.json` into `apps/docs/public/r`                                             |
+| `pnpm smoke:package`       | packs `@thebuilder/deckard-core` and builds a scratch app against it                           |
+| `pnpm smoke:registry`      | installs the registry into a scratch app and builds it                                         |
+| `pnpm smoke:cli`           | `deckard init` from the packed CLI on pnpm and npm, then build, validate, shoot it             |
 
 `deck:validate` takes about a second. Run it after any structural change: a new
 slug, a moved slide module, a theme edit, a registry path. Run
