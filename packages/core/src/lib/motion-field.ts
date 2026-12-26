@@ -48,9 +48,14 @@ const defaultSpeed = 1
 // every capture of a slide is the same picture.
 const frozenSeconds = 8
 
-// Half the CSS size in each axis is the quality tradeoff the source template
-// makes, and a field is a gradient, so it survives the upscale.
-const resolutionScale = 0.5
+// The backing store as a fraction of the CSS size in each axis. A field is a
+// gradient, so it survives the upscale. Half is what the source template uses.
+// The aurora costs the most per pixel and is the softest, so it goes lower.
+const resolutionScales: Record<SlideMotionField, number> = {
+  aurora: 1 / 3,
+  wash: 0.5,
+  waves: 0.5,
+}
 const smallestSide = 2
 
 const fieldPrograms: Record<SlideMotionField, number> = {
@@ -59,49 +64,58 @@ const fieldPrograms: Record<SlideMotionField, number> = {
   waves: 1,
 }
 
-const vertexSource = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"
+const vertexSource = `#version 300 es
+in vec2 p; void main(){ gl_Position=vec4(p,0.,1.); }`
 
-// u_v selects the program: soft blobs of light gathered in the bottom left
-// corner, an undulating horizontal band, or a soft fbm wash with a dither. The
-// last two come from the source template and vignette toward the edges.
+// u_v selects the program: a soft curtain of light rising from the bottom edge,
+// an undulating horizontal band, or a soft fbm wash with a dither. The last two
+// come from the source template and vignette toward the edges.
 //
-// aurora() drifts four blobs, one per light, through slow noise. The strongest
-// blob at a pixel owns most of its color, which keeps the lights saturated where
-// they meet, and the mix is done in linear color. Over a dark ground the light
-// adds up. Over a light one there is nothing left to add, so it tints instead.
-const fragmentSource = `precision highp float;
+// aurora() warps the canvas twice through slow noise, then lights it from the
+// bottom edge, highest toward the right. The mix is done in linear color. Over a
+// dark ground the light adds up. Over a light one there is nothing left to add,
+// so it tints instead. Its clock is offset so the frozen frame lands on a settled
+// shape. The noise hashes integers, so every GPU draws the same shapes.
+const fragmentSource = `#version 300 es
+precision highp float; precision highp int;
 uniform vec2 u_res; uniform float u_t; uniform vec3 u_c1,u_c2,u_c3,u_c4,u_c5; uniform int u_v;
+out vec4 o;
 float hs(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }
 float nz(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(hs(i),hs(i+vec2(1.,0.)),f.x), mix(hs(i+vec2(0.,1.)),hs(i+vec2(1.,1.)),f.x), f.y); }
 float fbm(vec2 p){ float s=0.0,a=0.5; for(int k=0;k<5;k++){ s+=a*nz(p); p*=2.03; a*=0.5; } return s; }
-vec3 gr(vec3 p){ p=fract(p*vec3(.1031,.1030,.0973)); p+=dot(p,p.yxz+33.33);
-  return fract((p.xxy+p.yxx)*p.zyx)*2.0-1.0; }
-float gn(vec3 p){ vec3 i=floor(p), f=fract(p), u=f*f*f*(f*(f*6.0-15.0)+10.0); vec2 e=vec2(0.,1.);
+vec3 gr(ivec3 i){ uvec3 v=uvec3(i)*1664525u+1013904223u;
+  v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y; v^=v>>16u;
+  v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y;
+  return vec3(v)/2147483648.0-1.0; }
+float gn(vec3 p){ ivec3 i=ivec3(floor(p)); vec3 f=fract(p), u=f*f*f*(f*(f*6.0-15.0)+10.0); ivec2 e=ivec2(0,1); vec2 d=vec2(0.,1.);
   return 0.9*mix(
-    mix(mix(dot(gr(i),f),dot(gr(i+e.yxx),f-e.yxx),u.x),
-        mix(dot(gr(i+e.xyx),f-e.xyx),dot(gr(i+e.yyx),f-e.yyx),u.x),u.y),
-    mix(mix(dot(gr(i+e.xxy),f-e.xxy),dot(gr(i+e.yxy),f-e.yxy),u.x),
-        mix(dot(gr(i+e.xyy),f-e.xyy),dot(gr(i+e.yyy),f-e.yyy),u.x),u.y),u.z); }
+    mix(mix(dot(gr(i),f),dot(gr(i+e.yxx),f-d.yxx),u.x),
+        mix(dot(gr(i+e.xyx),f-d.xyx),dot(gr(i+e.yyx),f-d.yyx),u.x),u.y),
+    mix(mix(dot(gr(i+e.xxy),f-d.xxy),dot(gr(i+e.yxy),f-d.yxy),u.x),
+        mix(dot(gr(i+e.xyy),f-d.xyy),dot(gr(i+e.yyy),f-d.yyy),u.x),u.y),u.z); }
 vec3 lin(vec3 c){ return pow(c,vec3(2.2)); }
-float blob(vec2 p, vec2 c, float r){ vec2 d=(p-c)/r; return exp(-dot(d,d)); }
-vec3 aurora(vec2 uv, float t){
-  vec2 p=vec2(uv.x*u_res.x/u_res.y,uv.y)*1.5;
-  p+=0.3*vec2(gn(vec3(p*1.4,t*0.08)),gn(vec3(p*1.4+vec2(5.2,1.3),t*0.08)));
-  float a=t*0.16;
-  vec4 b=vec4(
-    1.1*blob(p,vec2(0.12+0.10*sin(a*1.1),0.02+0.06*cos(a)),0.31),
-    1.1*blob(p,vec2(0.46+0.10*cos(a*0.9),0.10+0.08*sin(a*1.3)),0.38),
-    0.9*blob(p,vec2(0.16+0.10*sin(a*0.8+2.0),0.40+0.07*cos(a*1.1)),0.34),
-    0.7*blob(p,vec2(0.80+0.08*sin(a*0.7+1.0),0.28+0.10*cos(a*0.9+4.0)),0.38));
-  float light=length(b)*(1.0-smoothstep(0.7,1.0,uv.x))*(1.0-smoothstep(0.7,1.0,uv.y));
-  vec4 w=b*b; w/=dot(w,vec4(1.0))+1e-6;
-  vec3 c=w.x*lin(u_c2)+w.y*lin(u_c3)+w.z*lin(u_c4)+w.w*lin(u_c5);
+vec3 aurora(vec2 uv, float s){
+  float t=49.608+s*0.5, w=u_res.x/u_res.y;
+  vec2 p=vec2((uv.x-0.5)*w,uv.y)*1.3;
+  vec2 a=vec2(gn(vec3(p*0.55,t*0.11)),gn(vec3(p*0.55+vec2(5.2,1.3),t*0.11)));
+  vec2 q=p+1.32*a;
+  vec2 b=vec2(gn(vec3(q*0.8+vec2(1.7,9.2),t*0.14)),gn(vec3(q*0.8+vec2(8.3,2.8),t*0.14)));
+  vec2 r=q+0.77*b;
+  float crest=0.56*(0.8+0.7*gn(vec3(r.x*0.4,t*0.07,3.1)));
+  float pool=mix(1.0-smoothstep(0.288,1.728,abs(r.x/(0.65*w)-0.7)),1.0,0.5);
+  float y=max(uv.y+1.1*(a.y*0.25+b.y*0.12),0.0);
+  float body=pow(smoothstep(0.0,1.0,1.0-y/(1.25*crest*mix(0.45,1.0,pool))),1.85);
+  float dens=smoothstep(0.0,1.0,0.5+0.55*gn(vec3(r*0.6,t*0.1+11.0)));
+  float light=body*pool*pool*(0.3+0.95*dens);
+  float k=clamp(0.1+(y/crest)*0.5+(dens-0.5)*0.7+b.x*0.6+a.x*0.4,0.0,1.0)*3.0;
+  vec3 c=mix(mix(mix(lin(u_c2),lin(u_c3),smoothstep(0.0,1.0,k)),lin(u_c4),smoothstep(1.0,2.0,k)),lin(u_c5),smoothstep(2.0,3.0,k));
   vec3 ground=lin(u_c1);
-  vec3 lit=ground+(1.0-ground)*(1.0-exp(-c*light*1.7));
-  vec3 tinted=mix(ground,c,1.0-exp(-light*1.6));
+  vec3 lit=ground+(1.0-ground)*(1.0-exp(-c*light*1.3));
+  vec3 tinted=mix(ground,c,1.0-exp(-light*2.6));
   vec3 col=pow(mix(lit,tinted,smoothstep(0.3,0.6,dot(ground,vec3(0.2126,0.7152,0.0722)))),vec3(1.0/2.2));
-  return col+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))-0.5)/255.0;
+  float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))-0.5;
+  return col+n/255.0;
 }
 void main(){
   vec2 uv = gl_FragCoord.xy/u_res;
@@ -109,7 +123,7 @@ void main(){
   float t = u_t;
   vec3 col;
   if(u_v==0){
-    gl_FragColor = vec4(aurora(uv,t),1.0);
+    o = vec4(aurora(uv,t),1.0);
     return;
   } else if(u_v==1){
     float a = sin(p.x*2.2 + t*0.22) + sin(p.x*3.7 - t*0.15)*0.6;
@@ -124,7 +138,7 @@ void main(){
     col += hs(floor(gl_FragCoord.xy*0.5))*0.035;
   }
   col *= mix(0.84,1.0,smoothstep(1.25,0.25,length(uv-0.5)));
-  gl_FragColor = vec4(col,1.0);
+  o = vec4(col,1.0);
 }`
 
 // One triangle large enough to cover the viewport, which is one draw call and
@@ -143,7 +157,7 @@ interface Field {
   colors: number[]
   drawn: boolean
   frozen: boolean
-  gl: WebGLRenderingContext
+  gl: WebGL2RenderingContext
   height: number
   program: SlideMotionField
   speed: number
@@ -251,7 +265,7 @@ function readSpeed(canvas: HTMLCanvasElement): number {
 }
 
 function compile(
-  gl: WebGLRenderingContext,
+  gl: WebGL2RenderingContext,
   type: number,
   source: string
 ): WebGLShader | null {
@@ -273,7 +287,7 @@ function compile(
   return null
 }
 
-function link(gl: WebGLRenderingContext): WebGLProgram | null {
+function link(gl: WebGL2RenderingContext): WebGLProgram | null {
   const vertex = compile(gl, gl.VERTEX_SHADER, vertexSource)
   const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource)
 
@@ -302,7 +316,7 @@ function link(gl: WebGLRenderingContext): WebGLProgram | null {
 
 function createContext(canvas: HTMLCanvasElement) {
   try {
-    return canvas.getContext("webgl", {
+    return canvas.getContext("webgl2", {
       alpha: false,
       antialias: false,
       powerPreference: "low-power",
@@ -367,6 +381,7 @@ function isPaintable(canvas: HTMLCanvasElement): boolean {
 
 function draw(field: Field, seconds: number) {
   const { gl, uniforms } = field
+  const resolutionScale = resolutionScales[field.program]
   const width = Math.max(
     smallestSide,
     Math.round(field.canvas.clientWidth * resolutionScale)
@@ -515,7 +530,7 @@ function release(field: Field) {
 /**
  * Paint a canvas with one of the shader fields, and join it to the page's loop.
  *
- * Returns null when the browser has no WebGL to give, which leaves the canvas
+ * Returns null when the browser has no WebGL 2 to give, which leaves the canvas
  * transparent over whatever the theme painted underneath it.
  */
 export function startMotionField(

@@ -68,9 +68,14 @@ async function settledRect(
   const fitted = config.width * expectedScale(boxWidth, boxHeight, config)
 
   await vi.waitUntil(
-    () => Math.abs(stage.getBoundingClientRect().width - fitted) < 0.5,
-    // The observer reports on a painted frame, and a busy CI machine can hold
-    // WebKit's back for longer than the default second.
+    () => {
+      // The observer reports on a rendered frame. The slide here is an empty
+      // box, so a resize leaves nothing to paint, and WebKit renders no frame
+      // for seconds unless one is asked for.
+      requestAnimationFrame(() => undefined)
+
+      return Math.abs(stage.getBoundingClientRect().width - fitted) < 0.5
+    },
     { timeout: 5000 }
   )
 

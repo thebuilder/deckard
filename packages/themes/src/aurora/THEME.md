@@ -1,10 +1,10 @@
 # Aurora theme
 
 Northern lights over a dark blue-green sheet. The hero, breaker, statement, and
-closing backgrounds gather soft blobs of lime, green, blue, and violet light in
-the top right corner, away from the copy. Every other slide is a flat sheet with
-rounded cards. Light mode tints near-white with the same
-colors. The theme opens in dark.
+closing backgrounds carry a soft curtain of lime, green, blue, and violet light
+along one edge, highest toward the right. Every other slide is a flat sheet with
+rounded cards. Light mode tints near-white with mint, cyan, blue, and violet. The
+theme opens in dark.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.aurora-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
@@ -40,9 +40,10 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 - `default`: the flat sheet.
 - `grid`: a square grid in `--slide-grid-color`.
 - `spotlight`: the card color, edge to edge.
-- `hero`: the largest light, over a headline at the lower left.
-- `statement` and `closing`: the same light, a size smaller.
-- `breaker`: the smallest, so a centered title stays clear of it.
+- `breaker`: the light rises from the bottom edge, under a centered title.
+- `statement`: the same light, lower, to leave room for a long statement.
+- `hero` and `closing`: the light comes down from the top edge, because the copy
+  sits at the lower left.
 - `accent`: the accent color across the canvas, with the text in
   `--primary-foreground`.
 - `none`: nothing.
@@ -50,21 +51,23 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 ## The motion field
 
 `index.ts` maps four background names to a motion field, and the runtime draws
-each one in a WebGL canvas inside the background layer. The light gathers in
-one corner of the canvas and fades out before the far edges.
+each one in a WebGL 2 canvas inside the background layer. The light rises from
+the bottom edge of the canvas and fades into the sheet.
 
 - `--slide-motion-color-1` is the sheet, `var(--background)`. Set it to anything
   else and the canvas shows up as a rectangle.
-- `--slide-motion-color-2` to `--slide-motion-color-5` are the four blobs, from
-  the corner outward. Light mode has its own set.
-- `--aurora-size` is how far the light reaches into the slide, set per background.
-- With no WebGL, and in previews, `::before` paints still blobs in the same
-  corner.
+- `--slide-motion-color-2` to `--slide-motion-color-5` are the light, from
+  the edge outward. Light mode has its own set.
+- `--aurora-height` is the height of the canvas, and so how far the light
+  reaches. `--aurora-flip: 1 -1` moves it to the top edge. Both are set per
+  background.
+- With no WebGL 2, and in previews, `::before` paints a still version in the same
+  place.
 - With reduced motion, and in screenshots and PDF exports, the field holds one
   frame.
 
-After changing a motion color, check the header and the headline on a hero and a
-breaker slide in both modes.
+After changing a motion color, check the header, the headline, and the counter on
+a hero and a statement slide in both modes.
 
 ## Blocks
 
@@ -74,9 +77,9 @@ breaker slide in both modes.
 
 ## Header and footer
 
-On a slide with light the header and footer take full-strength ink, and each
-piece of header text is backed by the sheet's color so it stays readable when the
-light passes behind it. The current slide number and the progress line are
+On a slide with light the header and footer take full-strength ink. Header text
+and the counter are backed by the sheet's color, so they stay readable when the
+light passes behind them. The current slide number and the progress line are
 in the accent. `--slide-chrome-size` and `--slide-chrome-foreground` set the
 size and color.
 

@@ -138,7 +138,7 @@ function withoutWebgl() {
       id: string,
       ...rest: unknown[]
     ) {
-      if (id === "webgl" || id === "webgl2") {
+      if (id === "webgl2") {
         return null
       }
 
@@ -149,18 +149,18 @@ function withoutWebgl() {
 
 const hasWebgl = (() => {
   try {
-    return Boolean(document.createElement("canvas").getContext("webgl"))
+    return Boolean(document.createElement("canvas").getContext("webgl2"))
   } catch {
     return false
   }
 })()
 
 function countDraws() {
-  return vi.spyOn(WebGLRenderingContext.prototype, "drawArrays")
+  return vi.spyOn(WebGL2RenderingContext.prototype, "drawArrays")
 }
 
 function countTimes() {
-  return vi.spyOn(WebGLRenderingContext.prototype, "uniform1f")
+  return vi.spyOn(WebGL2RenderingContext.prototype, "uniform1f")
 }
 
 // Three frames is enough for a running field to have drawn more than once and
@@ -282,7 +282,7 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
   })
 
   test("repeats the last color a theme sets in the ones it leaves out", async () => {
-    const colors = vi.spyOn(WebGLRenderingContext.prototype, "uniform3f")
+    const colors = vi.spyOn(WebGL2RenderingContext.prototype, "uniform3f")
 
     render({ motion: "frozen" })
 
@@ -339,7 +339,7 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
   })
 
   test("releases the context and stops drawing on unmount", async () => {
-    const contexts: WebGLRenderingContext[] = []
+    const contexts: WebGL2RenderingContext[] = []
     const original = HTMLCanvasElement.prototype.getContext
 
     vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(
@@ -350,8 +350,8 @@ describe.skipIf(!hasWebgl)("freezing a motion background", () => {
       ) {
         const context = Reflect.apply(original, this, [id, ...rest])
 
-        if (id === "webgl" && context) {
-          contexts.push(context as WebGLRenderingContext)
+        if (id === "webgl2" && context) {
+          contexts.push(context as WebGL2RenderingContext)
         }
 
         return context

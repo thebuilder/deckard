@@ -218,7 +218,7 @@ export function PresenterPopoutButton({
   return (
     <Button
       aria-label="Open presenter view"
-      className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
+      className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground hover:bg-accent/70 dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
       onClick={open}
       size="icon-sm"
       title="Open presenter view"

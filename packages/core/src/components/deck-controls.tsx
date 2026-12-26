@@ -305,7 +305,7 @@ export function DeckControls({
         <Button
           aria-expanded={isRevealed}
           aria-label={isRevealed ? "Hide deck controls" : "Show deck controls"}
-          className="border-border/70 bg-background/80 text-muted-foreground pointer-events-auto backdrop-blur-sm pointer-coarse:hidden"
+          className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground pointer-events-auto backdrop-blur-sm pointer-coarse:hidden"
           onClick={togglePinned}
           size="icon-sm"
           type="button"
@@ -344,7 +344,7 @@ export function DeckControls({
 
         <Button
           aria-label="Previous slide"
-          className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
+          className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground hover:bg-accent/70 dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
           disabled={!hasPrevious}
           onClick={goPrevious}
           size="icon-sm"

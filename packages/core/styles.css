@@ -256,7 +256,7 @@
   /*
    * The canvas the motion background paints in, over whatever the theme painted
    * on .slide-background. That layer shows while the runtime loads, when the
-   * browser has no WebGL, and when the context is lost, so a theme paints a
+   * browser has no WebGL 2, and when the context is lost, so a theme paints a
    * still version of every variant it animates.
    */
   [data-slide-canvas] [data-slide-motion] {
@@ -320,7 +320,7 @@
  *   [data-slide-motion-state]      what that canvas is doing: "running",
  *                                  "frozen" on its one deterministic frame, or
  *                                  "unavailable" when the browser gave the
- *                                  runtime no WebGL to draw with
+ *                                  runtime no WebGL 2 to draw with
  *   [data-slide-header]            the header row
  *   [data-slide-header-brand]      the deck name, as a link
  *   [data-slide-header-title]      the current slide's own title

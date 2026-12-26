@@ -214,13 +214,13 @@ export const aurora: SlideTheme = {
 
 | Field | What it draws |
 | --- | --- |
-| `aurora` | Four soft blobs of light that drift around the bottom left corner of the canvas. They fade into `--slide-motion-color-1`, and the remaining motion colors are the blobs, from the corner outward. |
+| `aurora` | A soft curtain of light that rises from the bottom edge of the canvas, highest toward the right. It fades into `--slide-motion-color-1`, and the remaining motion colors are the light, from the edge outward. |
 | `waves` | A horizontal band that undulates. |
 | `wash` | A soft noise field with a dither. |
 
-`aurora` adds light to a dark ground and tints a light one. Set its first color to the slide's background and it leaves no edge, so a theme can size and rotate the canvas to choose the corner and how far the light reaches. The colours and the speed come from the `--slide-motion-*` tokens, so the theme sets them per variant and per color mode in its stylesheet. A variant the theme never names is a CSS background like any other, and a deck whose theme names none never loads the WebGL runtime: it is fetched by the canvas component on mount.
+`aurora` adds light to a dark ground and tints a light one. Set its first color to the slide's background and it leaves no line where the light ends, so a theme can flip the canvas to light the top edge and set its height to choose how far the light reaches. The colours and the speed come from the `--slide-motion-*` tokens, so the theme sets them per variant and per color mode in its stylesheet. A variant the theme never names is a CSS background like any other, and a deck whose theme names none never loads the WebGL runtime: it is fetched by the canvas component on mount.
 
-One `requestAnimationFrame` loop drives every canvas on the page, and it skips a canvas that is off screen or has collapsed to nothing. Backing stores are half the canvas size in each axis.
+One `requestAnimationFrame` loop drives every canvas on the page, and it skips a canvas that is off screen or has collapsed to nothing. Backing stores are a fraction of the canvas size in each axis, and `aurora` uses the smallest.
 
 #### Freezing
 
@@ -239,7 +239,7 @@ The canvas reports which of the two it is doing on `data-slide-motion-state`, va
 
 The canvas mounts once the slide has read its URL, and never in a preview: an overview thumbnail, or the page the presenter console loads with `presenterPreview=1`. Until then, and in every preview, the background the theme painted underneath is the slide and the runtime is not fetched.
 
-#### When there is no WebGL
+#### When there is no WebGL 2
 
 The canvas is hidden, reports `data-slide-motion-state="unavailable"`, and the background the theme painted underneath is the slide. The same holds while the runtime is loading and if the context is lost mid-presentation, so paint a still background for every variant you animate.
 

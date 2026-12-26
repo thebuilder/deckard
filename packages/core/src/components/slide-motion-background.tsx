@@ -56,7 +56,7 @@ function useCapturing() {
 /**
  * The canvas a theme paints a slide background in. It sits over whatever the
  * theme painted on `.slide-background`, which is what a viewer sees while the
- * runtime loads, when WebGL is unavailable, and when the context is lost.
+ * runtime loads, when WebGL 2 is unavailable, and when the context is lost.
  *
  * The canvas mounts only once the slide knows its URL and knows it is not a
  * presenter preview. Until then, and in every presenter preview, the painted
