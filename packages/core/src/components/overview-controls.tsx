@@ -58,7 +58,7 @@ export function OverviewButton(props: OverviewLinkProps) {
   return (
     <Button
       aria-label="Show all slides"
-      className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
+      className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground hover:bg-accent/70 dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
       onClick={open}
       size="icon-sm"
       title="Show all slides (O)"

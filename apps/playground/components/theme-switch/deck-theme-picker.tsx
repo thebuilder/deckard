@@ -26,7 +26,8 @@ function ThemeButton({
       aria-pressed={isCurrent}
       className={cn(
         "text-xs font-medium",
-        !isCurrent && "border-border/70 bg-background/80 backdrop-blur-sm"
+        !isCurrent &&
+          "border-border/70 bg-background/80 dark:bg-background/80 backdrop-blur-sm"
       )}
       onClick={select}
       size="sm"

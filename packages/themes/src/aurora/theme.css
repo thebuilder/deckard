@@ -272,13 +272,12 @@
 /*
  * The four variants with a motion field: hero, breaker, statement, and closing.
  *
- * The shader gathers its light in the bottom left corner of the slide and fades
- * into the sheet's own color before the far edges. The theme turns it into the
- * top right corner, which leaves the copy and the controls clear, and
- * --aurora-size sets how far each variant reaches into the slide.
+ * The light rises from the bottom edge, highest toward the right. A hero and a
+ * closing slide keep their copy low, so the theme flips the light to the top
+ * edge there. A statement can run to several lines, so its light stays lower.
  *
- * ::before paints still blobs in the same corner and colors, for a browser with
- * no WebGL and for previews.
+ * ::before paints a still version in the same place and colors, for a browser
+ * with no WebGL 2 and for previews.
  */
 
 .aurora-theme .slide-background {
@@ -298,18 +297,6 @@
   --slide-motion-color-5: #8a3cf0;
 }
 
-.aurora-theme .slide-background {
-  --aurora-size: 92%;
-}
-
-.aurora-theme .slide-background[data-slide-background="hero"] {
-  --aurora-size: 108%;
-}
-
-.aurora-theme .slide-background[data-slide-background="breaker"] {
-  --aurora-size: 78%;
-}
-
 .aurora-theme
   .slide-background:is(
     [data-slide-background="hero"],
@@ -319,11 +306,21 @@
   )::before,
 .aurora-theme .slide-background [data-slide-motion] {
   position: absolute;
-  /* Past the edge, so the turned box leaves no hairline there. */
-  inset: -2px -2px auto auto;
-  width: var(--aurora-size);
-  height: var(--aurora-size);
-  rotate: 180deg;
+  inset: auto 0 0;
+  height: var(--aurora-height, 100%);
+  scale: var(--aurora-flip, none);
+}
+
+.aurora-theme
+  .slide-background:is(
+    [data-slide-background="hero"],
+    [data-slide-background="closing"]
+  ) {
+  --aurora-flip: 1 -1;
+}
+
+.aurora-theme .slide-background[data-slide-background="statement"] {
+  --aurora-height: 62%;
 }
 
 .aurora-theme
@@ -336,22 +333,30 @@
   content: "";
   background-image:
     radial-gradient(
-      24% 42% at 4% 100%,
+      22% 28% at 0% 104%,
       var(--slide-motion-color-2),
       transparent
     ),
     radial-gradient(
-      28% 54% at 20% 90%,
+      46% 42% at 52% 106%,
       var(--slide-motion-color-3),
       transparent
     ),
-    radial-gradient(28% 54% at 4% 66%, var(--slide-motion-color-4), transparent),
     radial-gradient(
-      30% 56% at 38% 74%,
-      var(--slide-motion-color-5),
+      40% 46% at 100% 100%,
+      var(--slide-motion-color-3),
+      transparent
+    ),
+    radial-gradient(
+      46% 50% at 86% 92%,
+      var(--slide-motion-color-4),
+      transparent
+    ),
+    radial-gradient(
+      32% 30% at 100% 62%,
+      color-mix(in oklab, var(--slide-motion-color-5) 40%, transparent),
       transparent
     );
-  background-repeat: no-repeat;
   opacity: 0.8;
 }
 
@@ -380,8 +385,8 @@
   );
 }
 
-/* Header text is backed by the sheet's own color, which shows only where the
- * light passes behind it. The shadow is the padding, so nothing moves. */
+/* Header text and the counter are backed by the sheet's own color, which shows
+ * only where the light passes behind them. The shadow is the padding, so nothing moves. */
 
 .aurora-theme:is(
     [data-slide-background="hero"],
@@ -389,8 +394,7 @@
     [data-slide-background="statement"],
     [data-slide-background="closing"]
   )
-  [data-slide-header]
-  > * {
+  :is([data-slide-header] > *, [data-slide-counter]) {
   --aurora-backing: color-mix(in oklab, var(--background) 72%, transparent);
 
   background-color: var(--aurora-backing);

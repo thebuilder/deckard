@@ -100,7 +100,7 @@ export function SlideCommandCenter({
     <>
       <Button
         aria-label="Go to slide"
-        className="border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
+        className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground hover:bg-accent/70 dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
         onClick={openDialog}
         size="icon-sm"
         title="Go to slide (Cmd K)"
