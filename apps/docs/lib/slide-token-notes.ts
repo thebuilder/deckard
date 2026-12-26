@@ -134,7 +134,7 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   },
   "slide-motion-color-5": {
     group: "backgrounds",
-    note: "The outer fringe in aurora. Unset, it repeats the one before",
+    note: "The fourth light in aurora, the one furthest from the corner. Unset, it repeats the one before",
   },
   "slide-motion-speed": {
     group: "backgrounds",

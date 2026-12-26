@@ -39,7 +39,7 @@ const requiredColors = 3
 const speedToken = "--slide-motion-speed"
 
 // The template's range. Below the floor the field reads as stalled, above the
-// ceiling the curtains strobe.
+// ceiling the light strobes.
 const slowest = 0.2
 const fastest = 2.5
 const defaultSpeed = 1
@@ -61,14 +61,14 @@ const fieldPrograms: Record<SlideMotionField, number> = {
 
 const vertexSource = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"
 
-// u_v selects the program: light that spills up from the bottom edge, an
-// undulating horizontal band, or a soft fbm wash with a dither. The last two
-// come from the source template and vignette toward the edges.
+// u_v selects the program: soft blobs of light gathered in the bottom left
+// corner, an undulating horizontal band, or a soft fbm wash with a dither. The
+// last two come from the source template and vignette toward the edges.
 //
-// aurora() warps its coordinates through two rounds of noise, which is what
-// makes the light run like liquid, and mixes its four lights in linear color.
-// Over a dark ground the light adds up. Over a light one there is nothing left
-// to add, so it tints the ground instead.
+// aurora() drifts four blobs, one per light, through slow noise. The strongest
+// blob at a pixel owns most of its color, which keeps the lights saturated where
+// they meet, and the mix is done in linear color. Over a dark ground the light
+// adds up. Over a light one there is nothing left to add, so it tints instead.
 const fragmentSource = `precision highp float;
 uniform vec2 u_res; uniform float u_t; uniform vec3 u_c1,u_c2,u_c3,u_c4,u_c5; uniform int u_v;
 float hs(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453); }
@@ -84,29 +84,22 @@ float gn(vec3 p){ vec3 i=floor(p), f=fract(p), u=f*f*f*(f*(f*6.0-15.0)+10.0); ve
     mix(mix(dot(gr(i+e.xxy),f-e.xxy),dot(gr(i+e.yxy),f-e.yxy),u.x),
         mix(dot(gr(i+e.xyy),f-e.xyy),dot(gr(i+e.yyy),f-e.yyy),u.x),u.y),u.z); }
 vec3 lin(vec3 c){ return pow(c,vec3(2.2)); }
-vec3 lights(float k){ float x=clamp(k,0.0,1.0)*3.0;
-  vec3 c=mix(lin(u_c2),lin(u_c3),smoothstep(0.0,1.0,x));
-  c=mix(c,lin(u_c4),smoothstep(1.0,2.0,x));
-  return mix(c,lin(u_c5),smoothstep(2.0,3.0,x)); }
+float blob(vec2 p, vec2 c, float r){ vec2 d=(p-c)/r; return exp(-dot(d,d)); }
 vec3 aurora(vec2 uv, float t){
-  vec2 p=vec2((uv.x-0.5)*u_res.x/u_res.y,uv.y)*1.5;
-  vec2 w1=vec2(gn(vec3(p*0.6,t*0.11)),gn(vec3(p*0.6+vec2(5.2,1.3),t*0.11)));
-  vec2 q=p+w1*1.2;
-  vec2 w2=vec2(gn(vec3(q*0.9+vec2(1.7,9.2),t*0.14)),gn(vec3(q*0.9+vec2(8.3,2.8),t*0.14)));
-  vec2 r=q+w2*0.7;
-  float fold=gn(vec3(r.x*1.7,r.y*0.25,t*0.1+7.0));
-  float fine=gn(vec3(r.x*7.0,r.y*0.35-t*0.03,t*0.13+5.0))+0.5*gn(vec3(r.x*17.0,r.y*0.5,t*0.17+9.0));
-  float pool=1.0-smoothstep(0.25,1.0,abs(uv.x-0.5+w1.x*0.12)*2.0);
-  float crest=mix(0.3,1.0,pool)*(0.78+0.62*gn(vec3(r.x*0.5,t*0.07,3.1))+0.3*fold);
-  float y=max(uv.y+w1.y*0.25+w2.y*0.12,0.0)/max(crest,0.12);
-  float body=pow(1.0-smoothstep(0.0,1.15,y),1.25);
-  float dens=smoothstep(0.0,1.0,0.5+0.6*gn(vec3(r*0.7,t*0.1+11.0)));
-  float rays=1.0+(0.55*fine+0.5*fold)*smoothstep(0.05,0.6,y);
-  float light=body*pool*(0.45+0.9*dens)*max(rays,0.0);
-  float k=y*0.85+(dens-0.5)*-0.35+w2.x*0.35+(1.0-smoothstep(0.0,0.5,light))*0.35+0.05;
-  vec3 ground=lin(u_c1), c=lights(k);
+  vec2 p=vec2(uv.x*u_res.x/u_res.y,uv.y)*1.5;
+  p+=0.3*vec2(gn(vec3(p*1.4,t*0.08)),gn(vec3(p*1.4+vec2(5.2,1.3),t*0.08)));
+  float a=t*0.16;
+  vec4 b=vec4(
+    1.1*blob(p,vec2(0.12+0.10*sin(a*1.1),0.02+0.06*cos(a)),0.31),
+    1.1*blob(p,vec2(0.46+0.10*cos(a*0.9),0.10+0.08*sin(a*1.3)),0.38),
+    0.9*blob(p,vec2(0.16+0.10*sin(a*0.8+2.0),0.40+0.07*cos(a*1.1)),0.34),
+    0.7*blob(p,vec2(0.80+0.08*sin(a*0.7+1.0),0.28+0.10*cos(a*0.9+4.0)),0.38));
+  float light=length(b)*(1.0-smoothstep(0.7,1.0,uv.x))*(1.0-smoothstep(0.7,1.0,uv.y));
+  vec4 w=b*b; w/=dot(w,vec4(1.0))+1e-6;
+  vec3 c=w.x*lin(u_c2)+w.y*lin(u_c3)+w.z*lin(u_c4)+w.w*lin(u_c5);
+  vec3 ground=lin(u_c1);
   vec3 lit=ground+(1.0-ground)*(1.0-exp(-c*light*1.7));
-  vec3 tinted=mix(ground,c,1.0-exp(-light*3.0));
+  vec3 tinted=mix(ground,c,1.0-exp(-light*1.6));
   vec3 col=pow(mix(lit,tinted,smoothstep(0.3,0.6,dot(ground,vec3(0.2126,0.7152,0.0722)))),vec3(1.0/2.2));
   return col+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))-0.5)/255.0;
 }

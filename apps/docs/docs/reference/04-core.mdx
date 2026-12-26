@@ -214,11 +214,11 @@ export const aurora: SlideTheme = {
 
 | Field | What it draws |
 | --- | --- |
-| `aurora` | Folds of light that spill up from the bottom edge of the canvas and fade into `--slide-motion-color-1` on the other three. The remaining motion colors are the light, from the source outward. |
+| `aurora` | Four soft blobs of light that drift around the bottom left corner of the canvas. They fade into `--slide-motion-color-1`, and the remaining motion colors are the blobs, from the corner outward. |
 | `waves` | A horizontal band that undulates. |
 | `wash` | A soft noise field with a dither. |
 
-`aurora` adds light to a dark ground and tints a light one. Set its first color to the slide's background and it leaves no edge, so a theme can place, size, and rotate the canvas to choose where the light comes from. The colours and the speed come from the `--slide-motion-*` tokens, so the theme sets them per variant and per color mode in its stylesheet. A variant the theme never names is a CSS background like any other, and a deck whose theme names none never loads the WebGL runtime: it is fetched by the canvas component on mount.
+`aurora` adds light to a dark ground and tints a light one. Set its first color to the slide's background and it leaves no edge, so a theme can size and rotate the canvas to choose the corner and how far the light reaches. The colours and the speed come from the `--slide-motion-*` tokens, so the theme sets them per variant and per color mode in its stylesheet. A variant the theme never names is a CSS background like any other, and a deck whose theme names none never loads the WebGL runtime: it is fetched by the canvas component on mount.
 
 One `requestAnimationFrame` loop drives every canvas on the page, and it skips a canvas that is off screen or has collapsed to nothing. Backing stores are half the canvas size in each axis.
 
@@ -241,7 +241,7 @@ The canvas mounts once the slide has read its URL, and never in a preview: an ov
 
 #### When there is no WebGL
 
-The canvas paints nothing, reports `data-slide-motion-state="unavailable"`, and the background the theme painted underneath is the slide. The same holds while the runtime is loading and if the context is lost mid-presentation, so paint a still background for every variant you animate.
+The canvas is hidden, reports `data-slide-motion-state="unavailable"`, and the background the theme painted underneath is the slide. The same holds while the runtime is loading and if the context is lost mid-presentation, so paint a still background for every variant you animate.
 
 ### useSlideStepper
 

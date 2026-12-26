@@ -272,13 +272,12 @@
 /*
  * The four variants with a motion field: hero, breaker, statement, and closing.
  *
- * The shader draws light that spills up from the bottom edge of its canvas and
- * fades into the sheet's own color on the other three. Each variant places and
- * turns that canvas, so its light falls away from the copy: the hero from the
- * top right, a breaker from below the title, a statement from the top right
- * corner, the closing slide from the top.
+ * The shader gathers its light in the bottom left corner of the slide and fades
+ * into the sheet's own color before the far edges. The theme turns it into the
+ * top right corner, which leaves the copy and the controls clear, and
+ * --aurora-size sets how far each variant reaches into the slide.
  *
- * ::before paints a still glow in the same box and colors, for a browser with
+ * ::before paints still blobs in the same corner and colors, for a browser with
  * no WebGL and for previews.
  */
 
@@ -299,36 +298,16 @@
   --slide-motion-color-5: #8a3cf0;
 }
 
+.aurora-theme .slide-background {
+  --aurora-size: 92%;
+}
+
 .aurora-theme .slide-background[data-slide-background="hero"] {
-  --aurora-left: 14%;
-  --aurora-top: -14%;
-  --aurora-width: 112%;
-  --aurora-height: 92%;
-  --aurora-turn: 188deg;
+  --aurora-size: 108%;
 }
 
 .aurora-theme .slide-background[data-slide-background="breaker"] {
-  --aurora-left: 12%;
-  --aurora-top: 44%;
-  --aurora-width: 74%;
-  --aurora-height: 56%;
-  --aurora-turn: 0deg;
-}
-
-.aurora-theme .slide-background[data-slide-background="statement"] {
-  --aurora-left: 42%;
-  --aurora-top: -22%;
-  --aurora-width: 92%;
-  --aurora-height: 100%;
-  --aurora-turn: 222deg;
-}
-
-.aurora-theme .slide-background[data-slide-background="closing"] {
-  --aurora-left: 8%;
-  --aurora-top: -10%;
-  --aurora-width: 108%;
-  --aurora-height: 70%;
-  --aurora-turn: 176deg;
+  --aurora-size: 78%;
 }
 
 .aurora-theme
@@ -340,10 +319,11 @@
   )::before,
 .aurora-theme .slide-background [data-slide-motion] {
   position: absolute;
-  inset: var(--aurora-top) auto auto var(--aurora-left);
-  width: var(--aurora-width);
-  height: var(--aurora-height);
-  rotate: var(--aurora-turn);
+  /* Past the edge, so the turned box leaves no hairline there. */
+  inset: -2px -2px auto auto;
+  width: var(--aurora-size);
+  height: var(--aurora-size);
+  rotate: 180deg;
 }
 
 .aurora-theme
@@ -356,44 +336,23 @@
   content: "";
   background-image:
     radial-gradient(
-      26% 34% at 56% 102%,
-      var(--slide-motion-color-2) 10%,
+      24% 42% at 4% 100%,
+      var(--slide-motion-color-2),
       transparent
     ),
     radial-gradient(
-      42% 58% at 47% 102%,
-      var(--slide-motion-color-3) 35%,
+      28% 54% at 20% 90%,
+      var(--slide-motion-color-3),
       transparent
     ),
+    radial-gradient(28% 54% at 4% 66%, var(--slide-motion-color-4), transparent),
     radial-gradient(
-      36% 74% at 60% 102%,
-      var(--slide-motion-color-4) 35%,
+      30% 56% at 38% 74%,
+      var(--slide-motion-color-5),
       transparent
-    ),
-    radial-gradient(
-      30% 92% at 38% 102%,
-      var(--slide-motion-color-5) 20%,
-      transparent 95%
-    ),
-    radial-gradient(
-      28% 86% at 68% 102%,
-      var(--slide-motion-color-5) 20%,
-      transparent 95%
     );
   background-repeat: no-repeat;
   opacity: 0.8;
-  mask-image:
-    linear-gradient(to top, #000 20%, transparent 92%),
-    repeating-conic-gradient(
-      from -80deg at 50% 150%,
-      #000 0 1deg,
-      rgb(0 0 0 / 74%) 4deg,
-      #000 5deg,
-      rgb(0 0 0 / 86%) 9deg,
-      #000 11deg
-    );
-  mask-repeat: no-repeat;
-  mask-composite: intersect;
 }
 
 .aurora-theme

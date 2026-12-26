@@ -1,9 +1,9 @@
 # Aurora theme
 
 Northern lights over a dark blue-green sheet. The hero, breaker, statement, and
-closing backgrounds draw folds of light, from lime at the source through green
-and blue to a violet fringe, and keep it away from the copy. Every other slide is
-a flat sheet with rounded cards. Light mode tints near-white with the same
+closing backgrounds gather soft blobs of lime, green, blue, and violet light in
+the top right corner, away from the copy. Every other slide is a flat sheet with
+rounded cards. Light mode tints near-white with the same
 colors. The theme opens in dark.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
@@ -40,10 +40,9 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 - `default`: the flat sheet.
 - `grid`: a square grid in `--slide-grid-color`.
 - `spotlight`: the card color, edge to edge.
-- `hero`: light from the top right, over a headline at the lower left.
-- `breaker`: light rising from the bottom edge, under the title.
-- `statement`: light from the top right corner, beside the sentence.
-- `closing`: light from the top edge, nearly full width.
+- `hero`: the largest light, over a headline at the lower left.
+- `statement` and `closing`: the same light, a size smaller.
+- `breaker`: the smallest, so a centered title stays clear of it.
 - `accent`: the accent color across the canvas, with the text in
   `--primary-foreground`.
 - `none`: nothing.
@@ -51,19 +50,16 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 ## The motion field
 
 `index.ts` maps four background names to a motion field, and the runtime draws
-each one in a WebGL canvas inside the background layer. The light spills up from
-the bottom edge of the canvas and fades out before the other three.
+each one in a WebGL canvas inside the background layer. The light gathers in
+one corner of the canvas and fades out before the far edges.
 
 - `--slide-motion-color-1` is the sheet, `var(--background)`. Set it to anything
   else and the canvas shows up as a rectangle.
-- `--slide-motion-color-2` to `--slide-motion-color-5` are the light, from the
-  source to the outer fringe. Light mode has its own set.
-- `--aurora-left`, `--aurora-top`, `--aurora-width`, `--aurora-height`, and
-  `--aurora-turn` place the canvas for one background. They are set together, once
-  per background. Keep the bottom edge of the turned canvas outside the slide or
-  on its edge, because the light stops there.
-- With no WebGL, and in previews, `::before` paints a still glow in the same
-  place.
+- `--slide-motion-color-2` to `--slide-motion-color-5` are the four blobs, from
+  the corner outward. Light mode has its own set.
+- `--aurora-size` is how far the light reaches into the slide, set per background.
+- With no WebGL, and in previews, `::before` paints still blobs in the same
+  corner.
 - With reduced motion, and in screenshots and PDF exports, the field holds one
   frame.
 

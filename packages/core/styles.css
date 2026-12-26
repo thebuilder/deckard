@@ -267,6 +267,11 @@
     height: 100%;
   }
 
+  /* A canvas that got a context and then failed is opaque black. */
+  [data-slide-canvas] [data-slide-motion-state="unavailable"] {
+    visibility: hidden;
+  }
+
   /* --slide-progress is the position in the deck as a fraction, set by the runtime. */
   [data-slide-canvas] [data-slide-progress] {
     position: absolute;
