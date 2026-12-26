@@ -7,17 +7,15 @@ import {
   type ThemePreviewSlide,
   themePreviewPath,
 } from "../lib/slide-previews"
-import { galleryTheme, type ThemeName, themeNames } from "../lib/theme-gallery"
+import { type ThemeName, themeNames } from "../lib/theme-gallery"
 
 interface Props {
-  mode?: PreviewColorMode
   slide?: ThemePreviewSlide
   theme?: ThemeName
 }
 
 const { slide = "opening", theme = themeNames[0] as ThemeName } = Astro.props
-const mode = Astro.props.mode ?? galleryTheme[theme].homeMode
-const src = playgroundHref(`/example/${slide}`, { mode, theme })
+const href = playgroundHref(`/example/${slide}`, { theme })
 const modes: PreviewColorMode[] = ["light", "dark"]
 ---
 
@@ -27,31 +25,38 @@ const modes: PreviewColorMode[] = ["light", "dark"]
  * Any element on the page with data-live-deck-theme or data-live-deck-mode
  * drives it: the chips and buttons here, and the theme cards and "Try it"
  * buttons elsewhere. The pick is posted into the frame, which switches in place
- * and stays on the slide the reader walked to. Until the frame paints, the
- * capture of the same slide stands in, and it is what a reader with no script
- * keeps.
+ * and stays on the slide the reader walked to.
+ *
+ * The deck opens in the page's color mode and changes with the header toggle.
+ * Only the browser knows that mode, so the script sets the frame's address.
+ * Until the frame paints, the capture of the same slide stands in, and it is
+ * what a reader with no script keeps.
  */}
 <figure
   class="live-deck not-prose"
   data-live-deck
-  data-mode={mode}
   data-origin={playgroundOrigin}
   data-theme={theme}
 >
   <div class="live-deck-window">
-    <img
-      alt=""
-      class="live-deck-poster"
-      decoding="async"
-      height="720"
-      src={previewSrc(themePreviewPath(theme, slide, mode))}
-      width="1280"
-    />
+    {
+      modes.map((mode) => (
+        <img
+          alt=""
+          class="live-deck-poster"
+          data-mode={mode}
+          decoding="async"
+          height="720"
+          loading="lazy"
+          src={previewSrc(themePreviewPath(theme, slide, mode))}
+          width="1280"
+        />
+      ))
+    }
     <iframe
       allow="fullscreen"
       class="live-deck-frame"
       loading="lazy"
-      src={src}
       title="The Deckard example presentation, running live"
     ></iframe>
   </div>
@@ -59,21 +64,16 @@ const modes: PreviewColorMode[] = ["light", "dark"]
   <figcaption class="live-deck-bar">
     <div aria-label="Theme" class="live-deck-themes" role="group">
       {
-        themeNames.map((name) => {
-          const home = galleryTheme[name].homeMode
-
-          return (
-            <button
-              aria-pressed={name === theme ? "true" : "false"}
-              class="live-deck-chip"
-              data-live-deck-mode={home}
-              data-live-deck-theme={name}
-              type="button"
-            >
-              {name}
-            </button>
-          )
-        })
+        themeNames.map((name) => (
+          <button
+            aria-pressed={name === theme ? "true" : "false"}
+            class="live-deck-chip"
+            data-live-deck-theme={name}
+            type="button"
+          >
+            {name}
+          </button>
+        ))
       }
     </div>
 
@@ -82,7 +82,7 @@ const modes: PreviewColorMode[] = ["light", "dark"]
         {
           modes.map((option) => (
             <button
-              aria-pressed={option === mode ? "true" : "false"}
+              aria-pressed="false"
               data-live-deck-mode={option}
               type="button"
             >
@@ -94,7 +94,7 @@ const modes: PreviewColorMode[] = ["light", "dark"]
       <a
         class="live-deck-open"
         data-live-deck-open
-        href={src}
+        href={href}
         rel="noopener"
         target="_blank"
       >
@@ -124,6 +124,10 @@ const modes: PreviewColorMode[] = ["light", "dark"]
 
 <script>
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
+
+  function pageMode() {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light"
+  }
 
   function post(root: HTMLElement) {
     root
@@ -168,8 +172,6 @@ const modes: PreviewColorMode[] = ["light", "dark"]
       url.searchParams.set("mode", root.dataset.mode ?? "")
       open.href = url.toString()
     }
-
-    post(root)
   }
 
   function handleClick(event: MouseEvent) {
@@ -189,6 +191,7 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     // With one on the page, it switches the deck and brings it into view.
     event.preventDefault()
     show(root, control.dataset.liveDeckTheme, control.dataset.liveDeckMode)
+    post(root)
 
     if (!root.contains(control)) {
       root.scrollIntoView({
@@ -206,10 +209,20 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     for (const root of roots) {
       root.dataset.wired = ""
 
-      root.querySelector(".live-deck-frame")?.addEventListener("load", () => {
-        root.dataset.state = "live"
-        post(root)
-      })
+      show(root, undefined, pageMode())
+
+      const frame = root.querySelector<HTMLIFrameElement>(".live-deck-frame")
+      const open = root.querySelector<HTMLAnchorElement>(
+        "[data-live-deck-open]"
+      )
+
+      if (frame && open) {
+        frame.addEventListener("load", () => {
+          root.dataset.state = "live"
+          post(root)
+        })
+        frame.src = open.href
+      }
     }
 
     // Controls that only make sense beside a live deck wait for one.
@@ -238,6 +251,32 @@ const modes: PreviewColorMode[] = ["light", "dark"]
       }
     }
   }
+
+  // The header toggle moves every deck on the page, over a mode picked in the
+  // deck's own bar. The client router rewrites the attribute with the same
+  // value, which is not a change.
+  let lastPageMode = pageMode()
+
+  function followPageMode() {
+    const mode = pageMode()
+
+    if (mode === lastPageMode) {
+      return
+    }
+
+    lastPageMode = mode
+
+    for (const root of document.querySelectorAll<HTMLElement>(
+      "[data-live-deck][data-wired]"
+    )) {
+      show(root, undefined, mode)
+      post(root)
+    }
+  }
+
+  new MutationObserver(followPageMode).observe(document.documentElement, {
+    attributeFilter: ["data-theme"],
+  })
 
   window.addEventListener("message", handleMessage)
 
