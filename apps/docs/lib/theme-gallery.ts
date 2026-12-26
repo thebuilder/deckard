@@ -21,7 +21,7 @@ const galleryCopy = {
     summary: "A printed poster. Heavy rules, capitals, signal red.",
   },
   aurora: {
-    summary: "Curtains of green light behind the opener and the breaks.",
+    summary: "Northern lights behind the opener, the breaks, and the close.",
   },
   blueprint: {
     summary: "A drawing sheet. Border, grid, and dimension lines.",

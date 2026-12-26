@@ -272,44 +272,42 @@
 /*
  * The four variants with a motion field: hero, breaker, statement, and closing.
  *
- * The shader draws into a short, wide canvas that is then stretched down the
- * slide, which pulls its noise into upright curtains. The first motion color is
- * the neutral of the blend, black for screen in dark mode and white for multiply
- * in light, so only the curtains reach the sheet. The box ends above the lower
- * half of the slide, where a rail or a lead sits.
+ * The shader gathers its light in the bottom left corner of the slide and fades
+ * into the sheet's own color before the far edges. The theme turns it into the
+ * top right corner, which leaves the copy and the controls clear, and
+ * --aurora-size sets how far each variant reaches into the slide.
  *
- * ::before paints still curtains in the same box, for a browser with no WebGL.
+ * ::before paints still blobs in the same corner and colors, for a browser with
+ * no WebGL and for previews.
  */
 
 .aurora-theme .slide-background {
-  --slide-motion-color-1: #ffffff;
-  --slide-motion-color-2: oklch(0.86 0.13 166);
-  --slide-motion-color-3: oklch(0.86 0.09 205);
-  --aurora-blend: multiply;
-  --aurora-top: -34%;
-  --aurora-tint-start: 22%;
-  --aurora-tint-end: 52%;
-  --aurora-sides: linear-gradient(to right, transparent 34%, #000 78%);
+  --slide-motion-color-1: var(--background);
+  --slide-motion-color-2: #b4ee3c;
+  --slide-motion-color-3: #2fd79b;
+  --slide-motion-color-4: #4f8dff;
+  --slide-motion-color-5: #a274ff;
 }
 
 .aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
   .slide-background,
 .aurora-theme:where([data-slide-color-mode="dark"]) .slide-background {
-  --slide-motion-color-1: #000000;
-  --slide-motion-color-2: oklch(0.64 0.16 160);
-  --slide-motion-color-3: oklch(0.5 0.1 205);
-  --aurora-blend: screen;
+  --slide-motion-color-2: #b6ff2e;
+  --slide-motion-color-3: #19e68c;
+  --slide-motion-color-4: #2a6bff;
+  --slide-motion-color-5: #8a3cf0;
 }
 
-.aurora-theme
-  .slide-background:is(
-    [data-slide-background="breaker"],
-    [data-slide-background="closing"]
-  ) {
-  --aurora-top: -58%;
-  --aurora-tint-start: 0%;
-  --aurora-tint-end: 34%;
-  --aurora-sides: linear-gradient(to right, transparent 8%, #000 60%);
+.aurora-theme .slide-background {
+  --aurora-size: 92%;
+}
+
+.aurora-theme .slide-background[data-slide-background="hero"] {
+  --aurora-size: 108%;
+}
+
+.aurora-theme .slide-background[data-slide-background="breaker"] {
+  --aurora-size: 78%;
 }
 
 .aurora-theme
@@ -321,15 +319,11 @@
   )::before,
 .aurora-theme .slide-background [data-slide-motion] {
   position: absolute;
-  inset: var(--aurora-top) auto auto -15%;
-  width: 130%;
-  height: 20%;
-  mix-blend-mode: var(--aurora-blend);
-  mask-image:
-    linear-gradient(to bottom, #000 72%, transparent), var(--aurora-sides);
-  mask-composite: intersect;
-  transform: rotate(-6deg) skewX(-12deg) scaleY(5.5);
-  transform-origin: 50% 0;
+  /* Past the edge, so the turned box leaves no hairline there. */
+  inset: -2px -2px auto auto;
+  width: var(--aurora-size);
+  height: var(--aurora-size);
+  rotate: 180deg;
 }
 
 .aurora-theme
@@ -341,62 +335,32 @@
   )::before {
   content: "";
   background-image:
-    linear-gradient(to bottom, var(--slide-motion-color-1) 20%, transparent 78%),
-    repeating-linear-gradient(
-      to right,
-      var(--slide-motion-color-1) 0,
-      transparent 1.1% 1.6%,
-      var(--slide-motion-color-1) 3.7%
+    radial-gradient(
+      24% 42% at 4% 100%,
+      var(--slide-motion-color-2),
+      transparent
     ),
-    repeating-linear-gradient(
-      to right,
-      transparent 0 2%,
-      var(--slide-motion-color-1) 4.4%,
-      transparent 7.3%
+    radial-gradient(
+      28% 54% at 20% 90%,
+      var(--slide-motion-color-3),
+      transparent
     ),
-    linear-gradient(
-      to right,
-      var(--slide-motion-color-2) 12%,
-      var(--slide-motion-color-1) 24%,
-      var(--slide-motion-color-3) 38%,
-      var(--slide-motion-color-2) 47%,
-      var(--slide-motion-color-3) 58%,
-      var(--slide-motion-color-2) 69%,
-      var(--slide-motion-color-1) 76%,
-      var(--slide-motion-color-2) 86%,
-      var(--slide-motion-color-3)
+    radial-gradient(28% 54% at 4% 66%, var(--slide-motion-color-4), transparent),
+    radial-gradient(
+      30% 56% at 38% 74%,
+      var(--slide-motion-color-5),
+      transparent
     );
+  background-repeat: no-repeat;
+  opacity: 0.8;
 }
-
-/* Under a running field the still curtains stay faintly, so the slide is never
- * empty between two sweeps. */
 
 .aurora-theme
   .slide-background:has(
     [data-slide-motion-state="running"],
     [data-slide-motion-state="frozen"]
   )::before {
-  opacity: 0.4;
-}
-
-/* Curtains turn from green to blue-green toward the top. */
-
-.aurora-theme
-  .slide-background:is(
-    [data-slide-background="hero"],
-    [data-slide-background="breaker"],
-    [data-slide-background="statement"],
-    [data-slide-background="closing"]
-  )::after {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background-image: linear-gradient(
-    174deg,
-    oklch(0.6 0.13 225) var(--aurora-tint-start),
-    oklch(0.6 0.13 225 / 0%) var(--aurora-tint-end)
-  );
-  mix-blend-mode: hue;
+  display: none;
 }
 
 /* The chrome sits on the field, so its rules take the ink at low strength. */
@@ -414,6 +378,24 @@
     var(--foreground) 18%,
     transparent
   );
+}
+
+/* Header text is backed by the sheet's own color, which shows only where the
+ * light passes behind it. The shadow is the padding, so nothing moves. */
+
+.aurora-theme:is(
+    [data-slide-background="hero"],
+    [data-slide-background="breaker"],
+    [data-slide-background="statement"],
+    [data-slide-background="closing"]
+  )
+  [data-slide-header]
+  > * {
+  --aurora-backing: color-mix(in oklab, var(--background) 72%, transparent);
+
+  background-color: var(--aurora-backing);
+  border-radius: 0.125rem;
+  box-shadow: 0 0 0 0.5rem var(--aurora-backing);
 }
 
 /* Block parts. */

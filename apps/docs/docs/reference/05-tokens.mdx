@@ -45,10 +45,12 @@ The `--slide-motion-*` tokens are read off the canvas by the animated background
 
 ```css
 .aurora-theme .slide-background[data-slide-background="hero"] {
-  --slide-motion-color-1: #0a0d1f;
-  --slide-motion-color-2: #3a2f86;
-  --slide-motion-color-3: #1c7c96;
-  background: linear-gradient(160deg, #0a0d1f, #1c2350);
+  --slide-motion-color-1: var(--background);
+  --slide-motion-color-2: #b6ff2e;
+  --slide-motion-color-3: #19e68c;
+  --slide-motion-color-4: #2a6bff;
+  --slide-motion-color-5: #8a3cf0;
+  background: radial-gradient(at 80% 0, #19e68c, #2a6bff 30%, var(--background) 60%);
 }
 ```
 

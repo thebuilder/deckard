@@ -15,8 +15,8 @@ export const aurora = {
   // gradient in theme.css, which is the slide when there is no WebGL.
   motion: {
     breaker: "aurora",
-    closing: "waves",
+    closing: "aurora",
     hero: "aurora",
-    statement: "wash",
+    statement: "aurora",
   },
 } satisfies SlideTheme
