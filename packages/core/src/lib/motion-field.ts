@@ -48,9 +48,14 @@ const defaultSpeed = 1
 // every capture of a slide is the same picture.
 const frozenSeconds = 8
 
-// Half the CSS size in each axis is the quality tradeoff the source template
-// makes, and a field is a gradient, so it survives the upscale.
-const resolutionScale = 0.5
+// The backing store as a fraction of the CSS size in each axis. A field is a
+// gradient, so it survives the upscale. Half is what the source template uses.
+// The aurora costs the most per pixel and is the softest, so it goes lower.
+const resolutionScales: Record<SlideMotionField, number> = {
+  aurora: 1 / 3,
+  wash: 0.5,
+  waves: 0.5,
+}
 const smallestSide = 2
 
 const fieldPrograms: Record<SlideMotionField, number> = {
@@ -84,28 +89,25 @@ vec3 gr(ivec3 i){ uvec3 v=uvec3(i)*1664525u+1013904223u;
   v.x+=v.y*v.z; v.y+=v.z*v.x; v.z+=v.x*v.y;
   return vec3(v)/2147483648.0-1.0; }
 float gn(vec3 p){ ivec3 i=ivec3(floor(p)); vec3 f=fract(p), u=f*f*f*(f*(f*6.0-15.0)+10.0); ivec2 e=ivec2(0,1); vec2 d=vec2(0.,1.);
-  return mix(
+  return 0.9*mix(
     mix(mix(dot(gr(i),f),dot(gr(i+e.yxx),f-d.yxx),u.x),
         mix(dot(gr(i+e.xyx),f-d.xyx),dot(gr(i+e.yyx),f-d.yyx),u.x),u.y),
     mix(mix(dot(gr(i+e.xxy),f-d.xxy),dot(gr(i+e.yxy),f-d.yxy),u.x),
         mix(dot(gr(i+e.xyy),f-d.xyy),dot(gr(i+e.yyy),f-d.yyy),u.x),u.y),u.z); }
-float gf(vec3 p){ vec3 k=vec3(17.3,9.1,4.7), q=p*2.03+k;
-  return 0.9*(gn(p)+0.07*(0.5*gn(q)+0.25*gn(q*2.03+k))); }
 vec3 lin(vec3 c){ return pow(c,vec3(2.2)); }
 vec3 aurora(vec2 uv, float s){
   float t=49.608+s*0.5, w=u_res.x/u_res.y;
   vec2 p=vec2((uv.x-0.5)*w,uv.y)*1.3;
-  vec2 a=vec2(gf(vec3(p*0.55,t*0.11)),gf(vec3(p*0.55+vec2(5.2,1.3),t*0.11)));
+  vec2 a=vec2(gn(vec3(p*0.55,t*0.11)),gn(vec3(p*0.55+vec2(5.2,1.3),t*0.11)));
   vec2 q=p+1.32*a;
-  vec2 b=vec2(gf(vec3(q*0.8+vec2(1.7,9.2),t*0.14)),gf(vec3(q*0.8+vec2(8.3,2.8),t*0.14)));
+  vec2 b=vec2(gn(vec3(q*0.8+vec2(1.7,9.2),t*0.14)),gn(vec3(q*0.8+vec2(8.3,2.8),t*0.14)));
   vec2 r=q+0.77*b;
-  float crest=0.56*(0.8+0.7*gf(vec3(r.x*0.4,t*0.07,3.1)));
+  float crest=0.56*(0.8+0.7*gn(vec3(r.x*0.4,t*0.07,3.1)));
   float pool=mix(1.0-smoothstep(0.288,1.728,abs(r.x/(0.65*w)-0.7)),1.0,0.5);
   float y=max(uv.y+1.1*(a.y*0.25+b.y*0.12),0.0);
   float body=pow(smoothstep(0.0,1.0,1.0-y/(1.25*crest*mix(0.45,1.0,pool))),1.85);
-  float dens=smoothstep(0.0,1.0,0.5+0.55*gf(vec3(r*0.6,t*0.1+11.0)));
-  float rays=mix(1.0,0.6+0.8*gf(vec3(r.x*2.6,r.y*0.3-t*0.04,t*0.09)),0.07);
-  float light=body*pool*pool*(0.3+0.95*dens*rays);
+  float dens=smoothstep(0.0,1.0,0.5+0.55*gn(vec3(r*0.6,t*0.1+11.0)));
+  float light=body*pool*pool*(0.3+0.95*dens);
   float k=clamp(0.1+(y/crest)*0.5+(dens-0.5)*0.7+b.x*0.6+a.x*0.4,0.0,1.0)*3.0;
   vec3 c=mix(mix(mix(lin(u_c2),lin(u_c3),smoothstep(0.0,1.0,k)),lin(u_c4),smoothstep(1.0,2.0,k)),lin(u_c5),smoothstep(2.0,3.0,k));
   vec3 ground=lin(u_c1);
@@ -113,7 +115,7 @@ vec3 aurora(vec2 uv, float s){
   vec3 tinted=mix(ground,c,1.0-exp(-light*2.6));
   vec3 col=pow(mix(lit,tinted,smoothstep(0.3,0.6,dot(ground,vec3(0.2126,0.7152,0.0722)))),vec3(1.0/2.2));
   float n=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715))))-0.5;
-  return col+n/255.0+n*0.0308*light;
+  return col+n/255.0;
 }
 void main(){
   vec2 uv = gl_FragCoord.xy/u_res;
@@ -379,6 +381,7 @@ function isPaintable(canvas: HTMLCanvasElement): boolean {
 
 function draw(field: Field, seconds: number) {
   const { gl, uniforms } = field
+  const resolutionScale = resolutionScales[field.program]
   const width = Math.max(
     smallestSide,
     Math.round(field.canvas.clientWidth * resolutionScale)

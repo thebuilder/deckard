@@ -220,7 +220,7 @@ export const aurora: SlideTheme = {
 
 `aurora` adds light to a dark ground and tints a light one. Set its first color to the slide's background and it leaves no line where the light ends, so a theme can flip the canvas to light the top edge and set its height to choose how far the light reaches. The colours and the speed come from the `--slide-motion-*` tokens, so the theme sets them per variant and per color mode in its stylesheet. A variant the theme never names is a CSS background like any other, and a deck whose theme names none never loads the WebGL runtime: it is fetched by the canvas component on mount.
 
-One `requestAnimationFrame` loop drives every canvas on the page, and it skips a canvas that is off screen or has collapsed to nothing. Backing stores are half the canvas size in each axis.
+One `requestAnimationFrame` loop drives every canvas on the page, and it skips a canvas that is off screen or has collapsed to nothing. Backing stores are a fraction of the canvas size in each axis, and `aurora` uses the smallest.
 
 #### Freezing
 
