@@ -52,13 +52,12 @@ A slide loses content when it runs past the canvas, when it runs under the heade
     measures the step on screen.
   </Step>
   <Step title="The overflow check">
-    `deckard check-overflow` builds the deck, opens every slide, and exits
-    non-zero with the same findings. It runs the same measurement as the
+    `deckard check-overflow` builds the deck, opens every slide in both color
+    modes, and exits non-zero with the same findings. It runs the same measurement as the
     amber ring, with every step revealed.
   </Step>
   <Step title="The contact sheet">
-    `deckard screenshots` then `deckard contact-sheet` puts the whole deck in
-    one grid. It catches the slide that fits but looks unfinished.
+    `deckard screenshots --sheet` puts the whole deck in one grid. It catches the slide that fits but looks unfinished.
   </Step>
 </Steps>
 

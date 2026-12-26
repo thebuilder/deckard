@@ -3,10 +3,16 @@ import { EventEmitter } from "node:events"
 import process from "node:process"
 
 import type { Page } from "playwright"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { resolveFromProject } from "../project.ts"
-import { openSlide, previewProfile, withCanvasSession } from "./preview.ts"
+import { loadDeck } from "./deck-module.ts"
+import {
+  openSlide,
+  previewProfile,
+  selectSlides,
+  withCanvasSession,
+} from "./preview.ts"
 
 vi.mock("node:child_process", () => ({
   spawn: vi.fn(),
@@ -18,13 +24,27 @@ vi.mock("../project.ts", () => ({
   resolveFromProject: vi.fn(),
 }))
 
+vi.mock("./deck-module.ts", () => ({ loadDeck: vi.fn() }))
+
 const entry = "C:\\My decks\\demo\\node_modules\\next\\dist\\bin\\next"
 const options = {
-  colorMode: "light" as const,
   port: 4567,
   profile: previewProfile,
   skipBuild: false,
 }
+
+const deck = {
+  slides: [
+    { href: "/slides/intro", id: "intro" },
+    { href: "/slides/2", id: "2" },
+    { href: "/slides/close", id: "close" },
+  ],
+  theme: { colorModes: ["light", "dark"] },
+} as unknown as Awaited<ReturnType<typeof loadDeck>>
+
+beforeEach(() => {
+  vi.mocked(loadDeck).mockResolvedValue(deck)
+})
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -41,6 +61,24 @@ describe("openSlide", () => {
     await expect(
       openSlide(page, "http://localhost:3412", "/slides/new", "dark")
     ).rejects.toThrow("/slides/new answered 404")
+  })
+})
+
+describe("selectSlides", () => {
+  const slides = ["intro", "figures", "3"].map((id, index) => ({
+    href: `/slides/${id}`,
+    id,
+    number: index + 1,
+  }))
+
+  it("keeps deck order and each slide's place in the deck", () => {
+    expect(selectSlides(slides, ["3", "intro"])).toEqual([slides[0], slides[2]])
+  })
+
+  it("names the ids the deck has when one is unknown", () => {
+    expect(() => selectSlides(slides, ["intro", "figure"])).toThrow(
+      'No slide "figure" in this deck. It has: intro, figures, 3.'
+    )
   })
 })
 
@@ -61,6 +99,14 @@ describe("Next process launch", () => {
       env: process.env,
       stdio: "inherit",
     })
+  })
+
+  it("fails on an unknown slide before it builds", async () => {
+    await expect(
+      withCanvasSession({ ...options, only: ["nope"] }, vi.fn())
+    ).rejects.toThrow('No slide "nope"')
+
+    expect(spawnSync).not.toHaveBeenCalled()
   })
 
   it("starts the preview through Node when reusing a build", async () => {

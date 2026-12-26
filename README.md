@@ -110,13 +110,14 @@ pnpm typecheck
 pnpm test                # node and browser projects, on chromium, firefox, and webkit
 pnpm build
 pnpm validate            # the deck resolves, the theme is coherent, registry paths exist
-pnpm check-overflow      # fails naming any slide that loses content
+pnpm check-overflow      # fails naming any slide that loses content, in light or dark
+pnpm deck:check-themes   # the same, for every built-in theme
 pnpm release:pack        # build, pack, inspect, then scaffold a deck from the tarballs
 ```
 
-To review a change by eye, run `pnpm deck:screenshots`, which writes one PNG per
-slide into `apps/playground/out/screenshots`, then `pnpm deck:contact-sheet`,
-which puts them in one image. `pnpm export:pdf` writes
+To review a change by eye, run `pnpm deck:screenshots --sheet`. It writes one PNG
+per slide into `apps/playground/out/screenshots`, and all of them in one image to
+`apps/playground/out/contact-sheet.png`. `pnpm export:pdf` writes
 `apps/playground/out/slides.pdf`.
 
 `registry.json` publishes the slide blocks. `pnpm registry:build` compiles it

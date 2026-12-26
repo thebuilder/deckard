@@ -1,3 +1,5 @@
+import type { ParsedArgs } from "../args.ts"
+import { booleanFlag } from "../args.ts"
 import type { ColorMode } from "../output.ts"
 
 // next-themes reads its stored choice before paint and prefers it, then the
@@ -7,6 +9,16 @@ import type { ColorMode } from "../output.ts"
 export const colorModeStorageKey = "theme"
 
 const colorModes: ColorMode[] = ["dark", "light"]
+
+/** The modes named with --light and --dark, or every mode the theme carries. */
+export function requestedColorModes(
+  args: ParsedArgs,
+  supported: readonly ColorMode[]
+): ColorMode[] {
+  const requested = colorModes.filter((mode) => booleanFlag(args, mode))
+
+  return requested.length > 0 ? requested : [...supported]
+}
 
 export function appliedColorMode(classNames: string[]): ColorMode | undefined {
   return colorModes.find((mode) => classNames.includes(mode))

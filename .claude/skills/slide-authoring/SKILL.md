@@ -250,6 +250,7 @@ Run these from the repository root.
 ```
 pnpm deck:validate        # deck resolves, theme is coherent, registry paths exist
 pnpm deck:check-overflow  # every slide fits the canvas, nonzero exit on clipping
+pnpm deck:check-themes    # the same check in every built-in theme
 pnpm deck:screenshots     # out/screenshots/<id>.png, dark by default, --light for light
 pnpm deck:contact-sheet   # out/contact-sheet.png, every slide in one grid
 ```
@@ -258,11 +259,14 @@ Run `pnpm deck:validate` after any structural change: a new slug, a moved file, 
 theme edit, a registry path. It loads the real deck in about a second.
 
 Run `pnpm deck:check-overflow` after changing slide content, and read the
-contact sheet before calling a deck done. Screenshots build the app first and
+contact sheet before calling a deck done. Pass `--slide intro,numbers` to either
+command to look at a few slides, and `--sheet` to `deck:screenshots` to get the
+contact sheet in the same run. Screenshots build the app first and
 reuse a fresh build, so the second run is fast.
 
-A change to a type size or a theme moves what fits, so run the check in both
-color modes (`--light`) and against every theme the deck might ship with.
+The check covers light and dark. A change to a type size, a block, or a theme
+also moves what fits in the other themes, so run `pnpm deck:check-themes` after
+one, or `--theme quorum,noir` for a few of them.
 Intrusion into the chrome band depends on the type scale, and a deck that clears
 the footer in one theme can run under it in another.
 

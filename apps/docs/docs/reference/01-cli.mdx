@@ -148,16 +148,18 @@ Run `doctor` when a deck that used to work stops, and `validate` when the slides
 ## deckard check-overflow
 
 ```bash
-deckard check-overflow --light
+deckard check-overflow --slide roadmap,figures
 ```
 
 | Flag | Value | Default |
 | --- | --- | --- |
-| `--light` | boolean | off, so **dark** |
+| `--light` | boolean | off, so **both modes** |
+| `--dark` | boolean | off, so **both modes** |
+| `--slide <ids>` | slide ids, comma-separated or repeated | every slide |
 | `--skip-build` | boolean | off |
 | `--port <n>` | positive integer | `3412` |
 
-Builds the deck, serves it, and opens every slide with every step revealed, `mountOnReveal` content included. It measures each one in canvas pixels, with a 1px tolerance:
+Builds the deck, serves it, and opens every slide with every step revealed, `mountOnReveal` content included. It does so in each color mode the theme carries, or in the one `--light` or `--dark` names. It measures each slide in canvas pixels, with a 1px tolerance:
 
 - **The canvas edge.** The slide frame, the header, and the footer against the canvas.
 - **The chrome band.** Nothing inside `[data-slide-frame]` may cross the top of `[data-slide-footer]` or the bottom of `[data-slide-header]`. Absolutely positioned parts are skipped, and so is a slide whose `layout` is `"fullscreen"`.
@@ -168,34 +170,50 @@ Content inside a `SlideScrollArea` is exempt from the last two.
 ```bash ~/my-talk
 deckard check-overflow
 
-5 slides fit the 1920x1080 canvas in dark mode, clear of the chrome and clipping nothing.
+5 slides fit the 1920x1080 canvas in light and dark mode, clear of the chrome and clipping nothing.
 ```
 
-Exits 1 listing every slide that loses content, naming the part by its `data-slide-*` or `data-stat-*` attribute, which band or which axis, and by how many pixels. A container and the rows it drags with it are one finding, reported against the outermost part.
+Exits 1 listing every slide that loses content, naming the part by its `data-slide-*` or `data-stat-*` attribute, which band or which axis, and by how many pixels. A container and the rows it drags with it are one finding, reported against the outermost part. Each line ends with the color modes it was found in when more than one was checked.
 
 ```bash ~/my-talk
 deckard check-overflow
 
-/slides/roadmap  slide content runs 794px below the canvas
+/slides/roadmap  slide content runs 794px below the canvas  (light and dark)
 1 of 6 slides lose content to the canvas edge, the chrome, or a box that hides it. Trim the content, or wrap the part that has to scroll in SlideScrollArea.
 ```
+
+A slide's id is its `slug`, or its position in the deck when it has none. A `--slide` id the deck does not have is an error that lists the ones it does, before anything is built.
 
 `next dev` runs the same measurement, `measureSlideLayout` from [`@thebuilder/deckard-core/layout`](/reference/core#entry-points), after every render. It rings the canvas in amber and logs the finding, for the step on screen.
 
 ## deckard screenshots
 
 ```bash
-deckard screenshots --max 5
+deckard screenshots --sheet
 ```
 
 | Flag | Value | Default |
 | --- | --- | --- |
 | `--light` | boolean | off, so **dark** |
+| `--slide <ids>` | slide ids, comma-separated or repeated | every slide |
 | `--max <n>` | positive integer | all slides |
+| `--out <dir>` | path, from the deck root | `out/screenshots` |
+| `--sheet` | boolean | off |
+| `--columns <n>` | positive integer, for `--sheet` | `4` |
 | `--skip-build` | boolean | off |
 | `--port <n>` | positive integer | `3411` |
 
-Writes `out/screenshots/<id>.png` per slide, with every step revealed, plus `out/screenshots/manifest.json`. Wipes the directory first.
+Writes `out/screenshots/<id>.png` per slide, with every step revealed, plus `out/screenshots/manifest.json`. Wipes the directory first. `--sheet` composes the [contact sheet](#deckard-contact-sheet) from the set once it is captured.
+
+`--out` writes the set to another directory, so the last one stays. Running it again replaces the PNGs that set's manifest lists and leaves other files alone. A directory that holds files and no screenshot manifest is an error.
+
+```bash
+deckard screenshots --out out/before --sheet
+# change the deck
+deckard screenshots --out out/after --sheet
+```
+
+That leaves `out/before-sheet.png` and `out/after-sheet.png` to compare.
 
 ## deckard contact-sheet
 
@@ -206,8 +224,9 @@ deckard contact-sheet --columns 5
 | Flag | Value | Default |
 | --- | --- | --- |
 | `--columns <n>` | positive integer | `4` |
+| `--from <dir>` | path, from the deck root | `out/screenshots` |
 
-Reads `out/screenshots/manifest.json` and composes `out/contact-sheet.png`. It builds and serves nothing, so run `deckard screenshots` first, and the sheet comes out in whichever color mode those were captured in.
+Reads `out/screenshots/manifest.json` and composes `out/contact-sheet.png`. With `--from`, it reads a set `screenshots --out` wrote and puts `<dir>-sheet.png` next to that directory. It builds and serves nothing, so run `deckard screenshots` first, and the sheet comes out in whichever color mode those were captured in.
 
 `--port`, `--skip-build`, and `--light` are errors here, because this command does not serve the deck.
 
@@ -225,7 +244,7 @@ The positional must be exactly `pdf`. Anything else, including nothing, is an er
 | `--skip-build` | boolean | off |
 | `--port <n>` | positive integer | `PDF_EXPORT_PORT`, else `3410` |
 
-The checks default to dark and the PDF defaults to light, so pass `--dark` for a PDF meant for a screen. Writes `out/slides.pdf`, or wherever `PDF_EXPORT_OUTPUT` points, one slide to a page and sized from the canvas. A slide with `stepCount` is one page with every step revealed.
+Screenshots default to dark and the PDF defaults to light, so pass `--dark` for a PDF meant for a screen. Writes `out/slides.pdf`, or wherever `PDF_EXPORT_OUTPUT` points, one slide to a page and sized from the canvas. A slide with `stepCount` is one page with every step revealed.
 
 ## deckard add theme
 
@@ -311,6 +330,10 @@ It refuses when `deck/theme/` already exists, when the deck already imports from
 `check-overflow`, `screenshots`, and `export pdf` share one harness:
 
 <Steps>
+  <Step title="Read the slide list">
+    The slides and their paths come from `deck/deck.ts`. A deck with no slides
+    is an error.
+  </Step>
   <Step title="Build, unless it is fresh">
     A stamp at `.next/deckard-build.json` is compared against the newest file
     under `app/`, `assets/`, `components/`, `deck/`, `hooks/`, `lib/`,
@@ -327,14 +350,10 @@ It refuses when `deck/theme/` already exists, when the deck already imports from
     `next start` with `NODE_ENV=production`, polled every 500ms for up to 60
     seconds.
   </Step>
-  <Step title="Read the slide list">
-    The slides and their paths come from `deck/deck.ts`. A deck with no slides
-    is an error.
-  </Step>
   <Step title="Open at scale 1">
     Headless Chromium with the requested `colorScheme`, then the viewport is
     resized to the canvas size read off the rendered page, so nothing is
-    captured scaled. Each slide opens with every step revealed, and the
+    captured scaled. A few slides are open at the same time. Each one opens with every step revealed, and the
     command stops if a slide renders in the other color mode.
   </Step>
 </Steps>

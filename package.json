@@ -9,6 +9,7 @@
     "check-overflow": "pnpm deck:check-overflow",
     "cli:build": "turbo run build --filter=@thebuilder/deckard-cli --filter=@thebuilder/deckard-themes",
     "deck:check-overflow": "pnpm cli:build && pnpm --filter playground deck:check-overflow",
+    "deck:check-themes": "pnpm cli:build && pnpm --filter playground deck:check-themes",
     "deck:contact-sheet": "pnpm cli:build && pnpm --filter playground deck:contact-sheet",
     "deck:doctor": "pnpm cli:build && pnpm --filter playground deck:doctor",
     "deck:screenshots": "pnpm cli:build && pnpm --filter playground deck:screenshots",

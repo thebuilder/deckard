@@ -21,7 +21,9 @@ reader across slides, into a shared link, and into the presenter window. The
 light and dark toggle is left alone, so a comparison moves one thing at a time.
 
 `deck/deck.ts` still names one theme, and that is the one `deckard validate`,
-`check-overflow`, `screenshots`, and `export pdf` measure. The switch lives in
+`check-overflow`, `screenshots`, and `export pdf` measure. `pnpm
+deck:check-themes` runs the overflow check for every built-in, on both decks. The
+switch lives in
 `components/theme-switch/` and this app's `app/slides/[id]/page.tsx` renders the
 shell to apply it. A deck scaffolded with `deckard init` re-exports
 `createSlideRoute` and gets none of this.

@@ -115,9 +115,9 @@ export const installCode = {
   terminal: "npx @thebuilder/deckard-cli init my-talk",
 } as const
 
-export const cliCode = `npx deckard check-overflow    # lists the slides that lose content
-npx deckard contact-sheet     # every slide in one image
-npx deckard export pdf        # one page per slide`
+export const cliCode = `npx deckard check-overflow       # lists the slides that lose content
+npx deckard screenshots --sheet  # every slide in one image
+npx deckard export pdf           # one page per slide`
 
 export const skillCode = "npx skills add thebuilder/deckard"
 

@@ -22,14 +22,20 @@ Run these with the package manager whose lockfile is in this directory.
 | ---------------------- | -------------------------------------------------------------------- |
 | `dev`                  | the deck, with an amber outline on a slide that does not fit          |
 | `deck:validate`        | checks the slides and the theme, in about a second                   |
-| `deck:check-overflow`  | builds the deck and fails on any slide that is clipped               |
+| `deck:check-overflow`  | builds the deck, fails on any slide clipped in light or dark mode    |
 | `deck:screenshots`     | one PNG per slide in `out/screenshots`, `--light` for light mode     |
 | `deck:contact-sheet`   | those PNGs in one image, `out/contact-sheet.png`                     |
 | `export:pdf`           | `out/slides.pdf`                                                     |
 
 After a change: `deck:validate`, then `deck:check-overflow`, then look at a
-fresh contact sheet. `deck:screenshots` empties `out/screenshots` first, so copy
-the PNGs elsewhere to compare two versions.
+fresh contact sheet. These flags shorten the loop:
+
+- `deckard check-overflow --slide intro,roadmap` checks the slides you changed.
+  `screenshots` takes `--slide` too. The ids are the slugs in the deck.
+- `deckard screenshots --sheet` captures the deck and writes
+  `out/contact-sheet.png` in one run.
+- `deckard screenshots --out out/before --sheet` keeps a set to compare with.
+  `deck:screenshots` empties `out/screenshots` first.
 
 ## Writing a slide
 

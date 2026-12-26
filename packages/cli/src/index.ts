@@ -20,12 +20,16 @@ const { version } = JSON.parse(
 ) as { version: string }
 
 const helpFlags = ["--help", "-h"]
-const previewFlags = ["light", "skip-build"]
+const previewFlags = ["dark", "light", "skip-build"]
 
 const specs: Record<string, FlagSpec> = {
   add: { booleans: ["yes"], strings: ["registry"] },
-  "check-overflow": { booleans: previewFlags, strings: ["port"] },
-  "contact-sheet": { strings: ["columns"] },
+  "check-overflow": {
+    booleans: previewFlags,
+    lists: ["slide"],
+    strings: ["port"],
+  },
+  "contact-sheet": { strings: ["columns", "from"] },
   doctor: {},
   eject: { strings: ["as", "theme"] },
   export: { booleans: ["dark", "skip-build"], strings: ["port"] },
@@ -41,7 +45,11 @@ const specs: Record<string, FlagSpec> = {
       "themes-tarball",
     ],
   },
-  screenshots: { booleans: previewFlags, strings: ["max", "port"] },
+  screenshots: {
+    booleans: [...previewFlags, "sheet"],
+    lists: ["slide"],
+    strings: ["columns", "max", "out", "port"],
+  },
   validate: { strings: ["registry"] },
 }
 
@@ -103,20 +111,26 @@ const help = `deckard ${version}
 
   deckard doctor             check node, the package, the stylesheet, the deck, and the routes
 
-  deckard check-overflow     fail on slides the canvas clips
+  deckard check-overflow     fail on slides the canvas clips, in both color modes
+    --light, --dark              one mode instead of both
+    --slide <ids>                these slides only, such as intro,figures
   deckard screenshots        one PNG per slide at canvas size, into out/screenshots
+    --light                      the light deck instead of the dark one
+    --slide <ids>                these slides only, such as intro,figures
     --max <n>                    stop after n slides
+    --out <dir>                  another directory, to keep the last set
+    --sheet                      the contact sheet too, --columns included
   deckard export pdf         one PDF page per slide, into out/slides.pdf
     --dark                       export the dark deck instead of the light one
 
-  Those three build the app and serve it. They take --port <n> and --skip-build,
-  and the two that are not the PDF export take --light.
+  Those three build the app and serve it. They take --port <n> and --skip-build.
 
   deckard contact-sheet      every screenshot in one grid, into out/contact-sheet.png
     --columns <n>                columns in the grid (default 4)
+    --from <dir>                 the set that screenshots --out wrote, into <dir>-sheet.png
 
-  contact-sheet builds nothing. It reads out/screenshots and the color mode
-  those were captured in, so run deckard screenshots first.
+  contact-sheet builds nothing. It reads the screenshots and the color mode
+  they were captured in, so run deckard screenshots first.
 
   deckard add theme <name>   point deck/deck.ts at another built-in theme
   deckard eject theme        copy the built-in the deck uses into deck/theme, yours to edit
