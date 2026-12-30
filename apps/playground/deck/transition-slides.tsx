@@ -54,6 +54,32 @@ const magicMoveCode = `// deck/slides.tsx
   <Sheet className="size-[36rem]" />
 </MagicMove>`
 
+const priceCode = `export function Price({ id }) {
+  const price = usePrice(id)
+
+  return <strong>{price}</strong>
+}`
+
+const loadingCode = `export function Price({ id }) {
+  const { price, isLoading } = usePrice(id)
+
+  if (isLoading) {
+    return <Skeleton />
+  }
+
+  return <strong>{price}</strong>
+}`
+
+const suspenseCode = `export function Price({ id }) {
+  const price = use(fetchPrice(id))
+
+  return <strong>{price}</strong>
+}
+
+<Suspense fallback={<Skeleton />}>
+  <Price id={id} />
+</Suspense>`
+
 /* How the deck moves: from one slide to the next, and within one. */
 export const transitionSlides: SlideDefinition[] = [
   {
@@ -109,6 +135,38 @@ export const transitionSlides: SlideDefinition[] = [
           </div>
         </div>
       </FocusSlide>
+    ),
+  },
+  {
+    slug: "code-move",
+    title: "Start with the price",
+    notes:
+      "The next two slides edit this component. Watch the lines that stay.",
+    body: (
+      <OpenContentSlide>
+        <CodeBlock code={priceCode} id="price" language="tsx" />
+      </OpenContentSlide>
+    ),
+  },
+  {
+    slug: "code-move-loading",
+    title: "Handle the wait",
+    // The title cuts, so the code is what moves.
+    transition: "none",
+    body: (
+      <OpenContentSlide>
+        <CodeBlock code={loadingCode} id="price" language="tsx" />
+      </OpenContentSlide>
+    ),
+  },
+  {
+    slug: "code-move-suspense",
+    title: "Let Suspense wait",
+    transition: "none",
+    body: (
+      <OpenContentSlide>
+        <CodeBlock code={suspenseCode} id="price" language="tsx" />
+      </OpenContentSlide>
     ),
   },
   {

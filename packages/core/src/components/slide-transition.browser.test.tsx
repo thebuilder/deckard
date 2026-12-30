@@ -7,6 +7,7 @@ import {
   finishRunningTransition,
   transitionTypes,
 } from "../lib/slide-transition"
+import { MovingCodeLines } from "./moving-code"
 import { SlideContextProvider } from "./slide-context"
 import { MagicMove, SlideTransitionBoundary } from "./slide-transition"
 
@@ -66,6 +67,24 @@ describe("transitionTypes", () => {
   })
 })
 
+const versions: Record<number, string[]> = {
+  1: ["open {", "old", "}"],
+  2: ["open {", "new", "  if {", "  }", "}"],
+  3: ["other"],
+}
+
+function toLines(texts: string[]) {
+  return texts.map((text) => ({
+    html: text.trim(),
+    indent: "",
+    text: text.trim(),
+  }))
+}
+
+const lines = Object.fromEntries(
+  Object.entries(versions).map(([number, texts]) => [number, toLines(texts)])
+)
+
 function Slide({
   isPreview = false,
   number,
@@ -80,6 +99,7 @@ function Slide({
           <MagicMove id="mark">
             <div style={{ height: 20 * number, width: 20 * number }} />
           </MagicMove>
+          <MovingCodeLines id="code" lines={lines[number]} />
         </div>
       </SlideTransitionBoundary>
     </SlideContextProvider>
@@ -142,5 +162,15 @@ describe("a move between two slides", () => {
     const animated = await move(first, second, true)
 
     expect(animated.join(" ")).not.toContain("deckard-move-mark")
+    expect(animated.join(" ")).not.toContain("deckard-code-")
+  })
+
+  it("carries the lines two versions of a code block share", async () => {
+    const groups = (await move(first, second)).filter((name) =>
+      name.startsWith("::view-transition-group(deckard-code-")
+    )
+
+    // "open {" and the last "}", and nothing for the lines that differ.
+    expect(new Set(groups).size).toBe(2)
   })
 })

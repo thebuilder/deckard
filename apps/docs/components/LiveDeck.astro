@@ -3,6 +3,7 @@ import "../styles/live-deck.css"
 import { playgroundHref, playgroundOrigin } from "../lib/playground"
 import { previewSrc } from "../lib/preview-src"
 import {
+  codeDemoPreviewPath,
   type PreviewColorMode,
   type ThemePreviewSlide,
   themePreviewPath,
@@ -10,12 +11,19 @@ import {
 import { type ThemeName, themeNames } from "../lib/theme-gallery"
 
 interface Props {
+  /* Slides to step through from the bar, in place of the themes. */
+  steps?: readonly { label: string; slide: string }[]
   slide?: ThemePreviewSlide
   theme?: ThemeName
 }
 
-const { slide = "opening", theme = themeNames[0] as ThemeName } = Astro.props
-const href = playgroundHref(`/example/${slide}`, { theme })
+const { slide = "opening", steps, theme = themeNames[0] as ThemeName } = Astro.props
+const href = steps
+  ? playgroundHref(`/slides/${steps[0].slide}`)
+  : playgroundHref(`/example/${slide}`, { theme })
+const title = steps
+  ? "Slides from the Deckard feature deck, running live"
+  : "The Deckard example presentation, running live"
 const modes: PreviewColorMode[] = ["light", "dark"]
 ---
 
@@ -27,6 +35,10 @@ const modes: PreviewColorMode[] = ["light", "dark"]
  * buttons elsewhere. The pick is posted into the frame, which switches in place
  * and stays on the slide the reader walked to.
  *
+ * With `steps` it frames the feature deck instead, and the bar holds a button
+ * for each slide. The deck reports the slide it is on, so the buttons follow a
+ * reader who uses the keys.
+ *
  * The deck opens in the page's color mode and changes with the header toggle.
  * Only the browser knows that mode, so the script sets the frame's address.
  * Until the frame paints, the capture of the same slide stands in, and it is
@@ -36,7 +48,7 @@ const modes: PreviewColorMode[] = ["light", "dark"]
   class="live-deck not-prose"
   data-live-deck
   data-origin={playgroundOrigin}
-  data-theme={theme}
+  data-theme={steps ? undefined : theme}
 >
   <div class="live-deck-window">
     {
@@ -48,7 +60,7 @@ const modes: PreviewColorMode[] = ["light", "dark"]
           decoding="async"
           height="720"
           loading="lazy"
-          src={previewSrc(themePreviewPath(theme, slide, mode))}
+          src={previewSrc(steps ? codeDemoPreviewPath(mode) : themePreviewPath(theme, slide, mode))}
           width="1280"
         />
       ))
@@ -57,40 +69,60 @@ const modes: PreviewColorMode[] = ["light", "dark"]
       allow="fullscreen"
       class="live-deck-frame"
       loading="lazy"
-      title="The Deckard example presentation, running live"
+      title={title}
     ></iframe>
   </div>
 
   <figcaption class="live-deck-bar">
-    <div aria-label="Theme" class="live-deck-themes" role="group">
-      {
-        themeNames.map((name) => (
-          <button
-            aria-pressed={name === theme ? "true" : "false"}
-            class="live-deck-chip"
-            data-live-deck-theme={name}
-            type="button"
-          >
-            {name}
-          </button>
-        ))
-      }
-    </div>
-
-    <div class="live-deck-tools">
-      <div aria-label="Color mode" class="live-deck-modes" role="group">
-        {
-          modes.map((option) => (
+    {
+      steps && (
+        <div aria-label="Slide" class="live-deck-themes" role="group">
+          {steps.map((step, index) => (
             <button
-              aria-pressed="false"
-              data-live-deck-mode={option}
+              aria-pressed={index === 0 ? "true" : "false"}
+              class="live-deck-chip live-deck-step"
+              data-live-deck-slide={step.slide}
               type="button"
             >
-              {option === "light" ? "Light" : "Dark"}
+              {step.label}
+            </button>
+          ))}
+        </div>
+      )
+    }
+    {!steps && (
+      <div aria-label="Theme" class="live-deck-themes" role="group">
+        {
+          themeNames.map((name) => (
+            <button
+              aria-pressed={name === theme ? "true" : "false"}
+              class="live-deck-chip"
+              data-live-deck-theme={name}
+              type="button"
+            >
+              {name}
             </button>
           ))
         }
       </div>
+    )}
+
+    <div class="live-deck-tools">
+      {!steps && (
+        <div aria-label="Color mode" class="live-deck-modes" role="group">
+          {
+            modes.map((option) => (
+              <button
+                aria-pressed="false"
+                data-live-deck-mode={option}
+                type="button"
+              >
+                {option === "light" ? "Light" : "Dark"}
+              </button>
+            ))
+          }
+        </div>
+      )}
       <a
         class="live-deck-open"
         data-live-deck-open
@@ -144,8 +176,13 @@ const modes: PreviewColorMode[] = ["light", "dark"]
 
   // The deck's own controls and the open link follow the view it shows.
   function show(root: HTMLElement, theme?: string, mode?: string) {
-    root.dataset.theme = theme ?? root.dataset.theme
-    root.dataset.mode = mode ?? root.dataset.mode
+    if (theme) {
+      root.dataset.theme = theme
+    }
+
+    if (mode) {
+      root.dataset.mode = mode
+    }
 
     for (const button of root.querySelectorAll<HTMLElement>(
       "[data-live-deck-theme]"
@@ -168,14 +205,50 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     if (open) {
       const url = new URL(open.href)
 
-      url.searchParams.set("theme", root.dataset.theme ?? "")
+      if (root.dataset.theme) {
+        url.searchParams.set("theme", root.dataset.theme)
+      }
+
       url.searchParams.set("mode", root.dataset.mode ?? "")
       open.href = url.toString()
     }
   }
 
+  function markSlide(root: HTMLElement, slide: string) {
+    for (const button of root.querySelectorAll<HTMLElement>(
+      "[data-live-deck-slide]"
+    )) {
+      button.ariaPressed = String(button.dataset.liveDeckSlide === slide)
+    }
+  }
+
+  // Every deck on the page follows a pick made in one of them. The frames share
+  // an origin, and with it the stored theme and color mode.
+  function showAll(theme?: string, mode?: string) {
+    for (const root of document.querySelectorAll<HTMLElement>(
+      "[data-live-deck][data-wired]"
+    )) {
+      show(root, theme, mode)
+      post(root)
+    }
+  }
+
   function handleClick(event: MouseEvent) {
     const target = event.target instanceof Element ? event.target : null
+    const step = target?.closest<HTMLElement>("[data-live-deck-slide]")
+
+    if (step) {
+      const deck = step.closest<HTMLElement>("[data-live-deck]")
+
+      deck
+        ?.querySelector<HTMLIFrameElement>(".live-deck-frame")
+        ?.contentWindow?.postMessage(
+          { slide: step.dataset.liveDeckSlide, type: "deckard:view" },
+          deck.dataset.origin ?? "*"
+        )
+      return
+    }
+
     const control = target?.closest<HTMLElement>(
       "[data-live-deck-theme], [data-live-deck-mode]"
     )
@@ -190,8 +263,7 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     // A theme card is a link into the gallery for a page with no live deck.
     // With one on the page, it switches the deck and brings it into view.
     event.preventDefault()
-    show(root, control.dataset.liveDeckTheme, control.dataset.liveDeckMode)
-    post(root)
+    showAll(control.dataset.liveDeckTheme, control.dataset.liveDeckMode)
 
     if (!root.contains(control)) {
       root.scrollIntoView({
@@ -237,7 +309,9 @@ const modes: PreviewColorMode[] = ["light", "dark"]
 
   // The deck says when it is listening. A pick made before that is sent again.
   function handleMessage(event: MessageEvent) {
-    if (event.data?.type !== "deckard:ready") {
+    const type = event.data?.type
+
+    if (type !== "deckard:ready" && type !== "deckard:slide") {
       return
     }
 
@@ -247,7 +321,11 @@ const modes: PreviewColorMode[] = ["light", "dark"]
       const frame = root.querySelector<HTMLIFrameElement>(".live-deck-frame")
 
       if (frame?.contentWindow === event.source) {
-        post(root)
+        if (type === "deckard:ready") {
+          post(root)
+        } else {
+          markSlide(root, event.data.slide)
+        }
       }
     }
   }
@@ -265,13 +343,7 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     }
 
     lastPageMode = mode
-
-    for (const root of document.querySelectorAll<HTMLElement>(
-      "[data-live-deck][data-wired]"
-    )) {
-      show(root, undefined, mode)
-      post(root)
-    }
+    showAll(undefined, mode)
   }
 
   new MutationObserver(followPageMode).observe(document.documentElement, {

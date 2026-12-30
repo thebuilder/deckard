@@ -273,7 +273,7 @@ The canvas is hidden, reports `data-slide-motion-state="unavailable"`, and the b
 
 ### useSlideStepper
 
-Returns `{ currentStep, stepCount, advance, retreat, next, previous, canAdvance, canRetreat, isReadOnly }`, or `null` outside a stepper. `advance` and `retreat` stay on the slide. `next` and `previous` go on to the neighbouring slide, and return `false` when there is none.
+Returns `{ currentStep, stepCount, advance, retreat, next, previous, goTo, canAdvance, canRetreat, isReadOnly }`, or `null` outside a stepper. `advance` and `retreat` stay on the slide. `next` and `previous` go on to the neighbouring slide, and return `false` when there is none. `goTo(href)` opens any slide of the deck, with the transition between the two.
 
 ## CodeBlock
 
@@ -284,12 +284,15 @@ import { CodeBlock } from "@thebuilder/deckard-core/code-block"
 | Prop | Type | Default |
 | --- | --- | --- |
 | `code` | `string` | required |
+| `id` | `string`, unique on its slide and the same on both | none, so the block moves with its slide |
 | `language` | `string`, a language shiki bundles | `"typescript"` |
 | `maxHeight` | `number`, in canvas pixels | none, so the block takes its full height |
 
 **Returns** an async Server Component with a border of its own, so it goes in `OpenContentSlide`, `FocusSlide`, or `CodeSplitSlide`.
 
 **Behaviour.** Highlights on the server and follows the canvas between light and dark. With a `maxHeight` the code scrolls inside a [`SlideScrollArea`](/guides/the-canvas#slidescrollarea).
+
+With an `id`, the block moves from one slide to the next: each line both versions contain travels to its new place, the block takes its new size, and the other lines fade. Lines are compared without their indent. A block with a `maxHeight` moves as one piece. The browsers, the Next.js version, and the cases that cut are the ones [`MagicMove`](#magicmove) has.
 
 **Errors.** A language shiki does not know logs `Shiki highlighting error:` and renders the code without colors. Importing `CodeBlock` in a discovered slide makes that module async, which `discoverSlides` rejects. Put the slide in the array, or wire its file with [`slideFromModule`](#slidefrommodule).
 
@@ -305,6 +308,8 @@ import { CodeBlock } from "@thebuilder/deckard-core/code-block"
   ),
 }
 ```
+
+**Related.** [Moving code](/guides/presenting#moving-code), [transition classes](/reference/tokens#transitions).
 
 ## discoverSlides
 

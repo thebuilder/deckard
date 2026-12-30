@@ -551,6 +551,23 @@
     height: 100%;
   }
 
+  /* A code block's text keeps its size while the block around it changes. The
+     lines both slides show travel over it. The rest leave before that, or come
+     in after. */
+  ::view-transition-old(.slide-magic-code),
+  ::view-transition-new(.slide-magic-code) {
+    width: auto;
+    height: auto;
+  }
+
+  ::view-transition-old(.slide-magic-code) {
+    animation-name: slide-code-out;
+  }
+
+  ::view-transition-new(.slide-magic-code) {
+    animation-name: slide-code-in;
+  }
+
   /* The controls stay put, over the slides moving under them. */
   [data-deck-controls] {
     view-transition-name: deckard-controls;
@@ -573,6 +590,20 @@
 @keyframes slide-push-out {
   to {
     translate: -100%;
+  }
+}
+
+@keyframes slide-code-out {
+  40%,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-code-in {
+  from,
+  30% {
+    opacity: 0;
   }
 }
 

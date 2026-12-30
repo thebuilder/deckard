@@ -108,6 +108,13 @@ export const demoSteps: DemoStep[] = entries.map(({ code, ...step }) => {
   return { ...step, from, to: nextLine - 1 }
 })
 
+/* The feature deck's slides the code demo walks through, by slug. */
+export const codeDemoSteps = [
+  { label: "Fetch", slide: "code-move" },
+  { label: "Loading state", slide: "code-move-loading" },
+  { label: "Suspense", slide: "code-move-suspense" },
+] as const
+
 /* The command under the hero, and the same start as a prompt for an agent. */
 export const installCode = {
   agent:

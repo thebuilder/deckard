@@ -60,6 +60,12 @@ export const magicMoveClasses: Record<string, string> = {
   [moveType]: "slide-transition slide-magic-move",
 }
 
+/** The text of a code block, whose lines travel on their own. */
+export const magicCodeClasses: Record<string, string> = {
+  default: "none",
+  [moveType]: "slide-transition slide-magic-code",
+}
+
 function runningTransition() {
   return (document as { activeViewTransition?: ViewTransition | null })
     .activeViewTransition

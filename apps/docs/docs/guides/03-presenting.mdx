@@ -198,6 +198,26 @@ The element travels between its two places and sizes while the rest of the slide
 
 The browser stretches the element from one shape to the other, so keep its proportions close. Text that wraps differently on the two slides crossfades between them. A heading is as wide as its column, so add `w-fit` to move only the words.
 
+### Moving code
+
+Give the `CodeBlock` on two slides the same `id` to edit code in front of the audience:
+
+```tsx deck/slides.tsx
+{
+  title: "Start with the price",
+  body: <FocusSlide><CodeBlock code={before} id="price" language="tsx" /></FocusSlide>,
+},
+{
+  title: "Handle the wait",
+  transition: "none",
+  body: <FocusSlide><CodeBlock code={after} id="price" language="tsx" /></FocusSlide>,
+},
+```
+
+Lines that are on both slides travel to their new place, also when their indent changed. The old lines fade out, and the new ones fade in. A line with an edit in it counts as a new line, so keep each step small.
+
+`transition: "none"` on the second slide makes its title cut, which leaves the code as the only thing that moves.
+
 ### Your own transition
 
 Write any other name as `transition` and add its rules to the app's stylesheet. The old slide and the new one each get a class made from the name:

@@ -44,6 +44,34 @@ export function SlideTransitionBoundary({
   )
 }
 
+/** An element that travels to the one with the same `name` on the next slide. */
+export function CarriedElement({
+  children,
+  classes = magicMoveClasses,
+  name,
+}: {
+  children: ReactNode
+  classes?: Record<string, string>
+  name: string | undefined
+}) {
+  // The overview draws every slide on one page, where a name would repeat.
+  const isPreview = useIsPresenterPreview()
+
+  if (!ViewTransition) {
+    return children
+  }
+
+  return (
+    <ViewTransition
+      default="none"
+      name={isPreview ? undefined : name}
+      share={isPreview ? "none" : classes}
+    >
+      {children}
+    </ViewTransition>
+  )
+}
+
 /**
  * Carries an element from one slide to the next. Wrap one element on each slide
  * and give both the same `id`: it travels from the first place and size to the
@@ -57,20 +85,5 @@ export function MagicMove({
   /** Unique on its slide, and the same on both. */
   id: string
 }) {
-  // The overview draws every slide on one page, where an id would repeat.
-  const isPreview = useIsPresenterPreview()
-
-  if (!ViewTransition) {
-    return children
-  }
-
-  return (
-    <ViewTransition
-      default="none"
-      name={isPreview ? undefined : `deckard-move-${id}`}
-      share={isPreview ? "none" : magicMoveClasses}
-    >
-      {children}
-    </ViewTransition>
-  )
+  return <CarriedElement name={`deckard-move-${id}`}>{children}</CarriedElement>
 }
