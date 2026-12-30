@@ -444,6 +444,144 @@
   background-color: transparent !important;
 }
 
+/*
+ * A SlideStep waits in its hidden state and transitions out of it. An effect is
+ * the hidden state, so a deck adds one by naming it on the step and writing
+ * that rule:
+ *
+ *   [data-slide-step="hidden"][data-slide-step-effect="tilt"] { rotate: 4deg; }
+ *
+ * The timing is two custom properties, set on the step or anything above it.
+ */
+@layer components {
+  [data-slide-step] {
+    transition-timing-function: var(--slide-step-easing, ease-out);
+    transition-duration: var(--slide-step-duration, 300ms);
+    transition-property: opacity, translate, scale, rotate, filter, clip-path;
+  }
+
+  [data-slide-step="hidden"] {
+    opacity: 0;
+  }
+
+  [data-slide-step="hidden"][data-slide-step-effect="rise"] {
+    translate: 0 3rem;
+  }
+
+  [data-slide-step="hidden"][data-slide-step-effect="scale"] {
+    scale: 0.9;
+  }
+
+  [data-slide-step="hidden"][data-slide-step-effect="blur"] {
+    filter: blur(1.5rem);
+  }
+
+  [data-slide-step-effect="none"] {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slide-step] {
+      transition-property: opacity;
+    }
+  }
+
+  /* A capture photographs the step where it lands. */
+  [data-deck-capture] [data-slide-step] {
+    transition: none;
+  }
+}
+
+/*
+ * The transition between two slides, named by `transition` on the deck or the
+ * slide. The browser paints it outside the canvas, on the document, so a theme's
+ * tokens do not reach it: set the two properties below on :root.
+ *
+ *   ::view-transition-old(.slide-<name>)        the slide leaving
+ *   ::view-transition-new(.slide-<name>)        the slide arriving
+ *   ::view-transition-old(.slide-<name>-back)   the same, going back
+ *   ::view-transition-group(.slide-magic-move)  an element MagicMove carries
+ *
+ * A name without rules of its own crossfades, which is all "fade" is.
+ */
+@layer components {
+  ::view-transition {
+    pointer-events: none;
+  }
+
+  ::view-transition-group(.slide-transition) {
+    animation-duration: var(--slide-transition-duration, 400ms);
+    animation-timing-function: var(
+      --slide-transition-easing,
+      cubic-bezier(0.4, 0, 0.2, 1)
+    );
+  }
+
+  ::view-transition-old(.slide-transition),
+  ::view-transition-new(.slide-transition) {
+    animation-timing-function: inherit;
+  }
+
+  /* Keeps a slide on its way out from crossing the space beside the canvas. */
+  ::view-transition-image-pair(.slide-transition) {
+    overflow: clip;
+  }
+
+  ::view-transition-old(.slide-push) {
+    animation-name: slide-push-out;
+  }
+
+  ::view-transition-new(.slide-push) {
+    animation-name: slide-push-in;
+  }
+
+  ::view-transition-old(.slide-push-back) {
+    animation-name: slide-push-in;
+    animation-direction: reverse;
+  }
+
+  ::view-transition-new(.slide-push-back) {
+    animation-name: slide-push-out;
+    animation-direction: reverse;
+  }
+
+  /* The box changes shape on the way, and both pictures of it fill the box. */
+  ::view-transition-old(.slide-magic-move),
+  ::view-transition-new(.slide-magic-move) {
+    height: 100%;
+  }
+
+  /* The controls stay put, over the slides moving under them. */
+  [data-deck-controls] {
+    view-transition-name: deckard-controls;
+  }
+
+  ::view-transition-group(deckard-controls) {
+    z-index: 1;
+    animation: none;
+  }
+
+  ::view-transition-old(deckard-controls) {
+    display: none;
+  }
+
+  ::view-transition-new(deckard-controls) {
+    animation: none;
+  }
+}
+
+@keyframes slide-push-out {
+  to {
+    translate: -100%;
+  }
+}
+
+@keyframes slide-push-in {
+  from {
+    translate: 100%;
+  }
+}
+
 /* A thumbnail in the overview shows where an animation ends up. */
 [data-deck-overview] [data-slide-canvas],
 [data-deck-overview] [data-slide-canvas] *,

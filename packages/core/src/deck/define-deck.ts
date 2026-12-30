@@ -25,7 +25,15 @@ function resolveRoutes(config: DeckConfig["routes"]): DeckRoutes {
 }
 
 export function defineDeck(config: DeckConfig): Deck {
-  const { canvas, motion, routes: routeConfig, slides, theme, ...deck } = config
+  const {
+    canvas,
+    motion,
+    routes: routeConfig,
+    slides,
+    theme,
+    transition,
+    ...deck
+  } = config
   const routes = resolveRoutes(routeConfig)
   const slideDefaults: Partial<SlideDefaults> = {
     footer: config.footer.mode,
@@ -33,9 +41,13 @@ export function defineDeck(config: DeckConfig): Deck {
   }
 
   // Assigned rather than spread: a key set to undefined would win over the
-  // fallback and leave every slide with no motion mode at all.
+  // fallback and leave every slide with no value at all.
   if (motion) {
     slideDefaults.motion = motion
+  }
+
+  if (transition) {
+    slideDefaults.transition = transition
   }
 
   return {

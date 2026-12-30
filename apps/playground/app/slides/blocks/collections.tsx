@@ -1,3 +1,4 @@
+import type { SlideStepEffect } from "@thebuilder/deckard-core"
 import { SlideStep } from "@thebuilder/deckard-core/components"
 
 export interface RevealEntry {
@@ -6,11 +7,17 @@ export interface RevealEntry {
   title: string
 }
 
-export function RevealList({ items }: { items: readonly RevealEntry[] }) {
+export function RevealList({
+  effect,
+  items,
+}: {
+  effect?: SlideStepEffect
+  items: readonly RevealEntry[]
+}) {
   return (
     <div className="grid gap-3" data-slide-reveal="" data-slide-surface="">
       {items.map((item, index) => (
-        <SlideStep key={item.title} step={index}>
+        <SlideStep effect={effect} key={item.title} step={index}>
           <div
             className={
               item.accent

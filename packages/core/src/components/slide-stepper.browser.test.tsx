@@ -370,3 +370,63 @@ describe("swipe navigation", () => {
     expect(push).not.toHaveBeenCalled()
   })
 })
+
+function DeckSlide({ number }: { number: number }) {
+  return (
+    <SlideStepper
+      href={`/slides/${number}`}
+      key={number}
+      nextHref={`/slides/${number + 1}`}
+      previousHref={`/slides/${number - 1}`}
+      stepCount={number === 3 ? 2 : 0}
+    >
+      <StepReadout />
+    </SlideStepper>
+  )
+}
+
+describe("a press while the next slide is on its way", () => {
+  function show(number: number) {
+    act(() => root.render(<DeckSlide number={number} />))
+  }
+
+  it("waits for that slide instead of leaving the old one twice", () => {
+    show(2)
+    press("ArrowRight", document.body)
+    press("ArrowRight", document.body)
+    press("ArrowRight", document.body)
+    expect(push.mock.calls).toEqual([["/slides/3"]])
+
+    // Slide 3 has a second step, so one press reveals it and the other leaves.
+    show(3)
+    expect(currentStep()).toBe(1)
+    expect(push.mock.calls).toEqual([["/slides/3"], ["/slides/4"]])
+    show(4)
+  })
+
+  it("holds a key pressed while neither slide is listening", () => {
+    show(1)
+    press("ArrowRight", document.body)
+    act(() => root.render(null))
+    press("ArrowRight", document.body)
+    show(2)
+    expect(push.mock.calls).toEqual([["/slides/2"], ["/slides/3"]])
+    show(3)
+  })
+
+  it("lets go of a move that never lands", () => {
+    const now = vi.spyOn(performance, "now")
+
+    try {
+      now.mockReturnValue(1000)
+      show(1)
+      press("ArrowRight", document.body)
+      now.mockReturnValue(5000)
+      press("ArrowRight", document.body)
+      expect(push.mock.calls).toEqual([["/slides/2"], ["/slides/2"]])
+      show(2)
+    } finally {
+      now.mockRestore()
+    }
+  })
+})

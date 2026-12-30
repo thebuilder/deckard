@@ -19,4 +19,5 @@ export const deck = defineDeck({
   slides,
   theme: meridian,
   title: "Deckard",
+  transition: "fade",
 })

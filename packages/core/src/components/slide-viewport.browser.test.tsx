@@ -127,6 +127,26 @@ describe("SlideViewport", () => {
     expect(rect.top + rect.height / 2).toBeCloseTo(360, 0)
   })
 
+  it("starts the next slide at the last fit, so its first frame is in place", async () => {
+    await renderViewport(1280, 720)
+    let firstVisibility: string | undefined
+
+    actNow(() => {
+      root.render(
+        <SlideViewport canvas={canvas} key="next">
+          <div
+            data-testid="slide"
+            ref={(slide) => {
+              firstVisibility ??= slide?.parentElement?.style.visibility
+            }}
+          />
+        </SlideViewport>
+      )
+    })
+
+    expect(firstVisibility).toBe("")
+  })
+
   it("letterboxes a viewport that is taller than the canvas ratio", async () => {
     const rect = await renderViewport(390, 844)
     const scale = expectedScale(390, 844)

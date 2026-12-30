@@ -232,6 +232,7 @@
 [data-deck-theme-picker] {
   opacity: 0;
   transition: opacity 150ms ease-out;
+  view-transition-name: deck-theme-picker;
 }
 
 body:has([data-deck-controls-revealed]) [data-deck-theme-picker],
@@ -252,4 +253,18 @@ html[data-pdf-export="true"] *::after {
   scroll-behavior: auto !important;
   transition: none !important;
   animation: none !important;
+}
+
+/* The theme picker stays put while the slides move, like the deck controls. */
+::view-transition-group(deck-theme-picker) {
+  z-index: 1;
+  animation: none;
+}
+
+::view-transition-old(deck-theme-picker) {
+  display: none;
+}
+
+::view-transition-new(deck-theme-picker) {
+  animation: none;
 }

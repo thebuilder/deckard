@@ -55,6 +55,7 @@ export function SlideShellRuntime({
       nextHref={next?.href}
       previousHref={previous?.href}
       readOnly={isReadOnly}
+      slides={slides}
       stepCount={slide.stepCount}
     >
       <SlideContextProvider

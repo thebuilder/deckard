@@ -87,6 +87,11 @@ export const deck = defineDeck({
       default: '"auto"',
       description: "The default every slide takes. \"frozen\" holds every motion background in the deck on one fixed frame. Reduced motion and the capture commands freeze one either way, and the presenter preview mounts none.",
     },
+    transition: {
+      type: '"none" | "fade" | "push" | a name of your own',
+      default: '"none"',
+      description: "How the deck moves from one slide to the next, for every slide that does not set its own. [Slide transitions](/guides/presenting#slide-transitions) covers the names and how to add one.",
+    },
     routes: {
       type: "DeckRoutesConfig",
       description: "Where the slides, the presenter window, and the overview are served.",
@@ -191,12 +196,12 @@ Set `routes.slides` when a site hosts more than one deck, and put that deck's ro
 | `countedTotal` | How many counted slides the deck has. What the counter shows as the total. |
 | `title` | The authored title, or the generated `Slide 4` fallback. |
 | `authoredTitle` | Set only when the author gave the slide a title. Blocks read it for their heading, so the generated fallback appears only in the chrome. |
-| `header` `footer` `layout` `background` `motion` | The slide's own value, or the deck default. |
+| `header` `footer` `layout` `background` `motion` `transition` | The slide's own value, or the deck default. |
 | `stepCount` | Defaults to `0`. |
 | `notes` `slug` `sourcePath` | As authored. |
 | `body` | The slide's React node. |
 
-Only `SlideSummary` (`id`, `number`, `title`, `authoredTitle`, `href`, `stepCount`, and the optional `counted`, `countedNumber`, `countedTotal`) crosses into client components. The rendered slide body crosses as `children`.
+Only `SlideSummary` (`id`, `number`, `title`, `authoredTitle`, `href`, `stepCount`, and the optional `counted`, `countedNumber`, `countedTotal`, `transition`) crosses into client components. The rendered slide body crosses as `children`.
 
 ## Deck chrome
 

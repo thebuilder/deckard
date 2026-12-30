@@ -6,13 +6,19 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react"
+import type { SlideSummary } from "../deck/types"
 import { isForThisDeck } from "../lib/deck-id"
 import { deckKeyDirection, isInteractiveTarget } from "../lib/event-target"
+import {
+  finishRunningTransition,
+  passClickThrough,
+  transitionTypes,
+} from "../lib/slide-transition"
 import { cn } from "../lib/utils"
 import type {
   PresenterChannelMessage,
@@ -24,12 +30,15 @@ import {
   PRESENTER_PREVIEW_READY_MESSAGE,
   PRESENTER_PREVIEW_STEP_MESSAGE,
 } from "../types/presenter"
+import type { SlideStepEffect } from "../types/slides"
 
 interface SlideStepContextValue {
   advance: () => void
   canAdvance: boolean
   canRetreat: boolean
   currentStep: number
+  /** Another slide of the deck, by its address, with the transition between the two. */
+  goTo: (href: string) => void
   isReadOnly: boolean
   /** The next step, or the next slide once the steps run out. */
   next: () => boolean
@@ -103,6 +112,56 @@ export function cancelBackwardsEntry() {
   enteringBackwards = null
 }
 
+type Press = "next" | "previous"
+
+// A press between leaving a slide and the next one landing waits here for the
+// slide it was meant for. A move that has not landed within the limit stops
+// holding presses back.
+const landingLimitMs = 1000
+const waitingPresses: Press[] = []
+let landingBy: number | null = null
+
+function holdPress(press: Press) {
+  if (landingBy === null) {
+    return false
+  }
+
+  if (performance.now() > landingBy) {
+    cancelWaitingPresses()
+    return false
+  }
+
+  waitingPresses.push(press)
+
+  return true
+}
+
+// React takes the old slide's listeners off before it puts the new slide's on,
+// and a transition leaves time for a key press between the two. A press the old
+// slide did take arrives here with its default prevented.
+function holdKeyPress(event: KeyboardEvent) {
+  const press = deckKeyDirection(event)
+
+  if (press && holdPress(press)) {
+    event.preventDefault()
+  }
+}
+
+function startMove() {
+  landingBy = performance.now() + landingLimitMs
+  window.addEventListener("keydown", holdKeyPress)
+}
+
+function endMove() {
+  landingBy = null
+  window.removeEventListener("keydown", holdKeyPress)
+}
+
+export function cancelWaitingPresses() {
+  waitingPresses.length = 0
+  endMove()
+}
+
 export function SlideStepper({
   children,
   href,
@@ -111,6 +170,7 @@ export function SlideStepper({
   readOnly = false,
   previousHref,
   nextHref,
+  slides,
 }: {
   children: ReactNode
   /** The slide's own address. Without it the slide always opens on `initialStep`. */
@@ -120,8 +180,34 @@ export function SlideStepper({
   readOnly?: boolean
   previousHref?: string
   nextHref?: string
+  /** The deck, for the transition between two of its slides. Without it a move cuts. */
+  slides?: SlideSummary[]
 }) {
   const router = useRouter()
+
+  const goTo = useCallback(
+    (target: string) => {
+      const [path] = target.split("?")
+      const types = transitionTypes(
+        slides?.find((slide) => slide.href === href),
+        slides?.find((slide) => slide.href === path)
+      )
+
+      finishRunningTransition()
+
+      if (href !== undefined && path !== href) {
+        startMove()
+      }
+
+      if (types.length > 0) {
+        router.push(target, { transitionTypes: types })
+      } else {
+        router.push(target)
+      }
+    },
+    [href, router, slides]
+  )
+
   const maxStepIndex = Math.max(stepCount - 1, 0)
   const clampedInitialStep = Math.max(0, Math.min(initialStep, maxStepIndex))
   const [appliedInitialStep, setAppliedInitialStep] =
@@ -137,11 +223,14 @@ export function SlideStepper({
     setCurrentStep(clampedInitialStep)
   }
 
-  useEffect(cancelBackwardsEntry, [])
+  // Layout effects from here on. React holds the others back until a transition
+  // onto this slide is over, and a press in the meantime would reach the
+  // listeners of the slide before it.
+  useLayoutEffect(cancelBackwardsEntry, [])
 
   // A presenter preview is an iframe the console owns. It steps the frame in
   // place, so a step press does not load the slide document again.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!readOnly) {
       return
     }
@@ -192,6 +281,10 @@ export function SlideStepper({
   }, [readOnly])
 
   const goPrevious = useCallback(() => {
+    if (holdPress("previous")) {
+      return true
+    }
+
     if (canRetreat) {
       retreat()
       return true
@@ -199,26 +292,58 @@ export function SlideStepper({
 
     if (previousHref) {
       enteringBackwards = previousHref
-      router.push(previousHref)
+      goTo(previousHref)
       return true
     }
 
     return false
-  }, [canRetreat, previousHref, retreat, router])
+  }, [canRetreat, goTo, previousHref, retreat])
 
   const goNext = useCallback(() => {
+    if (holdPress("next")) {
+      return true
+    }
+
     if (canAdvance) {
       advance()
       return true
     }
 
     if (nextHref) {
-      router.push(nextHref)
+      goTo(nextHref)
       return true
     }
 
     return false
-  }, [advance, canAdvance, nextHref, router])
+  }, [advance, canAdvance, goTo, nextHref])
+
+  // This slide landed. It takes the presses that waited for it one at a time,
+  // so a press can reveal a step and the one after it can leave the slide.
+  useLayoutEffect(endMove, [])
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a press that revealed a step leaves both callbacks as they were, so the step is what brings up the next one
+  useLayoutEffect(() => {
+    if (readOnly) {
+      return
+    }
+
+    const press = waitingPresses.shift()
+
+    if (press === "next") {
+      goNext()
+    } else if (press === "previous") {
+      goPrevious()
+    }
+  }, [currentStep, goNext, goPrevious, readOnly])
+
+  useLayoutEffect(() => {
+    if (readOnly) {
+      return
+    }
+
+    window.addEventListener("click", passClickThrough)
+    return () => window.removeEventListener("click", passClickThrough)
+  }, [readOnly])
 
   const value = useMemo(
     () => ({
@@ -226,6 +351,7 @@ export function SlideStepper({
       canAdvance,
       canRetreat,
       currentStep,
+      goTo,
       isReadOnly: readOnly,
       next: goNext,
       previous: goPrevious,
@@ -239,13 +365,14 @@ export function SlideStepper({
       currentStep,
       goNext,
       goPrevious,
+      goTo,
       readOnly,
       retreat,
       stepCount,
     ]
   )
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (readOnly) {
       return
     }
@@ -268,7 +395,7 @@ export function SlideStepper({
 
   // Passive and observe-only: the browser keeps its own scrolling and zooming,
   // and a finished horizontal swipe pages the deck the way an arrow key does.
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (readOnly) {
       return
     }
@@ -335,7 +462,7 @@ export function SlideStepper({
     }
   }, [goNext, goPrevious, readOnly])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (readOnly || typeof BroadcastChannel === "undefined") {
       return
     }
@@ -358,7 +485,7 @@ export function SlideStepper({
       }
 
       if (event.data?.type === "navigate-to-slide") {
-        router.push(event.data.href)
+        goTo(event.data.href)
       }
     }
 
@@ -368,7 +495,7 @@ export function SlideStepper({
       channel.removeEventListener("message", handleMessage)
       channel.close()
     }
-  }, [goNext, goPrevious, readOnly, router])
+  }, [goNext, goPrevious, goTo, readOnly])
 
   return (
     <SlideStepContext.Provider value={value}>
@@ -394,6 +521,7 @@ export function HeldSlideStep({
       canAdvance: false,
       canRetreat: false,
       currentStep: step,
+      goTo: () => undefined,
       isReadOnly: true,
       next: () => false,
       previous: () => false,
@@ -414,29 +542,34 @@ export function SlideStep({
   step,
   children,
   className,
+  effect = "fade",
   mountOnReveal = false,
 }: {
   step: number
   children: ReactNode
   className?: string
+  /** How the step arrives. A name of your own is styled through `data-slide-step-effect`. */
+  effect?: SlideStepEffect
   mountOnReveal?: boolean
 }) {
   const context = useSlideStepper()
   const isVisible = context ? step <= context.currentStep : true
 
+  const effectAttributes = {
+    "data-slide-step": isVisible ? "visible" : "hidden",
+    "data-slide-step-effect": effect,
+  }
+
   if (mountOnReveal && !isVisible) {
-    return <div aria-hidden className={className} />
+    return <div aria-hidden className={className} {...effectAttributes} />
   }
 
   return (
     <div
       aria-hidden={!isVisible}
-      className={cn(
-        "transition-opacity duration-300 ease-out",
-        !isVisible && "pointer-events-none opacity-0",
-        className
-      )}
+      className={cn(!isVisible && "pointer-events-none", className)}
       inert={isVisible ? undefined : true}
+      {...effectAttributes}
     >
       {children}
     </div>

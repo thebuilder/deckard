@@ -32,6 +32,12 @@ function fitScale(
   return scale
 }
 
+// Every slide is a route of its own, so each one mounts a new viewport. Starting
+// from the last fit puts the slide in place in its first frame, which is the one
+// a view transition captures. Only a measurement sets it, so the server and the
+// hydrating client both start without one.
+let lastFit: { key: string; scale: number } | null = null
+
 // Geometry stays in inline styles: the fit has to hold wherever this renders, with or without the deck stylesheet.
 const viewportStyle: CSSProperties = {
   containerType: "size",
@@ -42,8 +48,11 @@ const viewportStyle: CSSProperties = {
 
 export function SlideViewport({ canvas, children }: SlideViewportProps) {
   const [viewport, setViewport] = useState<HTMLDivElement | null>(null)
-  const [scale, setScale] = useState<number | null>(null)
   const { height, margin, width } = canvas
+  const fitKey = `${width}x${height}+${margin}`
+  const [scale, setScale] = useState(() =>
+    lastFit?.key === fitKey ? lastFit.scale : null
+  )
 
   useLayoutEffect(() => {
     if (viewport === null) {
@@ -51,13 +60,14 @@ export function SlideViewport({ canvas, children }: SlideViewportProps) {
     }
 
     const measure = () => {
-      setScale(
-        fitScale(
-          { height, margin, width },
-          viewport.clientWidth,
-          viewport.clientHeight
-        )
+      const fitted = fitScale(
+        { height, margin, width },
+        viewport.clientWidth,
+        viewport.clientHeight
       )
+
+      lastFit = { key: fitKey, scale: fitted }
+      setScale(fitted)
     }
 
     measure()
@@ -66,7 +76,7 @@ export function SlideViewport({ canvas, children }: SlideViewportProps) {
     observer.observe(viewport)
 
     return () => observer.disconnect()
-  }, [height, margin, viewport, width])
+  }, [fitKey, height, margin, viewport, width])
 
   const wrapperStyle = {
     ...viewportStyle,

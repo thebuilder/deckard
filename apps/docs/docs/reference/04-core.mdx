@@ -49,9 +49,11 @@ The package ships as ESM with type declarations. An app needs no `transpilePacka
 | `slideBackgroundModes` | The background variants the runtime paints for every deck. |
 | `slideBackgroundRoles` | The background roles, each mapped to the variant it renders as when the theme paints no field for it. |
 | `slideMotionFields` | The fields a theme may name. |
+| `slideTransitions` | The transitions the runtime styles. |
+| `slideStepEffects` | The step effects the runtime styles. |
 | `PRESENTER_CHANNEL_NAME` | The `BroadcastChannel` name presenter mode uses. |
 
-Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooterConfig`, `DeckRoutes`, `DeckRoutesConfig`, `DeckPresentation`, `ResolvedSlide`, `SlideDefinition`, `SlideMeta`, `SlideModule`, `SlideComponent`, `SlideDefaults`, `SlideSummary`, `SlideTheme`, `SlideThemeCard`, `SlideThemeCardColors`, `CardFontWeight`, `SlideColorMode`, `SlideHeaderMode`, `SlideFooterMode`, `SlideFooterModeInput`, `SlideLayoutMode`, `SlideBackgroundMode`, `BuiltInSlideBackgroundMode`, `PaintedSlideBackgroundMode`, `SlideBackgroundRole`, `ResolvedBackground`, `SlideMotionMode`, `SlideMotionField`, `PresenterChannelMessage`, `PresenterPreviewState`, `PresenterSlideState`.
+Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooterConfig`, `DeckRoutes`, `DeckRoutesConfig`, `DeckPresentation`, `ResolvedSlide`, `SlideDefinition`, `SlideMeta`, `SlideModule`, `SlideComponent`, `SlideDefaults`, `SlideSummary`, `SlideTheme`, `SlideThemeCard`, `SlideThemeCardColors`, `CardFontWeight`, `SlideColorMode`, `SlideHeaderMode`, `SlideFooterMode`, `SlideFooterModeInput`, `SlideLayoutMode`, `SlideBackgroundMode`, `BuiltInSlideBackgroundMode`, `PaintedSlideBackgroundMode`, `SlideBackgroundRole`, `ResolvedBackground`, `SlideMotionMode`, `SlideMotionField`, `SlideTransition`, `BuiltInSlideTransition`, `SlideStepEffect`, `BuiltInSlideStepEffect`, `PresenterChannelMessage`, `PresenterPreviewState`, `PresenterSlideState`.
 
 ## @thebuilder/deckard-core/components
 
@@ -65,6 +67,7 @@ Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooter
 | `SlideMotionBackground` | The animated canvas itself. |
 | `SlideScrollArea` | A scroll region that does not step the deck. |
 | `SlideStepper`, `SlideStep`, `SlideStepAdvanceArea`, `useSlideStepper` | Step reveals. |
+| [`MagicMove`](#magicmove) | Carries an element from one slide to the next. |
 | `SlideCommandCenter` | The `Cmd/Ctrl + K` slide list. |
 | `DeckOverview` | Every slide as a thumbnail that opens it. |
 | `DeckControls` | The corner cluster. |
@@ -163,6 +166,31 @@ export default async function Page({
 ```
 
 **Related.** [Route adapters](#route-adapters), [Presenting](/guides/presenting#the-deck-controls).
+
+### MagicMove
+
+```tsx
+import { MagicMove } from "@thebuilder/deckard-core/components"
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode`, one element that renders a DOM node | required |
+| `id` | `string`, unique on its slide and the same on both | required |
+
+**Behaviour.** On a move between two slides that both carry the `id`, the element travels from its place and size on the first to those on the second. It adds no DOM node of its own. An `id` that only one of the two slides carries moves with its slide. In the overview and the presenter preview it renders its children and nothing moves.
+
+**Errors.** React logs an error in development when one slide uses the same `id` twice.
+
+**Example.**
+
+```tsx
+<MagicMove id="logo">
+  <Logo className="w-40" />
+</MagicMove>
+```
+
+**Related.** [Magic move](/guides/presenting#magic-move), [transition classes](/reference/tokens#transitions).
 
 ### DeckOverview
 

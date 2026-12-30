@@ -53,6 +53,8 @@ export type {
 export { PRESENTER_CHANNEL_NAME } from "./types/presenter"
 export type {
   BuiltInSlideBackgroundMode,
+  BuiltInSlideStepEffect,
+  BuiltInSlideTransition,
   CardFontWeight,
   PaintedSlideBackgroundMode,
   SlideBackgroundMode,
@@ -63,10 +65,14 @@ export type {
   SlideLayoutMode,
   SlideMotionField,
   SlideMotionMode,
+  SlideStepEffect,
+  SlideTransition,
 } from "./types/slides"
 export {
   cardFontWeights,
   slideBackgroundModes,
   slideBackgroundRoles,
   slideMotionFields,
+  slideStepEffects,
+  slideTransitions,
 } from "./types/slides"

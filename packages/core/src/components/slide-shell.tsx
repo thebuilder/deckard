@@ -18,6 +18,7 @@ import { SlideFrame } from "./slide-frame"
 import { SlidePrefetch } from "./slide-prefetch"
 import { SlideShellRuntime } from "./slide-shell-runtime"
 import { SlideStepAdvanceArea } from "./slide-stepper"
+import { SlideTransitionBoundary } from "./slide-transition"
 import { SlideViewport } from "./slide-viewport"
 import { StaticMediaBoundary } from "./static-media-boundary"
 
@@ -114,30 +115,32 @@ export function SlideShell({
         }
       >
         <SlideViewport canvas={deck.canvas}>
-          <SlideFrame
-            background={background}
-            deck={deck}
-            footerMode={footerMode}
-            headerMode={headerMode}
-            layout={layout}
-            motion={motion}
-            slide={slide}
-            slideCount={slides.length}
-          >
-            <SlideStepAdvanceArea className="h-full w-full">
-              <StaticMediaBoundary
-                activePath={slide.href}
-                className="h-full w-full"
-                enabled={freezeMedia}
-              >
-                <div className="h-full w-full">
-                  <SlideErrorBoundary slideId={slide.id}>
-                    {children}
-                  </SlideErrorBoundary>
-                </div>
-              </StaticMediaBoundary>
-            </SlideStepAdvanceArea>
-          </SlideFrame>
+          <SlideTransitionBoundary slides={slides}>
+            <SlideFrame
+              background={background}
+              deck={deck}
+              footerMode={footerMode}
+              headerMode={headerMode}
+              layout={layout}
+              motion={motion}
+              slide={slide}
+              slideCount={slides.length}
+            >
+              <SlideStepAdvanceArea className="h-full w-full">
+                <StaticMediaBoundary
+                  activePath={slide.href}
+                  className="h-full w-full"
+                  enabled={freezeMedia}
+                >
+                  <div className="h-full w-full">
+                    <SlideErrorBoundary slideId={slide.id}>
+                      {children}
+                    </SlideErrorBoundary>
+                  </div>
+                </StaticMediaBoundary>
+              </SlideStepAdvanceArea>
+            </SlideFrame>
+          </SlideTransitionBoundary>
         </SlideViewport>
       </div>
     </SlideShellRuntime>

@@ -25,5 +25,6 @@ export {
   SlideStepper,
   useSlideStepper,
 } from "./slide-stepper"
+export { MagicMove } from "./slide-transition"
 export { SlideViewport } from "./slide-viewport"
 export { StaticMediaBoundary } from "./static-media-boundary"

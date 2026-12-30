@@ -21,6 +21,7 @@ function config(overrides: Partial<DeckConfig> = {}): DeckConfig {
   }
 }
 
+const transitionError = /transition "Slide Left"/u
 const systemError = /defaults to "system"/u
 
 describe("defineDeck", () => {
@@ -52,6 +53,27 @@ describe("defineDeck", () => {
 
     expect(frozen.slides[0].motion).toBe("frozen")
     expect(frozen.slides[1].motion).toBe("auto")
+  })
+
+  it("cuts between slides until a deck names a transition", () => {
+    expect(defineDeck(config()).slides[0].transition).toBe("none")
+  })
+
+  it("gives every slide the deck's transition unless it sets its own", () => {
+    const { slides } = defineDeck(
+      config({
+        slides: [{ body: null }, { body: null, transition: "wipe" }],
+        transition: "fade",
+      })
+    )
+
+    expect(slides.map((slide) => slide.transition)).toEqual(["fade", "wipe"])
+  })
+
+  it("fails on a transition name CSS cannot select", () => {
+    expect(() => defineDeck(config({ transition: "Slide Left" }))).toThrow(
+      transitionError
+    )
   })
 
   it("carries the optional header meta onto the deck", () => {

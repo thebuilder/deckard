@@ -17,6 +17,8 @@ import {
   CommandShortcut,
 } from "../ui/command"
 
+import { useSlideStepper } from "./slide-stepper"
+
 interface SlideCommandCenterProps {
   currentNumber: number
   deckTitle: string
@@ -61,6 +63,7 @@ export function SlideCommandCenter({
   slides,
 }: SlideCommandCenterProps) {
   const router = useRouter()
+  const stepper = useSlideStepper()
   const [isOpen, setIsOpen] = useState(false)
 
   useEffect(() => {
@@ -91,9 +94,14 @@ export function SlideCommandCenter({
   const goToSlide = useCallback(
     (href: string) => {
       setIsOpen(false)
-      router.push(href)
+
+      if (stepper && !stepper.isReadOnly) {
+        stepper.goTo(href)
+      } else {
+        router.push(href)
+      }
     },
-    [router]
+    [router, stepper]
   )
 
   return (

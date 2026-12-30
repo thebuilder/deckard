@@ -78,9 +78,12 @@ function OverflowReport() {
       childList: true,
       subtree: true,
     })
+    // A step is measured where it lands.
+    canvas.addEventListener("transitionend", check)
     check()
 
     return () => {
+      canvas.removeEventListener("transitionend", check)
       cancelAnimationFrame(frameRequest)
       resizeObserver.disconnect()
       mutationObserver.disconnect()
