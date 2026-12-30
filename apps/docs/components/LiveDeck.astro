@@ -41,8 +41,8 @@ const modes: PreviewColorMode[] = ["light", "dark"]
  *
  * The deck opens in the page's color mode and changes with the header toggle.
  * Only the browser knows that mode, so the script sets the frame's address.
- * Until the frame paints, the capture of the same slide stands in, and it is
- * what a reader with no script keeps.
+ * Until the deck says it is running, the capture of the same slide stands in. It
+ * is what a reader keeps with no script, or when the deck does not load.
  */}
 <figure
   class="live-deck not-prose"
@@ -161,17 +161,26 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     return document.documentElement.dataset.theme === "dark" ? "dark" : "light"
   }
 
+  // A deck that is still starting gets everything once it says it listens.
   function post(root: HTMLElement) {
+    if (root.dataset.state !== "live") {
+      return
+    }
+
     root
       .querySelector<HTMLIFrameElement>(".live-deck-frame")
       ?.contentWindow?.postMessage(
         {
           mode: root.dataset.mode,
+          slide: root.dataset.slide,
           theme: root.dataset.theme,
           type: "deckard:view",
         },
         root.dataset.origin ?? "*"
       )
+
+    // Asked for once, so a later theme or mode leaves the reader where they are.
+    delete root.dataset.slide
   }
 
   // The deck's own controls and the open link follow the view it shows.
@@ -236,16 +245,11 @@ const modes: PreviewColorMode[] = ["light", "dark"]
   function handleClick(event: MouseEvent) {
     const target = event.target instanceof Element ? event.target : null
     const step = target?.closest<HTMLElement>("[data-live-deck-slide]")
+    const deck = step?.closest<HTMLElement>("[data-live-deck]")
 
-    if (step) {
-      const deck = step.closest<HTMLElement>("[data-live-deck]")
-
-      deck
-        ?.querySelector<HTMLIFrameElement>(".live-deck-frame")
-        ?.contentWindow?.postMessage(
-          { slide: step.dataset.liveDeckSlide, type: "deckard:view" },
-          deck.dataset.origin ?? "*"
-        )
+    if (step && deck) {
+      deck.dataset.slide = step.dataset.liveDeckSlide
+      post(deck)
       return
     }
 
@@ -289,10 +293,6 @@ const modes: PreviewColorMode[] = ["light", "dark"]
       )
 
       if (frame && open) {
-        frame.addEventListener("load", () => {
-          root.dataset.state = "live"
-          post(root)
-        })
         frame.src = open.href
       }
     }
@@ -322,6 +322,7 @@ const modes: PreviewColorMode[] = ["light", "dark"]
 
       if (frame?.contentWindow === event.source) {
         if (type === "deckard:ready") {
+          root.dataset.state = "live"
           post(root)
         } else {
           markSlide(root, event.data.slide)
