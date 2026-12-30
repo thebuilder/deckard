@@ -148,10 +148,19 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     </div>
   </figcaption>
 
-  <p class="live-deck-hint live-deck-hint-keys">
-    Click the slide, then use <kbd>←</kbd> and <kbd>→</kbd>.
-  </p>
-  <p class="live-deck-hint live-deck-hint-touch">Swipe to change slides.</p>
+  {/* The slide buttons already show how to move. */}
+  {
+    !steps && (
+      <Fragment>
+        <p class="live-deck-hint live-deck-hint-keys">
+          Click the slide, then use <kbd>←</kbd> and <kbd>→</kbd>.
+        </p>
+        <p class="live-deck-hint live-deck-hint-touch">
+          Swipe to change slides.
+        </p>
+      </Fragment>
+    )
+  }
 </figure>
 
 <script>

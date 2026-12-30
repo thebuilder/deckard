@@ -7,9 +7,11 @@ import { galleryTheme, themeNames } from "../lib/theme-gallery"
 interface Props {
   /* Covers and names only, for a guide that points at the gallery. */
   compact?: boolean
+  /* The line on how each theme looks. Left out of a compact grid. */
+  summaries?: boolean
 }
 
-const { compact = false } = Astro.props
+const { compact = false, summaries = !compact } = Astro.props
 ---
 
 {/*
@@ -39,7 +41,7 @@ const { compact = false } = Astro.props
               width="1280"
             />
             <span class="theme-grid-name">{name}</span>
-            {!compact && <span class="theme-grid-summary">{summary}</span>}
+            {summaries && <span class="theme-grid-summary">{summary}</span>}
           </a>
         </li>
       )

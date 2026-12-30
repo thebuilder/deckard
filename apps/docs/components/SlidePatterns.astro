@@ -10,9 +10,11 @@ interface Props {
   grouped?: boolean
   /* Only the patterns with these names, for a page that shows a selection. */
   names?: readonly string[]
+  /* The line on when to use each pattern. */
+  uses?: boolean
 }
 
-const { columns, grouped = false, names } = Astro.props
+const { columns, grouped = false, names, uses = true } = Astro.props
 const shown = names
   ? slidePatterns.filter((item) => names.includes(item.name))
   : slidePatterns
@@ -48,7 +50,7 @@ const sections = grouped
                 />
                 <span class="pattern-name">{item.name}</span>
                 <code class="pattern-component">{item.component}</code>
-                <span class="pattern-use">{item.use}</span>
+                {uses && <span class="pattern-use">{item.use}</span>}
               </a>
             </li>
           ))}
