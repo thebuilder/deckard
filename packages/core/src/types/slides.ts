@@ -46,6 +46,29 @@ export type SlideBackgroundMode =
 // whatever the last frame happened to be.
 export type SlideMotionMode = "auto" | "frozen"
 
+// How the deck moves onto a slide. A deck names its own by writing the rules
+// for it, so the list below holds the ones the runtime styles.
+export const slideTransitions = ["none", "fade", "push"] as const
+
+export type BuiltInSlideTransition = (typeof slideTransitions)[number]
+
+export type SlideTransition =
+  BuiltInSlideTransition | (string & NonNullable<unknown>)
+
+// How a SlideStep arrives. A deck names its own here too.
+export const slideStepEffects = [
+  "fade",
+  "rise",
+  "scale",
+  "blur",
+  "none",
+] as const
+
+export type BuiltInSlideStepEffect = (typeof slideStepEffects)[number]
+
+export type SlideStepEffect =
+  BuiltInSlideStepEffect | (string & NonNullable<unknown>)
+
 // The three programs the motion background paints: a soft curtain of light
 // along the bottom edge, an undulating horizontal band, and a soft noise wash.
 export const slideMotionFields = ["aurora", "waves", "wash"] as const

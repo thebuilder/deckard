@@ -9,6 +9,7 @@ import type {
   SlideLayoutMode,
   SlideMotionField,
   SlideMotionMode,
+  SlideTransition,
 } from "../types/slides"
 
 export interface SlideMeta {
@@ -27,6 +28,8 @@ export interface SlideMeta {
   slug?: string
   stepCount?: number
   title?: string
+  // How the deck moves onto this slide, and back off it.
+  transition?: SlideTransition
 }
 
 export type SlideDefinition = Omit<SlideMeta, "order"> & {
@@ -48,6 +51,7 @@ export interface SlideDefaults {
   header: SlideHeaderMode
   layout: SlideLayoutMode
   motion: SlideMotionMode
+  transition: SlideTransition
 }
 
 export interface ResolvedSlide {
@@ -76,6 +80,7 @@ export interface ResolvedSlide {
   sourcePath?: string
   stepCount: number
   title: string
+  transition: SlideTransition
 }
 
 // Crosses the server/client boundary and BroadcastChannel, so every field has to stay serializable.
@@ -91,6 +96,8 @@ export interface SlideSummary {
   number: number
   stepCount: number
   title: string
+  // Optional for the same reason. Left off, the slide arrives without one.
+  transition?: SlideTransition
 }
 
 // What the overview needs to draw a slide's thumbnail. The body crosses to the
@@ -198,6 +205,8 @@ export interface DeckConfig {
   slides: SlideDefinition[]
   theme?: SlideTheme
   title: string
+  // The deck-wide default a slide overrides.
+  transition?: SlideTransition
 }
 
 export interface Deck {

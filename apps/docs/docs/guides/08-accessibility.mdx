@@ -124,9 +124,14 @@ Do not carry meaning in colour alone. Projectors wash out colour.
 
 ## Motion
 
-The runtime honours `prefers-reduced-motion` in two places: a theme's animated background holds one still frame, and the controls cluster stops sliding as it reveals.
+Under `prefers-reduced-motion`:
 
-`SlideStep` fades over 300ms with no reduced-motion guard, and so do the presenter preview crossfade and the command dialog.
+- A theme's animated background holds one still frame.
+- The deck cuts from one slide to the next, and `MagicMove` moves nothing.
+- `SlideStep` fades, whatever its effect.
+- The controls cluster stops sliding as it reveals.
+
+The presenter preview crossfade and the command dialog have no reduced-motion guard.
 
 Any animation you add is yours to guard:
 

@@ -3,6 +3,7 @@
 import { SlideShell } from "@thebuilder/deckard-core/components"
 import type { ComponentProps } from "react"
 import { useMemo } from "react"
+import { DeckNavigationMessages } from "./deck-navigation-messages"
 import { ThemeSwitchBoundary, useDeckTheme } from "./deck-theme"
 import { DeckThemePicker, DeckThemeSelect } from "./deck-theme-picker"
 
@@ -31,7 +32,15 @@ export function ThemedSlideShell({
       <SlideShell
         {...props}
         controlsAccessory={
-          themeSwitchEnabled ? <DeckThemeSelect deckTheme={deckTheme} /> : null
+          themeSwitchEnabled ? (
+            <>
+              <DeckNavigationMessages
+                slide={props.slide}
+                slides={props.slides}
+              />
+              <DeckThemeSelect deckTheme={deckTheme} />
+            </>
+          ) : null
         }
         deck={deck}
       >

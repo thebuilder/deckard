@@ -29,6 +29,10 @@ Tailwind is not a declared peer dependency of any Deckard package. The requireme
 
 Without the second line the deck renders unstyled. [`deckard doctor`](/reference/cli#deckard-doctor) checks for it by name.
 
+### Slide transitions
+
+[Slide transitions](/guides/presenting#slide-transitions) and `MagicMove` need Next.js 16.3 or newer, the first version whose own copy of React carries `ViewTransition`. They also need a browser with [`document.activeViewTransition`](https://developer.mozilla.org/en-US/docs/Web/API/Document/activeViewTransition): Chrome or Edge 142, Safari 26.2, or Firefox 147, or newer. Anywhere else the deck cuts from one slide to the next.
+
 ## Package managers
 
 `bun`, `npm`, `pnpm`, and `yarn` all work. Pass `--package-manager <name>` to [`deckard init`](/reference/cli#deckard-init), or let it use the one that invoked it.

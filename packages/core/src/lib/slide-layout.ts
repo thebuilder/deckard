@@ -51,6 +51,17 @@ export function measureSlideLayout(
       : 1
   const inCanvasPixels = (value: number) => (scale > 0 ? value / scale : value)
 
+  // A waiting step sits where its effect starts from, and one on its way in is
+  // not there yet.
+  const isStepInMotion = (element: Element) => {
+    const step = element.closest<HTMLElement>("[data-slide-step]")
+
+    return (
+      step !== null &&
+      (step.dataset.slideStep === "hidden" || step.getAnimations().length > 0)
+    )
+  }
+
   // The frame and the two chrome rows are the stage, not a part of a slide, so
   // naming one of them locates nothing.
   const structural = new Set([
@@ -176,6 +187,10 @@ export function measureSlideLayout(
       // What a scroll area scrolls is meant to leave the box. The box itself
       // still has to fit, so only its contents are exempt.
       if (element.parentElement?.closest("[data-slide-scroll-area]")) {
+        continue
+      }
+
+      if (isStepInMotion(element)) {
         continue
       }
 

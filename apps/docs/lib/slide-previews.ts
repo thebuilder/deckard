@@ -24,6 +24,13 @@ export function slidePreviewPath(route: SlidePreviewRoute) {
   return `/previews${route}.jpg`
 }
 
+/* The slide the landing page opens its code demo on, in both color modes. */
+export const codeDemoSlide = "code-move"
+
+export function codeDemoPreviewPath(mode: PreviewColorMode) {
+  return `/previews/slides/${codeDemoSlide}-${mode}.jpg`
+}
+
 /*
  * The example deck photographed under every built-in, in each color mode the
  * theme carries. The theme gallery and the landing page read these, and

@@ -29,6 +29,7 @@ describe("toSlideSummary", () => {
       number: 1,
       stepCount: 3,
       title: "Deckard",
+      transition: "none",
     })
   })
 

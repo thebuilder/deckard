@@ -37,6 +37,7 @@ import themeWallImage from "@/assets/theme-wall.jpg"
 import { canvas } from "@/deck/canvas"
 import type { Screen } from "@/deck/slides/canvas-scale-widget"
 import { CanvasScaleCalculator } from "@/deck/slides/canvas-scale-widget"
+import { transitionSlides } from "@/deck/transition-slides"
 import "server-only"
 
 import type { SlideDefinition } from "@thebuilder/deckard-core"
@@ -249,6 +250,7 @@ With a single screen, describe it instead.`,
       </OpenContentSlide>
     ),
   },
+  ...transitionSlides,
   {
     slug: "one-surface",
     title: "One surface",

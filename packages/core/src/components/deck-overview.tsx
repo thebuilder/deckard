@@ -31,7 +31,11 @@ import { PresenterKeyboardShortcut, PresenterSync } from "./presenter-controls"
 import { SlideContextProvider } from "./slide-context"
 import { SlideErrorBoundary } from "./slide-error-boundary"
 import { SlideFrame } from "./slide-frame"
-import { cancelBackwardsEntry, HeldSlideStep } from "./slide-stepper"
+import {
+  cancelBackwardsEntry,
+  cancelWaitingPresses,
+  HeldSlideStep,
+} from "./slide-stepper"
 import { StaticMediaBoundary } from "./static-media-boundary"
 
 /** Where the overview was opened from. */
@@ -306,8 +310,11 @@ export function DeckOverview({
     }
   }, [current, origin, router])
 
-  // A move to the previous slide that the overview interrupted is off.
-  useEffect(cancelBackwardsEntry, [])
+  // A move that the overview interrupted is off.
+  useEffect(() => {
+    cancelBackwardsEntry()
+    cancelWaitingPresses()
+  }, [])
 
   // The slide the overview was opened from starts focused and in view, so the
   // arrow keys move from there.

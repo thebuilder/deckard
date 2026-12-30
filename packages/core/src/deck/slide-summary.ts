@@ -12,6 +12,7 @@ export function toSlideSummary(slide: SlideSummary): SlideSummary {
     number: slide.number,
     stepCount: slide.stepCount,
     title: slide.title,
+    transition: slide.transition,
   }
 }
 

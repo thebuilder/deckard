@@ -5,6 +5,8 @@ import type { Browser } from "playwright"
 import { chromium } from "playwright"
 import type { PreviewColorMode } from "../../docs/lib/slide-previews.ts"
 import {
+  codeDemoPreviewPath,
+  codeDemoSlide,
   slidePreviewPath,
   slidePreviewRoutes,
   themePreviewPath,
@@ -33,6 +35,12 @@ const captures: Capture[] = [
     output: slidePreviewPath(route),
     scale: 1,
     url: `${origin}${route}`,
+  })),
+  ...colorModes.map((mode) => ({
+    mode,
+    output: codeDemoPreviewPath(mode),
+    scale: themeScale,
+    url: `${origin}/slides/${codeDemoSlide}?mode=${mode}`,
   })),
   // Both modes for every theme. A theme that carries one mode pins the canvas
   // to it, so the other capture repeats it rather than failing.

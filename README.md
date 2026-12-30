@@ -54,6 +54,9 @@ Only `body` is required. The fourth slide is served at `/slides/4` unless you
 give it a `slug`. A slide that outgrows the array moves to
 `deck/slides/<name>.slide.tsx`, and discovery adds it to the array.
 
+`transition: "fade"` or `"push"` on a slide, or on the whole deck in `deck.ts`,
+sets how the deck moves onto it. The default is a cut.
+
 ## The packages
 
 | Package                      | What it holds                                                                            |

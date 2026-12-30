@@ -1,7 +1,7 @@
 "use client"
 
 import { useSearchParams } from "next/navigation"
-import { Suspense, useEffect, useSyncExternalStore } from "react"
+import { Suspense, useLayoutEffect, useSyncExternalStore } from "react"
 
 interface SlideViewParams {
   /** The slide these were read for. A slide that is mounting still sees the last one's. */
@@ -79,7 +79,9 @@ function SlideViewParamsReader({ href }: { href?: string }) {
   const isPresenterPreview = searchParams.get("presenterPreview") === "1"
   const step = parseStep(searchParams.get("step"))
 
-  useEffect(() => {
+  // Before the first paint, so a slide opened on a step does not transition in
+  // on another one.
+  useLayoutEffect(() => {
     publish({ href, isPresenterPreview, isResolved: true, step })
   }, [href, isPresenterPreview, step])
 

@@ -49,9 +49,11 @@ The package ships as ESM with type declarations. An app needs no `transpilePacka
 | `slideBackgroundModes` | The background variants the runtime paints for every deck. |
 | `slideBackgroundRoles` | The background roles, each mapped to the variant it renders as when the theme paints no field for it. |
 | `slideMotionFields` | The fields a theme may name. |
+| `slideTransitions` | The transitions the runtime styles. |
+| `slideStepEffects` | The step effects the runtime styles. |
 | `PRESENTER_CHANNEL_NAME` | The `BroadcastChannel` name presenter mode uses. |
 
-Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooterConfig`, `DeckRoutes`, `DeckRoutesConfig`, `DeckPresentation`, `ResolvedSlide`, `SlideDefinition`, `SlideMeta`, `SlideModule`, `SlideComponent`, `SlideDefaults`, `SlideSummary`, `SlideTheme`, `SlideThemeCard`, `SlideThemeCardColors`, `CardFontWeight`, `SlideColorMode`, `SlideHeaderMode`, `SlideFooterMode`, `SlideFooterModeInput`, `SlideLayoutMode`, `SlideBackgroundMode`, `BuiltInSlideBackgroundMode`, `PaintedSlideBackgroundMode`, `SlideBackgroundRole`, `ResolvedBackground`, `SlideMotionMode`, `SlideMotionField`, `PresenterChannelMessage`, `PresenterPreviewState`, `PresenterSlideState`.
+Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooterConfig`, `DeckRoutes`, `DeckRoutesConfig`, `DeckPresentation`, `ResolvedSlide`, `SlideDefinition`, `SlideMeta`, `SlideModule`, `SlideComponent`, `SlideDefaults`, `SlideSummary`, `SlideTheme`, `SlideThemeCard`, `SlideThemeCardColors`, `CardFontWeight`, `SlideColorMode`, `SlideHeaderMode`, `SlideFooterMode`, `SlideFooterModeInput`, `SlideLayoutMode`, `SlideBackgroundMode`, `BuiltInSlideBackgroundMode`, `PaintedSlideBackgroundMode`, `SlideBackgroundRole`, `ResolvedBackground`, `SlideMotionMode`, `SlideMotionField`, `SlideTransition`, `BuiltInSlideTransition`, `SlideStepEffect`, `BuiltInSlideStepEffect`, `PresenterChannelMessage`, `PresenterPreviewState`, `PresenterSlideState`.
 
 ## @thebuilder/deckard-core/components
 
@@ -65,6 +67,7 @@ Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooter
 | `SlideMotionBackground` | The animated canvas itself. |
 | `SlideScrollArea` | A scroll region that does not step the deck. |
 | `SlideStepper`, `SlideStep`, `SlideStepAdvanceArea`, `useSlideStepper` | Step reveals. |
+| [`MagicMove`](#magicmove) | Carries an element from one slide to the next. |
 | `SlideCommandCenter` | The `Cmd/Ctrl + K` slide list. |
 | `DeckOverview` | Every slide as a thumbnail that opens it. |
 | `DeckControls` | The corner cluster. |
@@ -164,6 +167,31 @@ export default async function Page({
 
 **Related.** [Route adapters](#route-adapters), [Presenting](/guides/presenting#the-deck-controls).
 
+### MagicMove
+
+```tsx
+import { MagicMove } from "@thebuilder/deckard-core/components"
+```
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `children` | `ReactNode`, one element that renders a DOM node | required |
+| `id` | `string`, unique on its slide and the same on both | required |
+
+**Behaviour.** On a move between two slides that both carry the `id`, the element travels from its place and size on the first to those on the second. It adds no DOM node of its own. An `id` that only one of the two slides carries moves with its slide. In the overview and the presenter preview it renders its children and nothing moves.
+
+**Errors.** React logs an error in development when one slide uses the same `id` twice.
+
+**Example.**
+
+```tsx
+<MagicMove id="logo">
+  <Logo className="w-40" />
+</MagicMove>
+```
+
+**Related.** [Magic move](/guides/presenting#magic-move), [transition classes](/reference/tokens#transitions).
+
 ### DeckOverview
 
 ```tsx
@@ -245,7 +273,7 @@ The canvas is hidden, reports `data-slide-motion-state="unavailable"`, and the b
 
 ### useSlideStepper
 
-Returns `{ currentStep, stepCount, advance, retreat, next, previous, canAdvance, canRetreat, isReadOnly }`, or `null` outside a stepper. `advance` and `retreat` stay on the slide. `next` and `previous` go on to the neighbouring slide, and return `false` when there is none.
+Returns `{ currentStep, stepCount, advance, retreat, next, previous, goTo, canAdvance, canRetreat, isReadOnly }`, or `null` outside a stepper. `advance` and `retreat` stay on the slide. `next` and `previous` go on to the neighbouring slide, and return `false` when there is none. `goTo(href)` opens any slide of the deck, with the transition between the two.
 
 ## CodeBlock
 
@@ -256,12 +284,15 @@ import { CodeBlock } from "@thebuilder/deckard-core/code-block"
 | Prop | Type | Default |
 | --- | --- | --- |
 | `code` | `string` | required |
+| `id` | `string`, unique on its slide and the same on both | none, so the block moves with its slide |
 | `language` | `string`, a language shiki bundles | `"typescript"` |
 | `maxHeight` | `number`, in canvas pixels | none, so the block takes its full height |
 
 **Returns** an async Server Component with a border of its own, so it goes in `OpenContentSlide`, `FocusSlide`, or `CodeSplitSlide`.
 
 **Behaviour.** Highlights on the server and follows the canvas between light and dark. With a `maxHeight` the code scrolls inside a [`SlideScrollArea`](/guides/the-canvas#slidescrollarea).
+
+With an `id`, the block moves from one slide to the next: each line both versions contain travels to its new place, the block takes its new size, and the other lines fade. Lines are compared without their indent. A block with a `maxHeight` moves as one piece. The browsers, the Next.js version, and the cases that cut are the ones [`MagicMove`](#magicmove) has.
 
 **Errors.** A language shiki does not know logs `Shiki highlighting error:` and renders the code without colors. Importing `CodeBlock` in a discovered slide makes that module async, which `discoverSlides` rejects. Put the slide in the array, or wire its file with [`slideFromModule`](#slidefrommodule).
 
@@ -277,6 +308,8 @@ import { CodeBlock } from "@thebuilder/deckard-core/code-block"
   ),
 }
 ```
+
+**Related.** [Moving code](/guides/presenting#moving-code), [transition classes](/reference/tokens#transitions).
 
 ## discoverSlides
 

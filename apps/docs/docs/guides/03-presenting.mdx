@@ -144,6 +144,106 @@ Use it to skip autoplay, audio, canvas work, or anything else expensive inside t
 
 The preview frames also block autoplay in browsers that support the `autoplay` permission policy. Check `useIsPresenterPreview()` before starting a sound to cover the others.
 
+## Slide transitions
+
+Name a transition on the deck, and override it on a slide:
+
+```ts deck/deck.ts
+export const deck = defineDeck({
+  // …
+  transition: "fade",
+})
+```
+
+```tsx deck/slides.tsx
+{ slug: "part-two", transition: "push", body: <BreakerSlide … /> },
+```
+
+| Transition | What the audience sees |
+| --- | --- |
+| `"none"` | The next slide replaces the last one. The default. |
+| `"fade"` | One slide dissolves into the other. |
+| `"push"` | The new slide moves the old one out to the left, and to the right on the way back. |
+
+A slide's `transition` is how the deck arrives on it. Going back over the same boundary plays the same transition, and a jump from the slide list plays the one on the later of the two slides.
+
+Pressing a key, clicking, or swiping during a transition ends it and moves on, so a transition never holds up the talk. The slide appears with no transition under reduced motion, in the overview, when the browser's own back and forward buttons are used, and in a [browser or Next.js version](/reference/requirements#slide-transitions) without support.
+
+### Magic move
+
+`MagicMove` carries an element from one slide to the next. Wrap one element on each slide and give both the same `id`:
+
+```tsx deck/slides.tsx
+import { MagicMove } from "@thebuilder/deckard-core/components"
+
+{
+  slug: "logo-small",
+  body: (
+    <FocusSlide>
+      <MagicMove id="logo"><Logo className="w-40" /></MagicMove>
+    </FocusSlide>
+  ),
+},
+{
+  slug: "logo-large",
+  body: (
+    <FocusSlide>
+      <MagicMove id="logo"><Logo className="w-[900px]" /></MagicMove>
+    </FocusSlide>
+  ),
+},
+```
+
+The element travels between its two places and sizes while the rest of the slide does its own transition. It reads best on a deck that fades. With `"none"`, the slide cuts and the element still travels.
+
+The browser stretches the element from one shape to the other, so keep its proportions close. Text that wraps differently on the two slides crossfades between them. A heading is as wide as its column, so add `w-fit` to move only the words.
+
+### Moving code
+
+Give the `CodeBlock` on two slides the same `id` to edit code in front of the audience:
+
+```tsx deck/slides.tsx
+{
+  title: "Start with the price",
+  body: <FocusSlide><CodeBlock code={before} id="price" language="tsx" /></FocusSlide>,
+},
+{
+  title: "Handle the wait",
+  transition: "none",
+  body: <FocusSlide><CodeBlock code={after} id="price" language="tsx" /></FocusSlide>,
+},
+```
+
+Lines that are on both slides travel to their new place, also when their indent changed. The old lines fade out, and the new ones fade in. A line with an edit in it counts as a new line, so keep each step small.
+
+`transition: "none"` on the second slide makes its title cut, which leaves the code as the only thing that moves.
+
+### Your own transition
+
+Write any other name as `transition` and add its rules to the app's stylesheet. The old slide and the new one each get a class made from the name:
+
+```tsx deck/slides.tsx
+{ slug: "reveal", transition: "wipe", body: … },
+```
+
+```css app/globals.css
+::view-transition-old(.slide-wipe) {
+  animation-name: none;
+}
+
+::view-transition-new(.slide-wipe) {
+  animation-name: wipe-in;
+}
+
+@keyframes wipe-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+```
+
+Going back plays the same rules. To run it the other way, add rules for `.slide-wipe-back` after them. A name with no rules crossfades. The [tokens reference](/reference/tokens#transitions) lists the classes and the properties for the duration and the easing.
+
 ## Step reveals
 
 Set `stepCount` on the slide and wrap each phase in `SlideStep`:
@@ -172,11 +272,27 @@ Hidden steps stay in the layout, so nothing reflows as a slide reveals. `check-o
 | --- | --- | --- |
 | `step` | required | The zero-based index this content appears at. |
 | `mountOnReveal` | `false` | Render an empty placeholder until the step arrives, instead of a hidden copy. Use it for something expensive. The content takes no space until then, so walk to that step to see the ring measure it. |
+| `effect` | `"fade"` | How the content arrives: `"fade"`, `"rise"`, `"scale"`, `"blur"`, `"none"`, or a name of your own. |
 | `className` | | Applied to the step wrapper. |
+
+An effect is the state the step waits in, and the step transitions out of it. Add one by naming it on the step and writing that state in the app's stylesheet:
+
+```tsx
+<SlideStep effect="tilt" step={1}>…</SlideStep>
+```
+
+```css app/globals.css
+[data-slide-step="hidden"][data-slide-step-effect="tilt"] {
+  rotate: -4deg;
+  translate: 0 4rem;
+}
+```
+
+`opacity`, `translate`, `scale`, `rotate`, `filter`, and `clip-path` animate. Under reduced motion only `opacity` does. `RevealList` takes the same `effect` and passes it to its steps.
 
 `SlideStepAdvanceArea` wraps content in a click-to-advance surface. A click moves on the way the right arrow does, through the slide's steps and then to the next slide. Clicks on links, buttons, inputs, and anything marked `data-step-ignore-click="true"` pass through untouched, and a swipe that starts on one of them does not page the deck.
 
-`useSlideStepper()` returns the current step, the count, and `advance` / `retreat` / `next` / `previous` / `canAdvance` / `canRetreat` / `isReadOnly`, for a slide that wants to drive its own reveal. It returns `null` outside a stepper.
+`useSlideStepper()` returns the current step, the count, and `advance` / `retreat` / `next` / `previous` / `goTo` / `canAdvance` / `canRetreat` / `isReadOnly`, for a slide that wants to drive its own reveal. `goTo(href)` opens another slide of the deck with the transition between the two. It returns `null` outside a stepper.
 
 ## Color mode
 

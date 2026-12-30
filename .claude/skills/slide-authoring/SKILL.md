@@ -211,6 +211,17 @@ in `deck.ts` leaves the progress element out of the deck entirely.
 while hidden, so nothing reflows. The overflow check, the screenshots, and the
 PDF capture the slide with every step revealed, `mountOnReveal` content included.
 
+`effect` on a `SlideStep`, or on `RevealList`, picks how it arrives: `"fade"`,
+`"rise"`, `"scale"`, or `"blur"`. Use one effect through a deck.
+
+`transition` is how the deck moves onto a slide: `"none"`, `"fade"`, or `"push"`.
+Set it once in `deck.ts` and override it where the talk turns, such as a section
+break. `<MagicMove id="…">` around the same element on two neighbouring slides
+carries it from one to the other. Use it when the audience has to follow that
+element, and keep its proportions close on both slides. For two versions of the
+same code, give the `CodeBlock` on both slides the same `id` instead: the lines
+they share move, and `transition: "none"` on the second keeps the title still.
+
 `counted: false` leaves a backup slide out of the slide count. It keeps its URL
 and its place in the deck.
 

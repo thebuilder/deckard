@@ -8,7 +8,7 @@ import HeroIris from "../components/HeroIris.astro"
 import LiveDeck from "../components/LiveDeck.astro"
 import SlidePatterns from "../components/SlidePatterns.astro"
 import ThemeGrid from "../components/ThemeGrid.astro"
-import { canvas, cliCode, demoCode, demoSteps, installCode, landingPatterns, skillCode } from "../lib/landing"
+import { canvas, cliCode, codeDemoSteps, demoCode, demoSteps, installCode, landingPatterns, skillCode } from "../lib/landing"
 import { playgroundUrl } from "../lib/playground"
 import { previewSrc } from "../lib/preview-src"
 import { themePreviewPath } from "../lib/slide-previews"
@@ -257,6 +257,27 @@ const pageRules = demoSteps
               </div>
             </div>
           </div>
+      </div>
+    </section>
+
+    <section class="section" id="move">
+      <div class="feature">
+        <div class="feature-copy">
+          <h2>Move code from one slide to the next</h2>
+          <p>
+            Give the <code>CodeBlock</code> on two slides the same{" "}
+            <code>id</code>. The lines both versions share move to their new
+            place, and the rest fade.
+          </p>
+          <p>
+            <code>MagicMove</code> does this for any element, and a deck can
+            fade or push between its slides. <a
+              href="/guides/presenting#slide-transitions">Slide transitions</a
+            >.
+          </p>
+        </div>
+
+        <LiveDeck steps={codeDemoSteps} />
       </div>
     </section>
 

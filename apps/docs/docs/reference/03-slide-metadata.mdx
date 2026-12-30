@@ -65,6 +65,11 @@ An entry in the array. `body` is required, everything else is optional.
       default: "the deck's motion",
       description: "\"frozen\" holds this slide's motion background on one fixed frame. A slide whose background is painted in CSS is unaffected.",
     },
+    transition: {
+      type: '"none" | "fade" | "push" | a name of your own',
+      default: "the deck's transition",
+      description: "How the deck moves onto this slide, and back off it. A name of your own is styled in the app's stylesheet. Lowercase letters, digits, and hyphens, starting with a letter.",
+    },
     sourcePath: {
       type: "string",
       description: "The module's path relative to deck/. Set by slideFromModule and discoverSlides, and deckard validate checks that the file exists.",
@@ -162,4 +167,4 @@ The backups show no counter, and the total counts only the slides before them.
 }
 ```
 
-`step` is zero-based, and a step shows once the current step reaches it. Hidden steps stay in the layout, so nothing reflows as the slide reveals. The overflow check, the screenshots, and the PDF capture the slide with every step revealed. [Presenting](/guides/presenting#step-reveals) covers the `SlideStep` props.
+`step` is zero-based, and a step shows once the current step reaches it. Hidden steps stay in the layout, so nothing reflows as the slide reveals. The overflow check, the screenshots, and the PDF capture the slide with every step revealed. [Presenting](/guides/presenting#step-reveals) covers the `SlideStep` props, and [slide transitions](/guides/presenting#slide-transitions) covers `transition`.

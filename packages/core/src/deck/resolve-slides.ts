@@ -2,6 +2,8 @@ import type { SlideFooterMode, SlideFooterModeInput } from "../types/slides"
 import type { ResolvedSlide, SlideDefaults, SlideDefinition } from "./types"
 
 const slugPattern = /^[a-z0-9-]+$/u
+// It ends up in a CSS class name, so it has to be a name CSS can select.
+const transitionPattern = /^[a-z][a-z0-9-]*$/u
 const numericPattern = /^\d+$/u
 
 const fallbackDefaults: SlideDefaults = {
@@ -10,6 +12,7 @@ const fallbackDefaults: SlideDefaults = {
   header: "auto",
   layout: "default",
   motion: "auto",
+  transition: "none",
 }
 
 // Decks written against the old three-mode footer keep working: the counter is
@@ -36,6 +39,14 @@ function assertValidSlug(slug: string, number: number) {
   if (numericPattern.test(slug)) {
     throw new Error(
       `Slide ${number} has the numeric slug "${slug}". A numeric slug adds nothing over /slides/${number} and breaks when slides move, so use letters or drop the slug.`
+    )
+  }
+}
+
+function assertValidTransition(transition: string, number: number) {
+  if (!transitionPattern.test(transition)) {
+    throw new Error(
+      `Slide ${number} has the transition "${transition}", which cannot be part of a CSS class name. Start it with a lowercase letter and use lowercase letters, digits, and hyphens.`
     )
   }
 }
@@ -75,6 +86,9 @@ export function resolveSlides(
       claimSlug(slide.slug, number, claimedSlugs)
     }
 
+    const transition = slide.transition ?? resolvedDefaults.transition
+    assertValidTransition(transition, number)
+
     const id = slide.slug ?? String(number)
 
     return {
@@ -97,6 +111,7 @@ export function resolveSlides(
       sourcePath: slide.sourcePath,
       stepCount: slide.stepCount ?? 0,
       title: slide.title ?? `Slide ${number}`,
+      transition,
     }
   })
 }

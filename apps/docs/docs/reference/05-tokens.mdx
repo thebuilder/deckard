@@ -68,6 +68,32 @@ The colours, type, and spacing of the header and footer, plus the canvas each is
 
 A theme that redesigns the chrome to a different height sets `--slide-header-space` and `--slide-footer-space`, and the slide content moves with it.
 
+## Transitions
+
+The browser paints a slide transition on the document, outside the canvas, so a theme's tokens do not reach it. Set these two on `:root` in the app's stylesheet:
+
+| Variable | Default | What it sets |
+| --- | --- | --- |
+| `--slide-transition-duration` | `400ms` | How long a slide transition and a magic move take |
+| `--slide-transition-easing` | `cubic-bezier(0.4, 0, 0.2, 1)` | Their easing |
+
+These two are read on the step, so a theme can set them on the canvas:
+
+| Variable | Default | What it sets |
+| --- | --- | --- |
+| `--slide-step-duration` | `300ms` | How long a `SlideStep` takes to arrive |
+| `--slide-step-easing` | `ease-out` | Its easing |
+
+A transition named by `transition` is styled through these classes, inside `::view-transition-old()` for the slide leaving and `::view-transition-new()` for the one arriving:
+
+| Class | On |
+| --- | --- |
+| `.slide-transition` | Every slide transition and magic move |
+| `.slide-<name>` | The slide, in both directions |
+| `.slide-<name>-back` | The slide, going back |
+| `.slide-magic-move` | An element `MagicMove` carries, and the lines and the surface of a `CodeBlock` with an `id` |
+| `.slide-magic-code` | The rest of that `CodeBlock`'s text |
+
 ## Published by the runtime
 
 These are set in the DOM rather than declared in the contract, and a theme or a block reads them:
@@ -117,6 +143,8 @@ The runtime and the blocks render these, and the theme styles them.
 | `data-slide-prose`, `-body`, `-paragraph` | The running copy layout and its copy |
 | `data-slide-quote`, `-text`, `-attribution`, `-portrait`, `-name`, `-source` | A pull quote, down to the portrait |
 | `data-slide-list`, `-item`, `-marker`, `-text` | A `BulletList` and its three parts |
+| `data-slide-step` | A `SlideStep`, valued `hidden` or `visible` |
+| `data-slide-step-effect` | The same element, valued with its effect |
 | `data-slide-reveal`, `-item`, `-item-accent`, `-title`, `-description` | A stepped `RevealList` and its parts |
 | `data-slide-contents`, `-item`, `-title`, `-folio` | A `ContentsList` row by row |
 | `data-slide-columns`, `data-slide-column`, `-title`, `-text` | A `ColumnGrid` and one column of it |

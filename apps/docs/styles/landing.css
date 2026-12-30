@@ -346,6 +346,7 @@
 }
 
 .section-head p a,
+.feature-copy p a,
 .section-footnote a {
   color: var(--blume-accent);
   text-decoration-line: underline;

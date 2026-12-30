@@ -10,6 +10,7 @@ import {
   SlideCanvasHeader,
 } from "../components/slide-chrome"
 import { SlideScrollArea } from "../components/slide-scroll-area"
+import { HeldSlideStep, SlideStep } from "../components/slide-stepper"
 import { resolveCanvas } from "../deck/canvas"
 import { resolveTheme } from "../deck/theme"
 import type { SlideLayoutMode } from "../types/slides"
@@ -246,5 +247,24 @@ describe("measureSlideLayout, the canvas edge", () => {
     element("[data-slide-frame]").removeAttribute("data-slide-frame")
 
     expect(measure().framed).toBe(false)
+  })
+
+  it("measures a step where it lands, not where it waits", () => {
+    const step = (current: number) => (
+      <HeldSlideStep step={current} stepCount={2}>
+        <SlideStep effect="rise" step={1}>
+          <div style={{ height: "2000px" }}>Taller than the frame</div>
+        </SlideStep>
+      </HeldSlideStep>
+    )
+
+    renderSlide(step(0))
+    expect(measure().findings.some(({ band }) => band === "footer")).toBe(false)
+
+    renderSlide(step(1))
+    for (const animation of document.getAnimations()) {
+      animation.finish()
+    }
+    expect(measure().findings.some(({ band }) => band === "footer")).toBe(true)
   })
 })
