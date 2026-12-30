@@ -10,7 +10,6 @@ interface DemoStep {
   from: number
   label: string
   slide: ThemePreviewSlide
-  summary: string
   to: number
 }
 
@@ -46,8 +45,6 @@ const entries: Array<Omit<DemoStep, "from" | "to"> & { code: string }> = [
   },`,
     label: "Opening",
     slide: "opening",
-    summary:
-      "HeroSlide shows the slide's title. The notes appear only in the presenter window.",
   },
   {
     code: `  {
@@ -61,7 +58,6 @@ const entries: Array<Omit<DemoStep, "from" | "to"> & { code: string }> = [
   },`,
     label: "Numbers",
     slide: "figures",
-    summary: "A stat grid on an open slide. The figures are an array.",
   },
   {
     code: `  {
@@ -75,7 +71,6 @@ const entries: Array<Omit<DemoStep, "from" | "to"> & { code: string }> = [
   },`,
     label: "Decision",
     slide: "decision",
-    summary: "The same layout with a card grid.",
   },
   {
     code: `  {
@@ -86,7 +81,6 @@ const entries: Array<Omit<DemoStep, "from" | "to"> & { code: string }> = [
   },`,
     label: "Closing",
     slide: "close",
-    summary: "A section divider on the theme's closing background.",
   },
 ]
 

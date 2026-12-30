@@ -51,9 +51,7 @@ const pageRules = demoSteps
     return [
       `${active} .line:not(${range}) { opacity: 0.6 }`,
       `${active} .demo-slide[data-step="${index + 1}"] { display: block }`,
-      // visibility, not display: the captions are stacked in one grid cell, so
-      // the hidden ones are what hold the slide above them still.
-      `${active} .demo-caption[data-step="${index + 1}"] { visibility: visible }`,
+      
     ].join("\n")
   })
   .join("\n")
@@ -86,9 +84,8 @@ const pageRules = demoSteps
       <div class="hero-inner">
         <h1 class="hero-title">Slides are React components</h1>
         <p class="hero-lead">
-          Deckard is a Next.js framework for presentations. Write slides in
-          TypeScript with your own components, present them from the browser with
-          speaker notes, and export a PDF.
+          Build a deck in Next.js with your own components, present it from the
+          browser, and export a PDF.
         </p>
 
         <div class="install">
@@ -170,13 +167,14 @@ const pageRules = demoSteps
 
           <div class="install-notes">
             <p class="install-note" data-install="terminal">
-              Creates a Next.js app with a sample deck. Deckard is in preview, and
-              the API can change before 1.0. <a href="/quickstart">Follow the
-              quickstart</a>.
+              In preview: the API can change before 1.0. <a href="/quickstart"
+                >Quickstart</a
+              >
             </p>
             <p class="install-note" data-install="agent">
-              Paste this into Claude Code, Cursor, or Codex. <a
-                href="#agents">What an agent can use</a>.
+              Paste into Claude Code, Cursor, or Codex. <a href="#agents"
+                >Agent setup</a
+              >
             </p>
           </div>
         </div>
@@ -192,8 +190,7 @@ const pageRules = demoSteps
         <h2>Write slides in React</h2>
         <p>
           A deck is an array in <code>deck/slides.tsx</code>. A slide's body can
-          be a layout from Deckard, a chart you built, a running demo, or data a
-          Server Component loaded. These are four slides from the deck above.
+          be a layout, your own chart, or a running demo.
         </p>
       </div>
 
@@ -246,16 +243,7 @@ const pageRules = demoSteps
                   ))
                 }
               </div>
-              <div class="demo-captions">
-                {
-                  demoSteps.map((step, index) => (
-                    <p class="demo-caption" data-step={String(index + 1)}>
-                      {step.summary}
-                    </p>
-                  ))
-                }
               </div>
-            </div>
           </div>
       </div>
     </section>
@@ -266,14 +254,12 @@ const pageRules = demoSteps
           <h2>Move code from one slide to the next</h2>
           <p>
             Give the <code>CodeBlock</code> on two slides the same{" "}
-            <code>id</code>. The lines both versions share move to their new
-            place, and the rest fade.
+            <code>id</code>, and the lines they share move into place.
           </p>
           <p>
-            <code>MagicMove</code> does this for any element, and a deck can
-            fade or push between its slides. <a
+            <code>MagicMove</code> does the same for any element. <a
               href="/guides/presenting#slide-transitions">Slide transitions</a
-            >.
+            >
           </p>
         </div>
 
@@ -285,35 +271,30 @@ const pageRules = demoSteps
       <div class="section-head">
         <h2>Start from a slide pattern</h2>
         <p>
-          Pick by what the slide has to do. The blocks are copied into your app
-          as source, so you can change the markup.
+          The blocks are copied into your app as source, so you can change them.
         </p>
       </div>
 
-      <SlidePatterns columns={3} names={landingPatterns} />
+      <SlidePatterns columns={3} names={landingPatterns} uses={false} />
 
       <p class="section-footnote">
-        <a href="/slide-patterns">See every pattern</a>, or open the <a
-          href={playgroundUrl}>feature deck</a
-        >.
+        <a href="/slide-patterns">Every pattern</a>
+        <a href={playgroundUrl}>Feature deck</a>
       </p>
     </section>
 
     <section class="section" id="themes">
       <div class="section-head">
-        <h2>Change the whole look with one import</h2>
+        <h2>Change the look with one import</h2>
         <p>
-          A theme sets the type, spacing, surfaces, and backgrounds. Pick one to
-          see it on the deck at the top of the page. Eject it when you want to
-          edit the CSS.
+          Pick a theme to try it on the deck at the top of the page.
         </p>
       </div>
 
-      <ThemeGrid />
+      <ThemeGrid summaries={false} />
 
       <p class="section-footnote">
-        <a href="/themes">The theme gallery</a> shows each theme in light and
-        dark, with its palette.
+        <a href="/themes">Theme gallery</a>
       </p>
     </section>
 
@@ -322,12 +303,8 @@ const pageRules = demoSteps
         <div class="feature-copy">
           <h2>One canvas on every screen</h2>
           <p>
-            Every slide is drawn on a fixed {canvasSize} canvas that scales to
-            fit. Nothing inside it reflows, so a laptop, a projector, a phone,
-            and the PDF show the same layout.
-          </p>
-          <p>
-            <code>deckard export pdf</code> writes one page per slide.
+            Slides are drawn at {canvasSize} and scaled to fit, so a projector, a
+            phone, and the PDF show the same layout.
           </p>
         </div>
 
@@ -363,9 +340,8 @@ const pageRules = demoSteps
         <div class="feature-copy">
           <h2>Presenter mode in a second window</h2>
           <p>
-            Press <kbd>P</kbd> to open your notes, a timer, the current slide,
-            and the next step. Both windows stay on the same slide, whichever
-            one you use.
+            Press <kbd>P</kbd> for your notes, a timer, and the next step. Both
+            windows stay on the same slide.
           </p>
         </div>
 
@@ -387,9 +363,7 @@ const pageRules = demoSteps
         <div class="feature-copy">
           <h2>Find clipped slides before you present</h2>
           <p>
-            A fixed canvas does not scroll, so content that does not fit is
-            cut off. One command lists those slides, and another puts the whole
-            deck in a single image to review.
+            Content that does not fit the canvas is cut off.
           </p>
         </div>
 
@@ -408,12 +382,9 @@ const pageRules = demoSteps
       <div class="section-head">
         <h2>Edit the deck with a coding agent</h2>
         <p>
-          Your deck is a TypeScript file in a Next.js app, so an agent can edit
-          it and you can review the diff. The skill below teaches it the blocks,
-          the canvas, and the theme tokens. <code>deckard validate</code> and{" "}
-          <code>deckard check-overflow</code> tell it which slides to fix, and{" "}
-          <a href="/llms-full.txt">/llms-full.txt</a> has every docs page in one
-          file.
+          Add the skill to teach your agent the blocks, the canvas, and the
+          theme tokens. For the docs in one file, use{" "}
+          <a href="/llms-full.txt">/llms-full.txt</a>.
         </p>
       </div>
 

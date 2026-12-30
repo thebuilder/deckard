@@ -60,6 +60,8 @@
   max-width: 44rem;
   aspect-ratio: 1;
   margin-block: 1rem max(-62vw, -23rem);
+  /* Ends the iris behind the deck, so it does not run under the theme names. */
+  clip-path: inset(0 0 4.5rem);
 }
 
 .stage {
@@ -114,6 +116,7 @@
     width: clamp(44rem, 57vw, 58rem);
     max-width: none;
     margin: 0;
+    clip-path: none;
     translate: -50%;
   }
 }
@@ -337,6 +340,9 @@
 }
 
 .section-footnote {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
   max-width: 46rem;
   margin-block-start: 1.75rem;
   font-size: 0.875rem;
@@ -494,20 +500,6 @@
  * measures. The slide above never moves as the step changes, at any width, and
  * nothing here has to name a height.
  */
-.demo-captions {
-  display: grid;
-  margin-block-start: 1rem;
-}
-
-.demo-caption {
-  visibility: hidden;
-  grid-area: 1 / 1;
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--blume-muted-foreground);
-  text-wrap: pretty;
-}
-
 .demo-code pre.astro-code {
   position: relative;
   max-block-size: 30rem;
