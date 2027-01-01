@@ -15,6 +15,7 @@ import { createPacer } from "./pacer.ts"
 import { createPasses } from "./passes.ts"
 import { drawShadows } from "./shadows.ts"
 import { breathe } from "./slices.ts"
+import { openingSlides } from "./slide-files.ts"
 import { createSlides } from "./slides.ts"
 import { createTraffic } from "./traffic.ts"
 import { createTrash } from "./trash.ts"
@@ -31,12 +32,6 @@ import { createWorld } from "./world.ts"
 
 interface CityOptions {
   canvas: HTMLCanvasElement
-  /* False for a picture without a page around it: nothing fades into the page,
-   * and no corner is kept dim for the Pause button. */
-  hasPage?: boolean
-  /* Waits for everything. Otherwise the small boards, and the light they cast,
-   * fade up after the first picture. */
-  isComplete?: boolean
   mode: "dark" | "light"
   reducedMotion: boolean
   /* The URLs of the slides, in place of the ones in hero-city.ts. */
@@ -97,8 +92,6 @@ const resting: CityPointer = {
 
 export async function createCity({
   canvas,
-  hasPage = true,
-  isComplete = false,
   mode,
   reducedMotion,
   slides: sources = citySlides(mode),
@@ -119,10 +112,8 @@ export async function createCity({
   renderer.autoClear = false
   renderer.toneMapping = NoToneMapping
 
-  /* The boards that matter in the first picture show the first slide and the
-   * last two. */
   const count = sources.length
-  const early = [0, count - 1, count - 2]
+  const early = openingSlides(count)
   const late = range(count).filter((index) => !early.includes(index))
   const slides = createSlides(sources, isSmall ? 768 : 1024, look.slideLift)
   const firstSlides = slides.fetch(early)
@@ -309,7 +300,7 @@ export async function createCity({
 
     hasAllLight = true
 
-    if (reducedMotion || isComplete) {
+    if (reducedMotion) {
       billboards.settle(hasAllLight)
     }
 
@@ -330,10 +321,6 @@ export async function createCity({
     uniforms.uWindows.value = keep(facades.light)
     await slides.fill(firstSlides)
     billboards.settle(false)
-
-    if (isComplete) {
-      await finish()
-    }
 
     await compiled
     drawShadows({
@@ -363,10 +350,9 @@ export async function createCity({
     throw error
   }
 
-  if (!isComplete) {
-    /* A slide that does not load leaves its board dark. */
-    finish().catch(() => undefined)
-  }
+  /* The small boards, and the light they cast, fade up after the first picture.
+   * A slide that does not load leaves its board dark. */
+  finish().catch(() => undefined)
 
   return {
     dispose,
@@ -402,14 +388,6 @@ export async function createCity({
       size = next
       pacer.restart()
       applySize()
-
-      if (hasPage) {
-        uniforms.uPause.value.set(next.width, next.height)
-        uniforms.uSettle.value = framing.isUpright ? 0.68 : 1
-      } else {
-        uniforms.uPause.value.setScalar(Number.MAX_SAFE_INTEGER)
-        uniforms.uSettle.value = Number.EPSILON
-      }
 
       /* On upright screens it rains harder below the copy. */
       uniforms.uStorm.value.set(

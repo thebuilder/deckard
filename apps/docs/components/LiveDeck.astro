@@ -38,14 +38,17 @@ const modes: PreviewColorMode[] = ["light", "dark"]
  * data-live-deck-group, sets one of the deck's options. The pick is posted into the frame, which switches in place
  * and stays on the slide the reader walked to.
  *
+ * A button with data-live-deck-slide moves the deck to that slide, from the bar
+ * or from the same group, and shows which slide the deck is on.
+ *
  * With `steps` it frames the feature deck instead, and the bar holds a button
- * for each slide. The deck reports the slide it is on, so the buttons follow a
- * reader who uses the keys.
+ * for each slide.
  *
  * The deck opens in the page's color mode and changes with the header toggle.
  * Only the browser knows that mode, so the script sets the frame's address.
- * Until the deck says it is running, the capture of the same slide stands in. It
- * is what a reader keeps with no script, or when the deck does not load.
+ * It sets the address once the frame is in view, so a deck further down takes
+ * nothing from the top of the page. Until the deck says it is running, the
+ * capture of the same slide stands in. It is what a reader keeps with no script, or when the deck does not load.
  */}
 <figure
   class="live-deck not-prose"
@@ -71,7 +74,6 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     <iframe
       allow="fullscreen"
       class="live-deck-frame"
-      loading="lazy"
       title={title}
     ></iframe>
   </div>
@@ -255,7 +257,9 @@ const modes: PreviewColorMode[] = ["light", "dark"]
   }
 
   function markSlide(root: HTMLElement, slide: string) {
-    for (const button of root.querySelectorAll<HTMLElement>(
+    const group = root.closest("[data-live-deck-group]") ?? root
+
+    for (const button of group.querySelectorAll<HTMLElement>(
       "[data-live-deck-slide]"
     )) {
       button.ariaPressed = String(button.dataset.liveDeckSlide === slide)
@@ -331,11 +335,19 @@ const modes: PreviewColorMode[] = ["light", "dark"]
   function handleClick(event: MouseEvent) {
     const target = event.target instanceof Element ? event.target : null
     const step = target?.closest<HTMLElement>("[data-live-deck-slide]")
-    const deck = step?.closest<HTMLElement>("[data-live-deck]")
+    const deck = step && deckFor(step)
 
     if (step && deck) {
       deck.dataset.slide = step.dataset.liveDeckSlide
       post(deck)
+
+      if (!deck.contains(step)) {
+        deck.scrollIntoView({
+          behavior: reducedMotion.matches ? "auto" : "smooth",
+          block: "nearest",
+        })
+      }
+
       return
     }
 
@@ -361,6 +373,20 @@ const modes: PreviewColorMode[] = ["light", "dark"]
     }
   }
 
+  // Starts a deck the first time it comes into view.
+  const views = new IntersectionObserver((entries) => {
+    for (const { isIntersecting, target } of entries) {
+      const open = target
+        .closest("[data-live-deck]")
+        ?.querySelector<HTMLAnchorElement>("[data-live-deck-open]")
+
+      if (isIntersecting && open && target instanceof HTMLIFrameElement) {
+        views.unobserve(target)
+        target.src = open.href
+      }
+    }
+  })
+
   function wire() {
     const roots = document.querySelectorAll<HTMLElement>(
       "[data-live-deck]:not([data-wired])"
@@ -381,12 +407,9 @@ const modes: PreviewColorMode[] = ["light", "dark"]
       show(root, undefined, pageMode())
 
       const frame = root.querySelector<HTMLIFrameElement>(".live-deck-frame")
-      const open = root.querySelector<HTMLAnchorElement>(
-        "[data-live-deck-open]"
-      )
 
-      if (frame && open) {
-        frame.src = open.href
+      if (frame) {
+        views.observe(frame)
       }
     }
 

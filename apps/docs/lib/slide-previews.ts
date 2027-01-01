@@ -1,12 +1,4 @@
 export const slidePreviewRoutes = [
-  "/example/opening",
-  "/example/agenda",
-  "/example/figures",
-  "/example/decision",
-  "/example/field-notes",
-  "/example/roadmap",
-  "/example/review",
-  "/example/close",
   "/slides/intro",
   "/slides/canvas",
   "/slides/presenter",
@@ -21,14 +13,14 @@ export const slidePreviewRoutes = [
 export type SlidePreviewRoute = (typeof slidePreviewRoutes)[number]
 
 export function slidePreviewPath(route: SlidePreviewRoute) {
-  return `/previews${route}.jpg`
+  return `/previews${route}.avif`
 }
 
 /* The slide the landing page opens its code demo on, in both color modes. */
 export const codeDemoSlide = "code-move"
 
 export function codeDemoPreviewPath(mode: PreviewColorMode) {
-  return `/previews/slides/${codeDemoSlide}-${mode}.jpg`
+  return `/previews/slides/${codeDemoSlide}-${mode}.avif`
 }
 
 /*
@@ -52,5 +44,5 @@ export function themePreviewPath(
   slide: ThemePreviewSlide,
   mode: PreviewColorMode
 ) {
-  return `/previews/themes/${theme}/${slide}-${mode}.jpg`
+  return `/previews/themes/${theme}/${slide}-${mode}.avif`
 }

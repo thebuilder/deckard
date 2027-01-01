@@ -63,8 +63,6 @@ export function citySlides(mode: PreviewColorMode): string[] {
 interface CityStill {
   copy: { bottom: number; right: number; top: number }
   height: number
-  /* The width of the picture file. */
-  pixels: number
   width: number
 }
 
@@ -72,40 +70,49 @@ interface CityStill {
  * The name of a shape is its width for a height of 100. The boxes are measured
  * on the page, so they change with styles/hero.css and the copy. */
 export const cityStills = {
-  50: {
-    copy: { bottom: 445, right: 370, top: 88 },
-    height: 780,
-    pixels: 780,
-    width: 390,
+  51: {
+    copy: { bottom: 455, right: 372, top: 88 },
+    height: 768,
+    width: 392,
   },
-  64: {
+  56: {
+    copy: { bottom: 430, right: 410, top: 88 },
+    height: 768,
+    width: 430,
+  },
+  65: {
     copy: { bottom: 430, right: 480, top: 88 },
-    height: 781,
-    pixels: 780,
+    height: 768,
     width: 500,
   },
   80: {
     copy: { bottom: 430, right: 543, top: 88 },
     height: 960,
-    pixels: 960,
     width: 768,
   },
   133: {
     copy: { bottom: 763, right: 467, top: 280 },
     height: 812,
-    pixels: 1280,
     width: 1080,
   },
-  178: {
-    copy: { bottom: 760, right: 570, top: 274 },
-    height: 809,
-    pixels: 1600,
+  160: {
+    copy: { bottom: 752, right: 525, top: 263 },
+    height: 800,
+    width: 1280,
+  },
+  180: {
+    copy: { bottom: 752, right: 570, top: 266 },
+    height: 800,
     width: 1440,
   },
-  230: {
-    copy: { bottom: 785, right: 576, top: 299 },
-    height: 835,
-    pixels: 1840,
+  205: {
+    copy: { bottom: 752, right: 576, top: 266 },
+    height: 800,
+    width: 1640,
+  },
+  235: {
+    copy: { bottom: 768, right: 576, top: 282 },
+    height: 817,
     width: 1920,
   },
 } satisfies Record<number, CityStill>
@@ -113,11 +120,17 @@ export const cityStills = {
 export type CityStillShape = keyof typeof cityStills
 
 /* From the narrowest to the widest. */
-export const cityStillShapes: CityStillShape[] = [50, 64, 80, 133, 178, 230]
+export const cityStillShapes: CityStillShape[] = [
+  51, 56, 65, 80, 133, 160, 180, 205, 235,
+]
 
 export function cityStillPath(mode: PreviewColorMode, shape: CityStillShape) {
-  return `/hero/city-${mode}-${shape}.webp`
+  return `/hero/city-${mode}-${shape}.avif`
 }
 
-/* The picture behind the text of the share card. */
-export const citySocialPath = "/hero/city-social.webp"
+/* The layout behind the address of a still. */
+export function cityStillAt(address: string): CityStill | undefined {
+  return Object.entries(cityStills).find(([shape]) =>
+    address.endsWith(`-${shape}.avif`)
+  )?.[1]
+}

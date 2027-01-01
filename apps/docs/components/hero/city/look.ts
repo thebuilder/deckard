@@ -9,8 +9,6 @@ export interface Look {
   defines: Record<string, string>
   hasRain: boolean
   lampPower: number
-  /* The color of the page below the hero, as sRGB. */
-  page: Triple
   screenGain: number
   /* How far a deep slide may be lifted. */
   slideLift: number
@@ -40,12 +38,10 @@ const night: Look = {
     LAMP_HAZE: "9.",
     MIRROR: "1.7",
     PAINTED: ".34",
-    PAUSE: ".74",
     PUDDLE: ".66",
     SCREEN_FOG: ".20",
     SCREEN_GAIN: "7.5",
     SCREEN_VEIL: ".08",
-    SETTLE: ".15",
     SLAB: ".095",
     SPEC_GAIN: "3.",
     STAIN: "vec3(1.06, 1., .91)",
@@ -55,7 +51,6 @@ const night: Look = {
   },
   hasRain: true,
   lampPower: 1.7,
-  page: [8 / 255, 13 / 255, 16 / 255],
   screenGain: 1.7,
   slideLift: 3,
   sun: null,
@@ -84,12 +79,10 @@ const day: Look = {
     LAMP_HAZE: "0.",
     MIRROR: "1.",
     PAINTED: ".55",
-    PAUSE: ".4",
     PUDDLE: ".70",
     SCREEN_FOG: ".06",
     SCREEN_GAIN: "1.6",
     SCREEN_VEIL: ".0",
-    SETTLE: ".16",
     SLAB: ".20",
     SPEC_GAIN: "1.",
     STAIN: "vec3(1.02, 1., .965)",
@@ -99,7 +92,6 @@ const day: Look = {
   },
   hasRain: false,
   lampPower: 3,
-  page: [1, 1, 1],
   screenGain: 1.14,
   slideLift: 1.9,
   sun: [0.36, 0.6, 0.72],

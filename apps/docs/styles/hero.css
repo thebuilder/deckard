@@ -6,6 +6,8 @@
 
 .hero {
   --hero-page: 255 255 255;
+  --hero-corner: 0.4;
+  --hero-settle: 16%;
   --hero-scrim: linear-gradient(
     rgb(244 248 250 / 0.88),
     rgb(244 248 250 / 0.78) 2.5rem,
@@ -26,6 +28,7 @@
 
 :root[data-theme="dark"] .hero {
   --hero-page: 8 13 16;
+  --hero-corner: 0.74;
   --hero-scrim: linear-gradient(
     rgb(8 13 16 / 0.88),
     rgb(8 13 16 / 0.78) 2.5rem,
@@ -68,13 +71,29 @@
 
 .hero-city[data-live] .hero-city-canvas {
   opacity: 1;
-  transition: opacity 400ms ease;
+  transition: opacity 300ms linear;
 }
 
 .hero-city::after {
   pointer-events: none;
   content: "";
-  background: var(--hero-scrim);
+  /* The street fades into the page below, and lights that pass behind the Pause
+   * button stay dim. */
+  background:
+    radial-gradient(
+      circle at right 2.375rem bottom 2.375rem,
+      rgb(var(--hero-page) / var(--hero-corner)) 0.875rem,
+      transparent 4.625rem
+    ),
+    linear-gradient(
+      to top,
+      rgb(var(--hero-page)),
+      rgb(var(--hero-page) / 0.84) calc(var(--hero-settle) * 0.25),
+      rgb(var(--hero-page) / 0.5) calc(var(--hero-settle) * 0.5),
+      rgb(var(--hero-page) / 0.16) calc(var(--hero-settle) * 0.75),
+      rgb(var(--hero-page) / 0) var(--hero-settle)
+    ),
+    var(--hero-scrim);
 }
 
 .hero-copy {
@@ -184,6 +203,8 @@
       transparent 33rem
     );
 
+    --hero-settle: 10.5%;
+
     justify-content: flex-start;
     min-height: max(48rem, 100svh);
     padding-block-start: 5.5rem;
@@ -211,7 +232,7 @@
   }
 
   .hero .install {
-    min-height: 10.25rem;
+    min-height: 10.875rem;
     margin-block-start: 1rem;
   }
 

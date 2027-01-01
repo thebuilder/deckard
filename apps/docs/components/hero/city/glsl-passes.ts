@@ -176,8 +176,7 @@ void main() {
 }
 `
 
-/* Joins the image, adds the glow of the lens, maps to display range and lets
- * the lower edge settle into the page color. */
+/* Joins the image, adds the glow of the lens, and maps to display range. */
 export const finalFragment = /* glsl */ `
 ${sane}
 uniform sampler2D uMain;
@@ -188,9 +187,6 @@ uniform mat4 uInverse;
 uniform vec3 uEye;
 uniform vec2 uHazeRes;
 uniform float uTime;
-uniform vec3 uPage;
-uniform float uSettle;
-uniform vec2 uPause;
 varying vec2 vUV;
 
 vec3 curve(vec3 x) {
@@ -240,10 +236,6 @@ void main() {
   c *= 1. - dot(e, e) * VIGNETTE;
   c = curve(c * EXPOSURE);
   c = mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c));
-  c = mix(c, uPage, smoothstep(SETTLE * uSettle, 0., vUV.y));
-  /* Lights that pass behind the Pause button, in the corner, stay dim. */
-  vec2 b = vec2(1. - vUV.x, vUV.y) * uPause - 38.;
-  c = mix(c, uPage, PAUSE * smoothstep(74., 14., length(b)));
   float grain = fract(
     52.9829189 * fract(
       dot(
@@ -252,6 +244,6 @@ void main() {
       )
     )
   ) - .5;
-  gl_FragColor = vec4(c + grain * GRAIN * smoothstep(0., .04, vUV.y), 1.);
+  gl_FragColor = vec4(c + grain * GRAIN, 1.);
 }
 `

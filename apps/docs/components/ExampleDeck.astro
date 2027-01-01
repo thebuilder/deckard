@@ -1,35 +1,138 @@
 ---
-import { exampleOutline, exampleSlideOrder } from "../../playground/deck/example-outline"
-import { playgroundHref } from "../lib/playground"
-import { previewSrc } from "../lib/preview-src"
-import { slidePreviewPath } from "../lib/slide-previews"
+import {
+  exampleOutline,
+  exampleSlideOrder,
+} from "../../playground/deck/example-outline"
+import LiveDeck from "./LiveDeck.astro"
 
-const slides = exampleSlideOrder.map((key) => exampleOutline[key])
+/* The blocks each slide is built from, in deck/example-slides.tsx. */
+const blocks: Record<(typeof exampleSlideOrder)[number], string[]> = {
+  agenda: ["OpenContentSlide", "ContentsList"],
+  close: ["BreakerSlide"],
+  decision: ["OpenContentSlide", "CardGrid"],
+  fieldNotes: ["ImageShowcaseSlide"],
+  figures: ["OpenContentSlide", "StatGrid"],
+  opening: ["HeroSlide"],
+  review: ["QuoteSlide"],
+  roadmap: ["OpenContentSlide", "Timeline"],
+}
+
+const slides = exampleSlideOrder.map((key) => ({
+  blocks: blocks[key],
+  ...exampleOutline[key],
+}))
 ---
 
-<ol class="example-deck not-prose">
-  {slides.map((slide, index) => (
-    <li>
-      <a href={playgroundHref(`/example/${slide.slug}`)}>
-        <img
-          alt={`${slide.title}, slide ${index + 1} of the example deck`}
-          decoding="async"
-          height="1080"
-          loading="lazy"
-          src={previewSrc(slidePreviewPath(`/example/${slide.slug}`))}
-          width="1920"
-        />
-        <span><b>{String(index + 1).padStart(2, "0")}</b> {slide.title}</span>
-      </a>
-    </li>
-  ))}
-</ol>
+{/*
+ * The example deck with its slides listed under it. A row moves the deck to its
+ * slide, and the row of the slide on show is marked.
+ */}
+<div class="example-deck not-prose" data-live-deck-group>
+  <LiveDeck />
+
+  <ol aria-label="Slides" class="example-deck-slides">
+    {
+      slides.map((slide, index) => (
+        <li>
+          <button
+            aria-pressed={index === 0 ? "true" : "false"}
+            data-live-deck-slide={slide.slug}
+            type="button"
+          >
+            <span class="example-deck-number">{index + 1}</span>
+            <span class="example-deck-title">{slide.title}</span>
+            <span class="example-deck-blocks">
+              {slide.blocks.map((block) => (
+                <code>{block}</code>
+              ))}
+            </span>
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+</div>
 
 <style>
-  .example-deck { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1.25rem 1rem; padding: 0; margin-block: 2rem; list-style: none; }
-  .example-deck a { display: grid; gap: 0.5rem; color: inherit; text-decoration: none; }
-  .example-deck img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--blume-border); border-radius: var(--blume-radius); transition: border-color 140ms ease; }
-  .example-deck a:hover img { border-color: var(--blume-accent); }
-  .example-deck span { color: var(--blume-muted-foreground); font-size: 0.8125rem; line-height: 1.45; }
-  .example-deck b { margin-inline-end: 0.35rem; font-family: var(--blume-font-mono); font-weight: 500; color: var(--blume-accent); }
+  .example-deck {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    margin-block: 2rem;
+  }
+
+  .example-deck-slides {
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    list-style: none;
+    border: 1px solid var(--blume-border);
+    border-radius: calc(var(--blume-radius) + 0.25rem);
+  }
+
+  li + li {
+    border-block-start: 1px solid var(--blume-border);
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    gap: 0.25rem 0.75rem;
+    align-items: center;
+    width: 100%;
+    padding: 0.6875rem 1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--deckard-body);
+    text-align: start;
+    cursor: pointer;
+    background: none;
+    border: 0;
+    transition:
+      color 140ms ease,
+      background-color 140ms ease;
+  }
+
+  button:hover {
+    color: var(--blume-foreground);
+    background-color: color-mix(in oklch, var(--blume-muted) 55%, transparent);
+  }
+
+  button[aria-pressed="true"] {
+    color: var(--blume-foreground);
+    background-color: var(--blume-muted);
+    box-shadow: inset 2px 0 var(--blume-accent);
+  }
+
+  button:focus-visible {
+    outline: 2px solid var(--blume-accent);
+    outline-offset: -2px;
+  }
+
+  .example-deck-number {
+    font-variant-numeric: tabular-nums;
+    color: var(--blume-muted-foreground);
+  }
+
+  .example-deck-title {
+    font-weight: 500;
+  }
+
+  .example-deck-blocks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+  }
+
+  code {
+    font-family: var(--blume-font-mono);
+    font-size: 0.75rem;
+    color: var(--blume-muted-foreground);
+  }
+
+  @media (max-width: 40rem) {
+    .example-deck-blocks {
+      grid-column: 2 / -1;
+    }
+  }
 </style>

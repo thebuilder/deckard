@@ -8,6 +8,7 @@ import { createContext } from "./canvas.ts"
 import type { Triple } from "./math.ts"
 import { clamp, range, sum } from "./math.ts"
 import { breathe } from "./slices.ts"
+import { takeSlide } from "./slide-files.ts"
 
 /*
  * The slides in a texture array. Each one comes with the average color of its
@@ -17,13 +18,7 @@ import { breathe } from "./slices.ts"
  */
 
 async function loadBitmap(source: string) {
-  const response = await fetch(source)
-
-  if (!response.ok) {
-    throw new Error(`The slide ${source} did not load.`)
-  }
-
-  return createImageBitmap(await response.blob())
+  return createImageBitmap(await takeSlide(source))
 }
 
 function toLinear(byte: number) {

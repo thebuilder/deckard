@@ -2,6 +2,7 @@ import { PerspectiveCamera, Vector3 } from "three"
 import type { Blocker } from "./builder.ts"
 import type {
   Framing,
+  HeroLayout,
   HeroSize,
   UprightFraming,
   WideFraming,
@@ -10,7 +11,7 @@ import { drift, eyeHeight, frameHero, heroEdges, roofTan } from "./framing.ts"
 import { heroBoard } from "./hero-board.ts"
 import { distanceTo } from "./light.ts"
 import type { Look } from "./look.ts"
-import { clamp } from "./math.ts"
+import { clamp, mix, smoothstep } from "./math.ts"
 import { nearBlock } from "./near-block.ts"
 import { createSpring } from "./spring.ts"
 import type { Uniforms } from "./uniforms.ts"
@@ -46,6 +47,60 @@ const touchLeads = 1.6
 /* How far the lamp reaches where it meets nothing. */
 const lampReach = 620
 
+/* Seconds in which the picture eases from the still into its own framing. */
+const openingSeconds = 2.4
+
+/* Where the camera stands, how it is turned, and its lens. */
+interface Pose {
+  lensX: number
+  lensY: number
+  roll: number
+  /* Tangent of half the view height. */
+  tan: number
+  tilt: number
+  turn: number
+  x: number
+  y: number
+  z: number
+}
+
+interface Shot {
+  aspect: number
+  framing: Framing
+}
+
+function takeShot(layout: HeroLayout): Shot {
+  return { aspect: layout.width / layout.height, framing: frameHero(layout) }
+}
+
+/* The pose for a picture that is cropped to another shape, with its middle in
+ * the middle, as object-fit: cover does. */
+function crop(pose: Pose, from: number, to: number): Pose {
+  const wider = Math.max(1, to / from)
+  const higher = Math.max(1, from / to)
+
+  return {
+    ...pose,
+    lensX: pose.lensX * higher,
+    lensY: pose.lensY * wider,
+    tan: pose.tan / wider,
+  }
+}
+
+function blend(from: Pose, to: Pose, share: number): Pose {
+  return {
+    lensX: mix(from.lensX, to.lensX, share),
+    lensY: mix(from.lensY, to.lensY, share),
+    roll: mix(from.roll, to.roll, share),
+    tan: mix(from.tan, to.tan, share),
+    tilt: mix(from.tilt, to.tilt, share),
+    turn: mix(from.turn, to.turn, share),
+    x: mix(from.x, to.x, share),
+    y: mix(from.y, to.y, share),
+    z: mix(from.z, to.z, share),
+  }
+}
+
 function yawOf({ x, z }: Vector3) {
   return Math.atan2(x, -z)
 }
@@ -73,7 +128,8 @@ export function createViewer({
   /* Where the lamp shines on upright screens while nobody leads it. */
   const spot = new Vector3(45, 6, -160)
   const lens = { tan: 1, x: 0, y: 0 }
-  let framing: Framing | null = null
+  let own: Shot | null = null
+  let opening: Shot | null = null
   let size = { height: 1, width: 1 }
   let lampPower = 0.3
   /* From 0 to 1: the viewer wanders while the pointer rests. */
@@ -93,32 +149,42 @@ export function createViewer({
    */
   const glide = (
     { driftMiddle, screenCentre, screenTop, screenWidth }: UprightFraming,
+    aspect: number,
     time: number,
     scrolled: number
-  ) => {
+  ): Pose => {
     const { left, right } = heroEdges
     const offset = drift(time, driftMiddle)
     const [turn, , roll] = lean.at
 
-    eye.set(offset.x + turn * 10, eyeHeight + offset.y - scrolled * 8, offset.z)
-
-    const distance = eye.z - right.z
-    const leftTan = (left.x - eye.x) / (eye.z - left.z)
-    const rightTan = (right.x - eye.x) / distance
+    const x = offset.x + turn * 10
+    const y = eyeHeight + offset.y - scrolled * 8
+    const distance = offset.z - right.z
+    const leftTan = (left.x - x) / (offset.z - left.z)
+    const rightTan = (right.x - x) / distance
     const across = (rightTan - leftTan) / (2 * screenWidth)
     const frameTop = heroBoard.y + heroBoard.height / 2 + 3.6
 
-    lens.tan = across / camera.aspect
-    lens.x =
-      screenCentre -
-      (leftTan + rightTan) / 2 / across +
-      0.02 * Math.sin(time * 0.41) -
-      turn * 0.34
-    lens.y =
-      screenTop -
-      (frameTop - eye.y) / distance / lens.tan -
-      0.012 * (1 - Math.cos(time * 0.33))
-    camera.rotation.set(0, 0, -roll * 0.006 - Math.sin(time * 0.27) * 0.0022)
+    const tan = across / aspect
+
+    return {
+      lensX:
+        screenCentre -
+        (leftTan + rightTan) / 2 / across +
+        0.02 * Math.sin(time * 0.41) -
+        turn * 0.34,
+      lensY:
+        screenTop -
+        (frameTop - y) / distance / tan -
+        0.012 * (1 - Math.cos(time * 0.33)),
+      roll: -roll * 0.006 - Math.sin(time * 0.27) * 0.0022,
+      tan,
+      tilt: 0,
+      turn: 0,
+      x,
+      y,
+      z: offset.z,
+    }
   }
 
   /* Wide screens: the viewer hovers beside the near block. */
@@ -126,7 +192,7 @@ export function createViewer({
     { lensX, lensY, roofLimit, tan, viewerX, viewerY }: WideFraming,
     time: number,
     scrolled: number
-  ) => {
+  ): Pose => {
     const [turn, rise, roll] = lean.at
     const swayX = Math.sin(time * 0.19) * 0.7 + Math.sin(time * 0.47) * 0.22
     const swayY =
@@ -154,20 +220,38 @@ export function createViewer({
       tilt *= eased
     }
 
-    eye.set(
-      x,
-      viewerY + y - scrolled * 6,
-      rise * 1.2 - roam * 1.6 * (1 - Math.cos(time * 0.15))
-    )
-    camera.rotation.set(
+    return {
+      lensX,
+      lensY,
+      roll: -roll * 0.011 - Math.sin(time * 0.27) * 0.0022,
+      tan,
       tilt,
-      -turn * 0.012 + (x - viewerX) * 0.0016,
-      -roll * 0.011 - Math.sin(time * 0.27) * 0.0022,
-      "YXZ"
+      turn: -turn * 0.012 + (x - viewerX) * 0.0016,
+      x,
+      y: viewerY + y - scrolled * 6,
+      z: rise * 1.2 - roam * 1.6 * (1 - Math.cos(time * 0.15)),
+    }
+  }
+
+  const poseOf = ({ aspect, framing }: Shot, time: number, scrolled: number) =>
+    framing.isUpright
+      ? glide(framing, aspect, time, scrolled)
+      : hover(framing, time, scrolled)
+
+  const findPose = (shot: Shot, time: number): Pose => {
+    const scrolled = isTouchScreen ? clamp(scrollY / size.height, 0, 1) : 0
+    const pose = poseOf(shot, time, scrolled)
+
+    /* Nothing moves with reduced motion, so the page fades between the two. */
+    if (!opening || reducedMotion || time >= openingSeconds) {
+      return pose
+    }
+
+    return blend(
+      crop(poseOf(opening, time, 0), opening.aspect, shot.aspect),
+      pose,
+      smoothstep(0, openingSeconds, time)
     )
-    lens.x = lensX
-    lens.y = lensY
-    lens.tan = tan
   }
 
   const stepLean = (
@@ -189,17 +273,19 @@ export function createViewer({
   }
 
   const stepCamera = (time: number) => {
-    const scrolled = isTouchScreen ? clamp(scrollY / size.height, 0, 1) : 0
-
-    camera.aspect = size.width / size.height
-
-    if (framing?.isUpright) {
-      glide(framing, time, scrolled)
-    } else if (framing) {
-      hover(framing, time, scrolled)
+    if (!own) {
+      return
     }
 
+    const pose = findPose(own, time)
+
+    eye.set(pose.x, pose.y, pose.z)
+    lens.tan = pose.tan
+    lens.x = pose.lensX
+    lens.y = pose.lensY
+    camera.aspect = own.aspect
     camera.position.copy(eye)
+    camera.rotation.set(pose.tilt, pose.turn, pose.roll, "YXZ")
     camera.fov = (Math.atan(lens.tan) * 360) / Math.PI
     camera.updateProjectionMatrix()
     camera.projectionMatrix.elements[8] = -lens.x
@@ -242,7 +328,7 @@ export function createViewer({
     pointer: CityPointer,
     isLeading: boolean
   ) => {
-    const isUpright = framing?.isUpright === true
+    const isUpright = own?.framing.isUpright === true
     const beside = isUpright ? 0.6 : 1
 
     lamp.set(eye.x + 8 * beside, eye.y - 7, eye.z + 2)
@@ -302,9 +388,10 @@ export function createViewer({
     lens,
     resize(next: HeroSize): Framing {
       size = next
-      framing = frameHero(next)
+      own = takeShot(next)
+      opening = next.opening ? takeShot(next.opening) : null
 
-      return framing
+      return own.framing
     },
     step(time: number, step: number, pointer: CityPointer) {
       const leads = pointer.touch ? touchLeads : mouseLeads
