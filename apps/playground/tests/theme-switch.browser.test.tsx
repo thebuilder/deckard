@@ -1,7 +1,7 @@
 import { act } from "react"
 import type { Root } from "react-dom/client"
 import { createRoot } from "react-dom/client"
-import { afterEach, beforeEach, describe, expect, it } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { DeckThemePicker } from "@/components/theme-switch/deck-theme-picker"
 import {
   switchableThemes,
@@ -11,6 +11,7 @@ import {
   getThemeSwitchState,
   publishThemeSwitch,
   resolveThemeId,
+  selectThemeId,
 } from "@/components/theme-switch/theme-store"
 
 import "@/app/globals.css"
@@ -121,7 +122,7 @@ describe("DeckThemePicker", () => {
     expect(pressed.map((button) => button.textContent)).toEqual([deckTheme.id])
   })
 
-  it("publishes the theme it was asked for", () => {
+  it("publishes the theme it was asked for once its fonts are in", async () => {
     resolved()
     renderPicker()
 
@@ -133,8 +134,35 @@ describe("DeckThemePicker", () => {
       button?.click()
     })
 
-    expect(getThemeSwitchState().themeId).toBe(otherTheme.id)
+    expect(getThemeSwitchState().themeId).toBeNull()
+
+    await act(() =>
+      vi.waitFor(() =>
+        expect(getThemeSwitchState().themeId).toBe(otherTheme.id)
+      )
+    )
+
+    const heading = getComputedStyle(
+      Object.assign(container.appendChild(document.createElement("div")), {
+        className: otherTheme.className,
+      })
+    ).getPropertyValue("--slide-font-heading")
+
+    expect(document.fonts.check(`1em ${heading}`)).toBe(true)
     expect(button?.getAttribute("aria-pressed")).toBe("true")
+  })
+
+  it("keeps the last of two quick picks", async () => {
+    resolved()
+
+    await act(async () => {
+      await Promise.all([
+        selectThemeId(otherTheme.id),
+        selectThemeId(deckTheme.id),
+      ])
+    })
+
+    expect(getThemeSwitchState().themeId).toBe(deckTheme.id)
   })
 
   it("stays out of a framed deck, which the framing page drives", () => {
