@@ -1,0 +1,62 @@
+---
+import { type CityStillShape, cityStillPath, cityStillShapes } from "../lib/hero-city"
+import { previewSrc } from "../lib/preview-src"
+import type { PreviewColorMode } from "../lib/slide-previews"
+
+/*
+ * The hero picture: a city street with slides on its billboards. The still is
+ * the first frame, in the shape nearest the reader's window. It stays for
+ * readers with no script or no WebGL, and the canvas the script adds replaces
+ * it for everyone else.
+ */
+const modes: PreviewColorMode[] = ["light", "dark"]
+
+/* The hero is as tall as the window, and never lower than this in pixels. The
+ * same two heights are in hero.css. */
+const lowestUpright = 768
+const lowestWide = 640
+
+/* A still serves heroes up to halfway to the next wider shape. */
+const sources = cityStillShapes.map((shape, index) => {
+  const wider = cityStillShapes[index + 1]
+
+  if (!wider) {
+    return { media: undefined, shape }
+  }
+
+  const limit = Math.round(Math.sqrt(shape * wider) * 10)
+  const lowest = shape < 100 ? lowestUpright : lowestWide
+
+  return {
+    media: `(max-aspect-ratio: ${limit}/1000), (max-width: ${Math.round((limit * lowest) / 1000)}px)`,
+    shape,
+  }
+})
+const widest = Math.max(...cityStillShapes) as CityStillShape
+---
+
+<div aria-hidden="true" class="hero-city" data-hero-city>
+  {
+    modes.map((mode) => (
+      <picture class="hero-city-still" data-mode={mode}>
+        {sources
+          .filter(({ media }) => media)
+          .map(({ media, shape }) => (
+            <source media={media} srcset={previewSrc(cityStillPath(mode, shape))} />
+          ))}
+        <img
+          alt=""
+          fetchpriority="high"
+          loading="lazy"
+          src={previewSrc(cityStillPath(mode, widest))}
+        />
+      </picture>
+    ))
+  }
+</div>
+
+<script>
+  import { installHero } from "./hero/mount-hero"
+
+  installHero()
+</script>

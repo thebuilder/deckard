@@ -5,7 +5,7 @@ import data from "blume:data"
 import PageLayout from "blume/components/layout/PageLayout.astro"
 import presenterImage from "../assets/presenter.png"
 import DocsMenu from "../components/DocsMenu.astro"
-import HeroIris from "../components/HeroIris.astro"
+import HeroCity from "../components/HeroCity.astro"
 import LiveDeck from "../components/LiveDeck.astro"
 import SlidePatterns from "../components/SlidePatterns.astro"
 import ThemeOptions from "../components/ThemeOptions.astro"
@@ -15,6 +15,7 @@ import { playgroundUrl } from "../lib/playground"
 import { previewSrc } from "../lib/preview-src"
 import { themePreviewPath } from "../lib/slide-previews"
 import "../styles/landing.css"
+import "../styles/hero.css"
 
 const { config } = data
 
@@ -65,7 +66,7 @@ const pageRules = demoSteps
   navigation={data.navigation}
   ogEnabled={config.og.enabled}
   ogImage={`${config.site}/social/home.png`}
-  ogImageAlt="Deckard. Slides are React components, beside an iris made of slides in every theme."
+  ogImageAlt="Deckard. Slides are React components. A rainy city street at night, with a slide on a large billboard."
   ogImageSize={{ height: 630, width: 1200 }}
   page={{
     description: `Build presentations in React from editable slide patterns, with a fixed ${canvasSize} canvas, presenter tools, themes, and PDF export.`,
@@ -75,15 +76,16 @@ const pageRules = demoSteps
   site={{ description: config.description, title: config.title }}
   siteUrl={config.site}
   themeMode={config.theme.mode}
+  transparentHeader
 >
   <style is:inline set:html={pageRules}></style>
   <DocsMenu items={data.navigation.sidebar} />
 
   <div class="landing">
-    <section class="hero">
-      <HeroIris />
+    <section class="hero" data-hero>
+      <HeroCity />
 
-      <div class="hero-inner">
+      <div class="hero-copy" data-hero-copy>
         <h1 class="hero-title">Slides are React components</h1>
         <p class="hero-lead">
           Build a deck in Next.js with your own components, present it from the
@@ -182,9 +184,23 @@ const pageRules = demoSteps
         </div>
       </div>
 
-      <div class="stage">
-        <LiveDeck theme={stageTheme} />
-      </div>
+      <button
+        aria-label="Pause the animation"
+        aria-pressed="false"
+        class="hero-pause"
+        data-hero-pause
+        hidden
+        type="button"
+      >
+        <svg aria-hidden="true" fill="currentColor" height="16" viewBox="0 0 16 16" width="16">
+          <path class="hero-pause-bars" d="M4 3h3v10H4zM9 3h3v10H9z"></path>
+          <path class="hero-pause-play" d="M5 2.5v11l8-5.5z"></path>
+        </svg>
+      </button>
+    </section>
+
+    <section aria-label="Example deck" class="section stage">
+      <LiveDeck theme={stageTheme} />
     </section>
 
     <section class="section" id="themes">

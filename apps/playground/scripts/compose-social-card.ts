@@ -1,11 +1,11 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { chromium } from "playwright"
-import { irisStillPath } from "../../docs/lib/hero-iris.ts"
+import { citySocialPath } from "../../docs/lib/hero-city.ts"
 
 /*
- * The landing page's share card: the wordmark and the headline beside the hero's
- * iris. It reads the still compose-hero-iris.ts writes, so it runs after that
+ * The landing page's share card: the wordmark and the headline over the hero's
+ * city. It reads the picture compose-hero-city.ts writes, so it runs after that
  * script.
  */
 
@@ -23,8 +23,8 @@ async function dataUrl(file: string, type: string) {
 }
 
 const mark = await readFile(path.join(docsPublic, "icon.svg"), "utf8")
-const [iris, wordmarkFont, textFont] = await Promise.all([
-  dataUrl(path.join(docsPublic, irisStillPath), "image/webp"),
+const [city, wordmarkFont, textFont] = await Promise.all([
+  dataUrl(path.join(docsPublic, citySocialPath), "image/webp"),
   dataUrl(path.join(docsPublic, "fonts/deckard-wordmark.woff2"), "font/woff2"),
   dataUrl(path.join(themeFonts, "schibsted-grotesk-latin.woff2"), "font/woff2"),
 ])
@@ -45,22 +45,22 @@ const html = `<!doctype html>
     color: #f5f9fa;
     background: #080d10;
   }
-  .brand { position: absolute; top: 64px; left: 72px; display: flex; gap: 16px; align-items: center; }
+  .city { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .brand { position: absolute; top: 56px; left: 64px; display: flex; gap: 16px; align-items: center; }
   .brand svg { width: 44px; height: 44px; --deckard-icon-surface: #080d10; --deckard-icon-ink: #f5f9fa; }
   .brand span { font-family: Wordmark, sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.04em; }
-  h1 {
-    position: absolute; left: 72px; bottom: 156px; width: 500px;
-    font-size: 72px; font-weight: 650; line-height: 1.02; letter-spacing: -0.03em;
-  }
-  p { position: absolute; left: 72px; bottom: 64px; width: 440px; font-size: 25px; line-height: 1.35; color: #c6d1d6; }
-  .iris { position: absolute; left: 535px; top: -115px; width: 860px; height: 860px; }
+  .copy { position: absolute; left: 64px; bottom: 58px; width: 496px; }
+  h1 { font-size: 72px; font-weight: 650; line-height: 1; letter-spacing: -0.03em; }
+  p { margin-top: 24px; font-size: 25px; line-height: 1.35; color: #d3dce0; }
 </style>
 </head>
 <body>
-  <img alt="" class="iris" src="${iris}">
+  <img alt="" class="city" src="${city}">
   <div class="brand">${mark}<span>Deckard</span></div>
-  <h1>Slides are React components</h1>
-  <p>A Next.js framework for presentations</p>
+  <div class="copy">
+    <h1>Slides are React components</h1>
+    <p>A Next.js framework for presentations</p>
+  </div>
 </body>
 </html>`
 
