@@ -76,23 +76,26 @@ jobs:
 
       # Core first: themes and the CLI name it as a peer, and init resolves the
       # caret range from the registry. npm refuses a version it already has, so
-      # a retry skips the packages an earlier run published.
+      # a retry skips the packages an earlier run published, and waits for one
+      # that npm has accepted but not listed yet.
       #
       # npm can list a version minutes before its tarball downloads. Each package
-      # waits for its own, so the CLI goes out once init can install the other
-      # two, and a green run means all three install.
+      # waits for its own, so the CLI goes out once this runner can download the
+      # other two. npm pack reads the same metadata as npx and pnpm, which npm
+      # caches apart from what npm view reads.
       - name: Publish
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
-          wait_for_npm() {
-            local deadline=$((SECONDS + 1200)) tarball
+          set -o pipefail
 
-            until tarball="$(npm view "$1@$VERSION" dist.tarball --prefer-online 2>/dev/null)" &&
-              [ -n "$tarball" ] &&
-              curl -fsSL --max-time 60 -o /dev/null "$tarball" 2>/dev/null; do
+          wait_for_npm() {
+            local deadline=$((SECONDS + 1200))
+
+            until npm view "$1@$VERSION" version --prefer-online >/dev/null 2>&1 &&
+              npm pack "$1@$VERSION" --prefer-online --pack-destination "$RUNNER_TEMP" >/dev/null 2>&1; do
               if [ "$SECONDS" -ge "$deadline" ]; then
-                echo "::error::$1 $VERSION is published, but npm does not serve it after 20 minutes. Run this workflow by hand with the tag $RELEASE_TAG to wait again and publish the rest."
+                echo "::error::npm accepted $1 $VERSION but does not serve it after 20 minutes. Run this workflow by hand with the tag $RELEASE_TAG to wait again and publish the rest."
                 return 1
               fi
 
@@ -108,7 +111,8 @@ jobs:
             if [ "$(npm view "$package@$VERSION" version 2>/dev/null || true)" = "$VERSION" ]; then
               echo "::notice::$package $VERSION is already on npm"
             else
-              npm publish "./dist-tarballs/thebuilder-deckard-$name.tgz" --access public --provenance
+              npm publish "./dist-tarballs/thebuilder-deckard-$name.tgz" --access public --provenance 2>&1 | tee "$RUNNER_TEMP/publish.log" ||
+                grep -q "Cannot publish over previously staged version" "$RUNNER_TEMP/publish.log"
             fi
 
             wait_for_npm "$package"
