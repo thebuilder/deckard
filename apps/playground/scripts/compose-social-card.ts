@@ -1,12 +1,12 @@
 import { readFile } from "node:fs/promises"
 import path from "node:path"
 import { chromium } from "playwright"
-import { irisStillPath } from "../../docs/lib/hero-iris.ts"
+import { themePreviewPath } from "../../docs/lib/slide-previews.ts"
 
 /*
- * The landing page's share card: the wordmark and the headline beside the hero's
- * iris. It reads the still compose-hero-iris.ts writes, so it runs after that
- * script.
+ * The landing page's share card: the wordmark and the headline beside one slide
+ * in several themes, stacked the way the mark is. It reads the captures
+ * capture-doc-previews.ts writes, so it runs after that script.
  */
 
 const docsPublic = path.resolve(import.meta.dirname, "../../docs/public")
@@ -22,12 +22,34 @@ async function dataUrl(file: string, type: string) {
   return `data:${type};base64,${(await readFile(file)).toString("base64")}`
 }
 
-const mark = await readFile(path.join(docsPublic, "icon.svg"), "utf8")
-const [iris, wordmarkFont, textFont] = await Promise.all([
-  dataUrl(path.join(docsPublic, irisStillPath), "image/webp"),
+// Back to front.
+const stack = [
+  { mode: "dark", theme: "blueprint" },
+  { mode: "dark", theme: "phosphor" },
+  { mode: "light", theme: "atelier" },
+  { mode: "light", theme: "cotton" },
+] as const
+
+const front = { left: 545, top: 240 }
+const step = { left: 85, top: -104 }
+
+const mark = await readFile(path.join(docsPublic, "og-mark.svg"), "utf8")
+const [wordmarkFont, textFont] = await Promise.all([
   dataUrl(path.join(docsPublic, "fonts/deckard-wordmark.woff2"), "font/woff2"),
   dataUrl(path.join(themeFonts, "schibsted-grotesk-latin.woff2"), "font/woff2"),
 ])
+
+const slides = await Promise.all(
+  stack.map(async ({ mode, theme }, index) => {
+    const depth = stack.length - 1 - index
+    const src = await dataUrl(
+      path.join(docsPublic, themePreviewPath(theme, "opening", mode)),
+      "image/jpeg"
+    )
+
+    return `<img alt="" src="${src}" style="left: ${front.left + depth * step.left}px; top: ${front.top + depth * step.top}px">`
+  })
+)
 
 const html = `<!doctype html>
 <html>
@@ -45,19 +67,22 @@ const html = `<!doctype html>
     color: #f5f9fa;
     background: #080d10;
   }
-  .brand { position: absolute; top: 64px; left: 72px; display: flex; gap: 16px; align-items: center; }
-  .brand svg { width: 44px; height: 44px; --deckard-icon-surface: #080d10; --deckard-icon-ink: #f5f9fa; }
+  .brand { position: absolute; top: 56px; left: 64px; display: flex; gap: 16px; align-items: center; }
+  .brand svg { width: 44px; height: 44px; }
   .brand span { font-family: Wordmark, sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.04em; }
   h1 {
-    position: absolute; left: 72px; bottom: 156px; width: 500px;
-    font-size: 72px; font-weight: 650; line-height: 1.02; letter-spacing: -0.03em;
+    position: absolute; left: 64px; bottom: 116px; width: 440px;
+    font-size: 68px; font-weight: 650; line-height: 1.02; letter-spacing: -0.03em;
   }
-  p { position: absolute; left: 72px; bottom: 64px; width: 440px; font-size: 25px; line-height: 1.35; color: #c6d1d6; }
-  .iris { position: absolute; left: 535px; top: -115px; width: 860px; height: 860px; }
+  p { position: absolute; left: 64px; bottom: 58px; font-size: 24px; line-height: 1.35; color: #c6d1d6; }
+  img {
+    position: absolute; width: 640px; height: 360px; border-radius: 14px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 12%), -18px 24px 60px rgb(0 0 0 / 80%);
+  }
 </style>
 </head>
 <body>
-  <img alt="" class="iris" src="${iris}">
+  ${slides.join("")}
   <div class="brand">${mark}<span>Deckard</span></div>
   <h1>Slides are React components</h1>
   <p>A Next.js framework for presentations</p>

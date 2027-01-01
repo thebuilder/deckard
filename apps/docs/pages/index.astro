@@ -58,13 +58,14 @@ const pageRules = demoSteps
 ---
 
 <PageLayout
+  appleIcon={config.appleIcon}
   favicon={config.favicon}
   fontCssVars={data.fontCssVars}
   logo={config.logo}
   navigation={data.navigation}
   ogEnabled={config.og.enabled}
   ogImage={`${config.site}/social/home.png`}
-  ogImageAlt="Deckard. Slides are React components, beside an iris made of slides in every theme."
+  ogImageAlt="Deckard. Slides are React components, beside one slide in four themes."
   ogImageSize={{ height: 630, width: 1200 }}
   page={{
     description: `Build presentations in React from editable slide patterns, with a fixed ${canvasSize} canvas, presenter tools, themes, and PDF export.`,
