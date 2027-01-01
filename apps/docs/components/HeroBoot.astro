@@ -1,0 +1,15 @@
+---
+/* What the hero city loads, in order. mount-hero.ts ticks the steps off. */
+const steps = [
+  { label: "Scene code", step: "code" },
+  { label: "Street", step: "street" },
+  { label: "Light", step: "light" },
+  { label: "Facades", step: "facades" },
+  { label: "Slides", step: "slides" },
+  { label: "Shaders", step: "shaders" },
+]
+---
+
+<ul aria-hidden="true" class="hero-boot" data-hero-boot>
+  {steps.map(({ label, step }) => <li data-step={step}>{label}</li>)}
+</ul>

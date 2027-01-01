@@ -105,6 +105,9 @@ async function drawPicture(picture: Picture & { sceneUrl: string }) {
     mode,
     wake: () => undefined,
   })
+
+  await city.ready
+
   const pointer = {
     down: false,
     drag: 0,

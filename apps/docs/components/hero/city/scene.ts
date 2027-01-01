@@ -30,9 +30,14 @@ import { createWorld } from "./world.ts"
  * slide, which spreads over the hero screen from where the press was.
  */
 
+/* What the load goes through, in this order. */
+export type CityStep = "facades" | "light" | "shaders" | "slides"
+
 interface CityOptions {
   canvas: HTMLCanvasElement
   mode: "dark" | "light"
+  /* Called when a part of the load is done. */
+  onStep?: (step: CityStep) => void
   /* The URLs of the slides, in place of the ones in hero-city.ts. */
   slides?: readonly string[]
   /* Called when a paused scene has something new to show. */
@@ -40,8 +45,9 @@ interface CityOptions {
 }
 
 export interface City {
-  /* How much of the city the opening scan has drawn, from 0 to 1. */
-  arrive: (share: number) => void
+  /* How far the opening scans are, from 0 to 1: the one that draws the city in
+   * lines, and the one that fills it in, which has to wait for ready. */
+  arrive: (lines: number, solid: number) => void
   dispose: () => void
   /* draw can be false to let time pass without a picture, and "now" to have one
    * whatever the pace is. */
@@ -52,6 +58,8 @@ export interface City {
     draw: boolean | "now"
   ) => void
   press: (pointer: CityPointer) => void
+  /* Until then there are only lines to draw. */
+  ready: Promise<void>
   release: (pointer: CityPointer) => void
   resize: (size: HeroSize) => void
 }
@@ -91,9 +99,12 @@ const resting: CityPointer = {
   y: 0,
 }
 
+/* Comes back as soon as the city can be drawn in lines, and loads the rest
+ * while the page shows them. */
 export async function createCity({
   canvas,
   mode,
+  onStep,
   slides: sources = citySlides(mode),
   wake,
 }: CityOptions): Promise<City> {
@@ -175,6 +186,7 @@ export async function createCity({
   let owed = 0
   let drawnAt = 0
   let isGone = false
+  let isReady = false
   let hasAllLight = false
 
   const applySize = () => {
@@ -207,11 +219,12 @@ export async function createCity({
   const stepDeck = ({ hold, idle }: CityPointer) => {
     const wait = autoChanges > 0 ? deck.every : deck.first
     const isDue =
+      isReady &&
       !hold &&
       autoChanges < deck.times &&
       idle > deck.idle &&
       clock - lastChange > wait &&
-      slides.slides.every(({ isReady }) => isReady)
+      slides.slides.every((slide) => slide.isReady)
 
     if (!isDue) {
       return
@@ -243,6 +256,12 @@ export async function createCity({
   }
 
   const draw = (step: number, isFullPace: boolean) => {
+    if (!isReady) {
+      owed = 0
+      passes.drawLines(viewer)
+      return
+    }
+
     uniforms.uTime.value = clock % 4000
     passes.draw(viewer)
 
@@ -301,34 +320,59 @@ export async function createCity({
     wake()
   }
 
-  const load = async () => {
-    const compiled = passes.compile()
+  const outlined = passes.compileLines()
+  /* After the few shaders of the lines, which the page waits for. */
+  const compiled = outlined.then(() => (isGone ? undefined : passes.compile()))
 
-    await breathe()
-    uniforms.uNoise.value = keep(createNoise())
-    uniforms.uRoad.value = keep(createRoad())
-    await volumes.bakeFirst()
+  /* load() reports an error when it gets there. */
+  compiled.catch(() => undefined)
 
-    const facades = await createFacades(isSmall ? 512 : 1024)
+  const steps: [CityStep, () => Promise<void>][] = [
+    [
+      "light",
+      async () => {
+        uniforms.uNoise.value = keep(createNoise())
+        await breathe()
+        uniforms.uRoad.value = keep(createRoad())
+        await volumes.bakeFirst()
+      },
+    ],
+    [
+      "facades",
+      async () => {
+        const facades = await createFacades(isSmall ? 512 : 1024)
 
-    uniforms.uSurface.value = keep(facades.surface)
-    uniforms.uWindows.value = keep(facades.light)
-    await slides.fill(firstSlides)
-    billboards.settle(false)
+        uniforms.uSurface.value = keep(facades.surface)
+        uniforms.uWindows.value = keep(facades.light)
+      },
+    ],
+    [
+      "slides",
+      async () => {
+        await slides.fill(firstSlides)
+        billboards.settle(false)
+      },
+    ],
+    [
+      "shaders",
+      async () => {
+        await compiled
 
-    await compiled
-    drawShadows({
-      casters: world.casters,
-      keep,
-      look,
-      renderer,
-      size: isSmall ? 1024 : 2048,
-      uniforms,
-    })
-  }
+        if (!isGone) {
+          drawShadows({
+            casters: world.casters,
+            keep,
+            look,
+            renderer,
+            size: isSmall ? 1024 : 2048,
+            uniforms,
+          })
+        }
+      },
+    ],
+  ]
 
-  const dispose = () => {
-    isGone = true
+  const free = () => {
     empty()
     renderer.dispose()
 
@@ -337,34 +381,69 @@ export async function createCity({
     }
   }
 
+  /* three.js looks at the materials until the last shader has compiled, so they
+   * are kept until then. */
+  const dispose = () => {
+    isGone = true
+    compiled.then(free, free)
+  }
+
+  const load = async () => {
+    for (const [step, run] of steps) {
+      if (isGone) {
+        return
+      }
+
+      // biome-ignore lint/performance/noAwaitInLoops: one step at a time, and each in slices
+      await run()
+      onStep?.(step)
+    }
+
+    if (isGone) {
+      return
+    }
+
+    isReady = true
+    lastChange = clock
+
+    /* The small boards, and the light they cast, fade up after the first
+     * picture. A slide that does not load leaves its board dark. */
+    finish().catch(() => undefined)
+  }
+
+  const ready = load()
+
+  /* The caller handles it too, once it has the city. */
+  ready.catch(() => undefined)
+
   try {
-    await load()
+    await outlined
   } catch (error) {
     dispose()
     throw error
   }
 
-  /* The small boards, and the light they cast, fade up after the first picture.
-   * A slide that does not load leaves its board dark. */
-  finish().catch(() => undefined)
-
   return {
-    arrive(share) {
-      uniforms.uArrival.value = share
+    arrive(lines, solid) {
+      uniforms.uArrival.value.set(lines, solid)
     },
     dispose,
     frame(_seconds, step, pointer, isDrawn) {
       clock += step
       owed += step
       stepDeck(pointer)
-      billboards.step(clock, step, hasAllLight)
+
+      if (isReady) {
+        billboards.step(clock, step, hasAllLight)
+      }
+
       viewer.step(clock, step, pointer)
       stepRain(step)
       updateTraffic()
 
       const isFullPace =
         !isTouchScreen ||
-        uniforms.uArrival.value < 1 ||
+        uniforms.uArrival.value.y < 1 ||
         viewer.isTurning(pointer)
       const isEarly = !isFullPace && step > 0 && owed < restPace - 0.005
 
@@ -373,12 +452,17 @@ export async function createCity({
       }
     },
     press(pointer) {
+      if (!isReady) {
+        return
+      }
+
       change(pressedPoint(pointer), pointer.hold ? heldRush : 1)
 
       if (isTouchScreen) {
         autoChanges = Math.max(autoChanges, 1)
       }
     },
+    ready,
     release() {
       /* The next slide is already on its way. */
     },

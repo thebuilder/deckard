@@ -41,6 +41,7 @@ import {
   lampFragment,
   lampVertex,
 } from "./glsl-cars.ts"
+import { bareFragment } from "./glsl-passes.ts"
 import { screenFragment, screenVertex } from "./glsl-screens.ts"
 import {
   mistFragment,
@@ -145,6 +146,7 @@ export function createWorld({
   uniforms,
 }: WorldOptions) {
   const scene = new Scene()
+  const outline = new Scene()
   const root = new Group()
   const liveAttributes: InstancedBufferAttribute[] = []
   const cube = keep(new BoxGeometry(1, 1, 1))
@@ -212,6 +214,19 @@ export function createWorld({
     mesh.frustumCulled = false
     mesh.renderOrder = renderOrder
     root.add(mesh)
+
+    /* The outline is what leaves depth behind, with shaders that compile at
+     * once. */
+    if (material.depthWrite) {
+      const { defines, side, vertexShader } = material
+      const bare = new Mesh(
+        geometry,
+        createMaterial(vertexShader, bareFragment, { defines, side })
+      )
+
+      bare.frustumCulled = false
+      outline.add(bare)
+    }
 
     return mesh
   }
@@ -482,6 +497,8 @@ export function createWorld({
   return {
     casters,
     createMaterial,
+    /* The same city for the lines of the opening scan. */
+    outline,
     quad,
     /* The mirror image of the city for the wet street. Every vertex is
      * reflected by uFlip, and the turned root corrects the winding. */

@@ -6,7 +6,8 @@
 const started = new Map<string, Promise<Blob>>()
 
 async function download(source: string) {
-  const response = await fetch(source)
+  /* The code of the scene goes first. */
+  const response = await fetch(source, { priority: "low" })
 
   if (!response.ok) {
     throw new Error(`The slide ${source} did not load.`)
