@@ -4,11 +4,11 @@ import type { Browser } from "playwright"
 import { chromium } from "playwright"
 import sharp from "sharp"
 import { canvasConfig } from "../deck/canvas-config.ts"
+import { drawHall } from "./draw-hall.ts"
 
 /*
- * The landing page's share card: a slide's source beside the slide it renders,
- * with the same slide in other themes behind it. The playground renders the
- * slides, so it has to be running.
+ * The landing page's share card: its headline on a slide, seen from the back of
+ * a full hall. The playground renders the slide, so it has to be running.
  */
 
 const origin = process.argv[2] ?? "http://localhost:3000"
@@ -21,20 +21,25 @@ const outputPath = path.join(docsPublic, "social/home.png")
 
 const card = { height: 630, width: 1200 }
 
-/* Drawn larger and scaled down, which keeps the edges of the slides smooth. */
+/* Drawn larger and scaled down, which keeps the edges of the slide smooth. */
 const drawScale = 2
 
-const title = "Slides are React components"
+const title = "Put React on the big screen"
+const theme = "atelier"
 
-/* From the back to the front. */
-const themes = ["cotton", "blueprint", "atelier"]
+/* The theme in orange, as customizeTheme would set it. */
+const accentStyles =
+  ".atelier-theme.atelier-theme { --primary: #ff8a3d; --primary-foreground: #0b0c0f; }"
+
+/* The hall covers the lower edge of the slide. */
+const stage = 502
 
 async function dataUrl(file: string, type: string) {
   return `data:${type};base64,${(await readFile(file)).toString("base64")}`
 }
 
 /* The example deck's opener with nothing but this title. */
-async function drawSlide(chromeBrowser: Browser, theme: string) {
+async function drawSlide(chromeBrowser: Browser) {
   const context = await chromeBrowser.newContext({ viewport: canvasConfig })
 
   await context.addInitScript(() => {
@@ -59,13 +64,15 @@ async function drawSlide(chromeBrowser: Browser, theme: string) {
   })
   await page.evaluate((text) => {
     const slide = document.querySelector("[data-slide-hero]")
-    const heading = slide?.querySelector("[data-slide-title]")
+    const heading = slide?.querySelector<HTMLElement>("[data-slide-title]")
 
     if (!(slide && heading)) {
       throw new Error("The opener has no title to replace.")
     }
 
     heading.textContent = text
+    /* The edge of the disc falls between two letters. */
+    heading.style.marginInlineStart = "42px"
 
     for (const part of slide.querySelectorAll(
       "[data-slide-lead], [data-slide-hero-meta]"
@@ -74,7 +81,7 @@ async function drawSlide(chromeBrowser: Browser, theme: string) {
     }
   }, title)
   await page.addStyleTag({
-    content: "nextjs-portal { display: none !important; }",
+    content: `nextjs-portal { display: none !important; } ${accentStyles}`,
   })
   await page.evaluate(() => document.fonts.ready)
 
@@ -86,63 +93,36 @@ async function drawSlide(chromeBrowser: Browser, theme: string) {
 }
 
 const mark = await readFile(path.join(docsPublic, "icon.svg"), "utf8")
-const [wordmarkFont, textFont, codeFont] = await Promise.all([
+const [wordmarkFont, textFont] = await Promise.all([
   dataUrl(path.join(docsPublic, "fonts/deckard-wordmark.woff2"), "font/woff2"),
   dataUrl(path.join(themeFonts, "schibsted-grotesk-latin.woff2"), "font/woff2"),
-  dataUrl(path.join(themeFonts, "ibm-plex-mono-500-latin.woff2"), "font/woff2"),
 ])
 
 const browser = await chromium.launch()
 
 try {
-  const slides = await Promise.all(
-    themes.map((theme) => drawSlide(browser, theme))
-  )
+  const slide = await drawSlide(browser)
   const html = `<!doctype html>
 <html>
 <head>
 <style>
   @font-face { font-family: Wordmark; src: url(${wordmarkFont}); font-weight: 400 900; }
   @font-face { font-family: Text; src: url(${textFont}); font-weight: 400 900; }
-  @font-face { font-family: Code; src: url(${codeFont}); font-weight: 500; }
   * { box-sizing: border-box; margin: 0; }
-  body {
-    position: relative;
-    width: ${card.width}px;
-    height: ${card.height}px;
-    overflow: hidden;
-    font-family: Text, sans-serif;
-    color: #f5f9fa;
-    background: #080d10;
-  }
-  .brand { position: absolute; top: 46px; left: 52px; display: flex; gap: 15px; align-items: center; }
-  .brand svg { width: 46px; height: 46px; --deckard-icon-surface: #080d10; --deckard-icon-ink: #f5f9fa; }
-  .brand span { font-family: Wordmark, sans-serif; font-size: 33px; font-weight: 500; letter-spacing: 0.04em; }
-  pre { position: absolute; top: 212px; left: 52px; font: 500 31px/1.48 Code, monospace; color: #dfe8ec; }
-  pre b { font-weight: 500; color: #5fd6ea; }
-  pre i { font-style: normal; color: #7ee0a0; }
-  pre u { text-decoration: none; color: #ffb27a; }
-  p { position: absolute; bottom: 44px; left: 52px; font-size: 29px; line-height: 1.28; }
-  img {
-    position: absolute;
-    right: 48px;
-    border-radius: 9px;
-    box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.2), 0 -14px 44px rgb(0 0 0 / 0.5);
-  }
-  img:nth-of-type(1) { top: 36px; width: 640px; }
-  img:nth-of-type(2) { top: 134px; width: 682px; }
-  img:nth-of-type(3) { top: 232px; width: 724px; }
+  body { position: relative; width: ${card.width}px; height: ${card.height}px; overflow: hidden; }
+  body > img { position: absolute; top: -22px; left: -10px; width: 1290px; }
+  body > svg { position: absolute; inset: 0; }
+  .brand { position: absolute; top: 336px; left: 88px; display: flex; gap: 16px; align-items: center; color: #f5f9fa; }
+  .brand svg { width: 52px; height: 52px; --deckard-icon-surface: #0a0b0e; --deckard-icon-ink: #f5f9fa; }
+  .brand span { font-family: Wordmark, sans-serif; font-size: 39px; font-weight: 500; letter-spacing: 0.04em; }
+  p { position: absolute; top: 402px; left: 88px; font: 500 34px/1.1 Text, sans-serif; color: #f5f9fa; }
 </style>
 </head>
 <body>
-  ${slides.map((slide) => `<img alt="" src="${slide}">`).join("")}
+  <img alt="" src="${slide}">
+  ${drawHall({ ...card, stage })}
   <div class="brand">${mark}<span>Deckard</span></div>
-  <pre><b>&lt;HeroSlide</b>
-  <i>title</i>=<u>"Slides
-  are React
-  components"</u>
-<b>/&gt;</b></pre>
-  <p>A Next.js framework<br>for presentations</p>
+  <p>React slides<br>for Next.js</p>
 </body>
 </html>`
   const page = await browser.newPage({
