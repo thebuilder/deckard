@@ -2,19 +2,19 @@
 
 export const cardColors = {
   dark: {
-    accent: "#fba537",
-    background: "#070c16",
-    foreground: "#eef2f7",
-    muted: "#99a1ab",
+    accent: "#ff7324",
+    background: "#0b0f14",
+    foreground: "#f1f4f6",
+    muted: "#a6abb1",
   },
   light: {
-    accent: "#b14900",
-    background: "#f5f7f9",
-    foreground: "#101723",
-    muted: "#535a65",
+    accent: "#c83000",
+    background: "#f1f3f4",
+    foreground: "#12161b",
+    muted: "#4e5359",
   },
 } as const
 
 // The first family --slide-font-heading names, or undefined when it names a
 // variable the theme index resolves instead.
-export const cardFontFamily = "Orbitron"
+export const cardFontFamily = "Saira"

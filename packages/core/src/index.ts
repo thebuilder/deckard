@@ -1,5 +1,7 @@
 export { resolveCanvas } from "./deck/canvas"
 export { captureAttribute, isCapturing } from "./deck/capture"
+export type { ThemeCustomization } from "./deck/customize-theme"
+export { customizeTheme, slideThemeArtLevels } from "./deck/customize-theme"
 export { defineDeck } from "./deck/define-deck"
 export { isPdfExport, pdfExportColorMode } from "./deck/pdf-export"
 export {
@@ -42,6 +44,9 @@ export type {
   SlideModule,
   SlideSummary,
   SlideTheme,
+  SlideThemeAccent,
+  SlideThemeAccentColor,
+  SlideThemeArt,
   SlideThemeCard,
   SlideThemeCardColors,
 } from "./deck/types"

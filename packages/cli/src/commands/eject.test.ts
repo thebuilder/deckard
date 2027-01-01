@@ -26,10 +26,10 @@ describe("planFonts", () => {
 
   it("repoints the shared directory at the ejected copy", () => {
     const plan = planFonts(
-      'src: url("../fonts/orbitron-latin.woff2") format("woff2");'
+      'src: url("../fonts/saira-latin.woff2") format("woff2");'
     )
 
-    expect(plan.css).toContain('url("./fonts/orbitron-latin.woff2")')
+    expect(plan.css).toContain('url("./fonts/saira-latin.woff2")')
     expect(plan.css).not.toContain("../fonts/")
   })
 

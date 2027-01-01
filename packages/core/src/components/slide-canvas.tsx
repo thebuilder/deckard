@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react"
+import { accentTokens } from "../deck/customize-theme"
 import { forcedColorMode, resolveBackground } from "../deck/theme"
 import type { DeckCanvasConfig, SlideTheme } from "../deck/types"
 import { cn } from "../lib/utils"
@@ -38,6 +39,7 @@ export function SlideCanvas({
   theme,
 }: SlideCanvasProps) {
   const canvasStyle = {
+    ...accentTokens(theme),
     "--canvas-height": `${canvas.height}px`,
     "--canvas-width": `${canvas.width}px`,
     "--slide-chrome-bottom": chromeInset.bottom,
@@ -55,6 +57,8 @@ export function SlideCanvas({
       )}
       data-canvas-height={canvas.height}
       data-canvas-width={canvas.width}
+      data-slide-accent={theme.accent ? "custom" : undefined}
+      data-slide-art={theme.art ?? "full"}
       data-slide-background={resolved.variant}
       data-slide-canvas=""
       data-slide-color-mode={forcedColorMode(theme)}

@@ -1,9 +1,11 @@
 # Quorum theme
 
-A board pack. The title sits in a narrow column on the left, and the content in a
-wide one beside it, under one heavy rule. The sheet is near-white in light mode
-and deep blue-gray in dark mode, with a navy accent. The type scale is the smallest of the built-in themes,
-which leaves room for wide tables and dense slides. The theme opens in light.
+An annual report. A solid panel of ink runs the full height of the canvas at the
+left and holds the title in a large serif. The content sits on the field beside
+it in rows that run to the edge of the canvas. The artwork is an assembly seen
+from above: rows of seats in a half circle that change color where they cross
+the edge of the panel. The seats fill as the deck goes on, so they are the
+progress bar. The theme opens in light.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.quorum-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
@@ -12,14 +14,16 @@ the presenter window use the app's own tokens and are not affected.
 
 ## Typography
 
-IBM Plex Sans for headings and body, IBM Plex Serif for figures and quotations,
-IBM Plex Mono for times, table figures, and code. `theme.css` loads the files
-from `../fonts/`, so no font host is called. The licenses are SIL OFL 1.1, next
-to the files: `ibm-plex-sans.OFL.txt`, `ibm-plex-serif.OFL.txt`,
-`ibm-plex-mono.OFL.txt`.
+IBM Plex Serif for titles, figures, quotations, and the notes beside code, IBM
+Plex Sans for body text and labels, IBM Plex Mono for times, table figures, and
+code. `theme.css` loads the files from `../fonts/`, so no font host is called.
+The licenses are SIL OFL 1.1, next to the files: `ibm-plex-sans.OFL.txt`,
+`ibm-plex-serif.OFL.txt`, `ibm-plex-mono.OFL.txt`.
 
-The padding is short to match the type scale. If you raise the sizes, raise the
-padding with them.
+The title of a content slide wraps inside the panel and does not move the
+content. Shorten a title that runs down to the seats at the foot of the panel.
+Quotations are set large, so run `deckard check-overflow` after adding a long
+one.
 
 | Token                      | Used by                                 |
 | -------------------------- | --------------------------------------- |
@@ -38,43 +42,74 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 ## Backgrounds
 
-- `default`: the flat sheet.
-- `grid`: a square grid in `--slide-grid-color`.
-- `spotlight`: the card color with a fine diagonal hatch.
-- `accent` is the negative of the sheet: ink behind paper-colored type in light
-  mode, and the reverse in dark mode.
-- `none`: nothing.
+- `default`: the panel and a flat field.
+- `grid`: a square grid on the field, in `--slide-grid-color`.
+- `spotlight`: the same as `default`.
+- `accent`: the accent color. On a hero, a breaker, and a statement it fills the
+  panel, and on any other layout it fills the field.
+- `none`: nothing. Text on the panel takes `--quorum-panel-ink`, so use `none`
+  with full-canvas media.
 
-`hero` and `statement` paint `default`, `breaker` paints `spotlight`, and
-`closing` paints `accent`.
+A `hero`, a `breaker`, and a `closing` slide have a wide panel, and a
+`statement` leaves a strip of field. A slide with no visible title, such as
+`FocusSlide` or a gallery, has a strip of panel. The seats rise from the foot of
+a hero and a closing slide, hang from the top of a breaker, and stand at the
+side of a statement.
 
 ## Blocks
 
-- `StatGrid`, `CardGrid`, `FeatureGrid`, and `Timeline` are rows read down the
-  page, with a hairline between them. A slide holds fewer rows than columns, so
-  run `deckard check-overflow` when you switch a deck to this theme.
-- The credits or the rail of an opener, and the name under a quotation, sit in
-  the title's column.
-- Code, media, and other slides without a title keep the full width.
-- The highlighted row of a `DataTable` is bold with a strong rule under it, and
-  has no fill.
-- The accent card is a tinted band across its row.
-- Completed `Timeline` markers and `ok` rows in a `LogList` are green. The green
-  is `--quorum-positive`, and nothing else uses it.
+- `StatGrid`, `CardGrid`, `FeatureGrid`, and columns are rows that share the
+  height of the field. Figures grow to fill their row.
+- The accent card and the highlighted row of a `DataTable` take the color of the
+  panel, so the panel reaches across the field.
+- `Timeline` is a schedule. The text stands at the left of each row and time
+  runs across the right of it, with one block for each milestone that starts
+  where the one above it ends. A finished milestone has its block in the accent.
+- `CodeSplitSlide` puts the code on the panel and the notes on the field.
+- The credits of an opener stand at the foot of the field, inside the seats. A
+  rail is a short list at the top of the field.
+- Words over a full-canvas picture stand on a panel in the corner.
+- The picture beside text runs from the panel to the edge of the canvas. Its own
+  shape sets the height.
+- The name under a quotation stands on the panel.
 
 ## Header and footer
 
-A vertical bar separates the deck name from the slide title. Progress runs along
-the bottom edge. `--slide-chrome-size` and `--slide-chrome-foreground` set the
-size and color.
+The deck name and the slide number stand on the panel. The slide title and the
+deck detail stand on the field. Progress is the seats: on a content slide a
+small assembly stands around the slide number. A slide with a narrow panel or a
+picture has a line along the foot of the field. `--slide-chrome-size` and
+`--slide-chrome-foreground` set the size and color of the text on the field.
+
+## Options
+
+- `art: "quiet"`: a small assembly in the lower right corner of display layouts.
+  Content slides have a progress line in place of the seats.
+- `art: "off"`: no seats. The panel of a display layout covers the canvas up to
+  a strip at the right, and progress is a line.
+- `accent`: the first figure, the taken seats, the finished milestones, and
+  progress take it, and the panel and the grays are tinted from it. A black or
+  gray accent turns the free seats gray, and the first figure takes the ink when
+  the accent is too dark for it in dark mode.
 
 ## Tokens only this theme has
 
-- `--slide-font-figure`: the serif used by figures and quotations.
-- `--quorum-column`, `--quorum-gutter`: the width of the title's column and the
-  space beside it.
-- `--quorum-positive`: the green for a finished milestone and an `ok` status.
-- `--quorum-paper`, `--quorum-ink`: the sheet and its ink, which `accent` swaps.
+- `--quorum-panel`, `--quorum-gutter`: the width of the panel, and the space
+  between it and the content.
+- `--quorum-panel-color`, `--quorum-panel-ink`: the panel and the type on it.
+- `--quorum-sheet`, `--quorum-sheet-ink`: the field and the type on it, which
+  `accent` leaves alone.
+- `--quorum-tone`: a milestone that is not finished yet.
+- `--quorum-lead`: the color of the first figure.
+- `--quorum-seat-panel`, `--quorum-seat-field`: a free seat on the panel and on
+  the field.
+- `--quorum-taken-panel`, `--quorum-taken-field`: a taken seat on each.
+- `--quorum-seats-x`, `--quorum-seats-y`, `--quorum-seats-r`: the center and the
+  radius of the assembly.
+- `--quorum-house`: the radius of the small one at the foot of the panel.
+- `--quorum-seats`, `--quorum-seats-taken`, `--quorum-house-seats`: the seats,
+  as masks.
+- `--slide-font-figure`: the serif used by figures, quotations, and notes.
 
 ## Changing it
 
@@ -83,12 +118,12 @@ size and color.
 - Move `--primary`, `--primary-foreground`, `--ring`, `--accent`, and
   `--slide-accent-soft` together.
 - Keep text at 4.5:1 or better against `--background`, `--card`,
-  `--slide-surface-muted`, and `--slide-accent-soft`. Muted text on a tinted card
-  is the pair to check first.
-- Scope every rule to `.quorum-theme`. A rule on `:root` or `.dark` also changes the
-  deck controls and the presenter window.
-- Copy the two-part dark selector when you add a dark rule. A deck can set its own
-  mode on the canvas, so `.dark` on the document is one of two switches.
+  `--slide-surface-muted`, and `--slide-accent-soft`. Muted text on a tinted
+  card is the pair to check first.
+- Scope every rule to `.quorum-theme`. A rule on `:root` or `.dark` also changes
+  the deck controls and the presenter window.
+- Copy the two-part dark selector when you add a dark rule. A deck can set its
+  own mode on the canvas, so `.dark` on the document is one of two switches.
 - If you rename the class, rename it in `index.ts` too.
 - Use tokens for color inside a slide, such as `text-foreground` or `bg-card`. A
   fixed color like `text-white` does not follow the theme.

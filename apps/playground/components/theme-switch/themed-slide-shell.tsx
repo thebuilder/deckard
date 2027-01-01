@@ -2,8 +2,8 @@
 
 import { SlideShell } from "@thebuilder/deckard-core/components"
 import type { ComponentProps } from "react"
-import { useMemo } from "react"
 import { DeckNavigationMessages } from "./deck-navigation-messages"
+import { useChromeModes, useCustomizedDeck } from "./deck-options"
 import { ThemeSwitchBoundary, useDeckTheme } from "./deck-theme"
 import { DeckThemePicker, DeckThemeSelect } from "./deck-theme-picker"
 
@@ -25,7 +25,11 @@ export function ThemedSlideShell({
 }: ThemedSlideShellProps) {
   const deckTheme = props.deck.theme
   const theme = useDeckTheme(deckTheme)
-  const deck = useMemo(() => ({ ...props.deck, theme }), [props.deck, theme])
+  const deck = useCustomizedDeck(props.deck, theme)
+  const { footerMode, headerMode } = useChromeModes(
+    props.headerMode,
+    props.footerMode
+  )
 
   return (
     <>
@@ -43,6 +47,8 @@ export function ThemedSlideShell({
           ) : null
         }
         deck={deck}
+        footerMode={footerMode}
+        headerMode={headerMode}
       >
         {children}
       </SlideShell>

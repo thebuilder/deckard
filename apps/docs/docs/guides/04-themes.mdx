@@ -48,6 +48,31 @@ Only the theme a deck imports reaches the bundle. The barrel re-exports every bu
 import "@thebuilder/deckard-themes/ledger/theme.css"
 ```
 
+## Options
+
+`customizeTheme` sets a built-in's accent and how much of its artwork shows, without ejecting it:
+
+```ts deck/deck.ts
+import { customizeTheme, defineDeck } from "@thebuilder/deckard-core"
+import { atelier } from "@thebuilder/deckard-themes"
+import { slides } from "@/deck/slides"
+
+export const deck = defineDeck({
+  slides,
+  theme: customizeTheme(atelier, { accent: "#0b5fff", art: "quiet" }),
+  /* ... */
+})
+```
+
+- `accent` takes your brand color as hex. Panels and artwork keep that color. Text in the accent gets a version that reads on the theme's background, so a pale yellow comes out darker there in light mode.
+- `art` is `"full"`, `"quiet"`, or `"off"`. Turn it down when your slides bring their own images, and off for a deck people read as a document.
+
+The rest is on the deck: [`header` and `footer`](/reference/deck-config#definedeck) show or hide the strips along the edges, `footer.progress` the progress bar, and `motion: "frozen"` holds animated backgrounds still. A slide can set its own `header`, `footer`, `motion`, and `background`.
+
+Try the combinations on a running deck on the [front page](/#themes). To change fonts, sizes, or layout, [eject the theme](#ejecting). `deckard add theme` and `deckard eject theme` keep the options you set.
+
+The full signature is in the [core reference](/reference/core#customizetheme).
+
 ## Ejecting
 
 `deckard eject theme` copies the theme the deck imports out of the installed package into `deck/theme/`, fonts included, then repoints `deck/deck.ts` at the copy.
@@ -215,6 +240,13 @@ Then:
     Or declare only one in `colorModes` and pin the deck to it. `deckard
     validate` checks that the dark block defines nothing the light block does
     not, and that `colorModes` matches the blocks the stylesheet carries.
+  </Step>
+  <Step title="Support the options">
+    Color text and thin lines in the accent with `--primary`, and panels and
+    artwork with `--slide-accent-fill` and `--slide-accent-ink` on top, so a
+    deck can set its own. Put artwork behind `[data-slide-art="full"]` on
+    the canvas, a smaller version behind `"quiet"`, and check the slides with
+    `"off"`.
   </Step>
   <Step title="Style the chrome">
     The header and footer are yours. Core renders `[data-slide-header]` and

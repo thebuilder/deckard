@@ -80,10 +80,13 @@ function OverflowReport() {
     })
     // A step is measured where it lands.
     canvas.addEventListener("transitionend", check)
+    // Text measured in a fallback font takes another size once the theme's own arrives.
+    document.fonts.addEventListener("loadingdone", check)
     check()
 
     return () => {
       canvas.removeEventListener("transitionend", check)
+      document.fonts.removeEventListener("loadingdone", check)
       cancelAnimationFrame(frameRequest)
       resizeObserver.disconnect()
       mutationObserver.disconnect()

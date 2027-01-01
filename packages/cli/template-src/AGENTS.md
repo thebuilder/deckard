@@ -56,7 +56,19 @@ fresh contact sheet. These flags shorten the loop:
 
 ## Changing the theme
 
-`deckard add theme <name>` switches to another built-in. For a look of your own:
+`deckard add theme <name>` switches to another built-in.
+
+To use a brand color, or show less of a theme's artwork, wrap the theme in
+`deck/deck.ts`. Any hex works: each color mode gets a version that reads.
+
+```ts
+theme: customizeTheme(atelier, { accent: "#0b5fff", art: "quiet" }),
+```
+
+`customizeTheme` comes from `@thebuilder/deckard-core`. `art` is `"full"`,
+`"quiet"`, or `"off"`.
+
+For a look of your own:
 
 1. `deckard eject theme --as <name>` copies the current theme into `deck/theme/`
    under that name. It updates `deck.ts` too.

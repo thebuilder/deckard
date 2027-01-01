@@ -105,3 +105,26 @@ describe("applyLocalTheme", () => {
     expect(() => applyLocalTheme(source)).toThrow(noPropertyPattern)
   })
 })
+
+describe("a customized theme", () => {
+  const customized = builtInDeck.replace(
+    "  theme: meridian,",
+    '  theme: customizeTheme(meridian, {\n    accent: "#0b5fff",\n  }),'
+  )
+
+  it("keeps its options when the theme changes", () => {
+    const next = applyBuiltInTheme(customized, "atelier")
+
+    expect(next).toContain(
+      'import { atelier } from "@thebuilder/deckard-themes"'
+    )
+    expect(next).toContain(
+      'theme: customizeTheme(atelier, {\n    accent: "#0b5fff",\n  }),'
+    )
+    expect(next).not.toContain("meridian")
+  })
+
+  it("keeps them on an ejected copy", () => {
+    expect(applyLocalTheme(customized)).toContain("customizeTheme(theme, {")
+  })
+})

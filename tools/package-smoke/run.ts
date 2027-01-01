@@ -35,10 +35,10 @@ const importedFace = "jetbrains-mono-latin"
 const unimportedFaces = [
   "ibm-plex-mono",
   "ibm-plex-sans",
-  "orbitron",
-  "public-sans",
+  "saira",
+  "newsreader",
   "schibsted-grotesk",
-  "source-serif-4",
+  "roboto-serif",
 ]
 // Read off the shipped ids, so a theme added to the package is checked for
 // here without an edit.

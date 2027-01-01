@@ -1,10 +1,12 @@
 # Aurora theme
 
-Northern lights over a dark blue-green sheet. The hero, breaker, statement, and
-closing backgrounds carry a soft curtain of lime, green, blue, and violet light
-along one edge, highest toward the right. Every other slide is a flat sheet with
-rounded cards. Light mode tints near-white with mint, cyan, blue, and violet. The
-theme opens in dark.
+Northern lights over a mountain range. The hero, breaker, and statement
+backgrounds carry a soft curtain of light along one edge, highest toward the right,
+with ridgelines below that catch it on their crests. A close is the same range in
+the accent color, with the sun behind it. Content slides have a low range with a
+faint glow behind it. Dark mode is a blue-green night with lime, green, and blue
+light. Light mode is a morning sky with blue ridges in front of pale ones. The theme
+opens in dark.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.aurora-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
@@ -13,12 +15,13 @@ the presenter window use the app's own tokens and are not affected.
 
 ## Typography
 
-Space Grotesk for headings, Manrope for body, IBM Plex Mono for units, times,
-and code. `theme.css` loads the files from `../fonts/`, so no font host is
-called. The licenses are SIL OFL 1.1, next to the files:
-`space-grotesk.OFL.txt`, `manrope.OFL.txt`, `ibm-plex-mono.OFL.txt`.
+Manrope for headings, figures, and body, IBM Plex Mono for times and code.
+`theme.css` loads the files from `../fonts/`, so no font host is called. The
+licenses are SIL OFL 1.1, next to the files: `manrope.OFL.txt`,
+`ibm-plex-mono.OFL.txt`.
 
-Headings are tightly tracked at a medium weight. Body copy is regular.
+Headings are tightly tracked at a medium weight, and figures are light. Body copy
+is regular.
 
 | Token                      | Used by                                 |
 | -------------------------- | --------------------------------------- |
@@ -37,20 +40,21 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 ## Backgrounds
 
-- `default`: the flat sheet.
-- `grid`: a square grid in `--slide-grid-color`.
-- `spotlight`: the card color, edge to edge.
-- `breaker`: the light rises from the bottom edge, under a centered title.
+- `default`: the sheet, with the low range along the bottom.
+- `grid`: a square grid in `--slide-grid-color`, with no range.
+- `spotlight`: the same as `default`.
+- `breaker`: the light rises behind the range, under a title at the upper left.
 - `statement`: the same light, lower, to leave room for a long statement.
-- `hero` and `closing`: the light comes down from the top edge, because the copy
-  sits at the lower left.
-- `accent`: the accent color across the canvas, with the text in
-  `--primary-foreground`.
+- `hero`: the light comes down from the top edge, because the copy sits at the
+  lower left. A hero without a role gets a still version.
+- `accent`: the accent color across the canvas, with the range in a darker tone
+  and the text in `--primary-foreground`. A close paints this one, with the range
+  close up and the light behind it.
 - `none`: nothing.
 
 ## The motion field
 
-`index.ts` maps four background names to a motion field, and the runtime draws
+`index.ts` maps three background names to a motion field, and the runtime draws
 each one in a WebGL 2 canvas inside the background layer. The light rises from
 the bottom edge of the canvas and fades into the sheet.
 
@@ -58,6 +62,7 @@ the bottom edge of the canvas and fades into the sheet.
   else and the canvas shows up as a rectangle.
 - `--slide-motion-color-2` to `--slide-motion-color-5` are the light, from
   the edge outward. Light mode has its own set.
+- In dark mode `--aurora-dusk` dims the light at the top edge, behind the header.
 - `--aurora-height` is the height of the canvas, and so how far the light
   reaches. `--aurora-flip: 1 -1` moves it to the top edge. Both are set per
   background.
@@ -71,22 +76,53 @@ a hero and a statement slide in both modes.
 
 ## Blocks
 
-- Lists, columns, and logs open on a line in `--slide-aurora-edge`, the accent
-  at low strength.
-- The accent card takes a stronger tint and an accent border.
+- A hero with a rail sets the rail in one row along the foot of the slide.
+- Figures stand on the ground in front of the range. A `Timeline` runs along the
+  horizon, and a finished step has its light up.
+- Cards are panes with light rising in them from the foot, and the text at the top.
+  The accent card is filled with the accent and glows.
+- Columns in a `ColumnGrid` are set in the sky, over a taller range.
+- The highlighted table row is filled with the accent.
+- Code in a `CodeSplitSlide` hangs in one wide curtain. The type steps down as the
+  code gets longer.
+- A caption under a figure has room for two lines, and a timeline step for four
+  lines of detail. A longer one raises its column.
 
 ## Header and footer
 
-On a slide with light the header and footer take full-strength ink. Header text
-and the counter are backed by the sheet's color, so they stay readable when the
-light passes behind them. The current slide number and the progress line are
-in the accent. `--slide-chrome-size` and `--slide-chrome-foreground` set the
-size and color.
+On a slide with light the header and footer take full-strength ink. The current
+slide number and the progress line are in the accent. `--slide-chrome-size` and
+`--slide-chrome-foreground` set the size and color.
+
+## Options
+
+`customizeTheme` sets these for a whole deck.
+
+- `art: "quiet"` keeps a band of light at the edge of role slides, and removes the
+  range from every slide. A close has a glow at the right edge. Cards are flat plates.
+- `art: "off"` removes the light as well. Openers and breaks are set on a flat
+  ground, figures and timelines on two tones that meet at the horizon, and a close
+  is filled with the accent.
+- `accent` recolors the sky too. The four motion colors become the accent and its
+  neighboring hues. Areas keep a pale accent as picked, and letters are darkened
+  until they read.
 
 ## Tokens only this theme has
 
-- `--slide-aurora-edge`: the line that opens a column, a contents list, a log,
-  or a rail.
+- `--aurora-horizon`: the height of the ground below the range.
+- `--aurora-width`, `--aurora-rise`, `--aurora-offset`: the size of the range and
+  how far it is shifted sideways.
+- `--aurora-ground`, `--aurora-haze`, `--aurora-rim`: the ground, the color of the
+  far ridges, and the light on the crests.
+- `--aurora-deep`, `--aurora-depth`: the color that gathers in the front ridges at
+  the right, and how much of it. Dark mode sets it to the ground.
+- `--aurora-sun`: the light behind the range on a close.
+- `--aurora-away`: the end of the scale opposite the text on the accent, which the
+  accent card and the accent ground move toward. On a light accent the ground is
+  darkened instead, so the range shows.
+- `--aurora-glow`: the strength of the glow behind the range on a content slide.
+- `--aurora-words`: the height a caption or a timeline step takes on the ground.
+- `--aurora-fold`, `--aurora-strength`: the color and strength of a curtain.
 
 ## Changing it
 

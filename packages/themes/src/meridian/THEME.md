@@ -57,6 +57,11 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 - Meters, timeline markers, and a quotation's portrait are fully rounded.
 - Every other part takes the block's own styling.
 
+## Options
+
+`customizeTheme(meridian, { accent: "#0b5fff" })` changes the accent. This theme
+has no artwork, so `art` changes nothing.
+
 ## Header and footer
 
 Neither strip draws a rule. A middle dot separates the deck name from the slide
@@ -67,8 +72,8 @@ and `--slide-chrome-foreground` set the size and color.
 
 - Define every color in both the light and the dark block. `deckard validate`
   fails when a token is dark-only.
-- Move `--primary`, `--primary-foreground`, `--ring`, `--accent`, and
-  `--slide-accent-soft` together.
+- Move `--primary` and `--primary-foreground` together. The other accent colors
+  are mixed from `--primary`.
 - Keep text at 4.5:1 or better against `--background`, `--card`,
   `--slide-surface-muted`, and `--slide-accent-soft`. Muted text on a tinted card
   is the pair to check first.

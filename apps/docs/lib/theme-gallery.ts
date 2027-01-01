@@ -18,34 +18,34 @@ interface GalleryCopy {
 
 const galleryCopy = {
   atelier: {
-    summary: "A printed poster. Heavy rules, capitals, signal red.",
+    summary: "An exhibition poster. One giant disc and heavy capitals.",
   },
   aurora: {
-    summary: "Northern lights behind the opener, the breaks, and the close.",
+    summary: "Northern lights over a mountain range, moving slowly.",
   },
   blueprint: {
-    summary: "A drawing sheet. Border, grid, and dimension lines.",
+    summary: "A machine drawing. Gears, hatching, and dimension lines.",
   },
   cotton: {
-    summary: "Big soft blocks of peach, butter, sage, and sky.",
+    summary: "Paper cut with scissors, in layers of bright color.",
   },
   ledger: {
-    summary: "An annual report. Double rules and figures as totals.",
+    summary: "A front page. Heavy serif, halftone dots, one spot color.",
   },
   meridian: {
     summary: "The neutral default. Open space and one blue accent.",
   },
   nexus: {
-    summary: "An instrument panel. Tick scales and segmented meters.",
+    summary: "A precision instrument. One huge dial marks the progress.",
   },
   noir: {
-    summary: "Black and champagne. Centered, inside a thin frame.",
+    summary: "Light through a blind, and large, light serif headlines.",
   },
   phosphor: {
-    summary: "A green terminal. Monospace, with faint scanlines.",
+    summary: "A green terminal. Dot-matrix type and art built from cells.",
   },
   quorum: {
-    summary: "A board pack. Titles on the left, rows on the right.",
+    summary: "An annual report. Large serif and rows of seats.",
   },
 } satisfies Record<string, GalleryCopy>
 

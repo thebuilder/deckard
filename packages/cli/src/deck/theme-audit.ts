@@ -505,6 +505,11 @@ function cardNotes(rules: CssRule[], { contract, theme }: ThemeAuditInput) {
     const { sheet } = readPalettes(rules, contractRules, theme.className, mode)
 
     return Object.entries(cardTokens).flatMap(([field, token]) => {
+      // customizeTheme puts the deck's own accent on the card.
+      if (field === "accent" && theme.accent) {
+        return []
+      }
+
       const value = card.colors[mode][field as keyof typeof cardTokens]
       const painted = parseColor(value)
       const declared = colorOf(sheet, token)

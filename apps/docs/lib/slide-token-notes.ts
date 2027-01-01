@@ -30,6 +30,14 @@ interface TokenNote {
 }
 
 export const slideTokenNotes: Record<string, TokenNote> = {
+  "slide-accent-fill": {
+    group: "surfaces",
+    note: "The accent as an area. A deck's own accent keeps its color here, where `--primary` is darkened or lightened to read as text",
+  },
+  "slide-accent-ink": {
+    group: "surfaces",
+    note: "Text on `--slide-accent-fill`",
+  },
   "slide-accent-soft": {
     group: "surfaces",
     note: "The tint on a `CardGrid` accent card and a highlighted `DataTable` row",

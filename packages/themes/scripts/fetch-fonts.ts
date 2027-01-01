@@ -30,7 +30,8 @@ interface FontFamily {
 //
 // The urls are the pinned files behind the Google Fonts CSS API, latin and
 // latin-ext, requested without the optical size axis where that axis costs more
-// than it earns: Source Serif 4 drops from 122KB to 51KB without it.
+// than it earns. Roboto Serif is the one exception: its latin file is a single
+// instance, the narrowest width at the largest optical size.
 //
 // One directory for seven families, because two themes share JetBrains Mono and
 // two share IBM Plex Mono, and a deck should download one copy either way. Only
@@ -48,6 +49,14 @@ const families: FontFamily[] = [
       {
         file: "archivo-latin-ext.woff2",
         url: "https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XAw6lQkqWY8Q82sLyTOxKsv4RnUPU.woff2",
+      },
+      {
+        file: "archivo-900-latin.woff2",
+        url: "https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XA35FckqWY8Q-ftrydOxKsv4Rn.woff2",
+      },
+      {
+        file: "archivo-900-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/archivo/v25/k3kPo8UDI-1M0wlSV9XA35FckqWY8Q-ftryTOxKsv4RnUPU.woff2",
       },
     ],
     family: "Archivo",
@@ -76,6 +85,48 @@ const families: FontFamily[] = [
   {
     faces: [
       {
+        file: "barlow-latin.woff2",
+        url: "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_DMs5.woff2",
+      },
+      {
+        file: "barlow-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/barlow/v13/7cHpv4kjgoGqM7E_Ass52Hs.woff2",
+      },
+      {
+        file: "barlow-600-latin.woff2",
+        url: "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E30-8s51os.woff2",
+      },
+      {
+        file: "barlow-600-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/barlow/v13/7cHqv4kjgoGqM7E30-8s6VospT4.woff2",
+      },
+    ],
+    family: "Barlow",
+    licence:
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/barlow/OFL.txt",
+    slug: "barlow",
+    version: "v13",
+  },
+  {
+    faces: [
+      {
+        file: "barlow-semi-condensed-500-latin.woff2",
+        url: "https://fonts.gstatic.com/s/barlowsemicondensed/v16/wlpigxjLBV1hqnzfr-F8sEYMB0Yybp0mudRfi6m_B2sl.woff2",
+      },
+      {
+        file: "barlow-semi-condensed-500-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/barlowsemicondensed/v16/wlpigxjLBV1hqnzfr-F8sEYMB0Yybp0mudRfi6m_CWslu50.woff2",
+      },
+    ],
+    family: "Barlow Semi Condensed",
+    licence:
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowsemicondensed/OFL.txt",
+    slug: "barlow-semi-condensed",
+    version: "v16",
+  },
+  {
+    faces: [
+      {
         file: "bricolage-grotesque-latin.woff2",
         url: "https://fonts.gstatic.com/s/bricolagegrotesque/v9/3y9K6as8bTXq_nANBjzKo3IeZx8z6up5BeSl9D4dj_x9PpZBMlGIInHWVyNJ.woff2",
       },
@@ -89,23 +140,6 @@ const families: FontFamily[] = [
       "https://raw.githubusercontent.com/google/fonts/main/ofl/bricolagegrotesque/OFL.txt",
     slug: "bricolage-grotesque",
     version: "v9",
-  },
-  {
-    faces: [
-      {
-        file: "chivo-latin.woff2",
-        url: "https://fonts.gstatic.com/s/chivo/v21/va9I4kzIxd1KFrBoQeNVkqDO.woff2",
-      },
-      {
-        file: "chivo-latin-ext.woff2",
-        url: "https://fonts.gstatic.com/s/chivo/v21/va9I4kzIxd1KFrBmQeNVkqDOeTY.woff2",
-      },
-    ],
-    family: "Chivo",
-    licence:
-      "https://raw.githubusercontent.com/google/fonts/main/ofl/chivo/OFL.txt",
-    slug: "chivo",
-    version: "v21",
   },
   {
     faces: [
@@ -156,6 +190,23 @@ const families: FontFamily[] = [
       "https://raw.githubusercontent.com/google/fonts/main/ofl/dmmono/OFL.txt",
     slug: "dm-mono",
     version: "v16",
+  },
+  {
+    faces: [
+      {
+        file: "doto-900-latin.woff2",
+        url: "https://fonts.gstatic.com/s/doto/v3/t5tJIRMbNJ6TQG7Il_EKPqP9zTnvqqGNcuvLMt1JIphFkeWuyE-TnLx5gssJ.woff2",
+      },
+      {
+        file: "doto-900-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/doto/v3/t5tJIRMbNJ6TQG7Il_EKPqP9zTnvqqGNcuvLMt1JIphFkeWuxk-TnLx5gssJ20o.woff2",
+      },
+    ],
+    family: "Doto",
+    licence:
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/doto/OFL.txt",
+    slug: "doto",
+    version: "v3",
   },
   {
     faces: [
@@ -278,15 +329,27 @@ const families: FontFamily[] = [
   {
     faces: [
       {
-        file: "orbitron-latin.woff2",
-        url: "https://fonts.gstatic.com/s/orbitron/v35/yMJRMIlzdpvBhQQL_Qq7dy1biN15.woff2",
+        file: "newsreader-latin.woff2",
+        url: "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBAbNJYQ5ayZC.woff2",
+      },
+      {
+        file: "newsreader-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/newsreader/v26/cY9VfjOCX1hbuyalUrK49dLac06G1ZGsZBtoBAbDJYQ5ayZCzn4.woff2",
+      },
+      {
+        file: "newsreader-italic-latin.woff2",
+        url: "https://fonts.gstatic.com/s/newsreader/v26/cY9XfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLFYYzbARA_n8.woff2",
+      },
+      {
+        file: "newsreader-italic-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/newsreader/v26/cY9XfjOCX1hbuyalUrK439vogqC9yFZCYg7oRZaLFYgzbARA_n8IsQ.woff2",
       },
     ],
-    family: "Orbitron",
+    family: "Newsreader",
     licence:
-      "https://raw.githubusercontent.com/google/fonts/main/ofl/orbitron/OFL.txt",
-    slug: "orbitron",
-    version: "v35",
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/newsreader/OFL.txt",
+    slug: "newsreader",
+    version: "v26",
   },
   {
     faces: [
@@ -308,19 +371,36 @@ const families: FontFamily[] = [
   {
     faces: [
       {
-        file: "public-sans-latin.woff2",
-        url: "https://fonts.gstatic.com/s/publicsans/v21/ijwRs572Xtc6ZYQws9YVwnNGfJ7QwOk1.woff2",
+        file: "roboto-serif-800-latin.woff2",
+        url: "https://fonts.gstatic.com/s/robotoserif/v18/R71RjywflP6FLr3gZx7K8UyuXDs9zVwDmXCb8lxYgmuii32UGoVldX7kg_jL4-3sMM_kB_qXyEXTJQCFLH5-_bcElqoql6B8ANxaV4jcFw.woff2",
       },
       {
-        file: "public-sans-latin-ext.woff2",
-        url: "https://fonts.gstatic.com/s/publicsans/v21/ijwRs572Xtc6ZYQws9YVwnNIfJ7QwOk1Fig.woff2",
+        file: "roboto-serif-800-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/robotoserif/v18/R71RjywflP6FLr3gZx7K8UyuXDs9zVwDmXCb8lxYgmuii32UGoVldX7kg_jL4-3sMM_kB_qXyEXTJQCFLH5-_bcElqoql658ANxaV4jcFyRM.woff2",
       },
     ],
-    family: "Public Sans",
+    family: "Roboto Serif",
     licence:
-      "https://raw.githubusercontent.com/google/fonts/main/ofl/publicsans/OFL.txt",
-    slug: "public-sans",
-    version: "v21",
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/robotoserif/OFL.txt",
+    slug: "roboto-serif",
+    version: "v18",
+  },
+  {
+    faces: [
+      {
+        file: "saira-latin.woff2",
+        url: "https://fonts.gstatic.com/s/saira/v23/memjYa2wxmKQyPMrZX79wwYZQMhsreSLiIvS.woff2",
+      },
+      {
+        file: "saira-latin-ext.woff2",
+        url: "https://fonts.gstatic.com/s/saira/v23/memjYa2wxmKQyPMrZX79wwYZQMhsreSLhovSZSk.woff2",
+      },
+    ],
+    family: "Saira",
+    licence:
+      "https://raw.githubusercontent.com/google/fonts/main/ofl/saira/OFL.txt",
+    slug: "saira",
+    version: "v23",
   },
   {
     faces: [
@@ -338,48 +418,6 @@ const families: FontFamily[] = [
       "https://raw.githubusercontent.com/google/fonts/main/ofl/schibstedgrotesk/OFL.txt",
     slug: "schibsted-grotesk",
     version: "v7",
-  },
-  {
-    faces: [
-      {
-        file: "source-serif-4-latin.woff2",
-        url: "https://fonts.gstatic.com/s/sourceserif4/v14/vEFF2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6kDXr4Y3qwzQ.woff2",
-      },
-      {
-        file: "source-serif-4-latin-ext.woff2",
-        url: "https://fonts.gstatic.com/s/sourceserif4/v14/vEFF2_tTDB4M7-auWDN0ahZJW3IX2ih5nk3AucvUHf6kA3r4Y3qwzSEi.woff2",
-      },
-      {
-        file: "source-serif-4-italic-latin.woff2",
-        url: "https://fonts.gstatic.com/s/sourceserif4/v14/vEFH2_tTDB4M7-auWDN0ahZJW1ge6NmXpVAHV83Bfb_US0r6aX2SzxEj.woff2",
-      },
-      {
-        file: "source-serif-4-italic-latin-ext.woff2",
-        url: "https://fonts.gstatic.com/s/sourceserif4/v14/vEFH2_tTDB4M7-auWDN0ahZJW1ge6NmXpVAHV83Bfb_US0r0aX2SzxEjst4.woff2",
-      },
-    ],
-    family: "Source Serif 4",
-    licence:
-      "https://raw.githubusercontent.com/google/fonts/main/ofl/sourceserif4/OFL.txt",
-    slug: "source-serif-4",
-    version: "v14",
-  },
-  {
-    faces: [
-      {
-        file: "space-grotesk-latin.woff2",
-        url: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4C_k3HqU.woff2",
-      },
-      {
-        file: "space-grotesk-latin-ext.woff2",
-        url: "https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2",
-      },
-    ],
-    family: "Space Grotesk",
-    licence:
-      "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt",
-    slug: "space-grotesk",
-    version: "v22",
   },
   {
     faces: [

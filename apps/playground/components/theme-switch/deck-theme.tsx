@@ -4,6 +4,7 @@ import type { SlideTheme } from "@thebuilder/deckard-core"
 import { usePathname, useSearchParams } from "next/navigation"
 import { useTheme } from "next-themes"
 import { Suspense, useEffect, useRef, useSyncExternalStore } from "react"
+import { updateDeckOptions } from "./deck-options"
 import {
   findSwitchableTheme,
   modeSearchParam,
@@ -41,9 +42,10 @@ let hasAnnounced = false
 
 /*
  * The docs site frames the deck and drives it from outside: a theme and a color
- * mode, posted as `{ type: "deckard:view", theme?, mode? }`. Both are choices a
- * reader can already make inside the deck, so any origin may send them, and a
- * value nothing ships is ignored. The deck posts `{ type: "deckard:ready" }` to
+ * mode, posted as `{ type: "deckard:view", theme?, mode? }`, with any of the
+ * options in deck-options.ts beside them. They change how this window draws the
+ * deck and nothing more, so any origin may send them, and a value nothing ships
+ * is ignored. The deck posts `{ type: "deckard:ready" }` to
  * the page around it once it is listening.
  */
 function useViewMessages(setColorMode: (mode: string) => void) {
@@ -78,6 +80,8 @@ function useViewMessages(setColorMode: (mode: string) => void) {
       if (mode) {
         latestSetColorMode.current(mode)
       }
+
+      updateDeckOptions({ ...data })
     }
 
     window.addEventListener("message", handleMessage)
@@ -104,6 +108,10 @@ function ThemeSwitchReader() {
   const { setTheme: setColorMode } = useTheme()
 
   useViewMessages(setColorMode)
+
+  useEffect(() => {
+    updateDeckOptions(Object.fromEntries(searchParams))
+  }, [searchParams])
 
   useEffect(() => {
     publishThemeSwitch({

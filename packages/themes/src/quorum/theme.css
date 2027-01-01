@@ -126,37 +126,27 @@
 
 .quorum-theme {
   --background: oklch(0.995 0.002 250);
-  --foreground: oklch(0.235 0.032 258);
-  --card: oklch(0.965 0.008 250);
-  --card-foreground: oklch(0.235 0.032 258);
-  --popover: oklch(0.965 0.008 250);
-  --popover-foreground: oklch(0.235 0.032 258);
-  --primary: oklch(0.435 0.145 258);
-  --primary-foreground: oklch(0.985 0.004 250);
-  --secondary: oklch(0.925 0.014 250);
-  --secondary-foreground: oklch(0.235 0.032 258);
-  --muted: oklch(0.965 0.008 250);
-  --muted-foreground: oklch(0.505 0.024 258);
-  --accent: oklch(0.925 0.014 250);
-  --accent-foreground: oklch(0.375 0.13 258);
-  --destructive: oklch(0.545 0.16 25);
-  --border: oklch(0.885 0.012 250);
-  --input: oklch(0.885 0.012 250);
-  --ring: oklch(0.435 0.145 258);
-  --radius: 0.25rem;
+  --foreground: oklch(0.235 0.045 262);
+  --card: oklch(0.995 0.002 250);
+  --card-foreground: oklch(0.235 0.045 262);
+  --popover: oklch(0.995 0.002 250);
+  --popover-foreground: oklch(0.235 0.045 262);
+  --primary: oklch(0.49 0.2 262);
+  --primary-foreground: oklch(0.99 0.004 250);
+  --secondary: oklch(0.935 0.012 250);
+  --secondary-foreground: oklch(0.235 0.045 262);
+  --muted: oklch(0.955 0.008 250);
+  --muted-foreground: oklch(0.47 0.03 262);
+  --accent: oklch(0.935 0.012 250);
+  --accent-foreground: oklch(0.375 0.13 262);
+  --destructive: oklch(0.525 0.18 25);
+  --border: oklch(0.82 0.015 255);
+  --input: oklch(0.82 0.015 255);
+  --ring: oklch(0.49 0.2 262);
+  --radius: 0rem;
 
-  /* Two tokens of this theme's own: the serif for figures, and the green for a
-   * landed milestone and an ok log row. */
   --slide-font-figure: "IBM Plex Serif", Georgia, "Times New Roman", serif;
-  --quorum-positive: oklch(0.545 0.12 155);
-
-  /* The title's column, and the space between it and the content. */
-  --quorum-column: 27rem;
-  --quorum-gutter: 5rem;
-
-  --slide-font-heading:
-    "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto,
-    "Helvetica Neue", sans-serif;
+  --slide-font-heading: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --slide-font-body:
     "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto,
     "Helvetica Neue", sans-serif;
@@ -164,53 +154,72 @@
     "IBM Plex Mono", var(--font-mono, ui-monospace), ui-monospace,
     SFMono-Regular, Menlo, Consolas, monospace;
 
-  --slide-padding-inline: 5.5rem;
-  --slide-padding-block: 4.5rem;
-  --slide-content-gap: 2.25rem;
+  --slide-padding-inline: 4rem;
+  --slide-padding-block: 4rem;
+  --slide-content-gap: 2.5rem;
   --slide-item-gap: 1.25rem;
-  --slide-rail-size: 22rem;
+  --slide-rail-size: 24rem;
 
-  --slide-title-size: 6rem;
-  --slide-heading-size: 3.625rem;
-  --slide-subheading-size: 2.25rem;
+  --slide-title-size: 11rem;
+  --slide-heading-size: 5rem;
+  --slide-subheading-size: 2.5rem;
   --slide-lead-size: 2.25rem;
-  --slide-body-size: 1.75rem;
-  --slide-code-size: 1.5625rem;
+  --slide-body-size: 1.875rem;
+  --slide-code-size: 1.75rem;
   --slide-support-size: 1.625rem;
   --slide-label-size: 1.5rem;
 
-  --slide-figure-size: 5.75rem;
-  --slide-figure-unit-size: 2.375rem;
+  --slide-figure-size: 15.5rem;
+  --slide-figure-unit-size: 4rem;
+  --slide-meter-size: 1rem;
 
-  --slide-radius: 0.25rem;
-  --slide-radius-lg: 0.25rem;
-  --slide-surface: oklch(0.965 0.008 250);
-  --slide-surface-muted: oklch(0.965 0.008 250);
-  --slide-surface-border: oklch(0.885 0.012 250);
+  --slide-radius: 0rem;
+  --slide-radius-lg: 0rem;
+  --slide-surface: oklch(0.995 0.002 250);
+  --slide-surface-muted: oklch(0.955 0.008 250);
+  --slide-surface-border: oklch(0.82 0.015 255);
   --slide-surface-shadow: none;
-  --slide-accent-soft: color-mix(in oklab, var(--primary) 8%, transparent);
+  --slide-accent-soft: oklch(0.935 0.012 250);
 
-  --slide-grid-color: oklch(0.235 0.032 258 / 6%);
+  --slide-grid-color: oklch(0.235 0.045 262 / 9%);
   --slide-grid-size: 4rem;
-  --slide-hatch: repeating-linear-gradient(
-    135deg,
-    var(--slide-grid-color) 0 2px,
-    transparent 2px 22px
+  --slide-rule: oklch(0.82 0.015 255);
+
+  /* The panel at the left of every slide, its type, and the field beside it. */
+  --quorum-panel: 12rem;
+  --quorum-gutter: 4rem;
+  --quorum-row-start: 0rem;
+  --quorum-row-end: 0rem;
+  --quorum-panel-color: oklch(0.235 0.045 262);
+  --quorum-panel-ink: oklch(0.985 0.004 250);
+  --quorum-sheet: oklch(0.995 0.002 250);
+  --quorum-sheet-ink: oklch(0.235 0.045 262);
+  --quorum-tone: oklch(0.875 0.014 255);
+  --quorum-lead: var(--primary);
+
+  /* A seat, and a seat that is taken, on the panel and on the field. */
+  --quorum-seat-panel: color-mix(
+    in oklab,
+    var(--quorum-panel-ink) 42%,
+    var(--quorum-panel-color)
   );
-  --slide-rule: oklch(0.885 0.012 250);
-  --slide-halo: none;
+  --quorum-seat-field: var(--quorum-panel-color);
+  --quorum-taken-panel: color-mix(
+    in oklab,
+    var(--slide-accent-fill) 54%,
+    var(--quorum-panel-ink)
+  );
+  --quorum-taken-field: var(--slide-accent-fill);
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: var(--border);
+  --slide-chrome-border: transparent;
   --slide-chrome-size: 1.5rem;
   --slide-chrome-tracking: 0;
   --slide-progress-track: transparent;
-  --slide-progress-fill: var(--primary);
-
-  /* The sheet and its ink, which the accent variant swaps. */
-  --quorum-paper: oklch(0.995 0.002 250);
-  --quorum-ink: oklch(0.235 0.032 258);
+  --slide-progress-fill: var(--slide-accent-fill);
+  --slide-header-space: 5.5rem;
+  --slide-footer-space: 4rem;
   color-scheme: light;
 }
 
@@ -218,54 +227,156 @@
   :not([data-slide-color-mode="light"])
 ),
 .quorum-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.205 0.028 258);
+  --background: oklch(0.175 0.022 262);
   --foreground: oklch(0.965 0.006 250);
-  --card: oklch(0.255 0.03 258);
+  --card: oklch(0.175 0.022 262);
   --card-foreground: oklch(0.965 0.006 250);
-  --popover: oklch(0.255 0.03 258);
+  --popover: oklch(0.175 0.022 262);
   --popover-foreground: oklch(0.965 0.006 250);
-  --primary: oklch(0.685 0.125 258);
-  --primary-foreground: oklch(0.185 0.03 258);
-  --secondary: oklch(0.315 0.032 258);
+  --primary: oklch(0.72 0.14 258);
+  --primary-foreground: oklch(0.17 0.03 262);
+  --secondary: oklch(0.26 0.03 262);
   --secondary-foreground: oklch(0.965 0.006 250);
-  --muted: oklch(0.255 0.03 258);
-  --muted-foreground: oklch(0.725 0.018 250);
-  --accent: oklch(0.315 0.032 258);
+  --muted: oklch(0.225 0.026 262);
+  --muted-foreground: oklch(0.755 0.02 255);
+  --accent: oklch(0.26 0.03 262);
   --accent-foreground: oklch(0.865 0.09 258);
-  --destructive: oklch(0.685 0.15 25);
-  --border: oklch(0.355 0.026 258);
-  --input: oklch(0.355 0.026 258);
-  --ring: oklch(0.685 0.125 258);
+  --destructive: oklch(0.7 0.16 25);
+  --border: oklch(0.37 0.03 262);
+  --input: oklch(0.37 0.03 262);
+  --ring: oklch(0.72 0.14 258);
 
-  --quorum-positive: oklch(0.715 0.13 155);
-
-  --slide-surface: oklch(0.255 0.03 258);
-  --slide-surface-muted: oklch(0.255 0.03 258);
-  --slide-surface-border: oklch(0.355 0.026 258);
+  --slide-surface: oklch(0.175 0.022 262);
+  --slide-surface-muted: oklch(0.225 0.026 262);
+  --slide-surface-border: oklch(0.37 0.03 262);
   --slide-surface-shadow: none;
-  --slide-grid-color: oklch(0.965 0.006 250 / 6%);
-  --slide-rule: oklch(0.355 0.026 258);
+  --slide-accent-soft: oklch(0.26 0.03 262);
+  --slide-grid-color: oklch(0.965 0.006 250 / 9%);
+  --slide-rule: oklch(0.37 0.03 262);
 
-  --quorum-paper: oklch(0.205 0.028 258);
-  --quorum-ink: oklch(0.965 0.006 250);
+  --quorum-panel-color: oklch(0.34 0.095 262);
+  --quorum-panel-ink: oklch(0.985 0.004 250);
+  --quorum-sheet: oklch(0.175 0.022 262);
+  --quorum-sheet-ink: oklch(0.965 0.006 250);
+  --quorum-tone: oklch(0.33 0.03 262);
   color-scheme: dark;
 }
 
+/* A deck's own accent tints the panel, the ink, and the grays. */
+
+.quorum-theme[data-slide-accent="custom"] {
+  --quorum-sheet: light-dark(
+    oklch(from var(--primary) 0.995 min(c, 0.002) h),
+    oklch(from var(--primary) 0.175 min(c, 0.022) h)
+  );
+  --quorum-sheet-ink: light-dark(
+    oklch(from var(--primary) 0.235 min(c, 0.045) h),
+    oklch(from var(--primary) 0.965 min(c, 0.006) h)
+  );
+  --quorum-tone: light-dark(
+    oklch(from var(--primary) 0.875 min(c, 0.014) h),
+    oklch(from var(--primary) 0.33 min(c, 0.03) h)
+  );
+  --background: var(--quorum-sheet);
+  --foreground: var(--quorum-sheet-ink);
+  --muted: light-dark(
+    oklch(from var(--primary) 0.955 min(c, 0.008) h),
+    oklch(from var(--primary) 0.225 min(c, 0.026) h)
+  );
+  --muted-foreground: light-dark(
+    oklch(from var(--primary) 0.47 min(c, 0.03) h),
+    oklch(from var(--primary) 0.755 min(c, 0.02) h)
+  );
+  --border: light-dark(
+    oklch(from var(--primary) 0.82 min(c, 0.015) h),
+    oklch(from var(--primary) 0.37 min(c, 0.03) h)
+  );
+  --slide-surface-border: var(--border);
+  --slide-rule: var(--border);
+  --quorum-panel-color: light-dark(
+    oklch(from var(--primary) 0.235 min(c, 0.045) h),
+    oklch(from var(--primary) 0.34 min(c, 0.095) h)
+  );
+
+  /* A black or gray accent is the color of the seats already, so the seats go
+   * gray for it and the taken ones stand out. */
+  --quorum-seat-field: light-dark(
+    oklch(
+      from var(--primary) calc(0.235 + (1 - min(c * 12, 1)) * 0.5) min(c, 0.045)
+        h
+    ),
+    var(--quorum-panel-color)
+  );
+  --quorum-taken-panel: oklch(
+    from
+      color-mix(in oklab, var(--slide-accent-fill) 54%, var(--quorum-panel-ink))
+      max(l, 0.8) c h
+  );
+}
+
 .quorum-theme {
+  --slide-bleed-start: var(--slide-padding-block);
+
   font-family: var(--slide-font-body);
   font-weight: 400;
 }
 
+.quorum-theme:has([data-slide-header]) {
+  --slide-bleed-start: var(--slide-header-space);
+}
+
+/* The proportion of panel to field. A slide with no title of its own keeps a
+ * strip, and the layouts that open, divide, and close a deck widen it. */
+
+.quorum-theme:has(
+  [data-slide-content],
+  [data-slide-prose],
+  [data-slide-quote],
+  [data-slide-media] > figure:not([data-slide-media-item])
+) {
+  --quorum-panel: 37rem;
+}
+
+.quorum-theme:has([data-slide-split]) {
+  --quorum-panel: 74rem;
+}
+
+.quorum-theme:has([data-slide-hero], [data-slide-breaker]) {
+  --quorum-panel: 84rem;
+}
+
+.quorum-theme:has([data-slide-statement]) {
+  --quorum-panel: 96rem;
+}
+
+.quorum-theme[data-slide-art="off"]:has(
+  [data-slide-hero],
+  [data-slide-breaker],
+  [data-slide-statement]
+) {
+  --quorum-panel: 112rem;
+}
+
+.quorum-theme[data-slide-layout="fullscreen"]:not(:has([data-slide-media])) {
+  --quorum-panel: 0rem;
+}
+
+.quorum-theme:not([data-slide-layout="fullscreen"]) [data-slide-frame] {
+  padding-inline-start: calc(var(--quorum-panel) + var(--quorum-gutter));
+}
+
+/* Type. */
+
 .quorum-theme :is(h1, h2) {
   font-family: var(--slide-font-heading);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  font-weight: 400;
+  letter-spacing: -0.03em;
 }
 
 .quorum-theme :is(h3, h4, h5, h6) {
-  font-family: var(--slide-font-heading);
+  font-family: var(--slide-font-body);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
 }
 
 .quorum-theme :is(code, kbd, pre, samp) {
@@ -273,17 +384,31 @@
   letter-spacing: 0;
 }
 
-/* Background variants. */
+/* A gray accent is no brighter than the ink in dark, so there the first figure
+ * is lifted to it. */
+
+.quorum-theme[data-slide-accent="custom"] {
+  --quorum-lead: light-dark(
+    var(--primary),
+    oklch(from var(--primary) calc(l + (1 - min(c * 12, 1)) * (0.97 - l)) c h)
+  );
+}
+
+/* The panel. */
 
 .quorum-theme .slide-background {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  background-color: var(--background);
+  background:
+    linear-gradient(var(--quorum-panel-color), var(--quorum-panel-color)) 0 0 /
+    var(--quorum-panel) 100% no-repeat var(--background);
 }
 
 .quorum-theme .slide-background[data-slide-background="grid"] {
   background-image:
+    linear-gradient(var(--quorum-panel-color), var(--quorum-panel-color)),
     linear-gradient(
       to right,
       var(--slide-grid-color) var(--slide-hairline, 1px),
@@ -294,308 +419,1167 @@
       var(--slide-grid-color) var(--slide-hairline, 1px),
       transparent 0
     );
-  background-size: var(--slide-grid-size) var(--slide-grid-size);
+  background-repeat: no-repeat, repeat, repeat;
+  background-size:
+    var(--quorum-panel) 100%,
+    var(--slide-grid-size) var(--slide-grid-size),
+    var(--slide-grid-size) var(--slide-grid-size);
 }
 
-.quorum-theme .slide-background[data-slide-background="spotlight"] {
-  background-color: var(--card);
-  background-image: var(--slide-hatch);
+/* The accent variant paints the field. On the layouts that open, divide, and
+ * close a deck it paints the panel instead, and the field stays the sheet. The
+ * ink is remapped one level below the canvas, because remapping --primary on the
+ * element that reads it for the field would paint the field in its own ink. */
+
+.quorum-theme[data-slide-background="accent"] {
+  --background: var(--slide-accent-fill);
+  --foreground: var(--slide-accent-ink);
 }
 
-/* Block parts. */
+.quorum-theme[data-slide-background="accent"]:has(
+  [data-slide-hero],
+  [data-slide-breaker],
+  [data-slide-statement]
+) {
+  --quorum-panel-color: var(--slide-accent-fill);
+  --quorum-panel-ink: var(--slide-accent-ink);
+  --quorum-seat-panel: color-mix(
+    in oklab,
+    var(--slide-accent-ink) 42%,
+    var(--slide-accent-fill)
+  );
+  --quorum-seat-field: color-mix(
+    in oklab,
+    color-mix(in oklab, var(--slide-accent-fill) 50%, var(--quorum-sheet)) 86%,
+    var(--quorum-sheet-ink)
+  );
+  --quorum-taken-panel: var(--slide-accent-ink);
+  --quorum-taken-field: var(--slide-accent-fill);
+}
 
-.quorum-theme :is([data-stat-value], [data-stat-unit]) {
+.quorum-theme[data-slide-background="accent"]:has(
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement]
+  )
+  .slide-background {
+  background-color: var(--quorum-sheet);
+}
+
+.quorum-theme[data-slide-background="accent"]
+  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
+  --primary: var(--slide-accent-ink);
+  --muted-foreground: color-mix(
+    in oklab,
+    var(--slide-accent-ink) 90%,
+    transparent
+  );
+  --border: color-mix(in oklab, var(--slide-accent-ink) 45%, transparent);
+  --slide-surface: transparent;
+  --slide-surface-muted: transparent;
+  --slide-surface-border: var(--border);
+  --slide-chrome-foreground: var(--muted-foreground);
+  --slide-chrome-emphasis: var(--slide-accent-ink);
+  --slide-progress-fill: var(--slide-accent-ink);
+}
+
+.quorum-theme[data-slide-background="accent"]:has(
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement]
+  )
+  :is([data-slide-header], [data-slide-footer]) {
+  --slide-chrome-foreground: color-mix(
+    in oklab,
+    var(--quorum-sheet-ink) 78%,
+    var(--quorum-sheet)
+  );
+  --slide-progress-fill: var(--quorum-sheet-ink);
+}
+
+/* The art: the seats of an assembly, set around a point on the edge of the
+ * canvas. A seat changes color where the rows cross from the panel to the field,
+ * and the progress bar is the same seats again, taken one spoke at a time. */
+
+.quorum-theme {
+  --quorum-seats-x: var(--canvas-width);
+  --quorum-seats-y: var(--canvas-height);
+  --quorum-seats-r: 56rem;
+  --quorum-seats-place:
+    calc(var(--quorum-seats-x) - var(--quorum-seats-r))
+    calc(var(--quorum-seats-y) - var(--quorum-seats-r)) /
+    calc(var(--quorum-seats-r) * 2) calc(var(--quorum-seats-r) * 2) no-repeat;
+}
+
+.quorum-theme:has([data-slide-breaker]) {
+  --quorum-seats-y: 0rem;
+}
+
+.quorum-theme[data-slide-role="closing"] {
+  --quorum-seats-y: var(--canvas-height);
+}
+
+.quorum-theme:has([data-slide-statement]) {
+  --quorum-seats-y: calc(var(--canvas-height) / 2);
+  --quorum-seats-r: 40rem;
+}
+
+.quorum-theme:has([data-slide-hero] [data-slide-rail]) {
+  --quorum-seats-r: 39rem;
+}
+
+.quorum-theme[data-slide-art="quiet"]:nth-child(n) {
+  --quorum-seats-y: var(--canvas-height);
+  --quorum-seats-r: 21rem;
+}
+
+.quorum-theme:has(
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement]
+  )
+  .slide-background::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    to right,
+    var(--quorum-seat-panel) var(--quorum-panel),
+    var(--quorum-seat-field) 0
+  );
+  mask: var(--quorum-seats) var(--quorum-seats-place);
+}
+
+.quorum-theme[data-slide-art="off"] .slide-background.slide-background::before {
+  display: none;
+}
+
+/* What stands on the panel. */
+
+.quorum-theme
+  :is(
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement],
+    [data-slide-content] [data-slide-intro],
+    [data-slide-prose] > [data-slide-title],
+    [data-slide-quote-attribution],
+    [data-slide-media]:has(> figure:not([data-slide-media-item])) > div
+  ) {
+  --foreground: var(--quorum-panel-ink);
+  --muted-foreground: color-mix(
+    in oklab,
+    var(--quorum-panel-ink) 84%,
+    var(--quorum-panel-color)
+  );
+
+  color: var(--foreground);
+}
+
+.quorum-theme
+  :is(
+    [data-slide-content] [data-slide-intro],
+    [data-slide-prose] > [data-slide-title],
+    [data-slide-quote-attribution],
+    [data-slide-media]:has(> figure:not([data-slide-media-item])) > div
+  ) {
+  position: absolute;
+  inset-block-start: calc(var(--slide-bleed-start) + 1rem);
+  inset-inline-start: var(--slide-padding-inline);
+  width: calc(var(--quorum-panel) - 2 * var(--slide-padding-inline) + 1.5rem);
+}
+
+.quorum-theme
+  :is(
+    [data-slide-content],
+    [data-slide-prose],
+    [data-slide-media]:has(> figure:not([data-slide-media-item]))
+  )
+  [data-slide-title] {
+  font-size: var(--slide-heading-size);
+  line-height: 1;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.quorum-theme [data-slide-intro] [data-slide-lead] {
+  margin-block-start: 2rem;
+  font-size: var(--slide-body-size);
+  line-height: 1.4;
+}
+
+/* Without the seats, the lead takes the foot of the panel. */
+
+.quorum-theme:not([data-slide-art="full"])
+  [data-slide-content]
+  [data-slide-intro] {
+  inset-block-end: calc(var(--slide-footer-space) + 2rem);
+}
+
+.quorum-theme:not([data-slide-art="full"])
+  [data-slide-content]
+  [data-slide-intro]
+  > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* The layouts that open, divide, and close. */
+
+.quorum-theme
+  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-block: calc(var(--slide-bleed-start) + 1.5rem)
+    calc(var(--slide-footer-space) + 2rem);
+  padding-inline: var(--slide-padding-inline)
+    calc(100% - var(--quorum-panel) + 4rem);
+  text-align: start;
+}
+
+.quorum-theme [data-slide-hero-copy] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-block: 0;
+}
+
+.quorum-theme [data-slide-hero] > :has(> [data-slide-hero-copy]) {
+  flex: 1;
+}
+
+.quorum-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-title] {
+  max-width: 68rem;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+}
+
+.quorum-theme [data-slide-breaker] [data-slide-title] {
+  font-size: 9.5rem;
+}
+
+.quorum-theme[data-slide-art="off"]
+  :is([data-slide-hero], [data-slide-breaker])
+  [data-slide-title] {
+  max-width: 100rem;
+}
+
+.quorum-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-lead] {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--foreground);
+}
+
+/* A breaker stands at the foot of its panel, under the seats. */
+
+.quorum-theme [data-slide-breaker] {
+  justify-content: flex-end;
+}
+
+.quorum-theme[data-slide-role="closing"] [data-slide-breaker],
+.quorum-theme[data-slide-art="quiet"] [data-slide-breaker] {
+  justify-content: space-between;
+}
+
+.quorum-theme [data-slide-hero] > [data-slide-lead] {
+  margin-block-start: auto;
+}
+
+.quorum-theme [data-slide-statement] {
+  justify-content: center;
+}
+
+.quorum-theme [data-slide-statement-text] {
+  max-width: 78rem;
+  font-family: var(--slide-font-heading);
+  font-size: 8.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.quorum-theme[data-slide-art="off"] [data-slide-statement-text] {
+  max-width: 96rem;
+  font-size: var(--slide-title-size);
+}
+
+/* The credits stand in the well, where the rows of seats face. */
+
+.quorum-theme
+  :is(
+    [data-slide-hero-copy] ~ [data-slide-hero-meta],
+    [data-slide-hero] [data-slide-rail]
+  ) {
+  --foreground: var(--quorum-sheet-ink);
+  --muted-foreground: color-mix(
+    in oklab,
+    var(--quorum-sheet-ink) 78%,
+    var(--quorum-sheet)
+  );
+
+  position: absolute;
+  inset-block-end: calc(var(--slide-footer-space) + 2rem);
+  inset-inline-end: var(--slide-padding-inline);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-end;
+  max-width: 20rem;
+  padding: 0;
+  margin: 0;
+  color: var(--foreground);
+  text-align: end;
+  border: 0;
+}
+
+/* A rail has terms, so it is a list at the top of the field. */
+
+.quorum-theme:not([data-slide-art="off"]) [data-slide-hero] [data-slide-rail] {
+  inset: var(--slide-bleed-start) 0 auto var(--quorum-panel);
+  gap: 0;
+  align-items: stretch;
+  max-width: none;
+  text-align: start;
+}
+
+.quorum-theme [data-slide-hero] [data-slide-rail] > * {
+  display: grid;
+  padding-block: 0.75rem;
+}
+
+.quorum-theme:not([data-slide-art="off"])
+  [data-slide-hero]
+  [data-slide-rail]
+  > * {
+  padding-inline: var(--quorum-gutter) var(--slide-padding-inline);
+  border-block-end: 1px solid var(--slide-rule);
+}
+
+.quorum-theme
+  [data-slide-hero]
+  :is([data-slide-rail-term], [data-slide-rail-detail]) {
+  font-size: 1.5rem;
+}
+
+.quorum-theme [data-slide-rail-detail] {
+  margin: 0;
+}
+
+.quorum-theme[data-slide-art="quiet"]
+  [data-slide-hero-copy]
+  ~ [data-slide-hero-meta] {
+  inset-block: calc(var(--slide-bleed-start) + 2rem) auto;
+}
+
+.quorum-theme[data-slide-art="off"]
+  :is(
+    [data-slide-hero-copy] ~ [data-slide-hero-meta],
+    [data-slide-hero] [data-slide-rail]
+  ) {
+  --foreground: var(--quorum-panel-ink);
+  --muted-foreground: var(--quorum-panel-ink);
+
+  inset-inline-end: calc(100% - var(--quorum-panel) + 4rem);
+  max-width: 42rem;
+}
+
+.quorum-theme[data-slide-art="off"] [data-slide-hero] [data-slide-rail] {
+  align-items: stretch;
+  text-align: start;
+}
+
+/* Rows. They share the height of the field, and their rules run from the panel
+ * to the edge of the canvas. */
+
+.quorum-theme [data-slide-content] {
+  padding-block: 0;
+}
+
+.quorum-theme [data-slide-content-body] {
+  --quorum-row-start: var(--quorum-gutter);
+  --quorum-row-end: var(--slide-padding-inline);
+
+  container-type: size;
+}
+
+.quorum-theme
+  :is(
+    [data-stat-grid],
+    [data-slide-grid],
+    [data-slide-timeline],
+    [data-slide-contents],
+    [data-slide-log],
+    [data-slide-list],
+    [data-slide-columns]
+  ) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0;
+  align-content: stretch;
+  align-items: stretch;
+  align-self: stretch;
+  height: 100%;
+  margin-inline: calc(var(--quorum-row-start) * -1)
+    calc(var(--quorum-row-end) * -1);
+  border: 0;
+  border-block-start: 1px solid var(--slide-rule);
+}
+
+.quorum-theme
+  :is(
+    [data-stat-item],
+    [data-slide-card],
+    [data-slide-timeline-item],
+    [data-slide-contents-item],
+    [data-slide-log-row],
+    [data-slide-list-item],
+    [data-slide-column]
+  ) {
+  position: relative;
+  display: grid;
+  gap: 0 3rem;
+  align-items: center;
+  padding: 0.5rem var(--quorum-row-end) 0.5rem var(--quorum-row-start);
+  background: none;
+  border: 0;
+  border-block-end: 1px solid var(--slide-rule);
+}
+
+.quorum-theme
+  :is(
+    [data-stat-item],
+    [data-slide-card],
+    [data-slide-timeline-item],
+    [data-slide-contents-item],
+    [data-slide-log-row],
+    [data-slide-list-item],
+    [data-slide-column]
+  ):last-child {
+  border-block-end: 0;
+}
+
+/* Figures, in the serif, as tall as their rows allow. The widest one sets where
+ * the captions start. */
+
+.quorum-theme [data-stat-grid] {
+  --quorum-rows: 3;
+
+  grid-template-columns: minmax(auto, 1.75fr) minmax(14rem, 1fr) !important;
+  column-gap: 3rem;
+}
+
+.quorum-theme [data-stat-grid]:has(> :nth-child(2):last-child) {
+  --quorum-rows: 2;
+}
+
+.quorum-theme [data-stat-grid]:has(> :nth-child(4)) {
+  --quorum-rows: 4;
+}
+
+.quorum-theme [data-stat-item] {
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+}
+
+.quorum-theme [data-stat-value] {
+  grid-row: 1;
+  grid-column: 1;
   font-family: var(--slide-font-figure);
-  font-weight: 600;
+  font-size: var(--slide-figure-size);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.quorum-theme [data-slide-content-body] [data-stat-value] {
+  font-size: min(var(--slide-figure-size), 76cqh / var(--quorum-rows));
+}
+
+.quorum-theme [data-stat-item]:first-child [data-stat-value] {
+  color: var(--quorum-lead);
+}
+
+.quorum-theme [data-stat-unit] {
+  font-family: var(--slide-font-figure);
+  color: inherit;
   letter-spacing: -0.02em;
 }
 
-.quorum-theme [data-slide-quote-text] {
-  font-family: var(--slide-font-figure);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+.quorum-theme [data-stat-caption] {
+  grid-row: 1;
+  grid-column: 2;
+  max-width: none;
+  margin: 0;
+  font-size: 2.125rem;
+  color: var(--foreground);
 }
 
-.quorum-theme [data-slide-column] {
-  border-block-start-width: 3px;
+.quorum-theme [data-stat-meter] {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  background-color: var(--quorum-tone);
+  border: 0;
 }
 
-.quorum-theme :is([data-slide-contents], [data-slide-log], [data-stat-item]) {
-  border-block-start-color: var(--foreground);
+/* Cards and columns. The accent row is the panel reaching across the field. */
+
+.quorum-theme :is([data-slide-card], [data-slide-column]) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+}
+
+.quorum-theme :is([data-slide-card-title], [data-slide-column-title]) {
+  font-size: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+.quorum-theme :is([data-slide-card-body], [data-slide-column-text]) {
+  font-size: 2.125rem;
+  line-height: 1.35;
+  color: var(--foreground);
+}
+
+.quorum-theme :is([data-slide-card-accent], [data-slide-table-highlight]) {
+  --foreground: var(--quorum-panel-ink);
+  --muted-foreground: var(--quorum-panel-ink);
+
+  color: var(--foreground);
+  background-color: var(--quorum-panel-color);
+}
+
+/* A timeline is a schedule. The text is at the left, and the right half is the
+ * time: each milestone fills its own part of it, from rule to rule. */
+
+.quorum-theme [data-slide-timeline] {
+  --quorum-rows: 4;
+}
+
+.quorum-theme [data-slide-timeline]:has(> :nth-child(3):last-child) {
+  --quorum-rows: 3;
+}
+
+.quorum-theme [data-slide-timeline]:has(> :nth-child(5)) {
+  --quorum-rows: 5;
+}
+
+.quorum-theme [data-slide-timeline]:has(> :nth-child(6)) {
+  --quorum-rows: 6;
+}
+
+.quorum-theme [data-slide-timeline-item] {
+  --quorum-time: 48%;
+
+  grid-template-rows: auto auto;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  align-content: center;
+  align-items: baseline;
+  padding-block: 0;
+  padding-inline-end: calc(var(--quorum-time) + 2rem);
+}
+
+.quorum-theme [data-slide-timeline-marker] {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(
+    100% -
+    var(--quorum-time) +
+    var(--quorum-time) *
+    var(--quorum-step, 0) /
+    var(--quorum-rows)
+  );
+  width: calc(var(--quorum-time) / var(--quorum-rows));
+  height: auto;
+  margin: 0;
+  background-color: var(--quorum-tone);
+  border-radius: 0;
+}
+
+/* The last one runs on to the foot of the canvas. */
+
+.quorum-theme
+  [data-slide-timeline-item]:last-child
+  [data-slide-timeline-marker] {
+  inset-block-end: calc(var(--slide-padding-block) * -1);
+}
+
+.quorum-theme:has([data-slide-footer])
+  [data-slide-timeline-item]:last-child
+  [data-slide-timeline-marker] {
+  inset-block-end: calc(var(--slide-footer-space) * -1);
 }
 
 .quorum-theme [data-slide-timeline-marker][data-slide-timeline-done] {
-  background-color: var(--quorum-positive);
+  background-color: var(--slide-accent-fill);
 }
 
-.quorum-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
-  color: var(--quorum-positive);
+.quorum-theme [data-slide-timeline-item]:nth-child(2) {
+  --quorum-step: 1;
+}
+
+.quorum-theme [data-slide-timeline-item]:nth-child(3) {
+  --quorum-step: 2;
+}
+
+.quorum-theme [data-slide-timeline-item]:nth-child(4) {
+  --quorum-step: 3;
+}
+
+.quorum-theme [data-slide-timeline-item]:nth-child(5) {
+  --quorum-step: 4;
+}
+
+.quorum-theme [data-slide-timeline-item]:nth-child(6) {
+  --quorum-step: 5;
+}
+
+.quorum-theme [data-slide-timeline-date] {
+  grid-row: 1;
+  grid-column: 1;
+  height: 1lh;
+  font-size: var(--slide-body-size);
+  line-height: 1.25;
+  color: var(--foreground);
+}
+
+.quorum-theme [data-slide-timeline-label] {
+  grid-row: 1;
+  grid-column: 2;
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+.quorum-theme [data-slide-timeline-detail] {
+  grid-row: 2;
+  grid-column: 2;
+  margin: 0;
+  font-size: var(--slide-body-size);
+  line-height: 1.25;
+  color: var(--foreground);
+}
+
+/* Contents, lists, and logs. */
+
+.quorum-theme [data-slide-contents-item] {
+  grid-template-columns: 9rem minmax(0, 1fr);
+}
+
+.quorum-theme [data-slide-contents-title] {
+  grid-row: 1;
+  grid-column: 2;
+  font-size: 2.75rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.quorum-theme [data-slide-contents-folio] {
+  font-family: var(--slide-font-figure);
+  font-size: min(6rem, 11cqh);
+  line-height: 1;
+  color: var(--primary);
+  text-align: start;
+  letter-spacing: -0.04em;
+}
+
+.quorum-theme [data-slide-list-item] {
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.quorum-theme [data-slide-list-text] {
+  font-size: 2.25rem;
+}
+
+.quorum-theme
+  [data-slide-list]:not([data-slide-list-ordered])
+  [data-slide-list-marker]::before {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  background-color: var(--primary);
+  border-radius: 50%;
+}
+
+.quorum-theme [data-slide-log-row] {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.quorum-theme [data-slide-log-status] {
+  font-weight: 500;
 }
 
 .quorum-theme [data-slide-log-tone="alert"] [data-slide-log-status] {
   color: var(--destructive);
 }
 
-.quorum-theme [data-slide-table-highlight] {
+/* Tables. */
+
+.quorum-theme [data-slide-table] {
+  width: calc(100% + var(--quorum-row-start) + var(--quorum-row-end));
+  height: 100%;
+  margin-inline: calc(var(--quorum-row-start) * -1)
+    calc(var(--quorum-row-end) * -1);
+}
+
+.quorum-theme [data-slide-table-heading] {
+  height: 4.5rem;
   font-weight: 500;
-  background-color: transparent;
-  border-block-end-color: var(--foreground);
-  border-block-end-width: 2px;
+  color: var(--muted-foreground);
 }
 
 .quorum-theme [data-slide-table-cell] {
+  font-size: 2rem;
   font-variant-numeric: tabular-nums;
 }
 
-/* The highlighted row has no fill, so the outer cells need no inset. */
-
 .quorum-theme
-  :is([data-slide-table-cell], [data-slide-table-heading]):first-child {
-  padding-inline-start: 0;
+  :is([data-slide-table-heading], [data-slide-table-cell]):first-child {
+  padding-inline-start: var(--quorum-gutter);
 }
 
 .quorum-theme
-  :is([data-slide-table-cell], [data-slide-table-heading]):last-child {
-  padding-inline-end: 0;
+  :is([data-slide-table-heading], [data-slide-table-cell]):last-child {
+  padding-inline-end: var(--slide-padding-inline);
 }
 
-/* Layout. Every slide is a page of a paper: the title in a narrow column on the
- * left, and the content in a wide one beside it under the same rule. */
+.quorum-theme [data-slide-table-cell]:first-child {
+  font-weight: 500;
+}
 
-.quorum-theme
-  :is(
-    [data-slide-content],
-    [data-slide-prose],
-    [data-slide-hero]:has([data-slide-hero-copy]),
-    [data-slide-quote]
-  ) {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: var(--quorum-column) minmax(0, 1fr);
-  gap: 0 var(--quorum-gutter);
+/* One fill behind the row, because a fill per cell leaves a hairline between
+ * columns on a scaled canvas. */
+
+.quorum-theme [data-slide-table-row][data-slide-table-highlight] {
+  position: relative;
+  z-index: 0;
+  background-color: transparent;
 }
 
 .quorum-theme
-  :is(
-    [data-slide-content],
-    [data-slide-prose],
-    [data-slide-hero]:has([data-slide-hero-copy]),
-    [data-slide-quote],
-    [data-slide-breaker],
-    [data-slide-statement]
-  ) {
-  padding-block-start: 2.25rem;
-  border-block-start: 3px solid var(--foreground);
+  [data-slide-table-highlight]
+  > [data-slide-table-cell]:first-child::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-color: var(--quorum-panel-color);
 }
 
-.quorum-theme :is([data-slide-content], [data-slide-prose]) [data-slide-title] {
-  font-size: calc(var(--slide-heading-size) * 0.8);
-  line-height: 1.12;
-}
+/* Quotations and prose. */
 
-.quorum-theme [data-slide-intro] [data-slide-lead] {
-  font-size: var(--slide-body-size);
-}
-
-.quorum-theme [data-slide-panel] {
-  align-self: start;
-}
-
-/* The credits take the title's column on an opener, and the title the wide one. */
-
-.quorum-theme [data-slide-hero-copy] {
-  grid-column: 2;
-  margin-block-start: 0;
-}
-
-.quorum-theme
-  [data-slide-hero]:has([data-slide-hero-copy])
-  > [data-slide-hero-meta] {
-  flex-direction: column;
-  grid-row: 1;
-  grid-column: 1;
-  gap: 0.75rem;
-  margin-block-start: 0;
-}
-
-.quorum-theme
-  [data-slide-hero]:has([data-slide-hero-copy])
-  > [data-slide-rail] {
-  grid-row: 1;
-  grid-column: 1;
-  align-content: start;
-  padding-block-start: 0;
-  margin-block-start: 0;
-  border-block-start-width: 0;
-}
-
-.quorum-theme :is([data-slide-breaker], [data-slide-statement]) {
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding-inline-start: calc(var(--quorum-column) + var(--quorum-gutter));
-  text-align: start;
+.quorum-theme [data-slide-quote] {
+  justify-content: center;
 }
 
 .quorum-theme [data-slide-quote-text] {
-  grid-row: 1;
-  grid-column: 2;
+  max-width: none;
+  font-family: var(--slide-font-figure);
+  font-size: 7rem;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
 }
 
 .quorum-theme [data-slide-quote-attribution] {
   flex-direction: column;
-  grid-row: 1;
-  grid-column: 1;
   align-items: flex-start;
-  align-self: start;
-  padding-block-start: 0;
-  border-block-start-width: 0;
+  padding: 0;
+  border: 0;
 }
 
-/* Sets of things are rows, read down the page. */
+.quorum-theme [data-slide-quote-name] {
+  font-family: var(--slide-font-heading);
+  font-size: var(--slide-heading-size);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
 
-.quorum-theme :is([data-stat-grid], [data-slide-grid], [data-slide-timeline]) {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+.quorum-theme [data-slide-quote-source] {
+  margin-block-start: 2rem;
+  font-size: var(--slide-body-size);
+  line-height: 1.4;
+}
+
+.quorum-theme [data-slide-prose] {
   justify-content: flex-start;
+  padding-block: 1rem 0;
 }
 
-.quorum-theme [data-slide-columns] {
-  align-content: start;
+.quorum-theme [data-slide-prose-paragraph] {
+  font-size: 2.125rem;
 }
 
-.quorum-theme [data-stat-item] {
-  flex-direction: row-reverse;
-  gap: 3rem;
-  align-items: baseline;
-  justify-content: flex-end;
-  padding-block: 2rem;
-  border-block-start: 1px solid var(--slide-surface-border);
-}
+/* Panels, code, and media. */
 
-.quorum-theme [data-stat-value] {
-  flex: 0 0 21rem;
-}
-
-.quorum-theme [data-stat-caption] {
+.quorum-theme [data-slide-panel] {
   flex: 1;
-  max-width: none;
-  margin-block-start: 0;
+  align-content: center;
+  padding: 0;
+  font-size: 3rem;
+  line-height: 1.3;
+  border: 0;
 }
 
-.quorum-theme [data-slide-card] {
+.quorum-theme [data-slide-panel]:has(> p:only-child) {
+  font-family: var(--slide-font-heading);
+  font-size: 4.5rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.quorum-theme [data-slide-surface]:has(.shiki) {
+  background-color: var(--muted);
+  border: 0;
+}
+
+/* Beside notes, code stands on the panel, and the notes are rows on the field. */
+
+.quorum-theme [data-slide-split] {
+  padding-block: 0;
+}
+
+.quorum-theme [data-slide-split] > div {
+  display: block;
+  overflow: visible;
+}
+
+.quorum-theme [data-slide-split-main] {
+  --foreground: var(--quorum-panel-ink);
+  --slide-code-size: 2.25rem;
+
+  position: absolute;
+  inset: var(--slide-bleed-start) auto var(--slide-footer-space) 0;
   display: grid;
-  grid-template-columns: 19rem minmax(0, 1fr);
-  gap: 3rem;
-  align-items: baseline;
-  padding: 1.75rem 0;
-  background-color: transparent;
-  border: 0 solid var(--slide-surface-border);
-  border-block-start-width: 1px;
-  border-radius: 0;
+  align-content: center;
+  width: var(--quorum-panel);
+  padding-inline: calc(var(--slide-padding-inline) - 1.1em);
+  color: var(--foreground);
+  color-scheme: dark;
 }
 
-.quorum-theme [data-slide-card-accent] {
-  padding-inline: 1.5rem;
-  margin-inline: -1.5rem;
-  background-color: var(--slide-accent-soft);
+.quorum-theme [data-slide-split-main] [data-slide-surface]:has(.shiki) {
+  background: none;
+  backdrop-filter: none;
 }
 
-.quorum-theme [data-slide-timeline-item] {
+.quorum-theme [data-slide-split-aside] {
+  position: absolute;
+  inset: var(--slide-bleed-start) 0 var(--slide-footer-space)
+    var(--quorum-panel);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 0;
+  align-content: stretch;
+  border-block-start: 1px solid var(--slide-rule);
+}
+
+.quorum-theme [data-slide-note] {
   display: grid;
-  grid-template-columns: 1.125rem 13.5rem 15rem minmax(0, 1fr);
-  gap: 1.75rem;
-  align-items: baseline;
-  padding-block: 1.75rem;
-  border-block-start: 1px solid var(--slide-surface-border);
+  align-content: center;
+  padding: 1rem var(--slide-padding-inline) 1rem var(--quorum-gutter);
+  border: 0;
 }
 
-.quorum-theme [data-slide-timeline-label] {
-  grid-column: 3;
+.quorum-theme [data-slide-note] + [data-slide-note] {
+  border-block-start: 1px solid var(--slide-rule);
 }
 
-.quorum-theme [data-slide-timeline-date] {
-  grid-row: 1;
-  grid-column: 2;
+.quorum-theme [data-slide-note-text] {
+  font-family: var(--slide-font-heading);
+  font-size: 3rem;
+  line-height: 1.2;
+  color: var(--foreground);
+  letter-spacing: -0.015em;
 }
 
-.quorum-theme [data-slide-timeline-marker] {
-  block-size: 1.125rem;
+.quorum-theme [data-slide-media]:has(> figure:not([data-slide-media-item])) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  padding: 0;
 }
 
-/* The rule over the page is the first row's own. */
+.quorum-theme [data-slide-media] > figure:not([data-slide-media-item]) {
+  position: absolute;
+  inset: 0 0 var(--slide-footer-space) var(--quorum-panel);
+  gap: 0.75rem;
+  justify-content: flex-start;
+  padding: 0;
+  line-height: 1.2;
+}
+
+/* The picture sets the height of its frame, so it runs from the panel to the
+ * edge of the canvas with no band beside it. */
 
 .quorum-theme
-  :is([data-stat-grid], [data-slide-grid], [data-slide-timeline])
-  > :first-child {
-  padding-block-start: 0;
-  border-block-start-width: 0;
+  [data-slide-media]
+  > figure:not([data-slide-media-item])
+  > [data-slide-media-frame] {
+  flex: 0 1 auto;
+
+  & > img {
+    position: static !important;
+    height: auto !important;
+    max-height: 100%;
+  }
 }
 
-.quorum-theme [data-slide-card-accent]:first-child {
-  padding-block-start: 1.75rem;
+.quorum-theme:has([data-slide-header])
+  [data-slide-media]
+  > figure:not([data-slide-media-item]) {
+  inset-block-start: var(--slide-header-space);
 }
 
 .quorum-theme
-  [data-slide-content-body]
-  > :is([data-slide-contents], [data-slide-log]) {
-  border-block-start-width: 0;
+  [data-slide-media]
+  > figure:not([data-slide-media-item])
+  > :is(figcaption, [data-slide-media-caption], [data-slide-media-credit]) {
+  padding-inline: var(--quorum-gutter) var(--slide-padding-inline);
+  line-height: 1.2;
 }
 
-/* The accent variant is the negative of the sheet in both color modes. The ink is
- * remapped one level below the canvas, because remapping --primary on the element
- * that reads it for the field would paint the field in its own ink. */
-
-.quorum-theme[data-slide-background="accent"] {
-  --background: var(--quorum-ink);
-  --foreground: var(--quorum-paper);
-  --slide-halo: none;
-  --slide-scanline: none;
-  --slide-hatch: none;
+.quorum-theme [data-slide-media-frame] {
+  background-color: var(--muted);
+  border: 0;
 }
 
-.quorum-theme[data-slide-background="accent"]
-  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --primary: var(--quorum-paper);
-  --muted-foreground: color-mix(in oklab, var(--quorum-paper) 72%, transparent);
-  --slide-surface: transparent;
-  --slide-surface-muted: color-mix(
-    in oklab,
-    var(--quorum-paper) 12%,
-    transparent
-  );
-  --slide-surface-border: color-mix(
-    in oklab,
-    var(--quorum-paper) 30%,
-    transparent
-  );
-  --slide-chrome-foreground: color-mix(
-    in oklab,
-    var(--quorum-paper) 70%,
-    transparent
-  );
-  --slide-chrome-emphasis: var(--quorum-paper);
-  --slide-chrome-border: color-mix(
-    in oklab,
-    var(--quorum-paper) 25%,
-    transparent
-  );
-  --slide-progress-fill: var(--quorum-paper);
+.quorum-theme [data-slide-media-frame] > img {
+  object-fit: contain;
 }
 
-/* Deck chrome. */
+/* Header and footer. The deck name stands on the panel and the rest of the row
+ * on the field. Progress runs along the foot of the field. */
 
-.quorum-theme [data-slide-header-brand] {
-  font-weight: 600;
+.quorum-theme [data-slide-header] {
+  padding-inline-start: calc(var(--quorum-panel) + var(--quorum-gutter));
+  border: 0;
 }
 
-.quorum-theme [data-slide-header-title]::before {
-  margin-inline-end: var(--slide-chrome-gap);
-  color: var(--slide-chrome-border);
-  content: "|";
+.quorum-theme:has(
+    [data-slide-content],
+    [data-slide-prose],
+    [data-slide-quote],
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-split],
+    [data-slide-media] > figure:not([data-slide-media-item])
+  )
+  [data-slide-header-brand] {
+  position: absolute;
+  inset-inline-start: var(--slide-padding-inline);
+  max-width: calc(var(--quorum-panel) - 2 * var(--slide-padding-inline));
+  color: var(--quorum-panel-ink);
+}
+
+/* Seats at the top right, or a panel that fills the slide, put the whole row on
+ * the panel. */
+
+.quorum-theme:is(
+    [data-slide-canvas]:has([data-slide-statement]),
+    :not([data-slide-art="quiet"], [data-slide-role="closing"]):has(
+      [data-slide-breaker]
+    ),
+    [data-slide-art="off"]:has([data-slide-hero], [data-slide-breaker])
+  )
+  [data-slide-header][data-slide-header] {
+  --slide-chrome-foreground: var(--quorum-panel-ink);
+  --slide-chrome-emphasis: var(--quorum-panel-ink);
+
+  padding-inline: var(--slide-padding-inline)
+    calc(100% - var(--quorum-panel) + 2rem);
+
+  & > [data-slide-header-brand] {
+    position: static;
+  }
+}
+
+.quorum-theme:not(
+    [data-slide-art="quiet"],
+    [data-slide-art="off"],
+    [data-slide-role="closing"]
+  ):has([data-slide-breaker])
+  [data-slide-header][data-slide-header] {
+  padding-inline-end: calc(var(--quorum-seats-r) + 2rem);
+}
+
+.quorum-theme [data-slide-footer] {
+  border: 0;
+}
+
+.quorum-theme [data-slide-counter] {
+  color: var(--quorum-panel-ink);
 }
 
 .quorum-theme [data-slide-progress] {
-  inset-block: auto 0;
-  height: 3px;
+  inset: auto 0 0 var(--quorum-panel);
+  height: 0.5rem;
+}
+
+/* Progress is a line along the foot of the field, unless the seats carry it. */
+
+.quorum-theme:not([data-slide-art="off"]):has(
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement]
+  )
+  [data-slide-progress] {
+  --quorum-taken: calc(round(up, var(--slide-progress) * 20, 1) / 20);
+  --quorum-taken-mask: conic-gradient(
+    from 270deg at var(--quorum-seats-x) var(--quorum-seats-y),
+    #000 calc(var(--quorum-taken) * 90deg),
+    transparent 0
+  );
+
+  inset: auto 0 0;
+  height: var(--canvas-height);
+  background: none;
+}
+
+.quorum-theme:not([data-slide-art="quiet"], [data-slide-role="closing"]):has(
+    [data-slide-breaker]
+  )
+  [data-slide-progress] {
+  --quorum-taken-mask: conic-gradient(
+    from 180deg at var(--quorum-seats-x) var(--quorum-seats-y),
+    transparent calc((1 - var(--quorum-taken)) * 90deg),
+    #000 0
+  );
+}
+
+.quorum-theme:not([data-slide-art="quiet"]):has([data-slide-statement])
+  [data-slide-progress] {
+  --quorum-taken: calc(round(up, var(--slide-progress) * 40, 1) / 40);
+  --quorum-taken-mask: conic-gradient(
+    from 180deg at var(--quorum-seats-x) var(--quorum-seats-y),
+    #000 calc(var(--quorum-taken) * 180deg),
+    transparent 0
+  );
+}
+
+.quorum-theme:not([data-slide-art="off"]):has(
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement]
+  )
+  [data-slide-progress]::after {
+  width: 100%;
+  background: linear-gradient(
+    to right,
+    var(--quorum-taken-panel) var(--quorum-panel),
+    var(--quorum-taken-field) 0
+  );
+  mask:
+    var(--quorum-seats-taken) var(--quorum-seats-place),
+    var(--quorum-taken-mask);
+  mask-composite: intersect;
+}
+
+.quorum-theme[data-slide-art="off"]:has(
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement]
+  )
+  [data-slide-footer] {
+  --slide-progress-fill: var(--quorum-taken-panel);
+
+  & > [data-slide-progress] {
+    inset-inline: 0 calc(100% - var(--quorum-panel));
+  }
+}
+
+/* On a content slide the house is at the foot of the panel, around the slide
+ * number. */
+
+.quorum-theme[data-slide-art="full"]:has(
+  [data-slide-content],
+  [data-slide-prose],
+  [data-slide-quote]
+) {
+  --quorum-house: 14.25rem;
+}
+
+.quorum-theme[data-slide-art="full"]:has(
+    [data-slide-content],
+    [data-slide-prose],
+    [data-slide-quote]
+  )
+  [data-slide-footer]:has([data-slide-progress])
+  [data-slide-counter] {
+  position: absolute;
+  inset: auto auto 1.75rem 0;
+  width: var(--quorum-panel);
+  text-align: center;
+}
+
+.quorum-theme[data-slide-art="full"]:has(
+    [data-slide-content],
+    [data-slide-prose],
+    [data-slide-quote]
+  )
+  [data-slide-progress] {
+  inset: auto auto 2rem calc(var(--quorum-panel) / 2 - var(--quorum-house));
+  width: calc(var(--quorum-house) * 2);
+  height: var(--quorum-house);
+  background-color: color-mix(
+    in oklab,
+    var(--quorum-panel-ink) 26%,
+    var(--quorum-panel-color)
+  );
+  mask: var(--quorum-house-seats) 0 0 / 100% 200% no-repeat;
+}
+
+.quorum-theme[data-slide-art="full"]:has(
+    [data-slide-content],
+    [data-slide-prose],
+    [data-slide-quote]
+  )
+  [data-slide-progress]::after {
+  width: 100%;
+  background: conic-gradient(
+    from 270deg at 50% 100%,
+    var(--quorum-taken-panel)
+      calc(round(up, var(--slide-progress) * 24, 1) * 7.5deg),
+    transparent 0
+  );
+}
+
+/* Words over a picture stand on the panel, in the corner of the canvas. */
+
+.quorum-theme [data-slide-media-overlay] {
+  padding: 0;
+  background: none;
+}
+
+.quorum-theme [data-slide-media-overlay] h1 {
+  line-height: 1.05;
+}
+
+.quorum-theme [data-slide-media-overlay] > div {
+  --foreground: var(--quorum-panel-ink);
+  --muted-foreground: var(--quorum-panel-ink);
+  --slide-media-foreground: var(--quorum-panel-ink);
+
+  width: fit-content;
+  max-width: 74rem;
+  padding: 3rem 4rem 3rem var(--slide-padding-inline);
+  color: var(--foreground);
+  background-color: var(--quorum-panel-color);
+}
+
+/* The seats, as masks: rows around a point, with every seat on a spoke. */
+
+.quorum-theme {
+  --quorum-seats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-106 -106 212 212'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-dasharray='0 1'%3E%3Ccircle r='97.50' stroke-width='5.05' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='90.40' stroke-width='4.69' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='83.82' stroke-width='4.34' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='77.71' stroke-width='4.03' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='72.05' stroke-width='3.74' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='66.81' stroke-width='3.46' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='61.94' stroke-width='3.21' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='57.43' stroke-width='2.98' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='53.25' stroke-width='2.76' pathLength='80' stroke-dashoffset='-.5'/%3E%3C/g%3E%3C/svg%3E");
+  --quorum-seats-taken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-106 -106 212 212'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-dasharray='0 1'%3E%3Ccircle r='97.50' stroke-width='5.51' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='90.40' stroke-width='5.11' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='83.82' stroke-width='4.74' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='77.71' stroke-width='4.39' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='72.05' stroke-width='4.07' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='66.81' stroke-width='3.78' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='61.94' stroke-width='3.50' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='57.43' stroke-width='3.25' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='53.25' stroke-width='3.01' pathLength='80' stroke-dashoffset='-.5'/%3E%3C/g%3E%3C/svg%3E");
+  --quorum-house-seats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-106 -106 212 212'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-dasharray='0 1'%3E%3Ccircle r='96.00' stroke-width='8.80' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='84.89' stroke-width='7.78' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='75.06' stroke-width='6.88' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='66.37' stroke-width='6.08' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='58.69' stroke-width='5.38' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='51.90' stroke-width='4.76' pathLength='48' stroke-dashoffset='-.5'/%3E%3C/g%3E%3C/svg%3E");
 }
