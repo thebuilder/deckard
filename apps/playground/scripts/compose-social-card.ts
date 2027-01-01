@@ -27,6 +27,10 @@ const drawScale = 2
 const title = "Put React on the big screen"
 const theme = "atelier"
 
+/* The theme with the accent of the site, as customizeTheme would set it. */
+const accentStyles =
+  ".atelier-theme.atelier-theme { --primary: #22d3ee; --primary-foreground: #0b0c0f; }"
+
 /* The hall covers the lower edge of the slide. */
 const stage = 502
 
@@ -77,7 +81,7 @@ async function drawSlide(chromeBrowser: Browser) {
     }
   }, title)
   await page.addStyleTag({
-    content: "nextjs-portal { display: none !important; }",
+    content: `nextjs-portal { display: none !important; } ${accentStyles}`,
   })
   await page.evaluate(() => document.fonts.ready)
 
