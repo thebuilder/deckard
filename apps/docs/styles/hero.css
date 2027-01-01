@@ -50,7 +50,7 @@
 
 .hero-city {
   z-index: -1;
-  background-color: var(--blume-muted);
+  background-color: rgb(var(--hero-page));
 }
 
 .hero-city-still img {
@@ -58,9 +58,17 @@
 }
 
 /* A picture that is not displayed does not download its image. */
+.hero:not([data-still]) .hero-city-still,
 :root[data-theme="dark"] .hero-city-still[data-mode="light"],
 :root:not([data-theme="dark"]) .hero-city-still[data-mode="dark"] {
   display: none;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  :root[data-theme="dark"] .hero .hero-city-still[data-mode="dark"],
+  :root:not([data-theme="dark"]) .hero .hero-city-still[data-mode="light"] {
+    display: block;
+  }
 }
 
 /* Sideways drags turn the view, and vertical ones scroll the page. */
@@ -71,7 +79,6 @@
 
 .hero-city[data-live] .hero-city-canvas {
   opacity: 1;
-  transition: opacity 300ms linear;
 }
 
 .hero-city::after {

@@ -3,11 +3,12 @@
  * pointer and the color mode, and stops the loop while the hero is off screen
  * or the tab is hidden.
  *
- * The first live picture is the still again, so nothing jumps when the canvas
- * fades in. Time starts after that.
+ * The page is empty behind the copy until the scene is ready, and then a scan
+ * draws the city. Readers who asked for less motion get a still instead, and so
+ * does everyone whose browser cannot run the scene.
  */
 
-import { citySlides, cityStillAt } from "../../lib/hero-city"
+import { citySlides } from "../../lib/hero-city"
 import type { City, CityPointer } from "./city/scene"
 import { startOpeningSlides } from "./city/slide-files"
 
@@ -18,24 +19,18 @@ const maxStepSeconds = 0.05
 
 const maxPixelRatio = 2
 
-/* A scene that stands still is drawn this many times after something changed. */
+/* A paused scene is drawn this many times after something changed. */
 const settleFrames = 30
 
 /* A finger that moved less than this, in pixels, tapped. */
 const tapReach = 10
 const tapMs = 120
 
-/* The scene waits this long for its still to show before it starts its work. */
-const stillMs = 600
-
 /* Around the copy, in pixels, where the pointer counts as reading. */
 const readingMargin = 24
 
-/* The fade of the canvas in hero.css. */
-const fadeMs = 300
-
-/* Time comes up to speed in this long, so the traffic pulls away softly. */
-const windUpMs = 900
+/* The scan that draws the city. */
+const arrivalSeconds = 2.6
 
 /* After the graphics context is lost. */
 const restartMs = 300
@@ -52,17 +47,6 @@ function pageMode(): Mode {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light"
 }
 
-async function stillShown(still: HTMLImageElement | null) {
-  const shown = still?.decode().catch(() => undefined)
-
-  await Promise.race([
-    shown,
-    new Promise((resolve) => {
-      setTimeout(resolve, stillMs)
-    }),
-  ])
-}
-
 async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
   const root = hero.querySelector<HTMLElement>("[data-hero-city]")
   const copy = hero.querySelector<HTMLElement>("[data-hero-copy]")
@@ -72,16 +56,9 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
     return
   }
 
-  const still = root.querySelector<HTMLImageElement>(
-    `[data-mode="${mode}"] img`
-  )
-
   startOpeningSlides(citySlides(mode))
 
-  const [{ createCity }] = await Promise.all([
-    import("./city/scene"),
-    stillShown(still),
-  ])
+  const { createCity } = await import("./city/scene")
 
   if (signal.aborted) {
     return
@@ -102,7 +79,6 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
     city = await createCity({
       canvas,
       mode,
-      reducedMotion: reducedMotion.matches,
       wake: () => {
         owed = settleFrames
       },
@@ -131,7 +107,7 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
 
   let seconds = 0
   let last = 0
-  let startAt = Number.POSITIVE_INFINITY
+  let arrived = 0
   let request = 0
   let isVisible = true
   let isPaused = pause.getAttribute("aria-pressed") === "true"
@@ -154,7 +130,6 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
         top: text.top - box.top,
       },
       height: box.height,
-      opening: still ? cityStillAt(still.currentSrc) : undefined,
       ratio: Math.min(devicePixelRatio, maxPixelRatio),
       width: box.width,
     })
@@ -163,7 +138,7 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
   const tick = (now: number) => {
     const passed = (now - last) / 1000
     const step = Math.min(passed, maxStepSeconds)
-    const isStill = reducedMotion.matches || (isPaused && !pointer.down)
+    const isStill = isPaused && !pointer.down
 
     last = now
     slow = passed > slowSeconds ? slow + 1 : 0
@@ -173,14 +148,16 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
       return
     }
 
-    if (now >= startAt && (!isStill || owed > 0)) {
-      const pace = Math.min(1, (now - startAt) / windUpMs)
-      const taken = reducedMotion.matches ? 0 : step * pace
+    if (arrived < 1) {
+      arrived = isPaused ? 1 : Math.min(1, arrived + step / arrivalSeconds)
+      city.arrive(arrived)
+    }
 
+    if (!isStill || owed > 0) {
       owed -= 1
-      seconds += taken
-      pointer.idle += taken
-      city.frame(seconds, taken, pointer, true)
+      seconds += step
+      pointer.idle += step
+      city.frame(seconds, step, pointer, true)
     }
 
     request = requestAnimationFrame(tick)
@@ -316,27 +293,32 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
 
   hold()
   resize()
+  city.arrive(0)
   city.frame(0, 0, pointer, true)
   resizes.observe(root)
   resizes.observe(copy)
   views.observe(root)
-  pause.hidden = reducedMotion.matches
+  pause.hidden = false
   root.dataset.live = ""
-  startAt = performance.now() + fadeMs
 }
 
 let running: AbortController | null = null
 let shownHero: HTMLElement | null = null
 let shownMode: Mode | null = null
 
-/* Leaves the still, until the hero is on a new page. */
+/* Shows the still, until the hero is on a new page. */
 function giveUp() {
   running?.abort()
   running = null
+
+  if (shownHero) {
+    shownHero.dataset.still = ""
+  }
 }
 
 function stop() {
-  giveUp()
+  running?.abort()
+  running = null
   shownHero = null
 }
 
@@ -350,11 +332,22 @@ function start() {
     return
   }
 
-  running = new AbortController()
   shownHero = hero
-  mount(hero, shownMode, running.signal).catch((error: unknown) => {
-    // The still is already on the page.
-    console.warn("The hero animation did not start.", error)
+
+  /* The styles show the still. */
+  if (reducedMotion.matches) {
+    return
+  }
+
+  running = new AbortController()
+
+  const { signal } = running
+
+  mount(hero, shownMode, signal).catch((error: unknown) => {
+    if (!signal.aborted) {
+      console.warn("The hero animation did not start.", error)
+      giveUp()
+    }
   })
 }
 

@@ -88,6 +88,7 @@ export function createUniforms({
     uWind: { value: new Vector3(0, -1, 0) },
 
     /* Passes. */
+    uArrival: { value: 1 },
     uBloom: slot(),
     uDepth: slot(),
     uHaze: slot(),

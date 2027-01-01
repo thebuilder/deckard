@@ -66,7 +66,7 @@ interface CityStill {
   width: number
 }
 
-/* The first frame of the scene, drawn ahead for several shapes of the hero.
+/* The scene, drawn ahead for several shapes of the hero.
  * The name of a shape is its width for a height of 100. The boxes are measured
  * on the page, so they change with styles/hero.css and the copy. */
 export const cityStills = {
@@ -126,11 +126,4 @@ export const cityStillShapes: CityStillShape[] = [
 
 export function cityStillPath(mode: PreviewColorMode, shape: CityStillShape) {
   return `/hero/city-${mode}-${shape}.avif`
-}
-
-/* The layout behind the address of a still. */
-export function cityStillAt(address: string): CityStill | undefined {
-  return Object.entries(cityStills).find(([shape]) =>
-    address.endsWith(`-${shape}.avif`)
-  )?.[1]
 }

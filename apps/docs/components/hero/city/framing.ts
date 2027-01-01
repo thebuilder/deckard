@@ -10,19 +10,12 @@ interface CopyBox {
 }
 
 /* A hero as it is laid out, in CSS pixels. */
-export interface HeroLayout {
+export interface HeroSize {
   copy: CopyBox
   height: number
-  width: number
-}
-
-export interface HeroSize extends HeroLayout {
-  /* The layout that the still on the page was drawn for. The scene starts as a
-   * copy of that still, cropped as the page crops it, and eases into its own
-   * framing. */
-  opening?: HeroLayout
   /* Device pixels for a CSS pixel. */
   ratio: number
+  width: number
 }
 
 /* Positions in the picture run from -1 to 1, with y up. Verticals stay upright
@@ -85,7 +78,7 @@ const towerShape = 0.87
  * the street beside it on a tablet. */
 const screenShare = { max: 0.72, min: 0.5 }
 
-function frameUpright({ copy, height, width }: HeroLayout): UprightFraming {
+function frameUpright({ copy, height, width }: HeroSize): UprightFraming {
   const top = copy.bottom + airBelow
   const room = height - top - streetRoom
   const screenWidth = clamp(
@@ -105,7 +98,7 @@ function frameUpright({ copy, height, width }: HeroLayout): UprightFraming {
   }
 }
 
-function frameWide({ copy, height, width }: HeroLayout): WideFraming {
+function frameWide({ copy, height, width }: HeroSize): WideFraming {
   const aspect = width / height
   const tan = Math.max(0.42, 0.745 / aspect)
   const lensX = 0.1
@@ -138,7 +131,7 @@ function frameWide({ copy, height, width }: HeroLayout): WideFraming {
 
 /* styles/hero.css puts the copy at the top of a hero that is higher than wide,
  * and at the bottom of the others. */
-export function frameHero(size: HeroLayout): Framing {
+export function frameHero(size: HeroSize): Framing {
   return size.width > size.height ? frameWide(size) : frameUpright(size)
 }
 

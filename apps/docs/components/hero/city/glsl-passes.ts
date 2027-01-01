@@ -176,6 +176,69 @@ void main() {
 }
 `
 
+/*
+ * How the city arrives: a scan runs out from the viewer and draws it in lines,
+ * and a second one behind it fills them in. uArrival goes from 0 to 1. Before
+ * the scan gets there a pixel has the color of the page.
+ */
+const arrival = /* glsl */ `
+#ifdef DAY
+const vec3 PAGE = vec3(1.);
+const vec3 LINE = vec3(.02, .44, .54);
+const vec3 FRONT = vec3(.0, .58, .70);
+#else
+const vec3 PAGE = vec3(8., 13., 16.) / 255.;
+const vec3 LINE = vec3(.16, .72, .82);
+const vec3 FRONT = vec3(.55, .97, 1.);
+#endif
+
+/* Depth in the buffer is even across a flat face, so it bends only where two
+ * faces meet and where one ends. */
+float edges(float z) {
+  ivec2 at = ivec2(vUV * vec2(textureSize(uDepth, 0)));
+  vec2 x = vec2(
+    texelFetch(uDepth, at + ivec2(1, 0), 0).r,
+    texelFetch(uDepth, at - ivec2(1, 0), 0).r
+  );
+  vec2 y = vec2(
+    texelFetch(uDepth, at + ivec2(0, 1), 0).r,
+    texelFetch(uDepth, at - ivec2(0, 1), 0).r
+  );
+  float bend = abs(x.x + x.y - 2. * z) + abs(y.x + y.y - 2. * z);
+  return smoothstep(.0008, .004, bend / max(1. - z, 1e-4));
+}
+
+/* Lines every few metres on the faces. */
+float grid(vec3 p, float size) {
+  vec3 dx = dFdx(p);
+  vec3 dy = dFdy(p);
+  vec3 n = abs(normalize(cross(dx, dy) + 1e-9));
+  vec3 w = max((abs(dx) + abs(dy)) / size, 1e-5);
+  vec3 d = abs(fract(p / size - .5) - .5) / w;
+  vec3 line = (1. - smoothstep(.4, 1.3, d)) * (1. - smoothstep(.12, .4, w))
+    * (1. - smoothstep(.5, .9, n));
+  return max(line.x, max(line.y, line.z));
+}
+
+vec3 arrive(vec3 city, vec3 p, float z, float dist) {
+  float isSky = step(1., z);
+  float far = mix(clamp(log(dist / 46.) / log(14.), 0., 1.), 1., isSky);
+  vec3 cell = floor(p / 6. + .01);
+  float tile = fract(sin(dot(cell, vec3(12.99, 78.23, 37.72))) * 43758.5) * (1. - isSky);
+  float lines = uArrival * 2.1 - .05;
+  float solid = (uArrival - .3) * 1.95 - .05;
+  float isDrawn = smoothstep(far - .01, far + .05, lines);
+  float isSolid = smoothstep(0., .1, solid - far - tile * .16);
+  float drawn = max(edges(z), grid(p, 6.) * .38) * (1. - isSky);
+  float front = exp(-abs(lines - far) * (lines > far ? 9. : 40.)) * (1. - isSky);
+  float spark = exp(-abs(solid - far - tile * .16) * 30.) * (1. - isSky);
+  vec3 c = mix(PAGE, LINE, drawn * isDrawn * .85);
+  c = mix(c, FRONT, front * (.07 + .93 * drawn));
+  c = mix(c, city, isSolid);
+  return mix(c, FRONT, spark * (.06 + .5 * drawn) * step(.001, solid));
+}
+`
+
 /* Joins the image, adds the glow of the lens, and maps to display range. */
 export const finalFragment = /* glsl */ `
 ${sane}
@@ -187,8 +250,10 @@ uniform mat4 uInverse;
 uniform vec3 uEye;
 uniform vec2 uHazeRes;
 uniform float uTime;
+uniform float uArrival;
 varying vec2 vUV;
 
+${arrival}
 vec3 curve(vec3 x) {
   float p = max(x.r, max(x.g, x.b));
   const float a = .70;
@@ -204,7 +269,8 @@ vec3 curve(vec3 x) {
 void main() {
   float z = texture(uDepth, vUV).r;
   vec4 q = uInverse * vec4(vUV * 2. - 1., z * 2. - 1., 1.);
-  float dist = length(q.xyz / q.w - uEye);
+  vec3 p = q.xyz / q.w;
+  float dist = length(p - uEye);
   vec2 g = vUV * uHazeRes - .5;
   vec2 f = fract(g);
   vec2 base = (floor(g) + .5) / uHazeRes;
@@ -244,6 +310,10 @@ void main() {
       )
     )
   ) - .5;
-  gl_FragColor = vec4(c + grain * GRAIN, 1.);
+  c += grain * GRAIN;
+  if (uArrival < 1.) {
+    c = arrive(c, p, z, dist);
+  }
+  gl_FragColor = vec4(c, 1.);
 }
 `

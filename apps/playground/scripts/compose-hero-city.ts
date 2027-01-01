@@ -12,8 +12,8 @@ import type { PreviewColorMode } from "../../docs/lib/slide-previews.ts"
 import { writeAvif } from "./write-avif.ts"
 
 /*
- * The pictures of the landing page's city, which the page shows before the scene
- * runs. The page's own scene draws them. It shows the captures capture-doc-previews.ts writes, so
+ * The pictures of the landing page's city, which the page shows where the scene does
+ * not run. The page's own scene draws them. It shows the captures capture-doc-previews.ts writes, so
  * this runs after that script.
  */
 
@@ -103,7 +103,6 @@ async function drawPicture(picture: Picture & { sceneUrl: string }) {
   const city = await createCity({
     canvas,
     mode,
-    reducedMotion: false,
     wake: () => undefined,
   })
   const pointer = {

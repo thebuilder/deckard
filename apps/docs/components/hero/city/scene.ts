@@ -33,14 +33,15 @@ import { createWorld } from "./world.ts"
 interface CityOptions {
   canvas: HTMLCanvasElement
   mode: "dark" | "light"
-  reducedMotion: boolean
   /* The URLs of the slides, in place of the ones in hero-city.ts. */
   slides?: readonly string[]
-  /* Called when a scene that stands still has something new to show. */
+  /* Called when a paused scene has something new to show. */
   wake: () => void
 }
 
 export interface City {
+  /* How much of the city the opening scan has drawn, from 0 to 1. */
+  arrive: (share: number) => void
   dispose: () => void
   /* draw can be false to let time pass without a picture, and "now" to have one
    * whatever the pace is. */
@@ -93,7 +94,6 @@ const resting: CityPointer = {
 export async function createCity({
   canvas,
   mode,
-  reducedMotion,
   slides: sources = citySlides(mode),
   wake,
 }: CityOptions): Promise<City> {
@@ -137,7 +137,6 @@ export async function createCity({
   const billboards = createBillboards({
     look,
     patches,
-    reducedMotion,
     screens: city.screens,
     slides: slides.slides,
     uniforms,
@@ -157,7 +156,6 @@ export async function createCity({
     blockers: city.blockers,
     isTouchScreen,
     look,
-    reducedMotion,
     uniforms,
   })
 
@@ -209,7 +207,7 @@ export async function createCity({
   const stepDeck = ({ hold, idle }: CityPointer) => {
     const wait = autoChanges > 0 ? deck.every : deck.first
     const isDue =
-      !(reducedMotion || hold) &&
+      !hold &&
       autoChanges < deck.times &&
       idle > deck.idle &&
       clock - lastChange > wait &&
@@ -300,10 +298,6 @@ export async function createCity({
 
     hasAllLight = true
 
-    if (reducedMotion) {
-      billboards.settle(hasAllLight)
-    }
-
     wake()
   }
 
@@ -355,6 +349,9 @@ export async function createCity({
   finish().catch(() => undefined)
 
   return {
+    arrive(share) {
+      uniforms.uArrival.value = share
+    },
     dispose,
     frame(_seconds, step, pointer, isDrawn) {
       clock += step
@@ -365,7 +362,10 @@ export async function createCity({
       stepRain(step)
       updateTraffic()
 
-      const isFullPace = !isTouchScreen || viewer.isTurning(pointer)
+      const isFullPace =
+        !isTouchScreen ||
+        uniforms.uArrival.value < 1 ||
+        viewer.isTurning(pointer)
       const isEarly = !isFullPace && step > 0 && owed < restPace - 0.005
 
       if (isDrawn === "now" || (isDrawn && !isEarly)) {

@@ -4,10 +4,9 @@ import { previewSrc } from "../lib/preview-src"
 import type { PreviewColorMode } from "../lib/slide-previews"
 
 /*
- * The hero picture: a city street with slides on its billboards. The still is
- * the first frame, in the shape nearest the reader's window. It stays for
- * readers with no script or no WebGL, and the canvas the script adds replaces
- * it for everyone else.
+ * The hero picture: a city street with slides on its billboards, which the
+ * script draws. A still takes its place for readers who asked for less motion
+ * and for browsers without scripts or WebGL, in the shape nearest the window.
  */
 const modes: PreviewColorMode[] = ["light", "dark"]
 

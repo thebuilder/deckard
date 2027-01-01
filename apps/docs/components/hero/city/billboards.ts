@@ -38,7 +38,6 @@ interface Billboard {
 interface BillboardOptions {
   look: Look
   patches: readonly LightPatch[]
-  reducedMotion: boolean
   screens: readonly Screen[]
   slides: readonly Slide[]
   uniforms: Uniforms
@@ -131,7 +130,6 @@ function colorFor({ thirds }: Slide, { row, rows }: LightPatch): Triple {
 export function createBillboards({
   look,
   patches,
-  reducedMotion,
   screens,
   slides,
   uniforms,
@@ -155,10 +153,7 @@ export function createBillboards({
   /* The next slide. It starts at a point of the hero screen. */
   const change = (clock: number, start: ScreenPoint, rush = 1) => {
     for (const board of boards) {
-      if (reducedMotion) {
-        board.to = (board.to + 1) % count
-        board.from = board.to
-      } else if (board.queue.length < queueLimit) {
+      if (board.queue.length < queueLimit) {
         board.queue.push({
           at: clock + board.wait * rush,
           rush,
