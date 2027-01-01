@@ -76,19 +76,46 @@ jobs:
 
       # Core first: themes and the CLI name it as a peer, and init resolves the
       # caret range from the registry. npm refuses a version it already has, so
-      # a retry skips the packages an earlier run published.
+      # a retry skips the packages an earlier run published, and waits for one
+      # that npm has accepted but not listed yet.
+      #
+      # npm can list a version minutes before its tarball downloads. Each package
+      # waits for its own, so the CLI goes out once this runner can download the
+      # other two. npm pack reads the same metadata as npx and pnpm, which npm
+      # caches apart from what npm view reads.
       - name: Publish
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
+          set -o pipefail
+
+          wait_for_npm() {
+            local deadline=$((SECONDS + 1200))
+
+            until npm view "$1@$VERSION" version --prefer-online >/dev/null 2>&1 &&
+              npm pack "$1@$VERSION" --prefer-online --pack-destination "$RUNNER_TEMP" >/dev/null 2>&1; do
+              if [ "$SECONDS" -ge "$deadline" ]; then
+                echo "::error::npm accepted $1 $VERSION but does not serve it after 20 minutes. Run this workflow by hand with the tag $RELEASE_TAG to wait again and publish the rest."
+                return 1
+              fi
+
+              echo "Waiting for npm to serve $1 $VERSION"
+              sleep 15
+            done
+
+            echo "npm serves $1 $VERSION"
+          }
+
           for name in core themes cli; do
             package="@thebuilder/deckard-$name"
             if [ "$(npm view "$package@$VERSION" version 2>/dev/null || true)" = "$VERSION" ]; then
               echo "::notice::$package $VERSION is already on npm"
-              continue
+            else
+              npm publish "./dist-tarballs/thebuilder-deckard-$name.tgz" --access public --provenance 2>&1 | tee "$RUNNER_TEMP/publish.log" ||
+                grep -q "Cannot publish over previously staged version" "$RUNNER_TEMP/publish.log"
             fi
 
-            npm publish "./dist-tarballs/thebuilder-deckard-$name.tgz" --access public --provenance
+            wait_for_npm "$package"
           done
 
   # After npm has the release, main records the version it shipped, so a
