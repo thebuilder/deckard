@@ -12,6 +12,7 @@
     "deck:screenshots": "deckard screenshots",
     "deck:validate": "deckard validate --registry=../../registry.json",
     "dev": "next dev --turbopack",
+    "docs:icons": "node scripts/compose-icons.ts",
     "docs:previews": "node scripts/capture-doc-previews.ts && node scripts/compose-hero-iris.ts && node scripts/compose-social-card.ts",
     "export:pdf": "deckard export pdf",
     "start": "next start",
