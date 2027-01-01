@@ -1,5 +1,6 @@
 import { defineConfig } from "blume"
 import { orama } from "blume/search"
+import { codeThemes } from "./lib/code-themes"
 
 export default defineConfig({
   agents: {
@@ -25,10 +26,7 @@ export default defineConfig({
   },
   markdown: {
     code: {
-      theme: {
-        dark: "github-dark-high-contrast",
-        light: "github-light-high-contrast",
-      },
+      theme: codeThemes,
     },
   },
   navigation: {
@@ -74,10 +72,10 @@ export default defineConfig({
       logo: "/og-mark.svg",
       palette: {
         accent: "#22d3ee",
-        background: "#0f172a",
-        border: "#1e293b",
-        foreground: "#e2e8f0",
-        muted: "#95a6bf",
+        background: "#080d10",
+        border: "#2a383f",
+        foreground: "#f5f9fa",
+        muted: "#96a6ae",
       },
     },
   },

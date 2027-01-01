@@ -8,6 +8,7 @@ import HeroIris from "../components/HeroIris.astro"
 import LiveDeck from "../components/LiveDeck.astro"
 import SlidePatterns from "../components/SlidePatterns.astro"
 import ThemeGrid from "../components/ThemeGrid.astro"
+import { codeThemes } from "../lib/code-themes"
 import { canvas, cliCode, codeDemoSteps, demoCode, demoSteps, installCode, landingPatterns, skillCode } from "../lib/landing"
 import { playgroundUrl } from "../lib/playground"
 import { previewSrc } from "../lib/preview-src"
@@ -26,11 +27,6 @@ const walkthroughTheme = "meridian"
 
 const presenterAlt =
   "The presenter window: a timer and a clock, a preview of the next step, the deck listed by title with the current slide picked out, the slide itself, and the speaker notes under it."
-
-const codeThemes = {
-  dark: "github-dark-high-contrast",
-  light: "github-light-high-contrast",
-} as const
 
 // Shiki emits one <span class="line"> per line. Numbering them is what lets the
 // generated rules below light one slide object and dim the rest, with no script.

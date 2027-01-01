@@ -1,87 +1,116 @@
 /*
- * The Deckard brand palette.
+ * The docs palette: the near-black, teal, and white of the landing page's iris.
  *
- * Ink #0f172a  Graphite #111827  Slate #64748b  Mist #e2e8f0
- * Surface #f8fafc  Teal #22d3ee  Cyan #14f1d9  Blue #3b82f6
- *
- * Dark is the primary look, and there the mapping is literal. Light mode needs
- * three derived tones, each one the brand color moved along its own hue until
- * it clears WCAG AA. Every deviation is noted where it happens.
+ * Surfaces step away from the page in both modes: page, panel, then the title
+ * bar on a panel. Text has three levels: headings, body copy, and labels. Each
+ * one reads at 4.5:1 or better on every surface it sits on, and body copy at
+ * 7:1 or better.
  */
 
 :root {
-  /* Surface page, Ink text: 17.1:1. */
-  --blume-background: #f8fafc;
-  --blume-foreground: #0f172a;
+  --blume-background: #ffffff;
+  --blume-foreground: #0c1519;
+  --deckard-body: #33444d;
+  --blume-muted-foreground: #586971;
 
-  /* Blume's muted token is the raised surface under callouts, panels, and
-     table headers, which is the card role in this palette. White on Surface. */
-  --blume-muted: #ffffff;
+  /* Blume paints panels, callouts, and keyboard chips with the muted token. */
+  --blume-muted: #f3f6f7;
+  --blume-code-background: #f3f6f7;
+  --deckard-bar: #e6ecee;
+  --blume-border: #d5dee1;
 
-  /* Body copy resolves through muted-foreground, not foreground. Slate reads
-     4.6:1 on Surface and 4.8:1 on a white card. */
-  --blume-muted-foreground: #64748b;
-
-  --blume-border: #e2e8f0;
-
-  /* Derived: brand Teal at 1.7:1 on Surface cannot carry text, and Blume uses
-     the accent for text as often as for fills. This is Teal's own hue taken
-     down to oklch L 0.50, which reads 5.2:1 as text on Surface and takes white
-     at 5.4:1 as a fill. Dark mode keeps the brand value untouched. */
-  --blume-accent: #00748a;
+  /* Brand teal is 1.8:1 on white, so light mode takes the same hue darker. */
+  --blume-accent: #006f85;
   --blume-accent-foreground: #ffffff;
+  --deckard-accent-soft: #e0f3f6;
 
-  /* Blue is the secondary. It fills at 4.9:1 under Ink. */
-  --blume-action: #3b82f6;
-  --blume-action-foreground: #0f172a;
+  --blume-action: #006f85;
+  --blume-action-foreground: #ffffff;
 
-  --blume-code-background: #ffffff;
-
-  /* Cyan is the third brand color. It owns the code-block markers, and the
-     focus ring below. On Surface it needs the same darkening as the accent. */
-  --blume-code-highlight: #00748a1a;
-  --blume-code-highlight-border: #00748a8c;
-  --blume-code-word: #00748a26;
-  --blume-code-word-border: #00748a80;
+  --blume-code-highlight: #006f851a;
+  --blume-code-highlight-border: #006f858c;
+  --blume-code-word: #006f8526;
+  --blume-code-word-border: #006f8580;
 
   --blume-radius: 0.625rem;
 }
 
 :root[data-theme="dark"] {
-  --blume-background: #0f172a;
-  --blume-foreground: #e2e8f0;
+  --blume-background: #080d10;
+  --blume-foreground: #f5f9fa;
+  --deckard-body: #c6d1d6;
+  --blume-muted-foreground: #96a6ae;
 
-  /* Graphite as given sits within 0.005 oklch L of Ink, so every raised surface
-     that reads it -- the active sidebar row, callouts, table headers, keyboard
-     chips, 27 usages in all -- dissolves into the page. This is Graphite's own
-     hue lifted to oklch L 0.255, which is the smallest step that makes a panel
-     visible without turning it into a second background. */
-  --blume-muted: #1b2332;
+  --blume-muted: #131c21;
+  --blume-code-background: #131c21;
+  --deckard-bar: #1c282e;
+  --blume-border: #2a383f;
 
-  /* Derived: Slate is 3.8:1 on Ink, which fails AA for body copy. This is
-     Slate's own hue at oklch L 0.72, which reads 7.2:1 on Ink and 7.2:1 on
-     Graphite. */
-  --blume-muted-foreground: #95a6bf;
-
-  /* Mist at full strength is a 14.5:1 hairline around every panel, which is far
-     too loud. Held at 16% it stays Mist and stays quiet. */
-  --blume-border: #e2e8f029;
-
-  /* Literal: Teal fill, Ink on top, 9.9:1 in both directions. */
   --blume-accent: #22d3ee;
-  --blume-accent-foreground: #0f172a;
+  --blume-accent-foreground: #080d10;
+  --deckard-accent-soft: #0d2c34;
 
-  --blume-action: #3b82f6;
-  --blume-action-foreground: #0f172a;
+  --blume-action: #22d3ee;
+  --blume-action-foreground: #080d10;
 
-  /* One step below the panel tone, so a code block inside a callout still
-     separates from it. Mist holds 13.4:1 on this. */
-  --blume-code-background: #181f2e;
+  --blume-code-highlight: #22d3ee24;
+  --blume-code-highlight-border: #22d3ee99;
+  --blume-code-word: #22d3ee38;
+  --blume-code-word-border: #22d3ee8c;
+}
 
-  --blume-code-highlight: #14f1d92e;
-  --blume-code-highlight-border: #14f1d999;
-  --blume-code-word: #14f1d938;
-  --blume-code-word-border: #14f1d98c;
+/* Blume sets running text in the label color. */
+.prose,
+.prose > p:first-of-type,
+[data-blume-callout] {
+  color: var(--deckard-body);
+}
+
+.prose :where(h4) {
+  color: var(--blume-foreground);
+}
+
+.prose :where(p, li, td, dd) a:not([data-blume-card]),
+[data-blume-callout] a {
+  color: var(--blume-accent);
+}
+
+/* The page the reader is on, in the sidebar. */
+[class*="blume-nav-"][aria-current="page"] {
+  color: var(--blume-accent);
+  background-color: var(--deckard-accent-soft);
+}
+
+[class*="blume-nav-"][aria-current="page"] svg,
+blume-toc a[aria-current="location"] {
+  color: var(--blume-accent);
+}
+
+/* Blume leaves code panels and table heads transparent. Inside tabs the tab
+   container owns the surface. */
+.prose pre.astro-code:not(blume-tabs *) {
+  background: var(--blume-code-background) !important;
+}
+
+.prose pre[data-language]:not(blume-tabs *)::before {
+  color: var(--deckard-body);
+  background: var(--deckard-bar);
+  border-start-start-radius: calc(var(--blume-radius) - 1px);
+  border-start-end-radius: calc(var(--blume-radius) - 1px);
+}
+
+.prose pre[data-language]:not(blume-tabs *) > button {
+  background: transparent;
+  border-color: transparent;
+}
+
+.blume-table-scroll thead {
+  background: var(--deckard-bar);
+}
+
+/* Inline code needs an edge, since a callout is the same shade. */
+.prose :not(pre) > code:not(:where([class~="not-prose"] *)) {
+  box-shadow: inset 0 0 0 1px var(--blume-border);
 }
 
 /* The display face carries h1. The headings under it use the body face. */
@@ -100,16 +129,8 @@ h6,
   letter-spacing: -0.03em;
 }
 
-/*
- * Cyan is the brand's focus color. It is 12.4:1 on Ink and 1.4:1 on Surface, so
- * light mode falls back to the darkened accent teal.
- */
 :focus-visible {
   outline-color: var(--blume-accent);
-}
-
-:root[data-theme="dark"] :focus-visible {
-  outline-color: #14f1d9;
 }
 
 /*
@@ -125,8 +146,8 @@ h6,
 }
 
 :root[data-theme="dark"] svg.deckard-icon {
-  --deckard-icon-surface: #0f172a;
-  --deckard-icon-ink: #e2e8f0;
+  --deckard-icon-surface: #080d10;
+  --deckard-icon-ink: #f5f9fa;
 }
 
 /* Orbitron, cut down to the letters in the wordmark. */
@@ -142,17 +163,17 @@ h6,
  * layout.Logo override. PageLayout does not forward layout overrides, so a
  * custom page and a docs page would otherwise render two different logos.
  */
-[data-blume-header] a:has(svg) {
+[data-blume-header] a:has(svg.deckard-icon) {
   gap: 0.625rem;
   font-weight: 500;
 }
 
-[data-blume-header] a svg {
+[data-blume-header] svg.deckard-icon {
   width: auto;
   height: 1.5rem;
 }
 
-[data-blume-header] a > span:not(:has(svg)) {
+[data-blume-header] a:has(svg.deckard-icon) > span:not(:has(svg)) {
   font-family: "Deckard Wordmark", var(--blume-font-display);
   font-size: 0.95rem;
   letter-spacing: 0.04em;
