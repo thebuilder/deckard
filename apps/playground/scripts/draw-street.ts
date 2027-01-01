@@ -1,7 +1,7 @@
 /*
  * The night street on the landing page's share card. Everything but the screen
  * is a shape against its light: towers, a speaker on the ledge of the screen,
- * and people under umbrellas.
+ * and a few people who stopped to watch.
  */
 
 const ink = "#05080b"
@@ -21,14 +21,16 @@ const person =
 const dome = "M-100 0 C-94 -52 -54 -82 -3 -86 L3 -86 C54 -82 94 -52 100 0"
 const umbrella = `${dome} Q83 -13 66 1 Q50 -13 33 2 Q16 -12 0 3 Q-16 -12 -33 2 Q-50 -13 -66 1 Q-83 -13 -100 0 Z`
 
-/* The distance between two people, for a size of 1. */
-const spacing = 205
-
-/* From the far side of the street to the near one. */
-const rows = [
-  { color: "#24160f", size: 0.16, y: 534 },
-  { color: "#140e0c", size: 0.25, y: 542 },
-  { color: ink, size: 0.46, y: 564 },
+/* The top of the head, and the size. The far ones stand in the haze. */
+const people = [
+  { color: "#1c110c", size: 0.2, x: 470, y: 530 },
+  { color: "#1c110c", size: 0.2, x: 506, y: 532 },
+  { color: "#1c110c", size: 0.21, umbrella: "plain", x: 716, y: 534 },
+  { color: "#1c110c", size: 0.2, x: 1010, y: 531 },
+  { color: ink, size: 0.4, umbrella: "lit", x: 232, y: 552 },
+  { color: ink, size: 0.38, x: 352, y: 562 },
+  { color: ink, size: 0.42, x: 600, y: 556 },
+  { color: ink, size: 0.4, umbrella: "plain", x: 912, y: 556 },
 ]
 
 /* Left, width, and top. */
@@ -83,46 +85,30 @@ function drawSign(x: number, y: number, color: string, bars: number[]) {
   return `<g filter="url(#neon)"><rect x="${x}" y="${y}" width="34" height="${bars.length * 21 + 9}" fill="none" stroke="${color}" stroke-width="2.5"/>${shapes.join("")}</g>`
 }
 
-function drawPerson(size: number, color: string, random: Random) {
-  const tilt = (random() - 0.5) * 14
-  const isLit = random() < 0.45
-  const rim = `fill="none" stroke="${amber}" stroke-width="${1.5 / size}"`
+function drawPerson({
+  color,
+  size,
+  umbrella: kind,
+  x,
+  y,
+}: (typeof people)[number]) {
+  const place = `transform="translate(${x} ${y}) scale(${size})"`
+  const rim = `fill="none" stroke="${amber}" stroke-width="${1.3 / size}"`
 
-  if (random() < 0.28) {
-    return `<path d="${person}" fill="${color}"/><path d="M-20 24 C-20 -2 20 -2 20 24" ${rim} opacity="0.7"/>`
+  if (!kind) {
+    return `<g ${place}><path d="${person}" fill="${color}"/></g>`
   }
 
-  const handle = isLit
-    ? `<rect x="33" y="4" width="10" height="110" fill="${cyan}" filter="url(#neon)"/><rect x="36" y="6" width="4" height="106" fill="#eafdff"/>`
-    : `<path d="M38 112 V4" stroke="${color}" stroke-width="5"/>`
+  const handle =
+    kind === "lit"
+      ? `<rect x="33" y="4" width="10" height="110" fill="${cyan}" filter="url(#neon)"/><rect x="36" y="6" width="4" height="106" fill="#eafdff"/>`
+      : `<path d="M38 112 V4" stroke="${color}" stroke-width="5"/>`
 
-  return `<path d="${person}" fill="${color}"/><g transform="rotate(${tilt} 38 100)">${handle}<path d="${umbrella}" transform="translate(22 2)" fill="${color}"/><path d="${dome}" transform="translate(22 2)" ${rim}/></g>`
-}
-
-function drawCrowd(width: number, random: Random) {
-  return rows.map(({ color, size, y }) => {
-    const people: string[] = []
-    const step = size * spacing
-
-    for (
-      let x = -step * random();
-      x < width + step;
-      x += step * (0.8 + random() * 0.5)
-    ) {
-      const scale = size * (0.92 + random() * 0.16)
-      const top = y + (random() - 0.5) * size * 40
-
-      people.push(
-        `<g transform="translate(${x} ${top}) scale(${scale})">${drawPerson(scale, color, random)}</g>`
-      )
-    }
-
-    return people.join("")
-  })
+  return `<g ${place}><path d="${person}" fill="${color}"/><g transform="rotate(5 38 100)">${handle}<path d="${umbrella}" transform="translate(22 2)" fill="${color}"/><path d="${dome}" transform="translate(22 2)" ${rim} opacity="0.8"/></g></g>`
 }
 
 function drawRain(width: number, height: number, random: Random) {
-  return Array.from({ length: 190 }, () => {
+  return Array.from({ length: 130 }, () => {
     const length = 14 + random() * 34
 
     return `<path d="M${random() * (width + 60)} ${random() * height} l${-length * 0.16} ${length}" stroke="#dff6fb" stroke-width="${0.6 + random() * 0.7}" opacity="${0.08 + random() * 0.22}"/>`
@@ -163,23 +149,17 @@ export function drawStreet({ height, screen, width }: Street) {
 
   const front = svg(`<defs>
     <filter id="neon" x="-400%" y="-50%" width="900%" height="200%"><feGaussianBlur result="blur" stdDeviation="5"/><feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <filter id="soft"><feGaussianBlur stdDeviation="16 5"/></filter>
-    <linearGradient id="beam" x1="1" x2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="34 4"/></filter>
     <linearGradient id="road" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a34e1f"/><stop offset="1" stop-color="#2a130b"/></linearGradient>
   </defs>
   ${drawSign(14, 142, cyan, [22, 12, 22, 14, 22, 10])}
   ${drawSign(1152, 88, red, [22, 14, 22, 12, 22, 16, 10])}
   <rect y="${ledge}" width="${width}" height="${height - ledge}" fill="#0a1014"/>
-  <rect x="${screen.left + screen.width * 0.36}" y="${ledge + 10}" width="${screen.width * 0.62}" height="${height - ledge}" fill="url(#road)" filter="url(#soft)"/>
-  <g transform="translate(${right - 92} 318) rotate(-4) scale(0.58)">
-    <path d="M-62 4 L-330 -20 V44 Z" fill="url(#beam)"/>
-    <path d="M-64 8 L-46 -2 L-20 -7 C-8 -22 18 -24 34 -10 L66 -14 L62 2 L66 8 L44 14 H-40 Z" fill="${ink}"/>
-    <circle cx="-60" cy="5" r="5" fill="#fff"/><rect x="56" y="-1" width="9" height="5" fill="${red}"/>
-  </g>
+  <path d="M${screen.left + screen.width * 0.42} ${ledge + 6} H${right - 30} L${right + 70} ${height + 40} H${screen.left + screen.width * 0.26} Z" fill="url(#road)" filter="url(#soft)"/>
   <g fill="${ink}"><rect x="${screen.left - 14}" y="${ledge - 2}" width="${screen.width + 28}" height="10"/><rect x="${screen.left}" y="${ledge - 15}" width="${screen.width}" height="2"/>${posts.join("")}</g>
   <path d="${speaker}" fill="${ink}" transform="translate(${right - 240} ${ledge - 1}) scale(1.25)"/>
   ${drawRain(width, height, random)}
-  ${drawCrowd(width, random).join("")}`)
+  ${people.map(drawPerson).join("")}`)
 
   return { behind, front }
 }
