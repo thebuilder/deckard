@@ -42,17 +42,17 @@ const html = `<!doctype html>
     height: ${card.height}px;
     overflow: hidden;
     font-family: Text, sans-serif;
-    color: #e2e8f0;
-    background: #0f172a;
+    color: #f5f9fa;
+    background: #080d10;
   }
   .brand { position: absolute; top: 64px; left: 72px; display: flex; gap: 16px; align-items: center; }
-  .brand svg { width: 44px; height: 44px; --deckard-icon-surface: #0f172a; --deckard-icon-ink: #e2e8f0; }
+  .brand svg { width: 44px; height: 44px; --deckard-icon-surface: #080d10; --deckard-icon-ink: #f5f9fa; }
   .brand span { font-family: Wordmark, sans-serif; font-size: 30px; font-weight: 500; letter-spacing: 0.04em; }
   h1 {
     position: absolute; left: 72px; bottom: 156px; width: 500px;
     font-size: 72px; font-weight: 650; line-height: 1.02; letter-spacing: -0.03em;
   }
-  p { position: absolute; left: 72px; bottom: 64px; width: 440px; font-size: 25px; line-height: 1.35; color: #a9b7cc; }
+  p { position: absolute; left: 72px; bottom: 64px; width: 440px; font-size: 25px; line-height: 1.35; color: #c6d1d6; }
   .iris { position: absolute; left: 535px; top: -115px; width: 860px; height: 860px; }
 </style>
 </head>

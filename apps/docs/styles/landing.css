@@ -135,7 +135,7 @@
   margin-block-start: 1.5rem;
   font-size: 1.125rem;
   line-height: 1.6;
-  color: var(--blume-muted-foreground);
+  color: var(--deckard-body);
   text-wrap: pretty;
 }
 
@@ -335,7 +335,7 @@
   margin-block-start: 1rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: var(--blume-muted-foreground);
+  color: var(--deckard-body);
   text-wrap: pretty;
 }
 
@@ -512,8 +512,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .demo-code .line {
-    transition: opacity 220ms ease;
+  .demo-code .line span {
+    transition: color 220ms ease;
   }
 }
 
