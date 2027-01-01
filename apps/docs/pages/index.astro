@@ -4,6 +4,7 @@ import { Code } from "astro:components"
 import data from "blume:data"
 import PageLayout from "blume/components/layout/PageLayout.astro"
 import presenterImage from "../assets/presenter.png"
+import DocsMenu from "../components/DocsMenu.astro"
 import HeroIris from "../components/HeroIris.astro"
 import LiveDeck from "../components/LiveDeck.astro"
 import SlidePatterns from "../components/SlidePatterns.astro"
@@ -72,6 +73,7 @@ const pageRules = demoSteps
   themeMode={config.theme.mode}
 >
   <style is:inline set:html={pageRules}></style>
+  <DocsMenu items={data.navigation.sidebar} />
 
   <div class="landing">
     <section class="hero">

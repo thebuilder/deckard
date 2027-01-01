@@ -1,0 +1,35 @@
+---
+import type { ComponentProps } from "astro/types"
+import NavTree from "blume/components/layout/NavTree.astro"
+
+/*
+ * The docs links for the menu a narrow screen opens on the landing page. Blume's
+ * PageLayout lists only the header tabs there and has no slot for more, so the
+ * script moves this list into the menu, in place of the tabs. Docs pages show
+ * the same tree.
+ */
+interface Props {
+  items: ComponentProps<typeof NavTree>["items"]
+}
+
+const { items } = Astro.props
+---
+
+<nav aria-label="Docs" data-docs-menu hidden>
+  <NavTree currentRoute="/" items={items} />
+</nav>
+
+<script>
+  // The client router fires this on the first load and after every swap.
+  document.addEventListener("astro:page-load", () => {
+    const menu = document.querySelector<HTMLElement>("[data-docs-menu]")
+    const drawer = document.querySelector("[data-blume-nav-drawer]")
+
+    if (!menu || !drawer || drawer.contains(menu)) {
+      return
+    }
+
+    drawer.querySelector("nav")?.replaceWith(menu)
+    menu.hidden = false
+  })
+</script>
