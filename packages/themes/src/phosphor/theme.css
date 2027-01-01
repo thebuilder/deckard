@@ -8,7 +8,7 @@
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 400 800;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
@@ -20,7 +20,7 @@
   font-family: "JetBrains Mono";
   font-style: normal;
   font-weight: 400 800;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
@@ -35,7 +35,7 @@
   font-family: "Doto";
   font-style: normal;
   font-weight: 900;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/doto-900-latin.woff2") format("woff2");
   unicode-range:
     U+0000-002B, U+002D, U+002F-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
@@ -47,7 +47,7 @@
   font-family: "Doto";
   font-style: normal;
   font-weight: 900;
-  font-display: swap;
+  font-display: block;
   src: url("../fonts/doto-900-latin-ext.woff2") format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,

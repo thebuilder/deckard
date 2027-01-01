@@ -11,6 +11,7 @@ import {
   resolveSwitchableTheme,
   themeSearchParam,
 } from "./deck-themes"
+import { loadThemeFonts } from "./theme-fonts"
 import {
   getServerThemeSwitchState,
   getThemeSwitchState,
@@ -40,15 +41,27 @@ function readColorMode(value: unknown) {
 
 let hasAnnounced = false
 
+async function announceReady(themeId: string | null) {
+  const theme = findSwitchableTheme(themeId)
+
+  await (theme ? loadThemeFonts(theme) : document.fonts.ready)
+  window.parent.postMessage({ type: "deckard:ready" }, "*")
+}
+
 /*
  * The docs site frames the deck and drives it from outside: a theme and a color
  * mode, posted as `{ type: "deckard:view", theme?, mode? }`, with any of the
  * options in deck-options.ts beside them. They change how this window draws the
  * deck and nothing more, so any origin may send them, and a value nothing ships
- * is ignored. The deck posts `{ type: "deckard:ready" }` to
- * the page around it once it is listening.
+ * is ignored. The deck posts `{ type: "deckard:ready" }` to the page around it
+ * once it is listening and the fonts of the theme it opens in have loaded.
  */
-function useViewMessages(setColorMode: (mode: string) => void) {
+function useViewMessages(
+  setColorMode: (mode: string) => void,
+  requestedThemeId: string | null
+) {
+  const openingThemeId = useRef(requestedThemeId)
+
   // next-themes hands out a new setter with every mode change.
   const latestSetColorMode = useRef(setColorMode)
 
@@ -90,7 +103,7 @@ function useViewMessages(setColorMode: (mode: string) => void) {
     // holds, which would undo a mode picked in the deck since.
     if (window.parent !== window && !hasAnnounced) {
       hasAnnounced = true
-      window.parent.postMessage({ type: "deckard:ready" }, "*")
+      announceReady(resolveThemeId(openingThemeId.current))
     }
 
     return () => {
@@ -107,7 +120,7 @@ function ThemeSwitchReader() {
   const { isFramed, themeId } = useThemeSwitch()
   const { setTheme: setColorMode } = useTheme()
 
-  useViewMessages(setColorMode)
+  useViewMessages(setColorMode, requested)
 
   useEffect(() => {
     updateDeckOptions(Object.fromEntries(searchParams))

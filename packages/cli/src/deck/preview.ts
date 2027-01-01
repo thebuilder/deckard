@@ -380,8 +380,8 @@ export async function openSlide(
     )
   }
 
-  // A theme can self-host its typeface, and font-display: swap paints the
-  // fallback first. Every capture below measures or photographs the slide, so
+  // A theme can self-host its typeface, and its text is missing or in a fallback
+  // until the file arrives. Every capture below measures or photographs the slide, so
   // both have to wait for the real face to land or they record the wrong metrics.
   await page.evaluate(() => document.fonts.ready)
   await page.waitForTimeout(80)

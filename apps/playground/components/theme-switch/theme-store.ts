@@ -1,6 +1,7 @@
 "use client"
 
 import { findSwitchableTheme, themeStorageKey } from "./deck-themes"
+import { loadThemeFonts } from "./theme-fonts"
 
 interface ThemeSwitchState {
   /**
@@ -58,8 +59,21 @@ export function publishThemeSwitch(next: ThemeSwitchState) {
   }
 }
 
-export function selectThemeId(themeId: string) {
-  publishThemeSwitch({ ...state, themeId })
+let latestSelection = ""
+
+/** Switches once the theme's fonts are in. A later pick replaces a waiting one. */
+export async function selectThemeId(themeId: string) {
+  const theme = findSwitchableTheme(themeId)
+
+  latestSelection = themeId
+
+  if (theme) {
+    await loadThemeFonts(theme)
+  }
+
+  if (latestSelection === themeId) {
+    publishThemeSwitch({ ...state, themeId })
+  }
 }
 
 /*
