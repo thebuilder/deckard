@@ -1,7 +1,7 @@
 # Deckard
 
-Presentations built out of React components: fixed layouts, speaker notes,
-themes, and PDF export.
+A slide framework for Next.js. Your components run on the slide, so you can demo
+without switching tabs.
 
 A deck is a Next.js app, and a slide is a React component. A chart, a live demo,
 a form, or an awaited database query goes on a slide the same way it goes on a

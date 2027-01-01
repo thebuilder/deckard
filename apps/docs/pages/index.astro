@@ -67,11 +67,12 @@ const pageRules = demoSteps
   navigation={data.navigation}
   ogEnabled={config.og.enabled}
   ogImage={`${config.site}/social/home.png`}
-  ogImageAlt="Deckard, a Next.js framework for presentations. The source of a slide titled Slides are React components, beside the slide it renders, with two other themes behind it."
+  ogImageAlt="Deckard, React slides for Next.js. A speaker on stage in front of a full hall, under a giant slide that says Put React on the big screen."
   ogImageSize={{ height: 630, width: 1200 }}
   page={{
-    description: `Build presentations in React from editable slide patterns, with a fixed ${canvasSize} canvas, presenter tools, themes, and PDF export.`,
-    title: "Deckard, presentations built with React",
+    description:
+      "A slide framework for Next.js. Your components run on the slide, so you can demo without switching tabs. Themes, speaker notes, and PDF export included.",
+    title: "Deckard, React slides for Next.js",
   }}
   searchEnabled={config.search.enabled}
   site={{ description: config.description, title: config.title }}
@@ -87,10 +88,10 @@ const pageRules = demoSteps
       <HeroCity />
 
       <div class="hero-copy" data-hero-copy>
-        <h1 class="hero-title">Slides are React components</h1>
+        <h1 class="hero-title">Put React on the big screen</h1>
         <p class="hero-lead">
-          Build a deck in Next.js with your own components, present it from the
-          browser, and export a PDF.
+          A slide framework for Next.js. Your components run on the slide, so
+          you can demo without switching tabs.
         </p>
 
         <div class="install">

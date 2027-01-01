@@ -76,7 +76,7 @@ export const cityStills = {
     width: 392,
   },
   56: {
-    copy: { bottom: 430, right: 410, top: 88 },
+    copy: { bottom: 455, right: 410, top: 88 },
     height: 768,
     width: 430,
   },
@@ -91,27 +91,27 @@ export const cityStills = {
     width: 768,
   },
   133: {
-    copy: { bottom: 763, right: 467, top: 280 },
+    copy: { bottom: 763, right: 467, top: 339 },
     height: 812,
     width: 1080,
   },
   160: {
-    copy: { bottom: 752, right: 525, top: 263 },
+    copy: { bottom: 752, right: 525, top: 334 },
     height: 800,
     width: 1280,
   },
   180: {
-    copy: { bottom: 752, right: 570, top: 266 },
+    copy: { bottom: 752, right: 570, top: 343 },
     height: 800,
     width: 1440,
   },
   205: {
-    copy: { bottom: 752, right: 576, top: 266 },
+    copy: { bottom: 752, right: 576, top: 343 },
     height: 800,
     width: 1640,
   },
   235: {
-    copy: { bottom: 768, right: 576, top: 282 },
+    copy: { bottom: 768, right: 576, top: 359 },
     height: 817,
     width: 1920,
   },

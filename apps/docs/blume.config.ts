@@ -13,7 +13,7 @@ export default defineConfig({
     site: "https://deckard.thebuilder.dk",
   },
   description:
-    "Next.js presentations built from editable slide patterns, with presenter tools, themes, and PDF export.",
+    "A slide framework for Next.js. Your components run on the slide, with themes, speaker notes, and PDF export.",
   github: {
     branch: "main",
     dir: "apps/docs",
