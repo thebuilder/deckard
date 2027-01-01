@@ -17,31 +17,33 @@ const { column = "What it controls", group } = Astro.props
 const rows = slideTokenRows(group)
 ---
 
-<table>
-  <thead>
-    <tr>
-      <th>Token</th>
-      <th>Default</th>
-      <th>{column}</th>
-    </tr>
-  </thead>
-  <tbody>
-    {
-      rows.map((row) => (
-        <tr>
-          <td>
-            <code>--{row.name}</code>
-          </td>
-          <td>
-            <code>{row.value}</code>
-          </td>
-          <td>
-            {splitNote(row.note).map((part) =>
-              part.code ? <code>{part.text}</code> : part.text
-            )}
-          </td>
-        </tr>
-      ))
-    }
-  </tbody>
-</table>
+<div class="blume-table-scroll" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th>Token</th>
+        <th>Default</th>
+        <th>{column}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr>
+            <td>
+              <code>--{row.name}</code>
+            </td>
+            <td>
+              <code>{row.value}</code>
+            </td>
+            <td>
+              {splitNote(row.note).map((part) =>
+                part.code ? <code>{part.text}</code> : part.text
+              )}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

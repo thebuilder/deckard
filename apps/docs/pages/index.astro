@@ -29,7 +29,7 @@ const presenterAlt =
   "The presenter window: a timer and a clock, a preview of the next step, the deck listed by title with the current slide picked out, the slide itself, and the speaker notes under it."
 
 // Shiki emits one <span class="line"> per line. Numbering them is what lets the
-// generated rules below light one slide object and dim the rest, with no script.
+// generated rules below color one slide object and gray the rest, with no script.
 const numberLines = {
   line(node: { properties: Record<string, unknown> }, line: number) {
     node.properties["data-line"] = String(line)
@@ -45,7 +45,7 @@ const pageRules = demoSteps
     const active = `.demo:has(${id}:checked)`
 
     return [
-      `${active} .line:not(${range}) { opacity: 0.6 }`,
+      `${active} .line:not(${range}) span { color: var(--blume-muted-foreground) !important }`,
       `${active} .demo-slide[data-step="${index + 1}"] { display: block }`,
       
     ].join("\n")

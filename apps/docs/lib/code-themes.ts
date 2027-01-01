@@ -1,7 +1,8 @@
 /*
  * The syntax colors, for the docs pages and the landing page. They come from
  * the landing page's iris: teal, copper, green, and blue. theme.css paints the
- * panel under them, and every color reads at 4.5:1 or better on it.
+ * panel under them from --blume-code-background, so keep the two backgrounds
+ * here level with it.
  */
 interface SyntaxColors {
   comment: string
@@ -40,11 +41,20 @@ function codeTheme(
         settings: { foreground: colors.punctuation },
       },
       {
+        scope: ["meta.template.expression"],
+        settings: { foreground: colors.foreground },
+      },
+      {
         scope: ["comment", "punctuation.definition.comment"],
         settings: { foreground: colors.comment },
       },
       {
-        scope: ["keyword", "storage", "variable.language"],
+        scope: [
+          "keyword",
+          "storage",
+          "variable.language",
+          "punctuation.definition.keyword",
+        ],
         settings: { foreground: colors.keyword },
       },
       {
@@ -58,6 +68,7 @@ function codeTheme(
           "constant.other.option",
           "keyword.other.unit",
           "support.constant",
+          "punctuation.definition.constant",
         ],
         settings: { foreground: colors.constant },
       },
@@ -82,6 +93,8 @@ function codeTheme(
           "entity.other.inherited-class",
           "support.type",
           "variable.css",
+          "variable.argument.css",
+          "entity.other.attribute-name punctuation.definition.entity",
         ],
         settings: { foreground: colors.type },
       },

@@ -512,8 +512,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .demo-code .line {
-    transition: opacity 220ms ease;
+  .demo-code .line span {
+    transition: color 220ms ease;
   }
 }
 
