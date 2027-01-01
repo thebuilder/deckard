@@ -4,11 +4,11 @@ import type { Browser } from "playwright"
 import { chromium } from "playwright"
 import sharp from "sharp"
 import { canvasConfig } from "../deck/canvas-config.ts"
-import { drawHall } from "./draw-hall.ts"
+import { drawStreet } from "./draw-street.ts"
 
 /*
- * The landing page's share card: its headline on a slide, seen from the back of
- * a full hall. The playground renders the slide, so it has to be running.
+ * The landing page's share card: its headline on a slide, on a screen above a
+ * street at night. The playground renders the slide, so it has to be running.
  */
 
 const origin = process.argv[2] ?? "http://localhost:3000"
@@ -27,12 +27,12 @@ const drawScale = 2
 const title = "Put React on the big screen"
 const theme = "atelier"
 
-/* The theme with the accent of the site, as customizeTheme would set it. */
+/* The theme in the orange of a city at night, as customizeTheme would set it. */
 const accentStyles =
-  ".atelier-theme.atelier-theme { --primary: #22d3ee; --primary-foreground: #0b0c0f; }"
+  ".atelier-theme.atelier-theme { --primary: #ff8a3d; --primary-foreground: #0b0c0f; }"
 
-/* The hall covers the lower edge of the slide. */
-const stage = 502
+/* The ledge of the screen covers the lower edge of the slide. */
+const screen = { height: 482, left: 98, top: 22, width: 1004 }
 
 async function dataUrl(file: string, type: string) {
   return `data:${type};base64,${(await readFile(file)).toString("base64")}`
@@ -102,6 +102,7 @@ const browser = await chromium.launch()
 
 try {
   const slide = await drawSlide(browser)
+  const street = drawStreet({ ...card, screen })
   const html = `<!doctype html>
 <html>
 <head>
@@ -110,17 +111,21 @@ try {
   @font-face { font-family: Text; src: url(${textFont}); font-weight: 400 900; }
   * { box-sizing: border-box; margin: 0; }
   body { position: relative; width: ${card.width}px; height: ${card.height}px; overflow: hidden; }
-  body > img { position: absolute; top: -22px; left: -10px; width: 1290px; }
-  body > svg { position: absolute; inset: 0; }
-  .brand { position: absolute; top: 336px; left: 88px; display: flex; gap: 16px; align-items: center; color: #f5f9fa; }
-  .brand svg { width: 52px; height: 52px; --deckard-icon-surface: #0a0b0e; --deckard-icon-ink: #f5f9fa; }
-  .brand span { font-family: Wordmark, sans-serif; font-size: 39px; font-weight: 500; letter-spacing: 0.04em; }
-  p { position: absolute; top: 402px; left: 88px; font: 500 34px/1.1 Text, sans-serif; color: #f5f9fa; }
+  body > * { position: absolute; }
+  body > svg { inset: 0; }
+  .screen { top: ${screen.top}px; left: ${screen.left}px; width: ${screen.width}px; height: ${screen.height}px; overflow: hidden; box-shadow: 0 0 0 7px #07090c, 0 0 0 8.5px #6b3315; }
+  .screen img { display: block; width: 100%; }
+  .screen::after { position: absolute; inset: 0; content: ""; background: linear-gradient(#0000 65%, #2a0f0499); }
+  .brand { top: 322px; left: 168px; display: flex; gap: 14px; align-items: center; color: #f5f9fa; }
+  .brand svg { width: 48px; height: 48px; --deckard-icon-surface: #0a0b0e; --deckard-icon-ink: #f5f9fa; }
+  .brand span { font-family: Wordmark, sans-serif; font-size: 36px; font-weight: 500; letter-spacing: 0.04em; }
+  p { top: 383px; left: 168px; font: 500 30px/1.12 Text, sans-serif; color: #f5f9fa; }
 </style>
 </head>
 <body>
-  <img alt="" src="${slide}">
-  ${drawHall({ ...card, stage })}
+  ${street.behind}
+  <div class="screen"><img alt="" src="${slide}"></div>
+  ${street.front}
   <div class="brand">${mark}<span>Deckard</span></div>
   <p>React slides<br>for Next.js</p>
 </body>
