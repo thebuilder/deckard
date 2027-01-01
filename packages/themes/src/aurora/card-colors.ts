@@ -5,7 +5,7 @@ export const cardColors = {
     accent: "#65e4c9",
     background: "#041115",
     foreground: "#eef7f5",
-    muted: "#a5b9b8",
+    muted: "#aabebd",
   },
   light: {
     accent: "#00665b",
@@ -17,4 +17,4 @@ export const cardColors = {
 
 // The first family --slide-font-heading names, or undefined when it names a
 // variable the theme index resolves instead.
-export const cardFontFamily = "Space Grotesk"
+export const cardFontFamily = "Manrope"

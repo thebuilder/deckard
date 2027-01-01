@@ -233,12 +233,25 @@ function parseColor(declaration: string): number[] | null {
   return parsed
 }
 
+const lightDarkPattern = /light-dark\(\s*([^\s,()]+)\s*,\s*([^\s,()]+)\s*\)/gu
+
+// A customized accent is a light-dark() pair, and the probe has no color scheme
+// to pick a side by.
+function pickScheme(declaration: string, colorScheme: string) {
+  return declaration.replace(
+    lightDarkPattern,
+    colorScheme === "dark" ? "$2" : "$1"
+  )
+}
+
 function readColors(canvas: HTMLCanvasElement): number[] | null {
   const style = getComputedStyle(canvas)
   const channels: number[] = []
 
   for (const [index, token] of colorTokens.entries()) {
-    const color = parseColor(style.getPropertyValue(token))
+    const color = parseColor(
+      pickScheme(style.getPropertyValue(token), style.colorScheme)
+    )
 
     if (color) {
       channels.push(...color)

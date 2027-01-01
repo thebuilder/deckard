@@ -4,7 +4,7 @@ import path from "node:path"
 import type { SlideTheme } from "@thebuilder/deckard-core"
 import type { ParsedArgs } from "../args.ts"
 import { stringFlag } from "../args.ts"
-import { loadDeck } from "../deck/deck-module.ts"
+import { loadBuiltInTheme, loadDeck } from "../deck/deck-module.ts"
 import {
   applyLocalTheme,
   deckSourcePath,
@@ -261,6 +261,9 @@ async function ejectTheme(args: ParsedArgs): Promise<void> {
     )
   }
 
+  // customizeTheme stays in deck.ts, so the copy starts from the theme as shipped.
+  const theme = deck.theme.accent ? await loadBuiltInTheme(name) : deck.theme
+
   fs.mkdirSync(projectPath(localThemeDirectory), { recursive: true })
 
   const document = readAsset(name, "THEME.md")
@@ -276,9 +279,7 @@ async function ejectTheme(args: ParsedArgs): Promise<void> {
   )
   fs.writeFileSync(
     projectPath(localThemeDirectory, "index.ts"),
-    themeEntry(
-      renamed ? { ...deck.theme, className: `${as}-theme`, id: as } : deck.theme
-    )
+    themeEntry(renamed ? { ...theme, className: `${as}-theme`, id: as } : theme)
   )
   fs.writeFileSync(projectPath(deckSourcePath), applyLocalTheme(source))
 

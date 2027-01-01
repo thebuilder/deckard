@@ -13,6 +13,8 @@ const localThemeSpecifier = "@/deck/theme"
 const importLinePattern = /^import\s.+?\sfrom\s+"([^"]+)"\r?\n/gm
 const namedImportPattern = /\{\s*([\w$]+)(?:\s+as\s+([\w$]+))?\s*\}/u
 const themePropertyPattern = /^(\s*)theme(?::\s*[\w$]+)?,$/mu
+// theme: customizeTheme(atelier, { ... }), up to the theme it is handed.
+const customizedThemePattern = /^(\s*theme:\s*customizeTheme\(\s*)[\w$]+/mu
 const specifierPattern = /\sfrom\s+"([^"]+)"/
 
 interface ImportLine {
@@ -111,6 +113,14 @@ function withImport(source: string, line: string): string {
 }
 
 function withThemeProperty(source: string, value: string): string {
+  // The deck keeps the accent and the artwork it set, on the new theme.
+  if (customizedThemePattern.test(source)) {
+    return source.replace(
+      customizedThemePattern,
+      (_match, call: string) => call + value
+    )
+  }
+
   if (!themePropertyPattern.test(source)) {
     throw new Error(
       "deck/deck.ts does not pass a theme to defineDeck, so there is nothing to rewrite. Add `theme` to the call and try again."

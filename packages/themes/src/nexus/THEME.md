@@ -1,8 +1,9 @@
 # Nexus theme
 
-An instrument panel. Figures sit in housings under a tick scale, and meters are
-cut into segments. Dark mode is blue-black with an amber accent, and light mode
-is cool gray with burnt orange. Surfaces are flat with thin borders and nearly
+A precision instrument, seen from close up. One dial of fine ticks is larger than
+the slide, so most slides show an arc of it, with a single hand in the accent. Each
+layout sets the dial in another place. Dark mode is blue-black with an orange hand,
+and light mode is a white enamel face with burnt orange. Surfaces are flat with
 square corners. The theme opens in dark.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
@@ -12,13 +13,13 @@ the presenter window use the app's own tokens and are not affected.
 
 ## Typography
 
-Orbitron for headings and figures, IBM Plex Sans for body, IBM Plex Mono for
-units, times, and code. `theme.css` loads the files from `../fonts/`, so no font
-host is called. The licenses are SIL OFL 1.1, next to the files:
-`orbitron.OFL.txt`, `ibm-plex-sans.OFL.txt`, `ibm-plex-mono.OFL.txt`.
+Saira in a light, slightly condensed cut for headings and figures, IBM Plex Sans
+for body, IBM Plex Mono for units, times, and code. `theme.css` loads the files
+from `../fonts/`, so no font host is called. The licenses are SIL OFL 1.1, next to
+the files: `saira.OFL.txt`, `ibm-plex-sans.OFL.txt`, `ibm-plex-mono.OFL.txt`.
 
-Orbitron is wide. Keep headlines short, and run `deckard check-overflow` after
-writing one. Statements and quotations are set in IBM Plex Sans.
+Saira is narrow, so a headline holds more words than in most themes. Use a weight
+of 400 or more when you set it below `--slide-subheading-size`.
 
 | Token                      | Used by                                 |
 | -------------------------- | --------------------------------------- |
@@ -37,40 +38,72 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 ## Backgrounds
 
-- `default`: the flat sheet.
-- `grid`: a fine grid with a stronger line at every fifth cell, in
-  `--slide-grid-color` and `--slide-grid-major`.
-- `spotlight`: the card color, with a tick scale down the left edge.
+- `default`: the sheet, with the dial at the left edge. A slide with figures or a
+  timeline has it across the middle as a shallow dome, set low enough for a title
+  of three lines.
+- `grid`: vertical lines in `--slide-grid-color`, with no dial.
+- `spotlight`: the card color, with the dial.
 - `accent`: the accent color across the canvas, with the text in
-  `--primary-foreground`.
+  `--primary-foreground` and the dial cut into it.
 - `none`: nothing.
 
 `hero` and `statement` paint `default`, `breaker` paints `spotlight`, and
-`closing` paints `accent`.
+`closing` paints `accent`. The role still sets where the dial is. A hero without
+a role gets the dial of an opener.
 
 ## Blocks
 
-- Columns, contents lists, logs, and rails open on a line in the accent.
-- The sentence under a title moves to the right of it, in small type.
-- Each figure in a `StatGrid` has a housing of its own, with a tick scale at the
-  top and the caption at the bottom.
-- Meters and `Timeline` markers are cut into segments.
-- Cards have a bar along the top edge. The accent card's bar, border, and tint are
-  in the accent.
+- A hero with a rail sets the rail in one row along the foot of the slide.
+- Figures hang under the dome in large, thin numerals, and the outer ones hang
+  lower. A `Timeline` follows the same curve.
+- Cards are plates with a scale along the top edge and their text under it.
+  The accent card is filled with the accent.
+- Each row of a `ContentsList` has a line that points to the dial.
+- Columns in a `ColumnGrid` are divided by lines that run to the foot of the slide.
+- Code in a `CodeSplitSlide` or a `FocusSlide` is a plate with the scale down its
+  edge, one long tick to a line. Notes start level with the top of the plate. The
+  type steps down as the code gets longer.
+- The highlighted table row is filled with the accent.
+- A meter is a length of the scale, lit as far as its value. Figures with a meter are
+  smaller, which leaves room for it under the dome.
 
 ## Header and footer
 
-The deck name and the current slide number are in the accent. Progress runs
-along the top edge of the footer. `--slide-chrome-size` and
-`--slide-chrome-foreground` set the size and color.
+Both strips have no rules. On a content slide the dial shows the progress: the hand
+moves along the arc as the deck advances, and the ticks behind it are lit. Role
+slides and slides with no dial show a line along the bottom edge.
+`--slide-chrome-size` and `--slide-chrome-foreground` set the size and color.
+
+With progress off, the hand rests in the middle of its travel.
+
+## Options
+
+`customizeTheme` sets these for a whole deck.
+
+- `art: "quiet"` keeps a small dial in the corner of role slides and removes it
+  from content, which then uses the full width. Progress is a line.
+- `art: "off"` removes the dial, and sets titles and quotations larger across the
+  width of the slide. The scale on a card or a meter becomes a line.
+- `accent` recolors the hand, the lit ticks, the accent card, and the accent
+  field. Areas keep a pale accent as picked, and letters are darkened until they
+  read.
 
 ## Tokens only this theme has
 
-- `--nexus-track`: the empty part of a meter, and the bar over a card.
-- `--nexus-tick`: the color of the tick scale.
-- `--nexus-scale`, `--nexus-scale-block`: the scale itself, along a row and down a
-  column, as `background` values.
-- `--slide-grid-major`: the stronger grid lines.
+- `--nexus-x`, `--nexus-y`, `--nexus-r`: the center of the dial and its radius, in
+  canvas pixels.
+- `--nexus-from`, `--nexus-to`: where the hand starts and ends, in degrees
+  clockwise from twelve.
+- `--nexus-reach`: how far in from the rim the hand goes.
+- `--nexus-hand-ink`: the color of the hand, the lit ticks, and a finished step. In
+  dark mode an accent with no hue becomes near white here, so the hand stays
+  brighter than the other ticks.
+- `--nexus-clear`: a mask that fades the ticks where text sits on them.
+- `--nexus-inset`: the left margin, wide enough to clear the dial.
+- `--nexus-tick`, `--nexus-sheen`, `--nexus-shade`: the ink of the ticks, the
+  brushed light on the face, and the shadow around the rim.
+- `--nexus-scale`: the straight scale on cards and meters, as a `background`
+  value.
 
 ## Changing it
 

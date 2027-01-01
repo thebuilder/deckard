@@ -15,6 +15,16 @@ export const deck = defineDeck({
 })
 ```
 
+Set your own accent color, or show less of a theme's artwork:
+
+```ts
+import { customizeTheme } from "@thebuilder/deckard-core"
+
+theme: customizeTheme(phosphor, { accent: "#0b5fff", art: "quiet" })
+```
+
+`art` is `"full"`, `"quiet"`, or `"off"`.
+
 Every theme is on the [theme gallery](https://deckard.thebuilder.dk/themes), in light and dark.
 
 ## Make it yours

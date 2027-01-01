@@ -5,11 +5,11 @@
  * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
-  font-family: "Source Serif 4";
+  font-family: "Roboto Serif";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 800;
   font-display: swap;
-  src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
+  src: url("../fonts/roboto-serif-800-latin.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
@@ -17,11 +17,11 @@
 }
 
 @font-face {
-  font-family: "Source Serif 4";
+  font-family: "Roboto Serif";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 800;
   font-display: swap;
-  src: url("../fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  src: url("../fonts/roboto-serif-800-latin-ext.woff2") format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -29,11 +29,11 @@
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  font-style: italic;
+  font-family: Newsreader;
+  font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/source-serif-4-italic-latin.woff2") format("woff2");
+  src: url("../fonts/newsreader-latin.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
@@ -41,11 +41,11 @@
 }
 
 @font-face {
-  font-family: "Source Serif 4";
-  font-style: italic;
+  font-family: Newsreader;
+  font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/source-serif-4-italic-latin-ext.woff2") format("woff2");
+  src: url("../fonts/newsreader-latin-ext.woff2") format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -53,11 +53,11 @@
 }
 
 @font-face {
-  font-family: "Public Sans";
-  font-style: normal;
-  font-weight: 300 700;
+  font-family: Newsreader;
+  font-style: italic;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/public-sans-latin.woff2") format("woff2");
+  src: url("../fonts/newsreader-italic-latin.woff2") format("woff2");
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
@@ -65,11 +65,11 @@
 }
 
 @font-face {
-  font-family: "Public Sans";
-  font-style: normal;
-  font-weight: 300 700;
+  font-family: Newsreader;
+  font-style: italic;
+  font-weight: 400 700;
   font-display: swap;
-  src: url("../fonts/public-sans-latin-ext.woff2") format("woff2");
+  src: url("../fonts/newsreader-italic-latin-ext.woff2") format("woff2");
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
     U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
@@ -125,129 +125,165 @@
 }
 
 .ledger-theme {
-  --background: oklch(0.982 0.008 88);
-  --foreground: oklch(0.225 0.018 60);
-  --card: oklch(0.955 0.012 88);
-  --card-foreground: oklch(0.225 0.018 60);
-  --popover: oklch(0.955 0.012 88);
-  --popover-foreground: oklch(0.225 0.018 60);
-  --primary: oklch(0.475 0.145 28);
-  --primary-foreground: oklch(0.985 0.008 88);
-  --secondary: oklch(0.915 0.016 85);
-  --secondary-foreground: oklch(0.225 0.018 60);
-  --muted: oklch(0.955 0.012 88);
-  --muted-foreground: oklch(0.475 0.018 60);
-  --accent: oklch(0.915 0.016 85);
-  --accent-foreground: oklch(0.32 0.09 28);
-  --destructive: oklch(0.52 0.19 27);
-  --border: oklch(0.845 0.012 80);
-  --input: oklch(0.845 0.012 80);
-  --ring: oklch(0.475 0.145 28);
+  --background: oklch(0.945 0.004 235);
+  --foreground: oklch(0.17 0.006 260);
+  --card: oklch(0.905 0.005 235);
+  --card-foreground: oklch(0.17 0.006 260);
+  --popover: oklch(0.975 0.003 235);
+  --popover-foreground: oklch(0.17 0.006 260);
+  --primary: oklch(0.53 0.225 3);
+  --primary-foreground: oklch(0.985 0.002 235);
+  --secondary: oklch(0.875 0.005 235);
+  --secondary-foreground: oklch(0.17 0.006 260);
+  --muted: oklch(0.905 0.005 235);
+  --muted-foreground: oklch(0.37 0.008 260);
+  --accent: oklch(0.875 0.005 235);
+  --accent-foreground: oklch(0.17 0.006 260);
+  --destructive: oklch(0.5 0.2 27);
+  --border: oklch(0.68 0.006 250);
+  --input: oklch(0.68 0.006 250);
+  --ring: oklch(0.53 0.225 3);
   --radius: 0rem;
 
   --slide-font-heading:
-    "Source Serif 4", ui-serif, Georgia, "Iowan Old Style", "Times New Roman",
-    serif;
+    "Roboto Serif", ui-serif, "Times New Roman", Georgia, serif;
   --slide-font-body:
-    "Public Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto,
-    "Helvetica Neue", sans-serif;
+    "Newsreader", ui-serif, Georgia, "Iowan Old Style", "Times New Roman", serif;
   --slide-font-mono:
     "IBM Plex Mono", var(--font-mono, ui-monospace), ui-monospace,
     SFMono-Regular, Menlo, Consolas, monospace;
 
-  --slide-padding-inline: 8rem;
-  --slide-padding-block: 6.5rem;
-  --slide-content-gap: 2.75rem;
-  --slide-item-gap: 1.625rem;
-  --slide-rail-size: 26.5rem;
+  --slide-padding-inline: 6rem;
+  --slide-padding-block: 4rem;
+  --slide-header-space: 6.5rem;
+  --slide-footer-space: 5.5rem;
+  --slide-content-gap: 2rem;
+  --slide-item-gap: 1.25rem;
 
-  --slide-title-size: 7.75rem;
-  --slide-heading-size: 4.875rem;
-  --slide-subheading-size: 2.75rem;
-  --slide-lead-size: 2.75rem;
-  --slide-body-size: 2.0625rem;
-  --slide-code-size: 1.9375rem;
-  --slide-support-size: 1.75rem;
-  --slide-label-size: 1.5rem;
+  --slide-title-size: 10.25rem;
+  --slide-heading-size: 7rem;
+  --slide-subheading-size: 3.75rem;
+  --slide-lead-size: 2.875rem;
+  --slide-body-size: 2.5rem;
+  --slide-code-size: 1.75rem;
+  --slide-support-size: 2.125rem;
+  --slide-label-size: 1.625rem;
 
-  --slide-figure-size: 8.75rem;
-  --slide-figure-unit-size: 3.5rem;
+  --slide-figure-size: 14rem;
+  --slide-figure-unit-size: 4.5rem;
+  --slide-meter-size: 1.5rem;
 
   --slide-radius: 0rem;
   --slide-radius-lg: 0rem;
-  --slide-surface: oklch(0.955 0.012 88 / 70%);
-  --slide-surface-muted: oklch(0.915 0.016 85 / 55%);
-  --slide-surface-border: oklch(0.755 0.016 78);
+  --slide-surface: oklch(0.975 0.003 235);
+  --slide-surface-muted: oklch(0.905 0.005 235);
+  --slide-surface-border: oklch(0.17 0.006 260);
   --slide-surface-shadow: none;
-  --slide-grid-color: oklch(0.42 0.02 60 / 15%);
-  --slide-hatch: repeating-linear-gradient(
-    135deg,
-    var(--slide-grid-color) 0 22px,
-    transparent 22px 44px
+  --slide-accent-soft: color-mix(in oklab, var(--primary) 14%, transparent);
+  --slide-grid-color: oklch(0.17 0.006 260 / 16%);
+  --slide-grid-size: 4rem;
+  --slide-rule: oklch(0.17 0.006 260);
+
+  /* The black plate and the spot plate. The black one prints on top. */
+  --ledger-ink: var(--foreground);
+  --ledger-spot: var(--slide-accent-fill);
+
+  /* A section break is a page printed solid. */
+  --ledger-solid: oklch(0.17 0.006 260);
+  --ledger-reverse: oklch(0.945 0.004 235);
+  --ledger-overprint: oklch(0.17 0.006 260);
+
+  /* A thick rule with a thin one under it, as a background. */
+  --ledger-rule: 0.25rem;
+  --ledger-scotch: linear-gradient(
+    to bottom,
+    var(--foreground) 0 0.875rem,
+    transparent 0 1.25rem,
+    var(--foreground) 0 1.4375rem,
+    transparent 0
   );
-  --slide-grid-size: 2.5rem;
-  --slide-rule: oklch(0.225 0.018 60 / 70%);
-  --slide-margin-rule: oklch(0.475 0.145 28 / 32%);
-  --ledger-double: 6px double var(--foreground);
+  --ledger-scotch-space: 1.4375rem;
 
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: var(--slide-rule);
-  --slide-chrome-size: 1.5rem;
+  --slide-chrome-border: transparent;
+  --slide-chrome-size: 1.625rem;
   --slide-chrome-tracking: 0;
-  --slide-chrome-gap: 1.5rem;
   --slide-progress-track: transparent;
-  --slide-progress-fill: transparent;
+  --slide-progress-fill: var(--slide-accent-fill);
   color-scheme: light;
 }
+
+/* Dark mode is the negative of the page. */
 
 .ledger-theme:where(.dark, .dark *):where(
   :not([data-slide-color-mode="light"])
 ),
 .ledger-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.185 0.012 60);
-  --foreground: oklch(0.955 0.012 88);
-  --card: oklch(0.225 0.014 60);
-  --card-foreground: oklch(0.955 0.012 88);
-  --popover: oklch(0.225 0.014 60);
-  --popover-foreground: oklch(0.955 0.012 88);
-  --primary: oklch(0.67 0.125 24);
-  --primary-foreground: oklch(0.17 0.02 28);
-  --secondary: oklch(0.285 0.016 60);
-  --secondary-foreground: oklch(0.955 0.012 88);
-  --muted: oklch(0.285 0.016 60);
-  --muted-foreground: oklch(0.705 0.014 80);
-  --accent: oklch(0.285 0.016 60);
-  --accent-foreground: oklch(0.84 0.09 30);
-  --destructive: oklch(0.68 0.18 27);
-  --border: oklch(0.335 0.014 70);
-  --input: oklch(0.335 0.014 70);
-  --ring: oklch(0.67 0.125 24);
+  --background: oklch(0.165 0.005 260);
+  --foreground: oklch(0.95 0.004 235);
+  --card: oklch(0.23 0.006 260);
+  --card-foreground: oklch(0.95 0.004 235);
+  --popover: oklch(0.23 0.006 260);
+  --popover-foreground: oklch(0.95 0.004 235);
+  --primary: oklch(0.72 0.185 2);
+  --primary-foreground: oklch(0.165 0.005 260);
+  --secondary: oklch(0.29 0.007 260);
+  --secondary-foreground: oklch(0.95 0.004 235);
+  --muted: oklch(0.23 0.006 260);
+  --muted-foreground: oklch(0.79 0.006 250);
+  --accent: oklch(0.29 0.007 260);
+  --accent-foreground: oklch(0.95 0.004 235);
+  --destructive: oklch(0.72 0.17 30);
+  --border: oklch(0.45 0.007 260);
+  --input: oklch(0.45 0.007 260);
+  --ring: oklch(0.72 0.185 2);
 
-  --slide-surface: oklch(0.225 0.014 60 / 72%);
-  --slide-surface-muted: oklch(0.285 0.016 60 / 52%);
-  --slide-surface-border: oklch(0.415 0.016 70);
-  --slide-surface-shadow: none;
-  --slide-grid-color: oklch(0.88 0.02 84 / 12%);
-  --slide-rule: oklch(0.955 0.012 88 / 62%);
-  --slide-margin-rule: oklch(0.67 0.125 24 / 42%);
+  --slide-surface: oklch(0.23 0.006 260);
+  --slide-surface-muted: oklch(0.23 0.006 260);
+  --slide-surface-border: oklch(0.95 0.004 235);
+  --slide-grid-color: oklch(0.95 0.004 235 / 16%);
+  --slide-rule: oklch(0.95 0.004 235);
+
+  --ledger-solid: oklch(0.29 0.007 260);
+  --ledger-reverse: oklch(0.95 0.004 235);
+  --ledger-overprint: oklch(0.95 0.004 235);
   color-scheme: dark;
 }
 
+/* Type. */
+
 .ledger-theme {
   font-family: var(--slide-font-body);
+  font-variant-numeric: lining-nums;
 }
 
-.ledger-theme :is(h1, h2, h3, h4, h5, h6) {
+.ledger-theme
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    [data-slide-statement-text],
+    [data-slide-quote-text],
+    [data-slide-contents-title],
+    [data-slide-contents-folio],
+    [data-stat-value]
+  ) {
   font-family: var(--slide-font-heading);
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: -0.012em;
 }
 
-.ledger-theme :is([data-stat-value], [data-slide-statement-text]) {
-  font-family: var(--slide-font-heading);
-  font-weight: 600;
-  letter-spacing: -0.012em;
+.ledger-theme
+  :is(
+    [data-slide-title],
+    [data-slide-statement-text],
+    [data-slide-quote-text]
+  ) {
+  line-height: 0.96;
 }
 
 .ledger-theme :is(code, kbd, pre, samp) {
@@ -255,212 +291,773 @@
   letter-spacing: 0;
 }
 
-.ledger-theme :is(h1, h2) + p {
-  text-wrap: pretty;
+.ledger-theme [data-slide-lead] {
+  line-height: 1.22;
+  color: var(--foreground);
 }
 
-/* Background variants. */
+/* The art is one ball in halftone. A mask holds the dots, which grow where the
+ * ball turns from the light, and the spot color is a flat disc that missed its
+ * mark. A scene sets the dots and the place of the disc. */
 
-.ledger-theme .slide-background {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: var(--background);
+.ledger-theme {
+  --ledger-dots: linear-gradient(transparent, transparent);
+  --ledger-disc: 0;
+  --ledger-disc-x: 50%;
+  --ledger-disc-y: 50%;
 }
 
+.ledger-theme .slide-background,
 .ledger-theme .slide-background::before,
 .ledger-theme .slide-background::after {
   position: absolute;
+  inset: 0;
   pointer-events: none;
+}
+
+.ledger-theme .slide-background::before {
   content: "";
+  background-color: var(--ledger-spot);
+  clip-path: circle(
+    var(--ledger-disc) at var(--ledger-disc-x) var(--ledger-disc-y)
+  );
+}
+
+.ledger-theme .slide-background::after {
+  content: "";
+  background-color: var(--ledger-ink);
+  mask: var(--ledger-dots) 0 0 / 100% 100% no-repeat;
+}
+
+.ledger-theme[data-slide-art="full"]:is(
+  [data-slide-role="hero"],
+  :not([data-slide-role]):has([data-slide-hero])
+) {
+  --ledger-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cdefs%3E%3CradialGradient id='d' gradientUnits='userSpaceOnUse' cx='13.0' cy='13.0' r='18.39'%3E%3Cstop/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='26' height='26' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath fill='url(%23d)' d='M0 0h26v26H0z'/%3E%3C/pattern%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='1920' height='1080'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='10.92' intercept='-7.58'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3CradialGradient id='s' gradientUnits='userSpaceOnUse' cx='1358' cy='895' r='907'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='0.22' stop-opacity='0.08'/%3E%3Cstop offset='0.48' stop-opacity='0.45'/%3E%3Cstop offset='0.72' stop-opacity='0.7'/%3E%3Cstop offset='1' stop-opacity='0.9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg filter='url(%23f)'%3E%3Ccircle cx='1560' cy='1130' r='560' fill='url(%23p)'/%3E%3Ccircle cx='1560' cy='1130' r='560' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E");
+  --ledger-disc: 32.5rem;
+  --ledger-disc-x: 91rem;
+  --ledger-disc-y: 74rem;
+}
+
+.ledger-theme[data-slide-art="full"][data-slide-role="breaker"] {
+  --ledger-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' stroke='%23000' stroke-linecap='round'%3E%3Cpath stroke-width='16' d='M1797 789h0'/%3E%3Cpath stroke-width='18' d='M789 921h0'/%3E%3Cpath stroke-width='20' d='M658 1052h0M1008 789h0'/%3E%3Cpath stroke-width='24' d='M877 921h0M833 964h0M1052 833h0M1008 877h0M964 921h0M921 964h0M877 1008h0M833 1052h0M1140 833h0M1096 877h0M1052 921h0M1008 964h0M964 1008h0M921 1052h0M1184 877h0M1140 921h0M1096 964h0M1052 1008h0M1008 1052h0M1271 877h0M1228 921h0M1184 964h0M1140 1008h0M1096 1052h0M1315 921h0M1271 964h0M1228 1008h0M1184 1052h0M1359 964h0M1315 1008h0M1271 1052h0M1666 745h0M1403 1008h0M1359 1052h0'/%3E%3Cpath stroke-width='26' d='M745 964h0M964 833h0M921 877h0M789 1008h0M745 1052h0M1096 789h0M1184 789h0M1271 789h0M1228 833h0M1315 833h0M1359 877h0M1403 921h0M1447 964h0M1491 1008h0M1447 1052h0'/%3E%3Cpath stroke-width='28' d='M701 1008h0M1140 745h0M1228 745h0M1315 745h0M1359 789h0M1403 833h0M1447 877h0M1491 921h0M1534 964h0M1534 1052h0'/%3E%3Cpath stroke-width='30' d='M1403 745h0M1447 789h0M1491 833h0M1534 877h0M1578 921h0M1578 1008h0M1622 1052h0'/%3E%3Cpath stroke-width='32' d='M1491 745h0M1534 789h0M1578 833h0M1622 877h0M1622 964h0M1666 1008h0'/%3E%3Cpath stroke-width='34' d='M1578 745h0M1666 921h0M1710 964h0M1710 1052h0'/%3E%3Cpath stroke-width='36' d='M1622 789h0M1666 833h0M1710 877h0M1754 1008h0M1754 1096h0'/%3E%3Cpath stroke-width='38' d='M1710 789h0M1754 921h0M1797 1052h0'/%3E%3Cpath stroke-width='40' d='M1754 833h0M1797 964h0M1841 1096h0'/%3E%3Cpath stroke-width='42' d='M1797 877h0M1841 921h0M1841 1008h0M1885 1052h0'/%3E%3Cpath stroke-width='44' d='M1841 833h0M1885 964h0M1929 1096h0'/%3E%3Cpath stroke-width='46' d='M1885 877h0M1929 1008h0'/%3E%3Cpath stroke-width='48' d='M1929 921h0'/%3E%3C/svg%3E");
+  --ledger-disc: 52rem;
+  --ledger-disc-x: 97.5rem;
+  --ledger-disc-y: 100.5rem;
+}
+
+.ledger-theme[data-slide-art="full"]:has([data-slide-statement]) {
+  --ledger-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cdefs%3E%3CradialGradient id='d' gradientUnits='userSpaceOnUse' cx='20.0' cy='20.0' r='28.29'%3E%3Cstop/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='40' height='40' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath fill='url(%23d)' d='M0 0h40v40H0z'/%3E%3C/pattern%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='1920' height='1080'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='16.8' intercept='-11.93'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3CradialGradient id='s' gradientUnits='userSpaceOnUse' cx='960' cy='1304' r='1742'%3E%3Cstop offset='0' stop-opacity='0.0'/%3E%3Cstop offset='0.14' stop-opacity='0.3'/%3E%3Cstop offset='0.3' stop-opacity='0.62'/%3E%3Cstop offset='0.5' stop-opacity='0.8'/%3E%3Cstop offset='1' stop-opacity='0.9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg filter='url(%23f)'%3E%3Ccircle cx='960' cy='2420' r='1550' fill='url(%23p)'/%3E%3Ccircle cx='960' cy='2420' r='1550' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E");
+  --ledger-disc: 15rem;
+  --ledger-disc-x: 90rem;
+  --ledger-disc-y: 66rem;
+}
+
+.ledger-theme[data-slide-art="full"][data-slide-role="closing"] {
+  --ledger-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cdefs%3E%3CradialGradient id='d' gradientUnits='userSpaceOnUse' cx='17.0' cy='17.0' r='24.04'%3E%3Cstop/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='34' height='34' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath fill='url(%23d)' d='M0 0h34v34H0z'/%3E%3C/pattern%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='1920' height='1080'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='14.28' intercept='-10.07'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3CradialGradient id='s' gradientUnits='userSpaceOnUse' cx='1620' cy='844' r='907'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='0.22' stop-opacity='0.08'/%3E%3Cstop offset='0.48' stop-opacity='0.45'/%3E%3Cstop offset='0.72' stop-opacity='0.7'/%3E%3Cstop offset='1' stop-opacity='0.9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg filter='url(%23f)'%3E%3Ccircle cx='1430' cy='1090' r='560' fill='url(%23p)'/%3E%3Ccircle cx='1430' cy='1090' r='560' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E");
+  --ledger-disc: 32rem;
+  --ledger-disc-x: 96rem;
+  --ledger-disc-y: 71rem;
+}
+
+.ledger-theme[data-slide-art="quiet"]:is(
+  [data-slide-role],
+  :has([data-slide-statement], [data-slide-hero])
+):not(:has([data-slide-rail])) {
+  --ledger-dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cdefs%3E%3CradialGradient id='d' gradientUnits='userSpaceOnUse' cx='10.0' cy='10.0' r='14.14'%3E%3Cstop/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='20' height='20' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath fill='url(%23d)' d='M0 0h20v20H0z'/%3E%3C/pattern%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='1920' height='1080'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='9' intercept='-6.16'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3CradialGradient id='s' gradientUnits='userSpaceOnUse' cx='1677' cy='825' r='308'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='0.22' stop-opacity='0.08'/%3E%3Cstop offset='0.48' stop-opacity='0.45'/%3E%3Cstop offset='0.72' stop-opacity='0.7'/%3E%3Cstop offset='1' stop-opacity='0.9'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cg filter='url(%23f)'%3E%3Ccircle cx='1745' cy='905' r='190' fill='url(%23p)'/%3E%3Ccircle cx='1745' cy='905' r='190' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E");
+  --ledger-disc: 11rem;
+  --ledger-disc-x: 107rem;
+  --ledger-disc-y: 58rem;
+}
+
+/* A quotation has a column of dots at the edge of the page. */
+
+.ledger-theme[data-slide-art="full"]:has([data-slide-quote])
+  .slide-background::after {
+  inset-inline-start: auto;
+  inline-size: 28rem;
+  background-color: var(--ledger-spot);
+  mask:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 1080' width='448' height='1080'%3E%3Cdefs%3E%3CradialGradient id='d' gradientUnits='userSpaceOnUse' cx='22.0' cy='22.0' r='31.12'%3E%3Cstop stop-opacity='0.78'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='44' height='44' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath fill='url(%23d)' d='M0 0h44v44H0z'/%3E%3C/pattern%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='448' height='1080'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='18.48' intercept='-15.02'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3ClinearGradient id='s' %3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-opacity='0.4'/%3E%3Cstop offset='1' stop-opacity='0.82'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23f)'%3E%3Cpath d='M0 0h448v1080H0z' fill='url(%23p)'/%3E%3Cpath d='M0 0h448v1080H0z' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E")
+    0 0 / 100% 100% no-repeat;
+}
+
+/* Figures stand on a strip of it. The top of the strip is empty, and the clip
+ * keeps its edge from showing as a line where the canvas is scaled. */
+
+.ledger-theme {
+  --ledger-fade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 169.71 320' width='169.71' height='320'%3E%3Cdefs%3E%3CradialGradient id='d' gradientUnits='userSpaceOnUse' cx='10.0' cy='10.0' r='14.14'%3E%3Cstop stop-opacity='0.78'/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='20' height='20' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath fill='url(%23d)' d='M0 0h20v20H0z'/%3E%3C/pattern%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='169.71' height='320'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='9' intercept='-6.97'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3ClinearGradient id='s' x2='0' y2='1'%3E%3Cstop offset='0' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-opacity='0.34'/%3E%3Cstop offset='1' stop-opacity='0.8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg filter='url(%23f)'%3E%3Cpath d='M0 0h169.71v320H0z' fill='url(%23p)'/%3E%3Cpath d='M0 0h169.71v320H0z' fill='url(%23s)'/%3E%3C/g%3E%3C/svg%3E");
+  --ledger-tone: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 101.82 101.82' width='101.82' height='101.82'%3E%3Cdefs%3E%3CradialGradient id='d' gradientUnits='userSpaceOnUse' cx='6.0' cy='6.0' r='8.49'%3E%3Cstop/%3E%3Cstop offset='1' stop-opacity='0'/%3E%3C/radialGradient%3E%3Cpattern id='p' width='12' height='12' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath fill='url(%23d)' d='M0 0h12v12H0z'/%3E%3C/pattern%3E%3Cfilter id='f' filterUnits='userSpaceOnUse' x='0' y='0' width='101.82' height='101.82'%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='9' intercept='-4.00'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23f)'%3E%3Cpath d='M0 0h200v200H0z' fill='url(%23p)'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.ledger-theme[data-slide-art="full"]:has([data-stat-grid])
+  .slide-background::after {
+  inset-block-start: auto;
+  block-size: 17rem;
+  background-color: var(--ledger-spot);
+  clip-path: inset(1rem 0 0);
+  mask: var(--ledger-fade) 0 100% / auto 100% repeat-x;
 }
 
 .ledger-theme .slide-background[data-slide-background="grid"] {
   background-image: linear-gradient(
-    to bottom,
+    to right,
     var(--slide-grid-color) var(--slide-hairline, 1px),
     transparent 0
   );
-  background-size: 100% var(--slide-grid-size);
+  background-position-x: var(--slide-padding-inline);
+  background-size: calc((100% - 2 * var(--slide-padding-inline)) / 6) 100%;
 }
 
-.ledger-theme .slide-background[data-slide-background="grid"]::before {
-  top: 0;
-  bottom: 0;
-  left: calc(var(--slide-padding-inline) - 2rem);
-  width: 2px;
-  background-color: var(--slide-margin-rule);
+.ledger-theme[data-slide-background="spotlight"] {
+  --background: var(--ledger-solid);
+  --foreground: var(--ledger-reverse);
+  --muted-foreground: var(--ledger-reverse);
 }
 
-.ledger-theme .slide-background[data-slide-background="spotlight"] {
-  background-color: var(--card);
-}
+/* Role layouts. The headline runs across the page under a scotch rule. */
 
-/* Block parts. */
-
-.ledger-theme
-  [data-slide-list]:not([data-slide-list-ordered])
-  [data-slide-list-marker]::before {
-  display: block;
-  width: 1.7em;
-  height: 2px;
-  margin-block-start: 0.7em;
-  content: "";
-  background-color: var(--primary);
-  border-radius: 0;
-}
-
-.ledger-theme [data-slide-contents-folio] {
-  font-family: var(--slide-font-mono);
-}
-
-.ledger-theme [data-slide-quote-text] {
-  font-family: var(--slide-font-heading);
-  font-style: italic;
-}
-
-.ledger-theme [data-slide-quote-text]::before {
-  margin-inline-start: -0.45em;
-  content: "\201C";
-}
-
-/* The margin keeps the columns level with a 2px marker beside a 1px one. */
-
-.ledger-theme [data-slide-timeline-marker] {
-  height: 1px;
-  margin-block-end: 1px;
-}
-
-.ledger-theme [data-slide-timeline-marker][data-slide-timeline-done] {
-  height: 2px;
-  margin-block-end: 0;
-}
-
-.ledger-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
-  color: var(--foreground);
-}
-
-/* Layout. A page of accounts: a double rule closes the heading, columns are ruled
- * from top to bottom, and a total stands between a single rule and a double one. */
-
-.ledger-theme [data-slide-intro] {
-  padding-block-end: 2rem;
-  border-block-end: var(--ledger-double);
+.ledger-theme:not([data-slide-layout="fullscreen"])
+  :is(
+    [data-slide-hero],
+    [data-slide-quote],
+    [data-slide-intro],
+    section:not([data-slide-content] *, section *)
+  ) {
+  padding-block-start: calc(var(--ledger-scotch-space) + 1.5rem);
+  background:
+    var(--ledger-scotch) 0 0 / 100% var(--ledger-scotch-space) no-repeat;
 }
 
 .ledger-theme [data-slide-hero] {
-  padding-block-start: 3rem;
-  border-block-start: var(--ledger-double);
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: start;
 }
 
 .ledger-theme [data-slide-hero-copy] {
   margin-block: 0 auto;
 }
 
+.ledger-theme
+  :is(
+    [data-slide-title],
+    [data-slide-statement-text],
+    [data-slide-quote-text]
+  ) {
+  text-wrap: pretty;
+}
+
+.ledger-theme [data-slide-title] {
+  max-inline-size: none;
+}
+
+/* A headline that reaches the art knocks the dots out around itself. */
+
+.ledger-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-title],
+.ledger-theme [data-slide-statement-text] {
+  -webkit-text-stroke: 1.25rem var(--background);
+  paint-order: stroke fill;
+}
+
+.ledger-theme [data-slide-hero] [data-slide-rail] {
+  padding: 1.5rem 2rem;
+  background-color: var(--background);
+  border-block-start: var(--ledger-rule) solid var(--foreground);
+}
+
+.ledger-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-lead] {
+  max-inline-size: 54rem;
+  font-size: 3rem;
+}
+
+.ledger-theme [data-slide-hero] {
+  gap: 0;
+  padding-block: calc(var(--ledger-scotch-space) + 0.75rem) 0;
+}
+
+.ledger-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-lead] {
+  margin-block-start: 1.25rem;
+}
+
+/* The facts about the talk are the dateline, over the headline. */
+
 .ledger-theme [data-slide-hero-meta] {
   justify-content: space-between;
-  padding-block-start: 1.5rem;
-  border-block-start: 1px solid var(--foreground);
+  order: -1;
+  padding-block-end: 0.75rem;
+  margin-block: 0 1rem;
+  color: var(--foreground);
+  border-block-end: 2px solid var(--foreground);
 }
 
-.ledger-theme :is([data-slide-breaker], [data-slide-statement]) {
-  border-block: var(--ledger-double);
+.ledger-theme [data-slide-breaker] {
+  gap: 0;
+  align-items: stretch;
+  justify-content: flex-start;
+  text-align: start;
 }
 
-.ledger-theme [data-slide-content-body] > [data-slide-grid] {
+.ledger-theme[data-slide-role="breaker"] {
+  --slide-title-size: 12rem;
+}
+
+.ledger-theme [data-slide-statement] {
+  justify-content: flex-start;
+}
+
+.ledger-theme [data-slide-statement-text] {
+  max-inline-size: none;
+  font-size: 10rem;
+}
+
+.ledger-theme [data-slide-quote] {
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.ledger-theme [data-slide-quote-text] {
+  max-inline-size: 86rem;
+  font-size: 6rem;
+  line-height: 1;
+}
+
+.ledger-theme [data-slide-quote-text]::before {
+  display: block;
+  block-size: 0.4em;
+  font-size: 2.4em;
+  line-height: 0.86;
+  color: var(--primary);
+  content: "\201C";
+}
+
+.ledger-theme [data-slide-quote-attribution] {
+  inline-size: 42rem;
+  padding-block-start: 1rem;
+  font-style: italic;
+  border-block-start: 2px solid var(--foreground);
+}
+
+.ledger-theme [data-slide-quote-name] {
+  font-style: normal;
+}
+
+/* Quiet and off give the page to the headline, and the lead goes to the foot
+ * under a rule of its own. */
+
+.ledger-theme:not([data-slide-art="full"])
+  :is([data-slide-hero], [data-slide-breaker]) {
+  & [data-slide-title] {
+    max-inline-size: 90rem;
+    font-size: 11.875rem;
+    text-wrap: balance;
+  }
+
+  & [data-slide-lead] {
+    inline-size: fit-content;
+    min-inline-size: 42rem;
+    max-inline-size: 72rem;
+    padding-block: 1rem 0;
+    margin-block-start: auto;
+    text-wrap: balance;
+    border-block-start: 2px solid var(--foreground);
+  }
+
+  &:has([data-slide-lead], [data-slide-hero-meta]) [data-slide-title] {
+    font-size: 11rem;
+  }
+}
+
+.ledger-theme:not([data-slide-art="full"]) [data-slide-hero-copy] {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-block: 0;
+}
+
+.ledger-theme:not([data-slide-art="full"]) [data-slide-statement-text] {
+  font-size: 11.5rem;
+  text-wrap: balance;
+}
+
+.ledger-theme:not([data-slide-art="full"]) [data-slide-quote-text] {
+  max-inline-size: none;
+  font-size: 6.375rem;
+}
+
+/* Content slides. Every set is a page of columns with a rule between them. */
+
+.ledger-theme [data-slide-content] {
+  justify-content: flex-start;
+  padding-block: 0;
+}
+
+.ledger-theme [data-slide-content-body] > * {
   block-size: 100%;
 }
 
-.ledger-theme :is([data-stat-grid], [data-slide-columns]) {
+.ledger-theme :is([data-stat-grid], [data-slide-grid], [data-slide-columns]) {
   gap: 0;
   align-content: stretch;
   align-items: stretch;
 }
 
-.ledger-theme :is([data-stat-item], [data-slide-column]) {
-  padding-block: 0.5rem 0;
-  padding-inline: 2.25rem;
-  border: 0 solid var(--slide-surface-border);
+.ledger-theme :is([data-stat-item], [data-slide-card], [data-slide-column]) {
+  position: relative;
+  gap: 1rem;
+  padding: 1.25rem 2rem 1.5rem;
+  background: none;
+  border: 0 solid var(--foreground);
+  border-block-start-width: var(--ledger-rule);
 }
 
-.ledger-theme :is([data-stat-item], [data-slide-column]) + * {
-  border-inline-start-width: 1px;
+.ledger-theme :is([data-stat-item], [data-slide-column]) + *,
+.ledger-theme [data-slide-card] {
+  border-inline-start-width: 2px;
 }
 
-/* The caption heads the column and the figure is its total. */
-
-.ledger-theme [data-stat-item] {
-  flex-direction: column;
-  justify-content: space-between;
+.ledger-theme :is([data-stat-item], [data-slide-column]):first-child {
+  padding-inline-start: 0;
 }
 
-.ledger-theme [data-stat-caption] {
-  max-width: none;
-  margin-block-start: 0;
+.ledger-theme [data-slide-grid]:not([style*="repeat(2"]) > :nth-child(3n + 1),
+.ledger-theme [data-slide-grid][style*="repeat(2"] > :nth-child(2n + 1) {
+  border-inline-start-width: 0;
+}
+
+.ledger-theme
+  [data-slide-grid]:not([style*="repeat(2"])
+  > :nth-child(3n + 1):not([data-slide-card-accent]),
+.ledger-theme
+  [data-slide-grid][style*="repeat(2"]
+  > :nth-child(2n + 1):not([data-slide-card-accent]) {
+  padding-inline-start: 0;
 }
 
 .ledger-theme [data-stat-value] {
-  position: relative;
-  padding-block: 1.75rem 1.5rem;
-  text-align: end;
-  border-block-start: 1px solid var(--foreground);
-  border-block-end: var(--ledger-double);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
 }
 
-/* Over the total rather than under it, so every total is on one line. */
+.ledger-theme [data-stat-unit] {
+  color: var(--foreground);
+  letter-spacing: -0.01em;
+}
+
+.ledger-theme [data-stat-caption] {
+  margin-block-start: 1rem;
+  font-size: 2.75rem;
+  line-height: 1.16;
+  color: var(--foreground);
+}
 
 .ledger-theme [data-stat-meter] {
-  position: absolute;
-  inset-block-end: 100%;
-  inset-inline: 0;
-  margin-block: 0 1.25rem;
-}
-
-.ledger-theme [data-stat-grid]:has(> :nth-child(4)) [data-stat-value] {
-  font-size: calc(var(--slide-figure-size) * 0.75);
-}
-
-/* Cards share their rules. The clip takes the ones on the outer edge. */
-
-.ledger-theme [data-slide-grid] {
-  gap: 0;
-  clip-path: inset(2px 0 0 2px);
-}
-
-.ledger-theme [data-slide-card] {
-  gap: 1rem;
-  padding: 1.5rem 2.25rem;
   background-color: transparent;
-  border: 0 solid var(--slide-surface-border);
-  border-block-start-width: 1px;
-  border-inline-start-width: 1px;
+  border: 2px solid var(--foreground);
 }
 
-.ledger-theme [data-slide-card-accent] {
-  background-color: var(--slide-accent-soft);
+/* A unit that does not fit beside its figure drops under it. */
+
+.ledger-theme [data-stat-value] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.08em;
+  align-content: flex-start;
+  align-items: baseline;
 }
 
-.ledger-theme [data-slide-table] {
-  border-block-start: var(--ledger-double);
+.ledger-theme [data-stat-unit] {
+  margin: 0;
 }
 
-/* The heading's double rule is already over these. */
+.ledger-theme [data-stat-meter] {
+  flex: 0 0 100%;
+}
+
+.ledger-theme [data-stat-grid]:has(> :nth-child(2):last-child) {
+  --slide-figure-size: 21rem;
+  --slide-figure-unit-size: 7rem;
+}
+
+.ledger-theme [data-stat-grid]:has(> :nth-child(4)) {
+  --slide-figure-size: 10.25rem;
+  --slide-figure-unit-size: 3.5rem;
+}
+
+/* With no halftone to stand on, the figures are set as rows across the page. */
+
+.ledger-theme:not([data-slide-art="full"]) [data-stat-grid] {
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-auto-rows: 1fr;
+}
+
+.ledger-theme:not([data-slide-art="full"]) [data-stat-item] {
+  flex-direction: row-reverse;
+  gap: 4rem;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  border-inline-start: 0;
+}
+
+.ledger-theme:not([data-slide-art="full"]) [data-stat-item] + * {
+  border-block-start-width: 2px;
+}
+
+.ledger-theme:not([data-slide-art="full"])
+  [data-stat-grid]:has(> :nth-child(3):last-child) {
+  --slide-figure-size: 12.5rem;
+}
+
+.ledger-theme:not([data-slide-art="full"]) [data-stat-item] > * {
+  flex: 1 1 0;
+}
+
+.ledger-theme:not([data-slide-art="full"]) [data-stat-caption] {
+  max-inline-size: none;
+  margin: 0;
+  font-size: 3.75rem;
+}
+
+.ledger-theme [data-slide-card-title],
+.ledger-theme [data-slide-column-title] {
+  line-height: 1;
+}
+
+.ledger-theme :is([data-slide-card-body], [data-slide-column-text]) {
+  line-height: 1.24;
+  color: var(--foreground);
+}
+
+/* A single row sets its heads and copy at front-page size. */
+
+.ledger-theme [data-slide-grid]:not(:has(> :nth-child(4))) {
+  --slide-body-size: 3.5rem;
+  --slide-subheading-size: 7rem;
+}
+
+.ledger-theme [data-slide-grid]:has(> :nth-child(4)) {
+  --slide-subheading-size: 4.5rem;
+
+  & [data-slide-card-body] {
+    font-size: 2.625rem;
+  }
+}
+
+.ledger-theme [data-slide-columns] {
+  --slide-subheading-size: 4.25rem;
+  --slide-support-size: 3.25rem;
+}
+
+/* The accent story is a solid block of the spot color. */
+
+.ledger-theme [data-slide-card][data-slide-card-accent] {
+  color: var(--slide-accent-ink);
+  background-color: var(--slide-accent-fill);
+  border-color: var(--slide-accent-fill);
+}
+
+.ledger-theme [data-slide-card-accent] [data-slide-card-body] {
+  color: inherit;
+}
+
+.ledger-theme[data-slide-art="full"]
+  [data-slide-grid]:not(:has(> :nth-child(4)))
+  [data-slide-card-accent]::after {
+  position: absolute;
+  inset: auto 0 0;
+  block-size: 16rem;
+  content: "";
+  background-color: var(--ledger-overprint);
+  clip-path: inset(1rem 0 0);
+  mask: var(--ledger-fade) 0 100% / auto 100% repeat-x;
+}
+
+/* The contents, a headline to a row. */
+
+.ledger-theme [data-slide-contents] {
+  grid-auto-rows: minmax(0, 1fr);
+  align-content: stretch;
+  border-block-start: var(--ledger-rule) solid var(--foreground);
+}
+
+.ledger-theme [data-slide-contents-item] {
+  align-items: center;
+  padding-block: 0;
+  border-block-end: 2px solid var(--foreground);
+}
+
+.ledger-theme :is([data-slide-contents-title], [data-slide-contents-folio]) {
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--foreground);
+}
 
 .ledger-theme
-  [data-slide-content-body]
-  > :is([data-slide-contents], [data-slide-log], [data-slide-table]) {
-  border-block-start-width: 0;
+  [data-slide-contents]:has(> :nth-child(6))
+  :is([data-slide-contents-title], [data-slide-contents-folio]) {
+  font-size: 3.75rem;
 }
 
-.ledger-theme [data-slide-content] {
+/* A finished milestone is printed solid, and the rest are still a tint. */
+
+.ledger-theme [data-slide-timeline] {
+  gap: 0;
+  align-content: stretch;
+}
+
+.ledger-theme [data-slide-timeline-item] {
+  gap: 0.75rem;
+  padding-inline: 1.75rem;
+}
+
+.ledger-theme [data-slide-timeline-item]:first-child {
+  padding-inline-start: 0;
+}
+
+.ledger-theme [data-slide-timeline-item] + [data-slide-timeline-item] {
+  border-inline-start: 2px solid var(--foreground);
+}
+
+.ledger-theme [data-slide-timeline-marker] {
+  block-size: 9rem;
+  margin-block-end: 1rem;
+  margin-inline: -1.75rem;
+  background-color: var(--foreground);
+  mask: var(--ledger-tone);
+}
+
+.ledger-theme
+  [data-slide-timeline-item]:first-child
+  > [data-slide-timeline-marker] {
+  margin-inline-start: 0;
+}
+
+.ledger-theme [data-slide-timeline-marker][data-slide-timeline-done] {
+  background-color: var(--slide-accent-fill);
+  mask: none;
+}
+
+.ledger-theme [data-slide-timeline-label] {
+  font-size: 4.5rem;
+  line-height: 1;
+}
+
+.ledger-theme [data-slide-timeline-date] {
+  font-size: 2.5rem;
+  font-style: italic;
+  color: var(--foreground);
+}
+
+.ledger-theme [data-slide-timeline-detail] {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+.ledger-theme [data-slide-timeline]:has(> :nth-child(5)) {
+  & [data-slide-timeline-label] {
+    font-size: 3.25rem;
+  }
+
+  & :is([data-slide-timeline-date], [data-slide-timeline-detail]) {
+    font-size: 2rem;
+  }
+}
+
+/* Lists. */
+
+.ledger-theme [data-slide-list-item] {
+  gap: 2rem;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  border-block-end: 2px solid var(--foreground);
+}
+
+.ledger-theme [data-slide-content-body] > [data-slide-list] {
+  border-block-start: var(--ledger-rule) solid var(--foreground);
+}
+
+.ledger-theme [data-slide-list-text] {
+  max-inline-size: none;
+  line-height: 1.2;
+}
+
+.ledger-theme
+  [data-slide-list]:not(:has(> :nth-child(5)), [data-slide-panel] *) {
+  --slide-body-size: 3.25rem;
+}
+
+.ledger-theme [data-slide-list-marker]::before {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-block-start: 0;
+  border-radius: 0;
+}
+
+.ledger-theme [data-slide-list-ordered] [data-slide-list-marker] {
+  font-family: var(--slide-font-heading);
+  font-size: 1.5em;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* The highlighted row is a block of the spot color, like the accent story. */
+
+.ledger-theme [data-slide-table-row][data-slide-table-highlight] {
+  font-weight: 600;
+  color: var(--slide-accent-ink);
+  background-color: var(--slide-accent-fill);
+}
+
+.ledger-theme [data-slide-table-heading] {
+  font-style: italic;
+  color: var(--foreground);
+}
+
+.ledger-theme [data-slide-prose] [data-slide-rail] {
+  padding-inline-start: 2rem;
+  font-style: italic;
+  border-inline-start: 2px solid var(--foreground);
+}
+
+/* A picture is shown whole. Beside copy the frame takes its shape, and in a row
+ * the frames match and the pictures fit inside them. */
+
+.ledger-theme [data-slide-media]:not(:has([data-slide-media-item])) {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.ledger-theme [data-slide-media] > figure {
+  justify-content: center;
+  padding-block: 0;
+}
+
+.ledger-theme [data-slide-media-frame] > img {
+  object-fit: contain;
+}
+
+.ledger-theme figure:not([data-slide-media-item]) > [data-slide-media-frame] {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+}
+
+.ledger-theme
+  figure:not([data-slide-media-item])
+  > [data-slide-media-frame]
+  > img {
+  position: static !important;
+  flex: 0 1 auto;
+  block-size: auto !important;
+  min-block-size: 0;
+}
+
+/* Code is a column of its own, the height of the page, with the notes set beside
+ * it. */
+
+.ledger-theme [data-slide-surface]:has(pre) {
+  display: grid;
+  align-content: center;
+  align-self: stretch;
+  background-color: var(--slide-surface);
+  border: 0;
+}
+
+.ledger-theme [data-slide-surface]:has(pre) [aria-hidden] {
+  background: none;
+  border: 0;
+}
+
+.ledger-theme [data-slide-surface] pre {
+  padding: 2.5rem 3rem;
+}
+
+.ledger-theme [data-slide-split] > div {
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.ledger-theme [data-slide-split-main] {
+  display: grid;
+  align-self: stretch;
+}
+
+.ledger-theme [data-slide-split-aside] {
+  grid-auto-rows: 1fr;
+  gap: 0;
+  align-content: stretch;
+  padding-inline-start: 2.5rem;
+  border-inline-start: 2px solid var(--foreground);
+}
+
+.ledger-theme [data-slide-note] {
+  padding-block: 1.25rem;
+  border: 0;
+}
+
+.ledger-theme [data-slide-note] + * {
+  border-block-start: 2px solid var(--foreground);
+}
+
+.ledger-theme [data-slide-note-text] {
+  font-size: 3.25rem;
+  line-height: 1.16;
+  color: var(--foreground);
+}
+
+.ledger-theme [data-slide-log] {
+  --slide-support-size: 2.375rem;
+
+  grid-auto-rows: 1fr;
+  align-content: stretch;
+  align-self: stretch;
+  border-block-start: 0;
+}
+
+.ledger-theme [data-slide-log-row] {
+  align-items: center;
+  border-color: var(--foreground);
+}
+
+.ledger-theme [data-slide-content]:has(> [data-slide-panel]) {
+  padding-block-end: var(--slide-item-gap);
+}
+
+.ledger-theme [data-slide-panel] {
+  --slide-body-size: 3.5rem;
+
+  flex: 1;
+  align-content: center;
+  padding: 3rem;
+  line-height: 1.24;
+  border: 0;
+  border-block-start: var(--ledger-rule) solid var(--foreground);
+}
+
+/* Running copy is set in two columns with a dropped capital. */
+
+.ledger-theme [data-slide-prose] {
+  --slide-body-size: 3.25rem;
+  --slide-support-size: 2.5rem;
+
   justify-content: flex-start;
 }
 
-.ledger-theme [data-slide-table-highlight] {
-  font-weight: 600;
-  background-color: transparent;
-  border-block-start: 1px solid var(--foreground);
-  border-block-end: var(--ledger-double);
+.ledger-theme [data-slide-prose-body] {
+  columns: 2;
+  column-gap: 4rem;
+  column-rule: 2px solid var(--foreground);
+}
+
+.ledger-theme [data-slide-prose-paragraph]:first-child::first-letter {
+  float: left;
+  margin-inline-end: 0.08em;
+  font-family: var(--slide-font-heading);
+  font-size: 4.1em;
+  font-weight: 800;
+  line-height: 0.78;
+  color: var(--primary);
 }
 
 /* The accent variant. The field is read on the canvas and the ink is remapped
@@ -468,64 +1065,119 @@
  * the field would paint the field in its own ink. */
 
 .ledger-theme[data-slide-background="accent"] {
-  --background: var(--primary);
-  --foreground: var(--primary-foreground);
-  --slide-halo: none;
-  --slide-scanline: none;
-  --slide-hatch: none;
+  --background: var(--slide-accent-fill);
+  --foreground: var(--slide-accent-ink);
+  --ledger-ink: var(--ledger-overprint);
+  --ledger-spot: var(--slide-accent-ink);
 }
 
 .ledger-theme[data-slide-background="accent"]
   :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --primary: var(--primary-foreground);
-  --muted-foreground: var(--primary-foreground);
+  --primary: var(--slide-accent-ink);
+  --muted-foreground: var(--slide-accent-ink);
   --slide-surface: transparent;
   --slide-surface-muted: color-mix(
     in oklab,
-    var(--primary-foreground) 12%,
+    var(--slide-accent-ink) 12%,
     transparent
   );
-  --slide-surface-border: color-mix(
-    in oklab,
-    var(--primary-foreground) 38%,
-    transparent
-  );
-  --slide-chrome-foreground: var(--primary-foreground);
-  --slide-chrome-emphasis: var(--primary-foreground);
-  --slide-chrome-border: color-mix(
-    in oklab,
-    var(--primary-foreground) 32%,
-    transparent
-  );
-  --slide-progress-fill: transparent;
+  --slide-surface-border: var(--slide-accent-ink);
+  --slide-rule: var(--slide-accent-ink);
+  --slide-chrome-foreground: var(--slide-accent-ink);
+  --slide-chrome-emphasis: var(--slide-accent-ink);
+  --slide-progress-fill: var(--slide-accent-ink);
 }
 
-/* Deck chrome. */
+/* An accent block on the accent field is printed the other way round. */
 
-.ledger-theme [data-slide-header] {
-  border-block-end-width: 2px;
+.ledger-theme[data-slide-background="accent"]
+  :is(
+    [data-slide-card-accent],
+    [data-slide-reveal-item-accent],
+    [data-slide-table-highlight]
+  ) {
+  --slide-accent-ink: var(--background);
+}
+
+/* The dots print in paper when the accent is as dark as the ink, and the disc
+ * keeps a tone the dots show on. */
+
+.ledger-theme[data-slide-accent="custom"] {
+  --ledger-spot: oklch(from var(--slide-accent-fill) clamp(0.52, l, 0.9) c h);
+}
+
+.ledger-theme[data-slide-accent="custom"][data-slide-background="accent"] {
+  --ledger-ink: oklch(
+    from var(--slide-accent-fill)
+      calc(
+        1 -
+        0.83 *
+        clamp(0, (l - 0.42) * 1000, 1) +
+        0.8 *
+        clamp(0, (l - 0.6) * 1000, 1)
+      )
+      0 0
+  );
+  --ledger-spot: oklch(
+    from var(--slide-accent-fill)
+      calc(
+        l +
+        0.28 +
+        (0.72 - l) *
+        clamp(0, (l - 0.42) * 1000, 1) -
+        0.83 *
+        clamp(0, (l - 0.6) * 1000, 1)
+      )
+      calc(c * clamp(0, (0.42 - l) * 1000, 1)) h
+  );
+}
+
+/* Header and footer. The name of the deck is the nameplate. */
+
+.ledger-theme :is([data-slide-header], [data-slide-footer]) {
+  border: 0;
 }
 
 .ledger-theme [data-slide-header-brand] {
   font-family: var(--slide-font-heading);
-  font-weight: 600;
+  font-size: 2.25rem;
+  font-weight: 800;
 }
 
 .ledger-theme [data-slide-header-title] {
-  font-family: var(--slide-font-heading);
   font-style: italic;
 }
 
-.ledger-theme [data-slide-footer] {
-  border-block-start-width: 0;
+.ledger-theme :is([data-slide-header] > *, [data-slide-counter]) {
+  padding-inline: 0.75rem;
+  background-color: var(--background);
 }
 
-.ledger-theme [data-slide-counter] {
-  margin-inline: auto;
-  font-family: var(--slide-font-heading);
-  color: var(--slide-chrome-emphasis);
+.ledger-theme :is([data-slide-header-brand], [data-slide-counter]) {
+  margin-inline-start: -0.75rem;
 }
 
-.ledger-theme [data-slide-counter-separator] {
-  color: var(--slide-chrome-foreground);
+.ledger-theme [data-slide-header-meta] {
+  margin-inline-end: -0.75rem;
+}
+
+.ledger-theme [data-slide-progress] {
+  inset-block: auto 0;
+  block-size: 0.625rem;
+}
+
+/* Over dots of its own color the bar prints in ink on a strip of paper. */
+
+.ledger-theme[data-slide-art="full"]:has([data-stat-grid]) {
+  --slide-progress-track: var(--background);
+  --slide-progress-fill: var(--foreground);
+}
+
+/* Quiet and off print no tints. A milestone ahead is an empty box. */
+
+.ledger-theme:not([data-slide-art="full"])
+  [data-slide-timeline-marker]:not([data-slide-timeline-done]) {
+  background: none;
+  border: var(--ledger-rule) solid var(--foreground);
+  mask: none;
 }

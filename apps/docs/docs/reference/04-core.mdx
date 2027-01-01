@@ -35,6 +35,8 @@ The package ships as ESM with type declarations. An app needs no `transpilePacka
 | `normalizeFooterMode(mode)` | Collapse `"counter"` into `"visible"`. |
 | `toSlideSummary(slide)` / `toSlideSummaries(slides)` | The serializable shape client components receive. |
 | `toOverviewSlides(slides)` | The slides `DeckOverview` takes: a summary, the frame fields, and the body. |
+| [`customizeTheme(theme, options)`](#customizetheme) | A theme with the deck's own accent and amount of artwork. |
+| `slideThemeArtLevels` | The values `art` takes. |
 | `resolveTheme(theme)` | Fill in and validate a `SlideTheme`. |
 | `deckSiteUrl(siteUrl?)` | The deck's public origin: `siteUrl`, else `NEXT_PUBLIC_SITE_URL`, else the production domain on a Vercel production build or the branch address on a preview, else `http://localhost:3000`. The sitemap and the share card URLs are built on it. |
 | `toDeckPresentation(deck)` | The serializable slice the shell needs. |
@@ -53,7 +55,38 @@ The package ships as ESM with type declarations. An app needs no `transpilePacka
 | `slideStepEffects` | The step effects the runtime styles. |
 | `PRESENTER_CHANNEL_NAME` | The `BroadcastChannel` name presenter mode uses. |
 
-Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooterConfig`, `DeckRoutes`, `DeckRoutesConfig`, `DeckPresentation`, `ResolvedSlide`, `SlideDefinition`, `SlideMeta`, `SlideModule`, `SlideComponent`, `SlideDefaults`, `SlideSummary`, `SlideTheme`, `SlideThemeCard`, `SlideThemeCardColors`, `CardFontWeight`, `SlideColorMode`, `SlideHeaderMode`, `SlideFooterMode`, `SlideFooterModeInput`, `SlideLayoutMode`, `SlideBackgroundMode`, `BuiltInSlideBackgroundMode`, `PaintedSlideBackgroundMode`, `SlideBackgroundRole`, `ResolvedBackground`, `SlideMotionMode`, `SlideMotionField`, `SlideTransition`, `BuiltInSlideTransition`, `SlideStepEffect`, `BuiltInSlideStepEffect`, `PresenterChannelMessage`, `PresenterPreviewState`, `PresenterSlideState`.
+Types: `Deck`, `DeckConfig`, `DeckCanvasConfig`, `DeckHeaderConfig`, `DeckFooterConfig`, `DeckRoutes`, `DeckRoutesConfig`, `DeckPresentation`, `ResolvedSlide`, `SlideDefinition`, `SlideMeta`, `SlideModule`, `SlideComponent`, `SlideDefaults`, `SlideSummary`, `SlideTheme`, `SlideThemeCard`, `SlideThemeCardColors`, `SlideThemeAccent`, `SlideThemeAccentColor`, `SlideThemeArt`, `ThemeCustomization`, `CardFontWeight`, `SlideColorMode`, `SlideHeaderMode`, `SlideFooterMode`, `SlideFooterModeInput`, `SlideLayoutMode`, `SlideBackgroundMode`, `BuiltInSlideBackgroundMode`, `PaintedSlideBackgroundMode`, `SlideBackgroundRole`, `ResolvedBackground`, `SlideMotionMode`, `SlideMotionField`, `SlideTransition`, `BuiltInSlideTransition`, `SlideStepEffect`, `BuiltInSlideStepEffect`, `PresenterChannelMessage`, `PresenterPreviewState`, `PresenterSlideState`.
+
+### customizeTheme
+
+```ts
+import { customizeTheme } from "@thebuilder/deckard-core"
+
+customizeTheme(theme: SlideTheme, options: ThemeCustomization): SlideTheme
+```
+
+| Option | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `accent` | `string`, hex | the theme's own | The accent color of the slides. |
+| `art` | `"full" \| "quiet" \| "off"` | `"full"` | How much of the theme's artwork shows. `"quiet"` keeps it to the edges of openers, breaks, and closing slides. `"off"` leaves type, color, and layout. |
+
+**Returns** a new `SlideTheme`. The one passed in is unchanged.
+
+**Behaviour.** Each color mode gets the accent twice, as text and as an area. As an area, `--slide-accent-fill`, it keeps the color you picked unless that would vanish into the background. As text, `--primary` and `--ring`, its lightness moves until it reads at 4.5:1 on the theme's background, and its hue stays. Text on either is set in white or near-black, whichever reads better, on `--slide-accent-ink` and `--primary-foreground`. The canvas carries `data-slide-accent="custom"`. The share card takes the accent too. `art` is on the canvas as `data-slide-art`, and `"off"` also stops a theme's [motion background](#motion-backgrounds).
+
+The background is the one in the theme's `card.colors`. A theme without a `card` is measured against white and near-black.
+
+**Errors.** Throws on an accent that is not three- or six-digit hex, and on an `art` value it does not know. Both name the theme.
+
+```ts deck/deck.ts
+export const deck = defineDeck({
+  slides,
+  theme: customizeTheme(atelier, { accent: "#0b5fff", art: "quiet" }),
+  // ...
+})
+```
+
+**Related.** [Themes guide](/guides/themes#options), [`header` and `footer`](/reference/deck-config#definedeck) for what runs along the edges, and `motion` for holding animated backgrounds still.
 
 ## @thebuilder/deckard-core/components
 

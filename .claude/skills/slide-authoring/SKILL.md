@@ -123,6 +123,19 @@ theme's class, a missing font, and text under 4.5:1.
 Put real content, such as a status table or a boot log, in a block rather than in
 theme CSS.
 
+## Match the theme to the talk
+
+Set a brand color or calm a theme down in `deck/deck.ts`, before ejecting it:
+
+```ts
+theme: customizeTheme(atelier, { accent: "#0b5fff", art: "quiet" }),
+```
+
+`accent` is one hex color, and core works out the versions that read in light and
+dark. `art` is `"full"`, `"quiet"`, or `"off"`: turn it down when the slides bring
+their own images. Theme CSS sets accent text in `--primary`, accent areas in
+`--slide-accent-fill` with `--slide-accent-ink` on top, and keeps artwork behind `[data-slide-art]`, so a rule you add has to do the same.
+
 ## Inline, or its own file
 
 Keep a slide inline in `deck/slides.tsx` while it is metadata plus one block.

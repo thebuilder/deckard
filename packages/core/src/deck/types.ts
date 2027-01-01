@@ -149,7 +149,31 @@ export interface SlideThemeCard {
 // Static deck styling. The class scopes the theme stylesheet to the canvas, so it never reaches the runtime UI.
 // Crosses to client components, so it stays serializable: the motion map names
 // shader fields rather than carrying one.
+export interface SlideThemeAccent {
+  dark: SlideThemeAccentColor
+  light: SlideThemeAccentColor
+}
+
+export interface SlideThemeAccentColor {
+  /** The accent as text, as hex: readable on the theme's background. */
+  color: string
+  /** The accent as an area, as hex: the color the deck picked, unless it would vanish into the background. */
+  fill: string
+  /** What text on `fill` is set in, as hex. */
+  fillInk: string
+  /** What text on an area of `color` is set in, as hex. */
+  ink: string
+}
+
+// How much of a theme's artwork a slide shows. "quiet" keeps it to the edges of
+// a slide, and "off" leaves type, color, and layout.
+export type SlideThemeArt = "full" | "quiet" | "off"
+
 export interface SlideTheme {
+  // The deck's own accent, from customizeTheme. A theme ships without one.
+  accent?: SlideThemeAccent
+  // Painted as data-slide-art on the canvas. "full" when left out.
+  art?: SlideThemeArt
   // The colors and face of the share card. A theme without one gets a neutral
   // grayscale card in the default face.
   card?: SlideThemeCard

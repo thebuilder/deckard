@@ -5,30 +5,6 @@
  * resolve from node_modules and from deck/theme after an eject. */
 
 @font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Space Grotesk";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("../fonts/space-grotesk-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
   font-family: "Manrope";
   font-style: normal;
   font-weight: 300 700;
@@ -119,11 +95,11 @@
   --border: oklch(0.875 0.016 195);
   --input: oklch(0.875 0.016 195);
   --ring: oklch(0.455 0.085 183);
-  --radius: 1.25rem;
+  --radius: 0.25rem;
 
   --slide-font-heading:
-    "Space Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
-    "Helvetica Neue", sans-serif;
+    Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+    sans-serif;
   --slide-font-body:
     Manrope, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
     sans-serif;
@@ -137,27 +113,27 @@
   --slide-item-gap: 1.5rem;
   --slide-rail-size: 26.5rem;
 
-  --slide-title-size: 8.25rem;
-  --slide-heading-size: 4.625rem;
-  --slide-subheading-size: 2.625rem;
+  --slide-title-size: 9.5rem;
+  --slide-heading-size: 5.5rem;
+  --slide-subheading-size: 2.75rem;
   --slide-lead-size: 2.625rem;
-  --slide-body-size: 1.9375rem;
+  --slide-body-size: 2rem;
   --slide-code-size: 1.6875rem;
   --slide-support-size: 1.6875rem;
   --slide-label-size: 1.5rem;
 
-  --slide-figure-size: 7.5rem;
-  --slide-figure-unit-size: 2.625rem;
+  --slide-figure-size: 12rem;
+  --slide-figure-unit-size: 3.5rem;
 
-  --slide-radius: 1.25rem;
-  --slide-radius-lg: 1.25rem;
+  --slide-radius: 0.25rem;
+  --slide-radius-lg: 0.25rem;
   --slide-surface: var(--card);
   --slide-surface-muted: var(--secondary);
   --slide-surface-border: var(--border);
   --slide-surface-shadow: none;
   --slide-accent-soft: color-mix(in oklab, var(--primary) 12%, transparent);
   --slide-grid-color: oklch(0.45 0.04 195 / 9%);
-  --slide-rule: oklch(0.455 0.085 183 / 55%);
+  --slide-rule: var(--border);
   --slide-grid-size: 3rem;
   --slide-hatch: repeating-linear-gradient(
     120deg,
@@ -166,17 +142,42 @@
   );
   --slide-halo: none;
 
-  /* The line that opens a column, a contents list, a log, or a rail. */
-  --slide-aurora-edge: oklch(0.455 0.085 183 / 42%);
-
   --slide-chrome-foreground: var(--muted-foreground);
   --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: var(--border);
+  --slide-chrome-border: transparent;
   --slide-chrome-size: 1.5rem;
   --slide-chrome-tracking: 0;
   --slide-chrome-gap: 2rem;
-  --slide-progress-track: var(--border);
-  --slide-progress-fill: var(--primary);
+  --slide-progress-track: transparent;
+  --slide-progress-fill: var(--slide-accent-fill);
+  /* The ground the ridgelines are cut from, and the light on their crests. */
+  --aurora-ground: color-mix(
+    in oklab,
+    var(--slide-accent-fill) 7%,
+    var(--background)
+  );
+  --aurora-haze: color-mix(
+    in oklab,
+    var(--slide-motion-color-4) 42%,
+    var(--aurora-ground)
+  );
+  --aurora-rim: color-mix(in oklab, var(--slide-accent-fill) 6%, white);
+  --aurora-glow: 34%;
+  --aurora-dusk: black;
+  --aurora-deep: color-mix(
+    in oklab,
+    var(--slide-motion-color-4) 45%,
+    var(--slide-accent-fill)
+  );
+  --aurora-depth: 30%;
+  --aurora-away: black;
+
+  /* The light in the sky, from the edge of the canvas outward. */
+  --slide-motion-color-1: var(--background);
+  --slide-motion-color-2: #2fdc9c;
+  --slide-motion-color-3: #17bfe6;
+  --slide-motion-color-4: #3f76ff;
+  --slide-motion-color-5: #9c60ff;
   color-scheme: light;
 }
 
@@ -195,7 +196,7 @@
   --secondary: oklch(0.28 0.03 212);
   --secondary-foreground: oklch(0.97 0.01 180);
   --muted: oklch(0.215 0.026 215);
-  --muted-foreground: oklch(0.77 0.022 195);
+  --muted-foreground: oklch(0.785 0.022 195);
   --accent: oklch(0.28 0.03 212);
   --accent-foreground: oklch(0.86 0.14 155);
   --destructive: oklch(0.7 0.19 22);
@@ -204,9 +205,39 @@
   --ring: oklch(0.84 0.12 177);
 
   --slide-grid-color: oklch(0.8 0.05 190 / 10%);
-  --slide-rule: oklch(0.84 0.12 177 / 55%);
-  --slide-aurora-edge: oklch(0.84 0.12 177 / 45%);
+  --slide-rule: var(--border);
+  --aurora-ground: var(--background);
+  --aurora-haze: color-mix(
+    in oklab,
+    var(--slide-motion-color-4) 22%,
+    var(--aurora-ground)
+  );
+  --aurora-rim: color-mix(in oklab, var(--slide-accent-fill) 80%, white);
+  --aurora-glow: 40%;
+  --aurora-dusk: rgb(0 0 0 / 34%);
+  --aurora-deep: var(--aurora-ground);
+  --aurora-away: white;
+  --slide-motion-color-2: #b6ff2e;
+  --slide-motion-color-3: #19e68c;
+  --slide-motion-color-4: #2a6bff;
+  --slide-motion-color-5: #8a3cf0;
   color-scheme: dark;
+}
+
+/* A deck with its own accent gets a sky in neighboring hues. */
+
+.aurora-theme[data-slide-accent="custom"] {
+  --aurora-away: oklch(from var(--slide-accent-ink) calc(1 - l) 0 h);
+  --slide-motion-color-2: oklch(
+    from var(--slide-accent-fill) 0.86 c calc(h - 35)
+  );
+  --slide-motion-color-3: oklch(from var(--slide-accent-fill) 0.78 c h);
+  --slide-motion-color-4: oklch(
+    from var(--slide-accent-fill) 0.64 c calc(h + 28)
+  );
+  --slide-motion-color-5: oklch(
+    from var(--slide-accent-fill) 0.6 calc(c * 0.9) calc(h + 50)
+  );
 }
 
 .aurora-theme {
@@ -214,23 +245,31 @@
   font-weight: 400;
 }
 
-.aurora-theme :is(h1, h2, h3, h4, h5, h6) {
+.aurora-theme
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    [data-stat-value],
+    [data-slide-statement-text],
+    [data-slide-quote-text]
+  ) {
   font-family: var(--slide-font-heading);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-.aurora-theme :is(h1, h2) {
+  font-weight: 500;
+  word-spacing: 0.06em;
   letter-spacing: -0.035em;
 }
 
-/* Display type that is not a heading element. */
-
-.aurora-theme
-  :is([data-stat-value], [data-slide-statement-text], [data-slide-quote-text]) {
-  font-family: var(--slide-font-heading);
-  font-weight: 600;
+.aurora-theme :is(h3, h4, h5, h6) {
   letter-spacing: -0.03em;
+}
+
+.aurora-theme [data-stat-value] {
+  font-weight: 300;
+  letter-spacing: -0.045em;
 }
 
 .aurora-theme :is(code, kbd, pre, samp) {
@@ -239,7 +278,26 @@
   letter-spacing: 0;
 }
 
-/* Background variants. */
+/*
+ * The landscape. Two images of the same three ridgelines, both used as masks so
+ * the theme colors them: the silhouettes, which let more of the sky through the
+ * farther they are, and the light on their crests. They stand on
+ * --aurora-horizon, the height of the flat ground along the bottom edge.
+ */
+
+.aurora-theme {
+  --aurora-silhouette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 600' preserveAspectRatio='none'%3E%3ClinearGradient id='a' gradientUnits='userSpaceOnUse' x2='0' y1='60' y2='420'%3E%3Cstop stop-opacity='0.5'/%3E%3Cstop offset='1' stop-opacity='0.2'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' gradientUnits='userSpaceOnUse' x2='0' y1='270' y2='480'%3E%3Cstop stop-opacity='0.84'/%3E%3Cstop offset='1' stop-opacity='0.5'/%3E%3C/linearGradient%3E%3Cpath fill='url(%23a)' d='M0 330l17-11 16-10 10-8 13-11 6-1 7-2 12-4 9-5 8-4 10-3 12-8 19-9 7-6 9-9 6-4 9-7 9 10 10 8 13 12 10 9 9 9 8 7 11 9 10 8 14 5 18 9 9 3 15 7 14 4 9 3 18 0 13 1 14-8 12-8 9-3 11-5 16-11 22-9 12-8 14-10 9 2 10 3 10 5 9 5 12 4 15 3 10 5 15 7 8 4 11 7 15 13 14 10 15 7 16 5 26 10 25 8 14-9 9-7 23-11 15-9 17-14 10-7 8-5 14-6 13-9 16-12 9-5 12-5 10-6 16-8 11-4 13-3 12 10 14 10 12 7 8 6 14 3 20 10 12 4 8 2 9-5 15-9 14-11 20-16 10-6 11-5 11-9 10-7 14-13 10-8 7-5 7-4 5-2 9-5 11-9 7-6 11 7 11 7 12 5 10 4 8 3 5 2 6 2 7 4 18-19 14-12 19-20 23-22 22-25 12-12 9-9 13-15 10-10 7-6 7-5 12-9 12-10 8-6 7-4 7-4 11 15 11 15 8 11 10 13 17 15 11 10 10 13 12 12 11 7 13 8 10 6 10 5 12 9 9 6 16 12 9 7 15-13 12-12 11-10 9-7 14-15 8-8 10-7 11-10 10 10 7 6 12 14 14 14 6 5 11 7 13 10 7 6 18 14 14 13 9 7 12 7 26 21 22 15 15 7 14 6V600H0z'/%3E%3Cpath fill='url(%23b)' d='M0 270l17 5 14 6 15 9 23 12 20 11 11 6 14 10 16 9 17-8 15-5 21-4 23-5 11-3 19-1 9 1 15 1 29 12 19 7 18 4 13 5 15 9 13 10 13 7 20 10 7 2 11 4 11 2 15 2 22 3 12 3 27 7 15 3 13-6 14-4 24-7 24-8 10-1 10-3 12-4 13-3 27 13 16 8 15 7 15 7 9 2 12 3 15 3 11 3 18-5 20-4 18-7 13-5 24-11 21-6 12-8 14-8 13-6 16-9 13-5 9-3 8-4 10-4 17-6 14-5 6 4 11 8 8 6 11 9 12 7 11 9 22 9 19 10 11 1 12 1 19 4 15 5 14 5 16 7 26 12 17 9 34-21 19-9 17-6 16-6 12-8 17-11 22-16 13-9 16-8 14-6 16-5 12-5 10-6 7-5 13-8 12-7 17 10 14 10 12 10 10 9 7 2 11 4 14 8 15 9 7-5 10-6 14-10 12-10 20-11 21-12 14-4 22-10 8-2 9-4 9-1 12-3 13-6 14-6 13-6 12-6 16 8 21 14 16 8 30 14 7 7 11 8 11 8 18 13V600H0z'/%3E%3Cpath d='M0 386l20-3 19-1 19 0 20 0 23-2 20-4 20 0 19-2 14 1 12 1 11 2 19 3 17 6 16 4 22 5 29 8 33 7 19 3 23 5 19 5 34 9 45 13 33 6 54 8 35 7 29 6 48 8 35 3 18-1 23-1 27 1 25 1 25 0 29 3 39 7 36 4 43 9 30 5 23 3 25 1 19 0 21-1 17 0 28-1 21-2 32-1 34-4 58-3 44-5 31-4 27-5 21-5 29-4 22-3 19-5 27-5 31-7 34-8 35-5 24-3 22-5 18-5 33-12 23-9 12-2 21-2 21-3 31-2 27-5 15-2 27-7 46-15V600H0z'/%3E%3C/svg%3E");
+  --aurora-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 600' fill='none' stroke='%23000' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-5%25' y='-50%25' width='110%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='20'/%3E%3C/filter%3E%3CclipPath id='a'%3E%3Cpath d='M0 330l17-11 16-10 10-8 13-11 6-1 7-2 12-4 9-5 8-4 10-3 12-8 19-9 7-6 9-9 6-4 9-7 9 10 10 8 13 12 10 9 9 9 8 7 11 9 10 8 14 5 18 9 9 3 15 7 14 4 9 3 18 0 13 1 14-8 12-8 9-3 11-5 16-11 22-9 12-8 14-10 9 2 10 3 10 5 9 5 12 4 15 3 10 5 15 7 8 4 11 7 15 13 14 10 15 7 16 5 26 10 25 8 14-9 9-7 23-11 15-9 17-14 10-7 8-5 14-6 13-9 16-12 9-5 12-5 10-6 16-8 11-4 13-3 12 10 14 10 12 7 8 6 14 3 20 10 12 4 8 2 9-5 15-9 14-11 20-16 10-6 11-5 11-9 10-7 14-13 10-8 7-5 7-4 5-2 9-5 11-9 7-6 11 7 11 7 12 5 10 4 8 3 5 2 6 2 7 4 18-19 14-12 19-20 23-22 22-25 12-12 9-9 13-15 10-10 7-6 7-5 12-9 12-10 8-6 7-4 7-4 11 15 11 15 8 11 10 13 17 15 11 10 10 13 12 12 11 7 13 8 10 6 10 5 12 9 9 6 16 12 9 7 15-13 12-12 11-10 9-7 14-15 8-8 10-7 11-10 10 10 7 6 12 14 14 14 6 5 11 7 13 10 7 6 18 14 14 13 9 7 12 7 26 21 22 15 15 7 14 6V600H0z'/%3E%3C/clipPath%3E%3CclipPath id='an'%3E%3Cpath d='M0 270l17 5 14 6 15 9 23 12 20 11 11 6 14 10 16 9 17-8 15-5 21-4 23-5 11-3 19-1 9 1 15 1 29 12 19 7 18 4 13 5 15 9 13 10 13 7 20 10 7 2 11 4 11 2 15 2 22 3 12 3 27 7 15 3 13-6 14-4 24-7 24-8 10-1 10-3 12-4 13-3 27 13 16 8 15 7 15 7 9 2 12 3 15 3 11 3 18-5 20-4 18-7 13-5 24-11 21-6 12-8 14-8 13-6 16-9 13-5 9-3 8-4 10-4 17-6 14-5 6 4 11 8 8 6 11 9 12 7 11 9 22 9 19 10 11 1 12 1 19 4 15 5 14 5 16 7 26 12 17 9 34-21 19-9 17-6 16-6 12-8 17-11 22-16 13-9 16-8 14-6 16-5 12-5 10-6 7-5 13-8 12-7 17 10 14 10 12 10 10 9 7 2 11 4 14 8 15 9 7-5 10-6 14-10 12-10 20-11 21-12 14-4 22-10 8-2 9-4 9-1 12-3 13-6 14-6 13-6 12-6 16 8 21 14 16 8 30 14 7 7 11 8 11 8 18 13V0H0z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23an)'%3E%3Cg clip-path='url(%23a)'%3E%3Cpath d='M0 330l17-11 16-10 10-8 13-11 6-1 7-2 12-4 9-5 8-4 10-3 12-8 19-9 7-6 9-9 6-4 9-7 9 10 10 8 13 12 10 9 9 9 8 7 11 9 10 8 14 5 18 9 9 3 15 7 14 4 9 3 18 0 13 1 14-8 12-8 9-3 11-5 16-11 22-9 12-8 14-10 9 2 10 3 10 5 9 5 12 4 15 3 10 5 15 7 8 4 11 7 15 13 14 10 15 7 16 5 26 10 25 8 14-9 9-7 23-11 15-9 17-14 10-7 8-5 14-6 13-9 16-12 9-5 12-5 10-6 16-8 11-4 13-3 12 10 14 10 12 7 8 6 14 3 20 10 12 4 8 2 9-5 15-9 14-11 20-16 10-6 11-5 11-9 10-7 14-13 10-8 7-5 7-4 5-2 9-5 11-9 7-6 11 7 11 7 12 5 10 4 8 3 5 2 6 2 7 4 18-19 14-12 19-20 23-22 22-25 12-12 9-9 13-15 10-10 7-6 7-5 12-9 12-10 8-6 7-4 7-4 11 15 11 15 8 11 10 13 17 15 11 10 10 13 12 12 11 7 13 8 10 6 10 5 12 9 9 6 16 12 9 7 15-13 12-12 11-10 9-7 14-15 8-8 10-7 11-10 10 10 7 6 12 14 14 14 6 5 11 7 13 10 7 6 18 14 14 13 9 7 12 7 26 21 22 15 15 7 14 6' stroke-width='3' stroke-opacity='0.41'/%3E%3Cpath d='M56 290l6-1M170 228l9 10 10 8 13 12 10 9 9 9 8 7 11 9 10 8 14 5 18 9 9 3 15 7 14 4 9 3 18 0 13 1M470 270l9 2 10 3 10 5 9 5 12 4 15 3 10 5 15 7 8 4 11 7 15 13 14 10 15 7 16 5 26 10 25 8M900 248l12 10 14 10 12 7 8 6 14 3 20 10 12 4 8 2M1170 180l11 7 11 7 12 5 10 4 8 3 5 2 6 2 7 4M1440 26l11 15 11 15 8 11 10 13 17 15 11 10 10 13 12 12 11 7 13 8 10 6 10 5 12 9 9 6 16 12 9 7M1710 108l10 10 7 6 12 14 14 14 6 5 11 7 13 10 7 6 18 14 14 13 9 7 12 7 26 21 22 15 15 7 14 6' stroke-width='5' stroke-opacity='0.9'/%3E%3Cpath d='M56 290l6-1M170 228l9 10 10 8 13 12 10 9 9 9 8 7 11 9 10 8 14 5 18 9 9 3 15 7 14 4 9 3 18 0 13 1M470 270l9 2 10 3 10 5 9 5 12 4 15 3 10 5 15 7 8 4 11 7 15 13 14 10 15 7 16 5 26 10 25 8M900 248l12 10 14 10 12 7 8 6 14 3 20 10 12 4 8 2M1170 180l11 7 11 7 12 5 10 4 8 3 5 2 6 2 7 4M1440 26l11 15 11 15 8 11 10 13 17 15 11 10 10 13 12 12 11 7 13 8 10 6 10 5 12 9 9 6 16 12 9 7M1710 108l10 10 7 6 12 14 14 14 6 5 11 7 13 10 7 6 18 14 14 13 9 7 12 7 26 21 22 15 15 7 14 6' stroke-width='64' stroke-opacity='0.45' filter='url(%23f)'/%3E%3C/g%3E%3C/g%3E%3CclipPath id='b'%3E%3Cpath d='M0 270l17 5 14 6 15 9 23 12 20 11 11 6 14 10 16 9 17-8 15-5 21-4 23-5 11-3 19-1 9 1 15 1 29 12 19 7 18 4 13 5 15 9 13 10 13 7 20 10 7 2 11 4 11 2 15 2 22 3 12 3 27 7 15 3 13-6 14-4 24-7 24-8 10-1 10-3 12-4 13-3 27 13 16 8 15 7 15 7 9 2 12 3 15 3 11 3 18-5 20-4 18-7 13-5 24-11 21-6 12-8 14-8 13-6 16-9 13-5 9-3 8-4 10-4 17-6 14-5 6 4 11 8 8 6 11 9 12 7 11 9 22 9 19 10 11 1 12 1 19 4 15 5 14 5 16 7 26 12 17 9 34-21 19-9 17-6 16-6 12-8 17-11 22-16 13-9 16-8 14-6 16-5 12-5 10-6 7-5 13-8 12-7 17 10 14 10 12 10 10 9 7 2 11 4 14 8 15 9 7-5 10-6 14-10 12-10 20-11 21-12 14-4 22-10 8-2 9-4 9-1 12-3 13-6 14-6 13-6 12-6 16 8 21 14 16 8 30 14 7 7 11 8 11 8 18 13V600H0z'/%3E%3C/clipPath%3E%3CclipPath id='bn'%3E%3Cpath d='M0 386l20-3 19-1 19 0 20 0 23-2 20-4 20 0 19-2 14 1 12 1 11 2 19 3 17 6 16 4 22 5 29 8 33 7 19 3 23 5 19 5 34 9 45 13 33 6 54 8 35 7 29 6 48 8 35 3 18-1 23-1 27 1 25 1 25 0 29 3 39 7 36 4 43 9 30 5 23 3 25 1 19 0 21-1 17 0 28-1 21-2 32-1 34-4 58-3 44-5 31-4 27-5 21-5 29-4 22-3 19-5 27-5 31-7 34-8 35-5 24-3 22-5 18-5 33-12 23-9 12-2 21-2 21-3 31-2 27-5 15-2 27-7 46-15V0H0z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23bn)'%3E%3Cg clip-path='url(%23b)'%3E%3Cpath d='M0 270l17 5 14 6 15 9 23 12 20 11 11 6 14 10 16 9 17-8 15-5 21-4 23-5 11-3 19-1 9 1 15 1 29 12 19 7 18 4 13 5 15 9 13 10 13 7 20 10 7 2 11 4 11 2 15 2 22 3 12 3 27 7 15 3 13-6 14-4 24-7 24-8 10-1 10-3 12-4 13-3 27 13 16 8 15 7 15 7 9 2 12 3 15 3 11 3 18-5 20-4 18-7 13-5 24-11 21-6 12-8 14-8 13-6 16-9 13-5 9-3 8-4 10-4 17-6 14-5 6 4 11 8 8 6 11 9 12 7 11 9 22 9 19 10 11 1 12 1 19 4 15 5 14 5 16 7 26 12 17 9 34-21 19-9 17-6 16-6 12-8 17-11 22-16 13-9 16-8 14-6 16-5 12-5 10-6 7-5 13-8 12-7 17 10 14 10 12 10 10 9 7 2 11 4 14 8 15 9 7-5 10-6 14-10 12-10 20-11 21-12 14-4 22-10 8-2 9-4 9-1 12-3 13-6 14-6 13-6 12-6 16 8 21 14 16 8 30 14 7 7 11 8 11 8 18 13' stroke-width='3' stroke-opacity='0.27'/%3E%3Cpath d='M0 270l17 5 14 6 15 9 23 12 20 11 11 6 14 10 16 9M217 313l19-1 9 1 15 1 29 12 19 7 18 4 13 5 15 9 13 10 13 7 20 10 7 2 11 4 11 2 15 2 22 3 12 3 27 7 15 3M595 379l10-1M640 368l27 13 16 8 15 7 15 7 9 2 12 3 15 3 11 3M1000 318l6 4 11 8 8 6 11 9 12 7 11 9 22 9 19 10 11 1 12 1 19 4 15 5 14 5 16 7 26 12 17 9M1480 288l17 10 14 10 12 10 10 9 7 2 11 4 14 8 15 9M1717 276l9-1M1790 248l16 8 21 14 16 8 30 14 7 7 11 8 11 8 18 13' stroke-width='5' stroke-opacity='0.6'/%3E%3Cpath d='M0 270l17 5 14 6 15 9 23 12 20 11 11 6 14 10 16 9M217 313l19-1 9 1 15 1 29 12 19 7 18 4 13 5 15 9 13 10 13 7 20 10 7 2 11 4 11 2 15 2 22 3 12 3 27 7 15 3M595 379l10-1M640 368l27 13 16 8 15 7 15 7 9 2 12 3 15 3 11 3M1000 318l6 4 11 8 8 6 11 9 12 7 11 9 22 9 19 10 11 1 12 1 19 4 15 5 14 5 16 7 26 12 17 9M1480 288l17 10 14 10 12 10 10 9 7 2 11 4 14 8 15 9M1717 276l9-1M1790 248l16 8 21 14 16 8 30 14 7 7 11 8 11 8 18 13' stroke-width='64' stroke-opacity='0.30' filter='url(%23f)'/%3E%3C/g%3E%3C/g%3E%3CclipPath id='c'%3E%3Cpath d='M0 386l20-3 19-1 19 0 20 0 23-2 20-4 20 0 19-2 14 1 12 1 11 2 19 3 17 6 16 4 22 5 29 8 33 7 19 3 23 5 19 5 34 9 45 13 33 6 54 8 35 7 29 6 48 8 35 3 18-1 23-1 27 1 25 1 25 0 29 3 39 7 36 4 43 9 30 5 23 3 25 1 19 0 21-1 17 0 28-1 21-2 32-1 34-4 58-3 44-5 31-4 27-5 21-5 29-4 22-3 19-5 27-5 31-7 34-8 35-5 24-3 22-5 18-5 33-12 23-9 12-2 21-2 21-3 31-2 27-5 15-2 27-7 46-15V600H0z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23c)'%3E%3Cpath d='M0 386l20-3 19-1 19 0 20 0 23-2 20-4 20 0 19-2 14 1 12 1 11 2 19 3 17 6 16 4 22 5 29 8 33 7 19 3 23 5 19 5 34 9 45 13 33 6 54 8 35 7 29 6 48 8 35 3 18-1 23-1 27 1 25 1 25 0 29 3 39 7 36 4 43 9 30 5 23 3 25 1 19 0 21-1 17 0 28-1 21-2 32-1 34-4 58-3 44-5 31-4 27-5 21-5 29-4 22-3 19-5 27-5 31-7 34-8 35-5 24-3 22-5 18-5 33-12 23-9 12-2 21-2 21-3 31-2 27-5 15-2 27-7 46-15' stroke-width='2' stroke-opacity='0.14'/%3E%3Cpath d='M20 383l19-1 19 0 20 0M121 376l20 0M160 374l14 1 12 1 11 2 19 3 17 6 16 4 22 5 29 8 33 7 19 3 23 5 19 5 34 9 45 13 33 6 54 8 35 7 29 6 48 8 35 3 18-1 23-1 27 1 25 1 25 0 29 3 39 7 36 4 43 9 30 5 23 3 25 1 19 0 21-1 17 0 28-1M1156 512l32-1' stroke-width='3' stroke-opacity='0.3'/%3E%3Cpath d='M20 383l19-1 19 0 20 0M121 376l20 0M160 374l14 1 12 1 11 2 19 3 17 6 16 4 22 5 29 8 33 7 19 3 23 5 19 5 34 9 45 13 33 6 54 8 35 7 29 6 48 8 35 3 18-1 23-1 27 1 25 1 25 0 29 3 39 7 36 4 43 9 30 5 23 3 25 1 19 0 21-1 17 0 28-1M1156 512l32-1' stroke-width='64' stroke-opacity='0.15' filter='url(%23f)'/%3E%3C/g%3E%3C/svg%3E");
+  --aurora-width: 1920px;
+  --aurora-rise: 150px;
+  --aurora-offset: 0px;
+  --aurora-horizon: 0px;
+  --aurora-foot: var(--slide-footer-space);
+}
+
+.aurora-theme:not(:has([data-slide-footer])) {
+  --aurora-foot: var(--slide-padding-block);
+}
 
 .aurora-theme .slide-background {
   position: absolute;
@@ -265,72 +323,157 @@
   background-size: var(--slide-grid-size) var(--slide-grid-size);
 }
 
-.aurora-theme .slide-background[data-slide-background="spotlight"] {
-  background-color: var(--card);
+.aurora-theme .slide-background::before,
+.aurora-theme .slide-background::after,
+.aurora-theme::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+}
+
+/* On a content slide the light is a glow low behind the ridges. */
+
+.aurora-theme .slide-background::before {
+  inset: auto 0 var(--aurora-horizon);
+  block-size: 440px;
+  background-image:
+    radial-gradient(
+      58% 100% at 80% 100%,
+      color-mix(
+        in oklab,
+        var(--slide-motion-color-3) var(--aurora-glow),
+        transparent
+      ),
+      transparent
+    ),
+    radial-gradient(
+      70% 74% at 34% 100%,
+      color-mix(
+        in oklab,
+        var(--slide-motion-color-4) calc(var(--aurora-glow) * 0.7),
+        transparent
+      ),
+      transparent
+    );
+}
+
+.aurora-theme .slide-background::after {
+  background-image:
+    radial-gradient(
+      84% 150% at 100% 100%,
+      color-mix(in oklab, var(--aurora-deep) var(--aurora-depth), transparent),
+      color-mix(
+          in oklab,
+          var(--aurora-deep) calc(var(--aurora-depth) * 0.55),
+          transparent
+        )
+        34%,
+      color-mix(
+          in oklab,
+          var(--aurora-deep) calc(var(--aurora-depth) * 0.14),
+          transparent
+        )
+        72%,
+      transparent
+    ),
+    linear-gradient(
+      to top,
+      var(--aurora-ground)
+        calc(var(--aurora-horizon) + var(--aurora-rise) * 0.2),
+      var(--aurora-haze) calc(var(--aurora-horizon) + var(--aurora-rise) * 0.85)
+    );
+  mask:
+    var(--aurora-silhouette) var(--aurora-offset)
+    calc(100% - var(--aurora-horizon)) / var(--aurora-width) var(--aurora-rise)
+    no-repeat,
+    linear-gradient(black, black) bottom / 100%
+    calc(var(--aurora-horizon) + 1px) no-repeat;
+}
+
+.aurora-theme::after {
+  background-color: var(--aurora-rim);
+  mask:
+    linear-gradient(to right, transparent 42%, rgb(0 0 0 / 85%) 74%),
+    var(--aurora-crest) var(--aurora-offset) calc(100% - var(--aurora-horizon))
+    / var(--aurora-width) var(--aurora-rise) no-repeat;
+  mask-composite: intersect, add;
 }
 
 /*
- * The four variants with a motion field: hero, breaker, statement, and closing.
+ * The three variants with a motion field: hero, breaker, and statement.
  *
- * The light rises from the bottom edge, highest toward the right. A hero and a
- * closing slide keep their copy low, so the theme flips the light to the top
- * edge there. A statement can run to several lines, so its light stays lower.
+ * The light rises from the bottom edge, highest toward the right. A hero keeps
+ * its copy low, so the theme flips the light to the top edge there. A statement
+ * can run to several lines, so its light stays lower.
  *
  * ::before paints a still version in the same place and colors, for a browser
  * with no WebGL 2 and for previews.
  */
 
-.aurora-theme .slide-background {
-  --slide-motion-color-1: var(--background);
-  --slide-motion-color-2: #5cf0b0;
-  --slide-motion-color-3: #2fd3ea;
-  --slide-motion-color-4: #5487ff;
-  --slide-motion-color-5: #b67bff;
-}
-
-.aurora-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
-  .slide-background,
-.aurora-theme:where([data-slide-color-mode="dark"]) .slide-background {
-  --slide-motion-color-2: #b6ff2e;
-  --slide-motion-color-3: #19e68c;
-  --slide-motion-color-4: #2a6bff;
-  --slide-motion-color-5: #8a3cf0;
-}
-
 .aurora-theme
   .slide-background:is(
     [data-slide-background="hero"],
     [data-slide-background="breaker"],
-    [data-slide-background="statement"],
-    [data-slide-background="closing"]
+    [data-slide-background="statement"]
   )::before,
+.aurora-theme:not([data-slide-role]):has([data-slide-hero])
+  .slide-background::before,
 .aurora-theme .slide-background [data-slide-motion] {
   position: absolute;
-  inset: auto 0 0;
+  inset: var(--aurora-edge, auto 0 0);
   height: var(--aurora-height, 100%);
+  mask-image: linear-gradient(
+    to top,
+    var(--aurora-dusk),
+    color-mix(in srgb, var(--aurora-dusk), black 25%) 8%,
+    color-mix(in srgb, var(--aurora-dusk), black 60%) 16%,
+    color-mix(in srgb, var(--aurora-dusk), black 88%) 24%,
+    black 32%
+  );
   scale: var(--aurora-flip, none);
 }
 
-.aurora-theme
-  .slide-background:is(
-    [data-slide-background="hero"],
-    [data-slide-background="closing"]
-  ) {
+.aurora-theme:is(
+  [data-slide-background="hero"],
+  :not([data-slide-role]):has([data-slide-hero])
+) {
   --aurora-flip: 1 -1;
+  --aurora-edge: 0 0 auto;
+  --aurora-depth: 84%;
+  --aurora-width: 2280px;
+  --aurora-rise: 680px;
 }
 
-.aurora-theme .slide-background[data-slide-background="statement"] {
+.aurora-theme[data-slide-background="breaker"] {
+  --aurora-depth: 84%;
+  --aurora-width: 2500px;
+  --aurora-rise: 470px;
+  --aurora-offset: 88%;
+}
+
+.aurora-theme[data-slide-art="full"]:is(
+  [data-slide-background="breaker"],
+  [data-slide-background="statement"]
+) {
+  --aurora-dusk: black;
+}
+
+.aurora-theme[data-slide-background="statement"] {
   --aurora-height: 62%;
+  --aurora-width: 1920px;
+  --aurora-rise: 300px;
 }
 
 .aurora-theme
   .slide-background:is(
     [data-slide-background="hero"],
     [data-slide-background="breaker"],
-    [data-slide-background="statement"],
-    [data-slide-background="closing"]
-  )::before {
-  content: "";
+    [data-slide-background="statement"]
+  )::before,
+.aurora-theme:not([data-slide-role]):has([data-slide-hero])
+  .slide-background::before {
+  block-size: var(--aurora-height, 100%);
   background-image:
     radial-gradient(
       22% 28% at 0% 104%,
@@ -368,59 +511,569 @@
   display: none;
 }
 
-/* The chrome sits on the field, so its rules take the ink at low strength. */
+/* The header and the counter sit on the field, so they take the ink, and in dark
+ * mode the sky darkens toward the edge behind the header. */
 
 .aurora-theme:is(
   [data-slide-background="hero"],
   [data-slide-background="breaker"],
   [data-slide-background="statement"],
-  [data-slide-background="closing"]
+  :not([data-slide-role]):has([data-slide-hero])
 ) {
   --slide-chrome-foreground: var(--foreground);
-  --slide-chrome-border: transparent;
-  --slide-progress-track: color-mix(
+}
+
+/* A slide with its own surface from edge to edge has no landscape. */
+
+.aurora-theme .slide-background[data-slide-background="none"]::before,
+.aurora-theme .slide-background[data-slide-background="none"]::after,
+.aurora-theme .slide-background[data-slide-background="grid"]::before,
+.aurora-theme .slide-background[data-slide-background="grid"]::after,
+.aurora-theme:is(
+  [data-slide-background="none"],
+  [data-slide-background="grid"],
+  [data-slide-layout="fullscreen"]
+)::after {
+  display: none;
+}
+
+/* Role slides. An opener and a close set the copy low, on the ground. A break
+ * and a statement set it high, in the dark of the sky. */
+
+.aurora-theme
+  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
+  align-items: flex-start;
+  text-align: start;
+}
+
+.aurora-theme [data-slide-hero] {
+  justify-content: flex-end;
+  padding-block: 0;
+}
+
+.aurora-theme :is([data-slide-breaker], [data-slide-statement]) {
+  justify-content: flex-start;
+  padding-block-start: 1.5rem;
+}
+
+.aurora-theme[data-slide-role="closing"] [data-slide-breaker] {
+  justify-content: flex-end;
+}
+
+.aurora-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-title] {
+  max-inline-size: 1320px;
+  margin-inline-start: -0.05em;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.aurora-theme [data-slide-statement-text] {
+  max-inline-size: 1560px;
+  font-size: calc(var(--slide-title-size) * 0.9);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.aurora-theme:has([data-slide-quote]) {
+  --aurora-rise: 400px;
+}
+
+.aurora-theme [data-slide-quote] {
+  justify-content: flex-start;
+}
+
+.aurora-theme [data-slide-quote-text] {
+  max-inline-size: 1600px;
+  font-size: calc(var(--slide-heading-size) * 1.15);
+  font-weight: 400;
+  line-height: 1.12;
+}
+
+.aurora-theme [data-slide-quote-attribution] {
+  padding-block-start: 0;
+  border-block-start-width: 0;
+}
+
+/* A hero with a rail sets the rail in one row along the foot, so the art keeps
+ * the upper right. */
+
+.aurora-theme [data-slide-hero]:has([data-slide-rail]) {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.aurora-theme [data-slide-hero]:has([data-slide-rail]) [data-slide-hero-copy] {
+  max-inline-size: 1180px;
+}
+
+.aurora-theme [data-slide-hero] [data-slide-rail] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 4rem;
+  justify-content: space-between;
+  padding-block-start: 1.75rem;
+}
+
+.aurora-theme [data-slide-hero] [data-slide-rail-detail] {
+  font-size: var(--slide-body-size);
+}
+
+.aurora-theme [data-slide-hero] [data-slide-rail] {
+  min-block-size: 9rem;
+  padding-block-start: 2rem;
+  border-width: 0;
+}
+
+.aurora-theme[data-slide-canvas]:has([data-slide-hero] [data-slide-rail]) {
+  --aurora-width: 2280px;
+  --aurora-rise: 500px;
+  --aurora-offset: 0px;
+  --aurora-horizon: calc(var(--aurora-foot) + 9rem);
+}
+
+/* Figures stand on the ground in front of the range. Milestones stand on the
+ * horizon, with their words below it. The caption and the milestone take a fixed
+ * height, so the range falls in the same place whatever they say. */
+
+.aurora-theme:has([data-stat-grid]) {
+  --aurora-width: 1920px;
+  --aurora-rise: 210px;
+  --aurora-horizon: calc(
+    var(--aurora-foot) +
+    var(--slide-item-gap) +
+    var(--aurora-words) +
+    var(--slide-figure-size) +
+    1.5rem
+  );
+  --aurora-words: 9rem;
+}
+
+.aurora-theme:has([data-stat-item]:first-child:nth-last-child(-n + 2)) {
+  --slide-figure-size: 19rem;
+}
+
+.aurora-theme:has([data-stat-item]:nth-child(4)) {
+  --slide-figure-size: 9rem;
+  --slide-figure-unit-size: 2.5rem;
+}
+
+.aurora-theme:has([data-slide-timeline]) {
+  --aurora-depth: 14%;
+  --aurora-width: 1920px;
+  --aurora-rise: 150px;
+  --aurora-horizon: calc(
+    var(--aurora-foot) +
+    var(--slide-item-gap) +
+    var(--aurora-words)
+  );
+  --aurora-words: 21rem;
+}
+
+.aurora-theme:has([data-stat-grid], [data-slide-timeline]) [data-slide-title] {
+  max-inline-size: 1690px;
+}
+
+.aurora-theme
+  [data-slide-content-body]:has(
+    > :is([data-stat-grid], [data-slide-timeline])
+  ) {
+  display: grid;
+  align-content: end;
+}
+
+.aurora-theme [data-stat-grid] {
+  display: flex;
+  align-items: flex-end;
+  block-size: auto;
+}
+
+.aurora-theme [data-stat-item] {
+  flex: 1 1 0;
+  padding-block-start: 0;
+  border-block-start-width: 0;
+}
+
+.aurora-theme [data-stat-caption] {
+  min-block-size: var(--aurora-words);
+  padding-block-start: 2rem;
+  margin-block-start: 0;
+  color: var(--foreground);
+}
+
+.aurora-theme [data-stat-value] {
+  margin-block-end: 0.05em;
+  line-height: 0.8;
+}
+
+.aurora-theme [data-stat-unit] {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.aurora-theme [data-stat-meter] {
+  block-size: 0.5rem;
+  background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+  border-width: 0;
+}
+
+.aurora-theme [data-slide-timeline] {
+  align-items: end;
+  block-size: auto;
+}
+
+.aurora-theme [data-slide-timeline-item] {
+  align-content: start;
+  block-size: var(--aurora-words);
+}
+
+.aurora-theme [data-slide-timeline-marker] {
+  position: relative;
+  flex: none;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  margin-block: -0.5625rem 1.75rem;
+  background-color: var(--aurora-ground);
+  border: 2px solid var(--muted-foreground);
+  border-radius: 50%;
+}
+
+.aurora-theme [data-slide-timeline-marker][data-slide-timeline-done] {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* A finished milestone has its light up. */
+
+.aurora-theme [data-slide-timeline-marker][data-slide-timeline-done]::after {
+  position: absolute;
+  inset: auto auto 50% 50%;
+  inline-size: 13rem;
+  block-size: 9.5rem;
+  pointer-events: none;
+  content: "";
+  background: var(--aurora-curtain);
+}
+
+.aurora-theme [data-slide-timeline-label] {
+  font-size: calc(var(--slide-subheading-size) * 1.25);
+}
+
+/* Cards are panes with light rising in them from the foot. The chosen one is lit
+ * from edge to edge. */
+
+.aurora-theme
+  :is(
+    [data-slide-card],
+    [data-slide-panel],
+    [data-slide-split-main],
+    [data-slide-timeline-marker],
+    [data-slide-reveal-item]
+  ) {
+  --aurora-fold: var(--slide-accent-fill);
+  --aurora-strength: 50%;
+  --aurora-curtain:
+    linear-gradient(to top, var(--aurora-fold), transparent 92%) left bottom /
+    2px 100% no-repeat,
+    radial-gradient(
+      100% 100% at 0% 100%,
+      color-mix(
+        in oklab,
+        var(--aurora-fold) var(--aurora-strength),
+        transparent
+      ),
+      color-mix(
+          in oklab,
+          var(--aurora-fold) calc(var(--aurora-strength) * 0.3),
+          transparent
+        )
+        46%,
+      transparent 82%
+    );
+}
+
+.aurora-theme [data-slide-content-body] > [data-slide-grid] {
+  block-size: 100%;
+}
+
+.aurora-theme:has([data-slide-grid], [data-slide-split]) {
+  --aurora-horizon: calc(var(--aurora-foot) + 0.5rem);
+  --aurora-width: 1920px;
+  --aurora-rise: 130px;
+}
+
+.aurora-theme [data-slide-card] {
+  padding: 1.5rem 1.75rem 2rem;
+  background: var(--aurora-curtain), var(--slide-surface);
+  border-width: 0;
+}
+
+.aurora-theme [data-slide-card]:not([data-slide-card-accent]) {
+  --aurora-fold: color-mix(
     in oklab,
-    var(--foreground) 18%,
+    var(--slide-motion-color-4) 55%,
     transparent
   );
 }
 
-/* Header text and the counter are backed by the sheet's own color, which shows
- * only where the light passes behind them. The shadow is the padding, so nothing moves. */
-
-.aurora-theme:is(
-    [data-slide-background="hero"],
-    [data-slide-background="breaker"],
-    [data-slide-background="statement"],
-    [data-slide-background="closing"]
-  )
-  :is([data-slide-header] > *, [data-slide-counter]) {
-  --aurora-backing: color-mix(in oklab, var(--background) 72%, transparent);
-
-  background-color: var(--aurora-backing);
-  border-radius: 0.125rem;
-  box-shadow: 0 0 0 0.5rem var(--aurora-backing);
-}
-
-/* Block parts. */
-
-.aurora-theme [data-stat-unit] {
-  font-family: var(--slide-font-mono);
-  font-weight: 400;
-}
-
-.aurora-theme [data-stat-meter] {
-  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
-}
+/* More than one row of cards brings the copy down into the light. */
 
 .aurora-theme
   :is(
-    [data-slide-column],
-    [data-slide-contents],
-    [data-slide-log],
-    [data-slide-rail]
+    [data-slide-grid]:has(> :nth-child(4)) [data-slide-card],
+    [data-slide-panel]
   ) {
-  border-block-start-color: var(--slide-aurora-edge);
+  --aurora-strength: 17%;
+}
+
+.aurora-theme [data-slide-card-accent] {
+  --foreground: var(--slide-accent-ink);
+  --muted-foreground: var(--slide-accent-ink);
+
+  color: var(--slide-accent-ink);
+  background:
+    radial-gradient(
+      120% 90% at 20% 110%,
+      color-mix(in oklab, var(--aurora-away) 34%, transparent),
+      transparent
+    ),
+    var(--slide-accent-fill);
+  box-shadow: 0 0 7rem -1rem
+    color-mix(in oklab, var(--aurora-rim) 55%, transparent);
+}
+
+.aurora-theme [data-slide-table-highlight] {
+  --foreground: var(--slide-accent-ink);
+  --muted-foreground: var(--slide-accent-ink);
+
+  color: var(--slide-accent-ink);
+}
+
+/* The row is painted as one piece from its first cell, because a browser paints its background cell
+ * by cell and leaves seams between them. */
+
+.aurora-theme [data-slide-table-highlight] {
+  position: relative;
+  z-index: 0;
+  background-color: transparent;
+}
+
+.aurora-theme [data-slide-table-highlight] > :first-child::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background-color: var(--slide-accent-fill);
+}
+
+.aurora-theme [data-slide-card-title] {
+  font-size: calc(var(--slide-subheading-size) * 1.25);
+}
+
+.aurora-theme
+  [data-slide-grid]:not(:has(> :nth-child(4)))
+  [data-slide-card-title] {
+  font-size: calc(var(--slide-subheading-size) * 1.6);
+}
+
+.aurora-theme [data-slide-grid]:has(> :nth-child(5)) {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.aurora-theme [data-slide-grid]:has(> :nth-child(5)) > * {
+  flex: 1 1 30%;
+}
+
+/* Code beside notes. The code takes the height of the slide and steps down as
+ * it gets longer. */
+
+.aurora-theme [data-slide-split] {
+  padding-block: 0;
+}
+
+.aurora-theme [data-slide-split] > div {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  overflow: visible;
+}
+
+.aurora-theme [data-slide-split-main]:has(.shiki) {
+  --slide-code-size: 2.25rem;
+
+  align-self: stretch;
+}
+
+.aurora-theme [data-slide-split-main]:has(.line:nth-child(13)) {
+  --slide-code-size: 1.75rem;
+}
+
+.aurora-theme [data-slide-split-main]:has(.line:nth-child(18)) {
+  --slide-code-size: 1.375rem;
+}
+
+.aurora-theme [data-slide-split-main] > [data-slide-surface] {
+  display: grid;
+  block-size: 100%;
+}
+
+.aurora-theme [data-slide-split-main] .shiki {
+  position: relative;
+  white-space: pre-wrap;
+}
+
+.aurora-theme [data-slide-split-main] .shiki code {
+  gap: 0;
+  line-height: 1.7;
+}
+
+.aurora-theme [data-slide-split-main] .shiki .line {
+  min-block-size: 1.7em;
+}
+
+.aurora-theme [data-slide-note-text] {
+  font-size: var(--slide-body-size);
+  color: var(--foreground);
+}
+
+/* The code hangs in one wide curtain, its light at the foot of the slide. */
+
+.aurora-theme [data-slide-split-main] {
+  --aurora-strength: 30%;
+}
+
+.aurora-theme [data-slide-split-main] > [data-slide-surface]:has(.shiki) {
+  align-content: start;
+  background: var(--aurora-curtain);
+  border-width: 0;
+  backdrop-filter: none;
+}
+
+.aurora-theme [data-slide-split-aside] {
+  align-content: start;
+  padding-block-start: 2rem;
+}
+
+.aurora-theme [data-slide-note] {
+  padding-block-start: 0;
+  border-block-start-width: 0;
+}
+
+/* Rows and columns. */
+
+.aurora-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
+  color: color-mix(in oklab, var(--primary) 70%, var(--foreground));
+}
+
+.aurora-theme
+  :is([data-slide-contents], [data-slide-log], [data-slide-column]) {
+  border-block-start-width: 0;
+}
+
+.aurora-theme [data-slide-content-body] > [data-slide-contents] {
+  align-content: space-evenly;
+  block-size: 100%;
+}
+
+.aurora-theme [data-slide-contents-item] {
+  grid-template-columns: 7rem minmax(0, 1fr);
+  padding-block: 0;
+  border-block-end-width: 0;
+}
+
+.aurora-theme [data-slide-contents-title] {
+  order: 1;
+  font-size: 3.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.aurora-theme [data-slide-contents-folio] {
+  font-family: var(--slide-font-body);
+  font-size: 3.75rem;
+  font-weight: 300;
+  color: var(--primary);
+  text-align: start;
+  letter-spacing: -0.04em;
+}
+
+.aurora-theme [data-slide-list-item] {
+  border-block-end-width: 0;
+}
+
+.aurora-theme [data-slide-content-body] > [data-slide-list] {
+  display: grid;
+  align-content: space-evenly;
+  block-size: 100%;
+}
+
+.aurora-theme [data-slide-list-text] {
+  font-size: 2.375rem;
+}
+
+/* Columns are set in the sky, over a range that takes the rest of the slide. */
+
+.aurora-theme:has([data-slide-columns]) {
+  --aurora-rise: 360px;
+}
+
+.aurora-theme [data-slide-columns] {
+  align-content: start;
+  padding-block-start: 1.5rem;
+}
+
+.aurora-theme [data-slide-column] {
+  padding-block-start: 0;
+}
+
+.aurora-theme [data-slide-column-title] {
+  font-size: calc(var(--slide-subheading-size) * 1.15);
+}
+
+.aurora-theme [data-slide-column-text] {
+  font-size: var(--slide-body-size);
+}
+
+.aurora-theme [data-slide-panel] {
+  background: var(--aurora-curtain);
+  border-width: 0;
+}
+
+/* Images are shown whole. Beside text the frame takes the proportions of its
+ * image, which next/image positions inline. */
+
+.aurora-theme [data-slide-media-frame] {
+  background-color: transparent;
+  border-width: 0;
+}
+
+.aurora-theme [data-slide-media-frame] > img {
+  object-fit: contain;
+}
+
+.aurora-theme figure:not([data-slide-media-item]) {
+  justify-content: center;
+}
+
+.aurora-theme figure:not([data-slide-media-item]) > [data-slide-media-frame] {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+}
+
+.aurora-theme
+  figure:not([data-slide-media-item])
+  > [data-slide-media-frame]
+  > img {
+  position: static !important;
+  flex: 0 1 auto;
+  block-size: auto !important;
+  min-block-size: 0;
+}
+
+.aurora-theme [data-slide-media]:not(:has([data-slide-media-item])) {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+  gap: 4.5rem;
 }
 
 /* The accent variant. The field is read on the canvas and the ink is remapped
@@ -428,72 +1081,217 @@
  * the field would paint the field in its own ink. */
 
 .aurora-theme[data-slide-background="accent"] {
-  --background: var(--primary);
-  --foreground: var(--primary-foreground);
+  --background: var(--slide-accent-fill);
+  --foreground: var(--slide-accent-ink);
+  --slide-motion-color-3: var(--slide-accent-ink);
+  --slide-motion-color-4: var(--slide-accent-ink);
+  --aurora-ground: color-mix(in oklab, black 16%, var(--slide-accent-fill));
+  --aurora-rim: color-mix(in oklab, white 45%, var(--slide-accent-fill));
+  --aurora-deep: var(--aurora-ground);
+  --aurora-sun: oklch(
+    from var(--slide-accent-fill) min(0.96, l + 0.28) calc(c * (1.7 - l)) h
+  );
+  --aurora-glow: 24%;
+  --aurora-width: 1920px;
+  --aurora-rise: 420px;
+  --slide-progress-fill: var(--slide-accent-ink);
   --slide-halo: none;
   --slide-scanline: none;
   --slide-hatch: none;
 }
 
-.aurora-theme[data-slide-background="accent"]
-  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --primary: var(--primary-foreground);
-  --muted-foreground: color-mix(
+/* On a custom accent the ground moves away from the ink. That is toward white on
+ * a light accent, where it would not show, so there it is darkened instead. */
+
+.aurora-theme[data-slide-background="accent"][data-slide-accent="custom"] {
+  --aurora-ground: oklch(
+    from color-mix(in oklab, var(--aurora-away) 24%, var(--slide-accent-fill))
+      calc(l - 0.15 * clamp(0, (l - 0.74) * 999, 1))
+      calc(c * (1 + 0.5 * clamp(0, (l - 0.74) * 999, 1)))
+      calc(h - 10 * clamp(0, (l - 0.74) * 999, 1))
+  );
+}
+
+/* A close is the same field with the range up close and the sun behind it. */
+
+.aurora-theme[data-slide-role="closing"] {
+  --aurora-width: 2700px;
+  --aurora-rise: 860px;
+  --aurora-offset: 54%;
+  --aurora-haze: color-mix(
     in oklab,
-    var(--primary-foreground) 90%,
+    var(--aurora-sun) 42%,
+    var(--aurora-ground)
+  );
+}
+
+.aurora-theme[data-slide-art="full"][data-slide-role="closing"]
+  .slide-background[data-slide-background="accent"]::before {
+  inset: 0;
+  block-size: auto;
+  background-image: radial-gradient(
+    60% 58% at 86% 52%,
+    var(--aurora-sun),
+    color-mix(in oklab, var(--aurora-sun) 42%, transparent) 42%,
+    color-mix(in oklab, var(--aurora-sun) 10%, transparent) 78%,
     transparent
   );
+}
+
+.aurora-theme[data-slide-background="accent"]
+  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
+  --primary: var(--slide-accent-ink);
+  --muted-foreground: var(--slide-accent-ink);
   --slide-surface: transparent;
   --slide-surface-muted: color-mix(
     in oklab,
-    var(--primary-foreground) 12%,
+    var(--slide-accent-ink) 12%,
     transparent
   );
   --slide-surface-border: color-mix(
     in oklab,
-    var(--primary-foreground) 38%,
+    var(--slide-accent-ink) 38%,
     transparent
   );
   --slide-accent-soft: color-mix(
     in oklab,
-    var(--primary-foreground) 14%,
+    var(--slide-accent-ink) 14%,
     transparent
   );
-  --slide-aurora-edge: color-mix(
-    in oklab,
-    var(--primary-foreground) 45%,
+  --slide-chrome-foreground: var(--slide-accent-ink);
+  --slide-chrome-emphasis: var(--slide-accent-ink);
+  --slide-progress-fill: var(--slide-accent-ink);
+}
+
+/* On the accent the ink is the fill, so what is filled takes the field as its
+ * ink. */
+
+.aurora-theme[data-slide-background="accent"]
+  :is(
+    [data-slide-card-accent],
+    [data-slide-reveal-item-accent],
+    [data-slide-table-highlight]
+  ) {
+  --slide-accent-ink: var(--background);
+}
+
+/* The amount of artwork. Quiet keeps the light at the edge of a role slide and
+ * clears the content. Off paints two flat tones that meet at the horizon. Both
+ * set cards on flat plates. */
+
+.aurora-theme[data-slide-art="quiet"] {
+  --aurora-height: 46%;
+}
+
+.aurora-theme:is([data-slide-art="quiet"], [data-slide-art="off"])::after,
+.aurora-theme[data-slide-art="quiet"] .slide-background::after,
+.aurora-theme[data-slide-art="off"] .slide-background::before {
+  display: none;
+}
+
+.aurora-theme[data-slide-art="quiet"]
+  .slide-background:is(
+    [data-slide-background="default"],
+    [data-slide-background="spotlight"]
+  )::before {
+  display: none;
+}
+
+.aurora-theme[data-slide-art="quiet"][data-slide-background="accent"]
+  .slide-background::before {
+  inset: 0;
+  block-size: auto;
+  background-image: radial-gradient(
+    46% 50% at 104% 48%,
+    color-mix(in oklab, var(--aurora-sun) 80%, transparent),
+    color-mix(in oklab, var(--aurora-sun) 28%, transparent) 50%,
     transparent
   );
-  --slide-chrome-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 90%,
-    transparent
-  );
-  --slide-chrome-emphasis: var(--primary-foreground);
-  --slide-chrome-border: color-mix(
-    in oklab,
-    var(--primary-foreground) 32%,
-    transparent
-  );
-  --slide-progress-track: color-mix(
-    in oklab,
-    var(--primary-foreground) 32%,
-    transparent
-  );
-  --slide-progress-fill: var(--primary-foreground);
+}
+
+/* With no ridges to stand over, a break sits in the middle of the slide and a
+ * statement on its foot. */
+
+.aurora-theme:not([data-slide-art="full"])[data-slide-role="breaker"]
+  [data-slide-breaker] {
+  justify-content: center;
+}
+
+.aurora-theme:not([data-slide-art="full"])[data-slide-background="accent"]
+  [data-slide-statement] {
+  justify-content: flex-end;
+}
+
+.aurora-theme:not([data-slide-art="full"]) [data-slide-quote-text] {
+  max-inline-size: 1700px;
+  font-size: calc(var(--slide-heading-size) * 1.2);
+}
+
+.aurora-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
+  :is(
+    [data-slide-card],
+    [data-slide-panel],
+    [data-slide-split-main],
+    [data-slide-timeline-marker],
+    [data-slide-reveal-item]
+  ) {
+  --aurora-curtain: none;
+}
+
+.aurora-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
+  :is([data-slide-card], [data-slide-panel]),
+.aurora-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
+  [data-slide-split-main]
+  > [data-slide-surface]:has(.shiki) {
+  background-color: var(--slide-surface);
+}
+
+.aurora-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
+  [data-slide-card-accent] {
+  background: var(--slide-accent-fill);
+  box-shadow: none;
+}
+
+.aurora-theme[data-slide-art="off"] {
+  --aurora-ground: var(--secondary);
+  --aurora-haze: var(--secondary);
+  --aurora-deep: transparent;
+  --aurora-silhouette: none;
+}
+
+.aurora-theme[data-slide-art="off"]:is(
+  [data-slide-role="hero"],
+  [data-slide-role="breaker"],
+  [data-slide-role="statement"],
+  :not([data-slide-role]):has([data-slide-hero])
+) {
+  --aurora-horizon: 100%;
+  --slide-title-size: 10.75rem;
+}
+
+.aurora-theme[data-slide-art="off"] [data-stat-value] {
+  margin-block-end: 0.13em;
+}
+
+.aurora-theme[data-slide-art="off"]:has([data-slide-grid], [data-slide-split]) {
+  --aurora-horizon: 0px;
+}
+
+.aurora-theme[data-slide-art="off"][data-slide-background="accent"][data-slide-canvas] {
+  --aurora-horizon: 0px;
 }
 
 /* Deck chrome. */
+
+.aurora-theme :is([data-slide-header], [data-slide-footer]) {
+  border-width: 0;
+}
 
 .aurora-theme [data-slide-header-brand] {
   color: var(--slide-chrome-emphasis);
 }
 
-.aurora-theme [data-slide-counter-current] {
-  color: var(--primary);
-}
-
 .aurora-theme [data-slide-progress] {
   inset-block: auto 0;
-  height: 2px;
+  height: 4px;
 }

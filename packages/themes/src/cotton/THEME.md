@@ -1,8 +1,9 @@
 # Cotton theme
 
-Soft and warm. The sheet is a pale peach in light mode and a dark brown in dark
-mode, with blocks of peach, butter, sage, and sky on it. Corners are large, and
-cards have a fill in place of a border. The accent is terracotta.
+Cut paper. Large shapes are cut from colored sheets, laid over each other, and run
+off the edge of the canvas. The edges are uneven, the way scissors leave them, and
+each sheet throws a shadow on the one below. Light mode is a bright table, and
+dark mode is the same colored paper on plum.
 
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.cotton-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
@@ -11,12 +12,10 @@ the presenter window use the app's own tokens and are not affected.
 
 ## Typography
 
-Bricolage Grotesque for headings, Outfit for body, DM Mono for times, table
-figures, and code. `theme.css` loads the files from `../fonts/`, so no font host
-is called. The licenses are SIL OFL 1.1, next to the files:
+Bricolage Grotesque for headings and figures, Outfit for body, DM Mono for times,
+table figures, and code. `theme.css` loads the files from `../fonts/`, so no font
+host is called. The licenses are SIL OFL 1.1, next to the files:
 `bricolage-grotesque.OFL.txt`, `outfit.OFL.txt`, `dm-mono.OFL.txt`.
-
-Headings are tracked tight at a semibold weight. Body copy is regular.
 
 | Token                      | Used by                                 |
 | -------------------------- | --------------------------------------- |
@@ -35,56 +34,81 @@ Sizes are set for the 1920x1080 canvas, where `1rem` is 16 canvas pixels.
 
 ## Backgrounds
 
-- `default`: the flat sheet.
-- `grid`: a square grid in `--slide-grid-color`.
-- `spotlight`: sage with a large sky-blue block.
-- `accent`: the accent color across the canvas with a lighter block, and the text
-  in `--primary-foreground`.
+- `default`: the table.
+- `grid`: squared paper in `--slide-grid-color`.
+- `spotlight`: a full sheet in `--cotton-breaker`.
+- `accent`: the accent color across the canvas, with the text in
+  `--slide-accent-ink`.
 - `none`: nothing.
 
-`breaker` paints `spotlight` and `closing` paints `accent`. `hero` is peach with a
-butter block, and `statement` is butter with a peach block.
+`hero` and `statement` paint `default`, `breaker` paints `spotlight`, and
+`closing` paints `accent`.
+
+Each role has its own arrangement: a frond and a sun on an opener, waves on a
+section break, shapes in the corners of a statement, and a pile of half-discs on a
+close. A quotation has a pair of cut quotation marks. Pictures, code, and a log
+are mounted on a colored sheet that runs off the canvas.
 
 ## Blocks
 
-- `ContentsList` rows and a `DataTable` sit on rounded surfaces in
-  `--slide-surface`.
-- Figures, cards, and columns are filled blocks that take peach, butter, sage, and
-  sky in turn. The accent card is filled with `--primary`.
-- `Timeline` steps are cards, and turn sage once they are done.
-- Each status in a `LogList` sits in a pill, colored by its tone.
-- A `StatementSlide` is centered.
-
-## Terracotta on text
-
-`--primary` is a fill color. In light mode it is too pale for text on the sheet,
-so small accent text uses `--cotton-ink`. In a block of your own, use
-`text-accent-foreground` for accent text.
+- `StatGrid`, `ColumnGrid`, and a single row of cards are tall sheets that overlap
+  and run off the bottom of the slide. More rows of cards overlap downward too.
+- The accent card is cut from the accent color.
+- `ContentsList` is a stack of strips, one for each section.
+- `Timeline` is one long sheet with a disc for each step. A finished step is cut
+  from the accent, and the rest from white paper.
+- A content panel is a white sheet that runs off the right-hand edge.
+- `CodeBlock` is a sheet of plain paper, and its notes are on a scrap laid over the
+  edge.
+- Under a heading, a list or a table lies on one sheet that runs off the canvas.
+- List markers are paper discs, and an ordered list puts the number on them.
+- Rows of a `DataTable` and a `LogList` are strips, and the highlighted one is
+  colored.
+- Media frames show the whole picture. `fit: "cover"` applies to
+  `FullscreenMediaSlide`.
+- A unit that does not fit beside its figure in a `StatGrid` drops under it.
 
 ## Header and footer
 
-Neither strip draws a rule. The deck name takes the heading face, and progress
-is a rounded line along the bottom edge. `--slide-chrome-size` and
-`--slide-chrome-foreground` set the size and color.
+Header and footer have no rule. Each label has a scrap of the slide's own color
+behind it, which shows where the label lies on a sheet. Progress runs along the
+bottom edge. `--slide-chrome-size` and `--slide-chrome-foreground` set the size
+and color.
+
+## Options
+
+`customizeTheme` sets these for a whole deck.
+
+- `art: "quiet"` leaves a small pile of shapes in the corner of slides with a role.
+  Sheets on content slides are cut straight, and a quotation fills one flat sheet.
+- `art: "off"` removes the shapes and the shadows. Content sheets are flat color,
+  butted edge to edge, and titles are larger.
+- `accent` recolors the accent sheets and turns the other sheet colors with it, so
+  they keep their distance from it on the color wheel. A gray accent makes gray
+  paper. The accent sheets are painted with `--slide-accent-fill` and their type
+  with `--slide-accent-ink`.
 
 ## Tokens only this theme has
 
-- `--slide-pill`: the radius of a pill.
-- `--cotton-peach`, `--cotton-butter`, `--cotton-sage`, `--cotton-sky`: the four
-  block colors. Body and muted text both clear 4.5:1 on each.
-- `--cotton-glow`: the block on `accent`.
-- `--cotton-ink`: a darker terracotta for small text.
-- `--cotton-alert-ink`: the text on an alert status in a `LogList`.
+- `--cotton-marigold`, `--cotton-orange`, `--cotton-leaf`, `--cotton-sky`,
+  `--cotton-pink`, `--cotton-plum`, `--cotton-paper`: the sheets.
+  `--cotton-tomato` is the accent.
+- `--cotton-ink`: the type on every sheet except the accent.
+- `--cotton-hero`, `--cotton-breaker`, `--cotton-statement`: the sheet each role is
+  built on. `--cotton-mount` is the one under pictures, code, and a log.
+- `--cotton-lift`: the shadow under a cut sheet, as a `filter` value.
+- `--cotton-cut-1` to `--cotton-cut-3`, `--cotton-shade-1` to `--cotton-shade-3`,
+  `--cotton-fill-1` to `--cotton-fill-3`: the three piles in an arrangement, from
+  the bottom up. A cut is the outline, a shade is its shadow, and a fill is the
+  colors. Redraw the cut and the shade together.
 
 ## Changing it
 
 - Define every color in both the light and the dark block. `deckard validate`
   fails when a token is dark-only.
-- Move `--primary`, `--primary-foreground`, `--ring`, `--accent`, and
-  `--slide-accent-soft` together.
-- Keep text at 4.5:1 or better against `--background`, `--card`,
-  `--slide-surface-muted`, and `--slide-accent-soft`. Muted text on a tinted card
-  is the pair to check first.
+- Move `--primary`, `--primary-foreground`, and `--ring` together.
+- Keep `--cotton-ink` at 4.5:1 or better on every sheet, and
+  `--primary-foreground` on `--primary`. `--cotton-ink` on `--cotton-leaf` is the pair to check first.
 - Scope every rule to `.cotton-theme`. A rule on `:root` or `.dark` also changes the
   deck controls and the presenter window.
 - Copy the two-part dark selector when you add a dark rule. A deck can set its own

@@ -2,7 +2,7 @@
 
 import { DeckOverview } from "@thebuilder/deckard-core/components"
 import type { ComponentProps } from "react"
-import { useMemo } from "react"
+import { useCustomizedDeck } from "./deck-options"
 import { ThemeSwitchBoundary, useDeckTheme } from "./deck-theme"
 
 export function ThemedOverview({
@@ -10,7 +10,7 @@ export function ThemedOverview({
   slides,
 }: ComponentProps<typeof DeckOverview>) {
   const theme = useDeckTheme(deck.theme)
-  const themed = useMemo(() => ({ ...deck, theme }), [deck, theme])
+  const themed = useCustomizedDeck(deck, theme)
 
   return (
     <>

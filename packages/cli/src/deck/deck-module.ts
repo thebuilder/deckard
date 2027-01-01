@@ -1,6 +1,6 @@
 import fs from "node:fs"
 import process from "node:process"
-import type { Deck } from "@thebuilder/deckard-core"
+import type { Deck, SlideTheme } from "@thebuilder/deckard-core"
 import type { Plugin } from "vite"
 import { createServer } from "vite"
 
@@ -36,13 +36,7 @@ function restoreNodeEnv(value: string | undefined): void {
 
 // The deck array is TSX with an import.meta.glob, a path alias, and asset imports, so node cannot import it on its own. A throwaway Vite server can, in under a second, without a Next build.
 // The two Deckard packages are bundled rather than externalized: their compiled output is written for a bundler, extensionless specifiers and a css import included, which node's own ESM resolver cannot follow.
-export async function loadDeck(): Promise<Deck> {
-  if (!fs.existsSync(projectPath(deckSourcePath))) {
-    throw new Error(
-      `No ${deckSourcePath} here. Run this from the deck root, next to package.json.`
-    )
-  }
-
+async function loadModule(id: string): Promise<Record<string, unknown>> {
   const nodeEnv = process.env.NODE_ENV
   const server = await createServer({
     appType: "custom",
@@ -65,19 +59,34 @@ export async function loadDeck(): Promise<Deck> {
   })
 
   try {
-    const loaded = (await server.ssrLoadModule("/deck/deck.ts")) as {
-      deck?: Deck
-    }
-
-    if (!loaded.deck) {
-      throw new Error(
-        "deck/deck.ts has to export `deck` from defineDeck. Nothing named deck came back."
-      )
-    }
-
-    return loaded.deck
+    return await server.ssrLoadModule(id)
   } finally {
     await server.close()
     restoreNodeEnv(nodeEnv)
   }
+}
+
+export async function loadDeck(): Promise<Deck> {
+  if (!fs.existsSync(projectPath(deckSourcePath))) {
+    throw new Error(
+      `No ${deckSourcePath} here. Run this from the deck root, next to package.json.`
+    )
+  }
+
+  const { deck } = await loadModule(`/${deckSourcePath}`)
+
+  if (!deck) {
+    throw new Error(
+      "deck/deck.ts has to export `deck` from defineDeck. Nothing named deck came back."
+    )
+  }
+
+  return deck as Deck
+}
+
+/** A built-in as its package ships it, without what the deck customized. */
+export async function loadBuiltInTheme(name: string): Promise<SlideTheme> {
+  const { [name]: theme } = await loadModule("@thebuilder/deckard-themes")
+
+  return theme as SlideTheme
 }

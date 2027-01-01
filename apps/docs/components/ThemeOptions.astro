@@ -1,0 +1,205 @@
+---
+import { Code } from "astro:components"
+import "../styles/theme-options.css"
+import { codeThemes } from "../lib/code-themes"
+import { accents, artLevels, chromeSwitches, customAccent, optionsCode } from "../lib/deck-options"
+import type { ThemeName } from "../lib/theme-gallery"
+import LiveDeck from "./LiveDeck.astro"
+import ThemeGrid from "./ThemeGrid.astro"
+
+interface Props {
+  theme: ThemeName
+}
+
+const { theme } = Astro.props
+
+/* The values the script rewrites, by the text Shiki sets each one in. */
+const marks = new Map([
+  [theme as string, "theme"],
+  [`"${customAccent}"`, "accent"],
+  ['"full"', "art"],
+  ['"auto"', "header"],
+  ['"visible"', "footer"],
+  ["true", "progress"],
+])
+
+const markValues = {
+  name: "deckard-option-values",
+  span(node: { children: { type: string; value?: string }[]; properties: Record<string, unknown> }) {
+    const text = node.children[0]?.value
+    const name = text === undefined ? undefined : marks.get(text.trim())
+
+    if (name) {
+      node.properties["data-option-value"] = name
+    }
+  },
+}
+---
+
+{/*
+ * A running deck with its options beside it. Every control is a form field with
+ * data-live-deck-option, and LiveDeck's script posts what they hold into the
+ * deck in the same data-live-deck-group. The script here keeps the code level.
+ */}
+<div class="theme-options not-prose" data-live-deck-group>
+  <LiveDeck bar={false} slide="opening" theme={theme} />
+
+  <form class="theme-options-panel" data-theme-options>
+    <fieldset>
+      <legend>Accent</legend>
+      <div class="theme-options-accents">
+        {
+          accents.map(({ color, label }) => (
+            <label class="theme-options-swatch" style={color ? `--swatch: ${color}` : undefined} title={label}>
+              <input
+                checked={color === ""}
+                class="sr-only"
+                data-live-deck-option="accent"
+                name="accent"
+                type="radio"
+                value={color}
+              />
+              <span class="sr-only">{label}</span>
+            </label>
+          ))
+        }
+        <label class="theme-options-swatch theme-options-custom" title="Your own color">
+          <input
+            aria-label="Your own color"
+            data-live-deck-option="accent"
+            type="color"
+            value={customAccent}
+          />
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Artwork</legend>
+      <div class="theme-options-segments">
+        {
+          artLevels.map(({ label, value }) => (
+            <label>
+              <input
+                checked={value === "full"}
+                class="sr-only"
+                data-live-deck-option="art"
+                name="art"
+                type="radio"
+                value={value}
+              />
+              {label}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Show</legend>
+      <div class="theme-options-switches">
+        {
+          chromeSwitches.map(({ label, name }) => (
+            <label>
+              <input checked data-live-deck-option={name} name={name} type="checkbox" />
+              {label}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <figure class="code-figure">
+      <Code
+        code={optionsCode(theme)}
+        defaultColor={false}
+        lang="ts"
+        themes={codeThemes}
+        transformers={[markValues]}
+      />
+    </figure>
+  </form>
+
+  <ThemeGrid summaries={false} />
+</div>
+
+<script>
+  function update(group: HTMLElement) {
+    const deck = group.querySelector<HTMLElement>("[data-live-deck]")
+
+    if (!deck) {
+      return
+    }
+
+    const { theme = "", accent = "", art = "full" } = deck.dataset
+    const values: Record<string, string> = {
+      accent: `"${accent}"`,
+      art: `"${art}"`,
+      footer: deck.dataset.footer === "off" ? '"hidden"' : '"visible"',
+      header: deck.dataset.header === "off" ? '"hidden"' : '"auto"',
+      progress: String(deck.dataset.progress !== "off"),
+      theme,
+    }
+
+    for (const span of group.querySelectorAll<HTMLElement>(
+      "[data-option-value]"
+    )) {
+      const name = span.dataset.optionValue ?? ""
+      const padding = span.textContent?.match(/^\s*/u)?.[0] ?? ""
+
+      span.textContent = padding + values[name]
+
+      // The theme's own accent needs no line, and no line break after it.
+      if (name === "accent") {
+        const line = span.closest<HTMLElement>(".line")
+
+        line?.toggleAttribute("hidden", !accent)
+
+        if (line?.nextSibling) {
+          line.nextSibling.textContent = accent ? "\n" : ""
+        }
+      }
+    }
+
+    // The bar sits on the footer's edge, so it goes when the footer does.
+    const progress = group.querySelector<HTMLInputElement>("[name=progress]")
+
+    if (progress) {
+      progress.disabled = deck.dataset.footer === "off"
+    }
+
+    for (const card of group.querySelectorAll<HTMLElement>(
+      ".theme-grid-card"
+    )) {
+      card.ariaCurrent = String(card.dataset.liveDeckTheme === theme)
+    }
+  }
+
+  function wire() {
+    for (const group of document.querySelectorAll<HTMLElement>(
+      "[data-live-deck-group]:not([data-wired])"
+    )) {
+      const deck = group.querySelector<HTMLElement>("[data-live-deck]")
+
+      if (!deck) {
+        continue
+      }
+
+      group.dataset.wired = ""
+      new MutationObserver(() => update(group)).observe(deck, {
+        attributeFilter: [
+          "data-accent",
+          "data-art",
+          "data-footer",
+          "data-header",
+          "data-progress",
+          "data-theme",
+        ],
+      })
+      update(group)
+    }
+  }
+
+  wire()
+  document.addEventListener("astro:page-load", wire)
+</script>

@@ -2,16 +2,16 @@
 
 export const cardColors = {
   dark: {
-    accent: "#f25a47",
-    background: "#110e0b",
-    foreground: "#f6f4eb",
-    muted: "#a3a098",
+    accent: "#fd3529",
+    background: "#0b0c0f",
+    foreground: "#f1f4f6",
+    muted: "#b4b8bc",
   },
   light: {
-    accent: "#d41a1b",
-    background: "#f6f4eb",
-    foreground: "#0f0b08",
-    muted: "#56504b",
+    accent: "#db000e",
+    background: "#f1f4f6",
+    foreground: "#0d0e11",
+    muted: "#45484d",
   },
 } as const
 

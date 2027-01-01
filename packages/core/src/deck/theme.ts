@@ -181,7 +181,7 @@ export function resolveBackground(
   theme: SlideTheme,
   background: SlideBackgroundMode
 ): ResolvedBackground {
-  const field = motionField(theme, background)
+  const field = theme.art === "off" ? undefined : motionField(theme, background)
   const role = isBackgroundRole(background) ? background : undefined
 
   if (field) {

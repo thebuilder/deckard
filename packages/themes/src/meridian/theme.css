@@ -65,12 +65,16 @@
   --secondary-foreground: oklch(0.205 0.012 250);
   --muted: oklch(0.962 0.004 250);
   --muted-foreground: oklch(0.505 0.012 250);
-  --accent: oklch(0.945 0.03 258);
-  --accent-foreground: oklch(0.34 0.11 258);
+  --accent: color-mix(in oklab, var(--primary) 10%, var(--background));
+  --accent-foreground: color-mix(
+    in oklab,
+    var(--primary) 60%,
+    var(--foreground)
+  );
   --destructive: oklch(0.55 0.2 27);
   --border: oklch(0.885 0.005 250);
   --input: oklch(0.885 0.005 250);
-  --ring: oklch(0.505 0.145 258);
+  --ring: var(--primary);
   --radius: 0.625rem;
 
   --slide-font-heading:
@@ -108,7 +112,7 @@
   --slide-surface-border: oklch(0.885 0.005 250);
   --slide-surface-shadow: none;
 
-  --slide-accent-soft: oklch(0.945 0.03 258);
+  --slide-accent-soft: var(--accent);
   --slide-grid-color: oklch(0.5 0.012 250 / 8%);
   --slide-hatch: repeating-linear-gradient(
     135deg,
@@ -144,18 +148,22 @@
   --secondary-foreground: oklch(0.965 0.003 250);
   --muted: oklch(0.28 0.012 250);
   --muted-foreground: oklch(0.715 0.01 250);
-  --accent: oklch(0.285 0.05 258);
-  --accent-foreground: oklch(0.9 0.06 258);
+  --accent: color-mix(in oklab, var(--primary) 20%, var(--background));
+  --accent-foreground: color-mix(
+    in oklab,
+    var(--primary) 30%,
+    var(--foreground)
+  );
   --destructive: oklch(0.7 0.19 22);
   --border: oklch(0.325 0.012 250);
   --input: oklch(0.325 0.012 250);
-  --ring: oklch(0.735 0.135 258);
+  --ring: var(--primary);
 
   --slide-surface: oklch(0.225 0.01 250 / 88%);
   --slide-surface-muted: oklch(0.28 0.012 250 / 62%);
   --slide-surface-border: oklch(0.325 0.012 250);
   --slide-surface-shadow: none;
-  --slide-accent-soft: oklch(0.315 0.055 258);
+  --slide-accent-soft: var(--accent);
   --slide-grid-color: oklch(0.85 0.01 250 / 9%);
   --slide-rule: oklch(0.325 0.012 250);
   color-scheme: dark;

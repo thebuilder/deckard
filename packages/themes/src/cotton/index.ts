@@ -5,7 +5,7 @@ import { cardColors, cardFontFamily } from "./card-colors"
 import "./theme.css"
 
 export const cotton = {
-  card: { colors: cardColors, font: { family: cardFontFamily, weight: 600 } },
+  card: { colors: cardColors, font: { family: cardFontFamily, weight: 700 } },
   className: "cotton-theme",
   colorModes: ["light", "dark"],
   defaultColorMode: "system",

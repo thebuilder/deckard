@@ -8,7 +8,7 @@ import DocsMenu from "../components/DocsMenu.astro"
 import HeroIris from "../components/HeroIris.astro"
 import LiveDeck from "../components/LiveDeck.astro"
 import SlidePatterns from "../components/SlidePatterns.astro"
-import ThemeGrid from "../components/ThemeGrid.astro"
+import ThemeOptions from "../components/ThemeOptions.astro"
 import { codeThemes } from "../lib/code-themes"
 import { canvas, cliCode, codeDemoSteps, demoCode, demoSteps, installCode, landingPatterns, skillCode } from "../lib/landing"
 import { playgroundUrl } from "../lib/playground"
@@ -22,6 +22,9 @@ const canvasSize = `${canvas.width}x${canvas.height}`
 
 /* The theme the example deck opens in at the top of the page. */
 const stageTheme = "meridian"
+
+/* The theme the options open on, one with artwork to turn down. */
+const optionsTheme = "atelier"
 
 /* The code samples and the canvas pictures use the theme a new deck starts in. */
 const walkthroughTheme = "meridian"
@@ -183,6 +186,22 @@ const pageRules = demoSteps
       </div>
     </section>
 
+    <section class="section" id="themes">
+      <div class="section-head">
+        <h2>Match the deck to what you present</h2>
+        <p>
+          Pick a theme, then set its accent, how much of its artwork shows, and
+          what runs along the edges.
+        </p>
+      </div>
+
+      <ThemeOptions theme={optionsTheme} />
+
+      <p class="section-footnote">
+        <a href="/themes">Theme gallery</a>
+      </p>
+    </section>
+
     <section class="section" id="write">
       <div class="section-head">
         <h2>Write slides in React</h2>
@@ -278,21 +297,6 @@ const pageRules = demoSteps
       <p class="section-footnote">
         <a href="/slide-patterns">Every pattern</a>
         <a href={playgroundUrl}>Feature deck</a>
-      </p>
-    </section>
-
-    <section class="section" id="themes">
-      <div class="section-head">
-        <h2>Change the look with one import</h2>
-        <p>
-          Pick a theme to try it on the deck at the top of the page.
-        </p>
-      </div>
-
-      <ThemeGrid summaries={false} />
-
-      <p class="section-footnote">
-        <a href="/themes">Theme gallery</a>
       </p>
     </section>
 

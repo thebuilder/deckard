@@ -610,7 +610,7 @@ Point at the last line. The spread adds every file in deck/slides, which the nex
             { label: "Corner radius", numeric: true },
           ]}
           rows={[
-            { cells: ["ledger", "Source Serif 4", "Public Sans", "0"] },
+            { cells: ["ledger", "Roboto Serif", "Newsreader", "0"] },
             {
               cells: [
                 "meridian",
@@ -620,8 +620,8 @@ Point at the last line. The spread adds every file in deck/slides, which the nex
               ],
               highlight: true,
             },
-            { cells: ["nexus", "Orbitron", "IBM Plex Sans", "2"] },
-            { cells: ["phosphor", "JetBrains Mono", "JetBrains Mono", "0"] },
+            { cells: ["nexus", "Saira", "IBM Plex Sans", "0"] },
+            { cells: ["phosphor", "Doto", "JetBrains Mono", "0"] },
           ]}
         />
       </OpenContentSlide>

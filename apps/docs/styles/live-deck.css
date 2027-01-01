@@ -22,6 +22,20 @@
     0 12px 30px -18px rgb(0 0 0 / 40%);
 }
 
+/* On touch the deck docks its controls in a row under the slide, so the window
+   gets that row on top of the slide's own height. */
+@media (pointer: coarse) {
+  .live-deck-window {
+    box-sizing: content-box;
+    padding-bottom: 3.25rem;
+  }
+
+  .live-deck .live-deck-poster {
+    object-fit: contain;
+    object-position: top;
+  }
+}
+
 .live-deck-poster,
 .live-deck-frame {
   position: absolute;

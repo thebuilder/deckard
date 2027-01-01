@@ -37,7 +37,8 @@ function highlightOptions(language: string) {
     rootStyle: false,
     themes: {
       dark: "github-dark",
-      light: "github-light",
+      // github-light sets keywords below 4.5:1 on a tinted sheet.
+      light: "github-light-high-contrast",
     },
   } as const
 }

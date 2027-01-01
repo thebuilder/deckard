@@ -66,7 +66,9 @@ sets how the deck moves onto it. The default is a cut.
 | `@thebuilder/deckard-cli`    | the `deckard` binary: scaffold, validate, screenshot, export                             |
 
 `deck/deck.ts` imports the theme. To switch themes, change the import or run
-`deckard add theme phosphor`. To edit one, run `deckard eject theme`, which
+`deckard add theme phosphor`. To set your own accent color or show less of a
+theme's artwork, wrap it: `customizeTheme(phosphor, { accent: "#0b5fff", art: "quiet" })`.
+To edit one, run `deckard eject theme`, which
 copies its source into `deck/theme/`.
 
 Built-in themes ship their fonts, subset and self-hosted, under the SIL Open

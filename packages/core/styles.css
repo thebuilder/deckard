@@ -60,6 +60,12 @@
      * the total row in a table. Restated on the canvas below. */
     --slide-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
 
+    /* The accent as an area, and the text on it. --primary is the accent as
+     * text, so a pale brand color is darkened there and keeps its own color
+     * here. */
+    --slide-accent-fill: var(--primary);
+    --slide-accent-ink: var(--primary-foreground);
+
     --slide-media-foreground: oklch(1 0 0);
     --slide-media-foreground-muted: oklch(1 0 0 / 85%);
     --slide-media-overlay-subtle: linear-gradient(
@@ -122,6 +128,8 @@
    * :root --primary is the app's color. Declared here it takes the theme's. */
   [data-slide-canvas] {
     --slide-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
+    --slide-accent-fill: var(--primary);
+    --slide-accent-ink: var(--primary-foreground);
 
     /* A 1px stop in a gradient falls between two screen pixels when the canvas
      * is scaled down, and the line goes missing. This is one screen pixel at any
@@ -194,8 +202,8 @@
    * paint the field in its own ink.
    */
   [data-slide-canvas][data-slide-background="accent"] {
-    --background: var(--primary);
-    --foreground: var(--primary-foreground);
+    --background: var(--slide-accent-fill);
+    --foreground: var(--slide-accent-ink);
     --slide-halo: none;
     --slide-scanline: none;
     --slide-hatch: none;
@@ -203,40 +211,42 @@
 
   [data-slide-canvas][data-slide-background="accent"]
     :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-    --primary: var(--primary-foreground);
+    --primary: var(--slide-accent-ink);
+    --primary-foreground: var(--slide-accent-ink);
+    --slide-accent-fill: var(--slide-accent-ink);
     --muted-foreground: color-mix(
       in oklab,
-      var(--primary-foreground) 90%,
+      var(--slide-accent-ink) 90%,
       transparent
     );
     --slide-surface: transparent;
     --slide-surface-muted: color-mix(
       in oklab,
-      var(--primary-foreground) 12%,
+      var(--slide-accent-ink) 12%,
       transparent
     );
     --slide-surface-border: color-mix(
       in oklab,
-      var(--primary-foreground) 35%,
+      var(--slide-accent-ink) 35%,
       transparent
     );
     --slide-chrome-foreground: color-mix(
       in oklab,
-      var(--primary-foreground) 90%,
+      var(--slide-accent-ink) 90%,
       transparent
     );
-    --slide-chrome-emphasis: var(--primary-foreground);
+    --slide-chrome-emphasis: var(--slide-accent-ink);
     --slide-chrome-border: color-mix(
       in oklab,
-      var(--primary-foreground) 30%,
+      var(--slide-accent-ink) 30%,
       transparent
     );
     --slide-accent-soft: color-mix(
       in oklab,
-      var(--primary-foreground) 14%,
+      var(--slide-accent-ink) 14%,
       transparent
     );
-    --slide-progress-fill: var(--primary-foreground);
+    --slide-progress-fill: var(--slide-accent-ink);
   }
 
   /* Media is dark under its scrim in both color modes, so the copy on it takes
@@ -310,6 +320,12 @@
  *                                  on the canvas of a slide that asks for that
  *                                  background. The variant name says what it
  *                                  renders as, so style a role through this
+ *   [data-slide-art]               "full", "quiet", or "off" on the canvas: how
+ *                                  much of the theme's artwork the deck asked
+ *                                  for through customizeTheme
+ *   [data-slide-accent]            "custom" on the canvas of a deck that set its
+ *                                  own accent, for a theme that derives more
+ *                                  than one color from it
  *   [data-slide-color-mode]        "light" or "dark" on the canvas of a theme that
  *                                  has only that mode
  *   [data-slide-frame]             the padded region a slide body renders in
