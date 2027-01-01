@@ -1,0 +1,260 @@
+/*
+ * The hero: a city that fills the first screen, with the copy on the near wall
+ * at the lower left. On a narrow or upright screen the copy moves up into the
+ * sky, over the billboard.
+ */
+
+.hero {
+  --hero-page: 255 255 255;
+  --hero-corner: 0.4;
+  --hero-settle: 16%;
+  --hero-scrim: linear-gradient(
+    rgb(244 248 250 / 0.88),
+    rgb(244 248 250 / 0.78) 2.5rem,
+    transparent 7rem
+  );
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: max(40rem, 100svh);
+  padding: 6rem clamp(1.25rem, 4vw, 4rem) clamp(1.5rem, 6vh, 4rem);
+  /* Up behind the site's header, which is clear until the page scrolls. */
+  margin-block-start: -4rem;
+  overflow: clip;
+  isolation: isolate;
+}
+
+:root[data-theme="dark"] .hero {
+  --hero-page: 8 13 16;
+  --hero-corner: 0.74;
+  --hero-scrim: linear-gradient(
+    rgb(8 13 16 / 0.88),
+    rgb(8 13 16 / 0.78) 2.5rem,
+    transparent 7rem
+  );
+}
+
+.hero-city,
+.hero-city-still,
+.hero-city-still img,
+.hero-city-canvas,
+.hero-city::after {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-city {
+  z-index: -1;
+  background-color: rgb(var(--hero-page));
+}
+
+.hero-city-still img {
+  object-fit: cover;
+}
+
+/* A picture that is not displayed does not download its image. */
+.hero:not([data-still]) .hero-city-still,
+:root[data-theme="dark"] .hero-city-still[data-mode="light"],
+:root:not([data-theme="dark"]) .hero-city-still[data-mode="dark"] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  :root[data-theme="dark"] .hero .hero-city-still[data-mode="dark"],
+  :root:not([data-theme="dark"]) .hero .hero-city-still[data-mode="light"] {
+    display: block;
+  }
+}
+
+/* Sideways drags turn the view, and vertical ones scroll the page. */
+.hero-city-canvas {
+  touch-action: pan-y;
+  opacity: 0;
+}
+
+.hero-city[data-live] .hero-city-canvas {
+  opacity: 1;
+}
+
+.hero-city::after {
+  pointer-events: none;
+  content: "";
+  /* The street fades into the page below, and lights that pass behind the Pause
+   * button stay dim. */
+  background:
+    radial-gradient(
+      circle at right 2.375rem bottom 2.375rem,
+      rgb(var(--hero-page) / var(--hero-corner)) 0.875rem,
+      transparent 4.625rem
+    ),
+    linear-gradient(
+      to top,
+      rgb(var(--hero-page)),
+      rgb(var(--hero-page) / 0.84) calc(var(--hero-settle) * 0.25),
+      rgb(var(--hero-page) / 0.5) calc(var(--hero-settle) * 0.5),
+      rgb(var(--hero-page) / 0.16) calc(var(--hero-settle) * 0.75),
+      rgb(var(--hero-page) / 0) var(--hero-settle)
+    ),
+    var(--hero-scrim);
+}
+
+.hero-copy {
+  width: clamp(26.5rem, 37vw, 32rem);
+  max-width: 100%;
+}
+
+.hero-title {
+  font-family: var(--blume-font-display);
+  font-size: clamp(2.75rem, 5.6vw, 4.9rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  max-width: 30rem;
+  margin-block-start: 1.25rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  color: var(--deckard-body);
+  text-wrap: pretty;
+}
+
+/* As tall as the longer command, so the headline and the camera, which is framed
+ * around the copy, hold still when the reader changes tabs. */
+.hero .install {
+  min-height: 9.75rem;
+  margin-block-start: 1.5rem;
+}
+
+/* Muted text is mixed for the page's own ground, not for a picture. */
+.hero :is(.install-note, .install-tabs label:not(:has(:checked))) {
+  color: var(--deckard-body);
+}
+
+/* The accent is too light for small text on a concrete wall. */
+.hero .install-note a {
+  color: var(--blume-foreground);
+}
+
+.hero-pause {
+  position: absolute;
+  inset-block-end: 1rem;
+  inset-inline-end: 1rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--blume-foreground);
+  cursor: pointer;
+  background-color: rgb(var(--hero-page) / 0.66);
+  border: 1px solid var(--blume-border);
+  border-radius: 50%;
+}
+
+.hero-pause:focus-visible {
+  outline: 2px solid var(--blume-accent);
+  outline-offset: 2px;
+}
+
+.hero-pause[hidden],
+.hero-pause-play,
+.hero-pause[aria-pressed="true"] .hero-pause-bars {
+  display: none;
+}
+
+.hero-pause[aria-pressed="true"] .hero-pause-play {
+  display: block;
+}
+
+@media (max-width: 82rem) {
+  .hero {
+    --hero-scrim:
+      linear-gradient(
+        rgb(244 248 250 / 0.88),
+        rgb(244 248 250 / 0.78) 2.5rem,
+        transparent 7rem
+      ),
+      linear-gradient(90deg, rgb(236 242 245 / 0.25) 20%, transparent 46%);
+  }
+
+  :root[data-theme="dark"] .hero {
+    --hero-scrim:
+      linear-gradient(
+        rgb(8 13 16 / 0.88),
+        rgb(8 13 16 / 0.78) 2.5rem,
+        transparent 7rem
+      ),
+      linear-gradient(90deg, rgb(8 13 16 / 0.4) 20%, transparent 46%);
+  }
+}
+
+/* Here the longer command takes a third line. */
+@media (min-width: 48.01rem) and (max-width: 80rem) {
+  .hero .install {
+    min-height: 11.125rem;
+  }
+}
+
+@media (max-width: 48rem), (max-aspect-ratio: 1 / 1) {
+  .hero {
+    --hero-scrim: linear-gradient(
+      rgb(238 243 246 / 0.76),
+      rgb(238 243 246 / 0.7) 26rem,
+      transparent 33rem
+    );
+
+    --hero-settle: 10.5%;
+
+    justify-content: flex-start;
+    min-height: max(48rem, 100svh);
+    padding-block-start: 5.5rem;
+  }
+
+  :root[data-theme="dark"] .hero {
+    --hero-scrim: linear-gradient(
+      rgb(8 13 16 / 0.66),
+      rgb(8 13 16 / 0.5) 26rem,
+      transparent 34rem
+    );
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 32rem;
+  }
+}
+
+/* A phone: short copy, and the command on one line where it can be read. */
+@media (max-width: 30rem) {
+  .hero-lead {
+    margin-block-start: 1rem;
+    font-size: 1rem;
+  }
+
+  .hero .install {
+    min-height: 10.875rem;
+    margin-block-start: 1rem;
+  }
+
+  .hero .install pre.astro-code {
+    padding-inline-start: 1rem;
+    font-size: clamp(0.6875rem, calc((100vw - 7.25rem) / 24.2), 0.875rem);
+  }
+}
+
+/* Blume draws a clear header in white, for a dark picture. By day it is the
+ * page's own ink. */
+:root:not([data-theme="dark"])
+  [data-blume-header-transparent]:not([data-blume-header-scrolled]) {
+  --blume-foreground: var(--blume-header-foreground);
+  --blume-muted: rgb(12 21 25 / 0.08);
+  --blume-muted-foreground: var(--deckard-body);
+  --blume-border: rgb(12 21 25 / 0.2);
+}

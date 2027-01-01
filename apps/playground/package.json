@@ -13,7 +13,7 @@
     "deck:validate": "deckard validate --registry=../../registry.json",
     "dev": "next dev --turbopack",
     "docs:icons": "node scripts/compose-icons.ts",
-    "docs:previews": "node scripts/capture-doc-previews.ts && node scripts/compose-hero-iris.ts && node scripts/compose-social-card.ts",
+    "docs:previews": "node scripts/capture-doc-previews.ts && node scripts/compose-hero-city.ts && node scripts/compose-social-card.ts",
     "export:pdf": "deckard export pdf",
     "start": "next start",
     "test": "vitest run --passWithNoTests",
@@ -44,6 +44,7 @@
     "pdf-lib": "^1.17.1",
     "playwright": "^1.66.1",
     "postcss": "^8.5.35",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vitest": "^5.1.2"

@@ -1,8 +1,7 @@
 /*
- * The syntax colors, for the docs pages and the landing page. They come from
- * the landing page's iris: teal, copper, green, and blue. theme.css paints the
- * panel under them from --blume-code-background, so keep the two backgrounds
- * here level with it.
+ * The syntax colors, for the docs pages and the landing page: teal, copper,
+ * green, and blue. theme.css paints the panel under them from
+ * --blume-code-background, so keep the two backgrounds here level with it.
  */
 interface SyntaxColors {
   comment: string

@@ -21,6 +21,11 @@
   }
 }
 
+/* The link below it brings its own space. */
+.theme-options > .theme-grid {
+  margin-block-end: 0;
+}
+
 .theme-options-panel {
   display: grid;
   gap: 1.25rem;

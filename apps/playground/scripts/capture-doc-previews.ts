@@ -1,4 +1,3 @@
-import { mkdir } from "node:fs/promises"
 import path from "node:path"
 import { themeIds } from "@thebuilder/deckard-themes/ids"
 import type { Browser } from "playwright"
@@ -13,6 +12,7 @@ import {
   themePreviewSlides,
 } from "../../docs/lib/slide-previews.ts"
 import { canvasConfig } from "../deck/canvas-config.ts"
+import { writeAvif } from "./write-avif.ts"
 
 const origin = process.argv[2] ?? "http://localhost:3000"
 const outputRoot = path.resolve(import.meta.dirname, "../../docs/public")
@@ -20,6 +20,9 @@ const outputRoot = path.resolve(import.meta.dirname, "../../docs/public")
 // The theme captures are 2/3 of the canvas: sharp at the width the docs show
 // them, and a third of the bytes of a full-size frame.
 const themeScale = 2 / 3
+
+/* Lower than this, small type starts to blur. */
+const captureQuality = 62
 
 const colorModes: PreviewColorMode[] = ["light", "dark"]
 
@@ -78,7 +81,6 @@ async function capture(chromeBrowser: Browser, item: Capture) {
   const outputPath = path.join(outputRoot, item.output)
 
   try {
-    await mkdir(path.dirname(outputPath), { recursive: true })
     await page.goto(item.url, { waitUntil: "networkidle" })
     // `next dev` parks its indicator over the canvas corner.
     await page.addStyleTag({
@@ -86,11 +88,10 @@ async function capture(chromeBrowser: Browser, item: Capture) {
     })
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(400)
-    await page.locator("[data-slide-canvas]").screenshot({
-      path: outputPath,
-      quality: item.scale === 1 ? 86 : 80,
-      type: "jpeg",
-    })
+
+    const picture = await page.locator("[data-slide-canvas]").screenshot()
+
+    await writeAvif(picture, outputPath, captureQuality)
   } finally {
     await context.close()
   }

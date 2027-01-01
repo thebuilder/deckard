@@ -22,123 +22,6 @@
   color: inherit;
 }
 
-/* Hero */
-
-/*
- * The copy on the left, the iris on the right with its full top arc clear of the
- * header, and the live deck across both. On a narrow screen the iris rises
- * behind the deck.
- *
- * Every single-column grid on this page names its column as minmax(0, 1fr): an
- * implicit auto column grows to its widest unbreakable child in Safari, and one
- * line of code then pushes the page off a phone.
- */
-.hero {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: 3rem 4.5rem;
-  padding-inline: 1.5rem;
-  overflow: clip;
-  border-block-end: 1px solid var(--blume-border);
-  isolation: isolate;
-}
-
-.hero-inner,
-.stage {
-  width: 100%;
-  max-width: calc(var(--landing-measure) - 3rem);
-  margin-inline: auto;
-}
-
-.hero-iris {
-  position: relative;
-  z-index: -1;
-  justify-self: center;
-  order: 1;
-  width: 118vw;
-  max-width: 44rem;
-  aspect-ratio: 1;
-  margin-block: 1rem max(-62vw, -23rem);
-  /* Ends the iris behind the deck, so it does not run under the theme names. */
-  clip-path: inset(0 0 4.5rem);
-}
-
-.stage {
-  order: 2;
-}
-
-.hero-iris-still,
-.hero-iris-canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.hero-iris-canvas {
-  opacity: 0;
-}
-
-.hero-iris[data-live] .hero-iris-canvas {
-  opacity: 1;
-  transition: opacity 400ms ease;
-}
-
-/* The still leaves once the canvas covers it, because the two stop matching as
- * soon as the pupil moves. */
-.hero-iris[data-live] .hero-iris-still {
-  visibility: hidden;
-  transition: visibility 0s 400ms;
-}
-
-@media (min-width: 64rem) {
-  .hero {
-    padding-block: 0 5.5rem;
-  }
-
-  .hero-inner {
-    display: grid;
-    align-content: center;
-    min-height: clamp(34rem, 78svh, 46rem);
-    padding-block: 3rem 4rem;
-  }
-
-  .hero-inner > * {
-    max-width: 35rem;
-  }
-
-  .hero-iris {
-    position: absolute;
-    inset-block-start: 1.5rem;
-    inset-inline-start: calc(50% + 21rem);
-    width: clamp(44rem, 57vw, 58rem);
-    max-width: none;
-    margin: 0;
-    clip-path: none;
-    translate: -50%;
-  }
-}
-
-.hero-title {
-  font-family: var(--blume-font-display);
-  font-size: clamp(2.75rem, 6.2vw, 5rem);
-  font-weight: 700;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.hero-lead {
-  max-width: 32rem;
-  margin-block-start: 1.5rem;
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: var(--deckard-body);
-  text-wrap: pretty;
-}
-
 /*
  * The install toggle. Two radios, two code panels, two notes, and :checked
  * decides which of each shows. The notes share one grid cell so the panel
@@ -310,7 +193,7 @@
   border-block-start: 1px solid var(--blume-border);
 }
 
-/* The hero's own border is the line above the first section. */
+/* The first section meets the hero's picture. */
 .hero + .section {
   border-block-start: 0;
 }
@@ -339,21 +222,53 @@
   text-wrap: pretty;
 }
 
-.section-footnote {
+/* Where a section goes on. */
+.section-more {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  max-width: 46rem;
-  margin-block-start: 1.75rem;
-  font-size: 0.875rem;
-  line-height: 1.7;
-  color: var(--blume-muted-foreground);
-  text-wrap: pretty;
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+}
+
+.section-more a {
+  display: inline-flex;
+  gap: 0.625rem;
+  align-items: center;
+  padding: 0.6875rem 1rem 0.6875rem 1.125rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--blume-foreground);
+  background-color: var(--blume-muted);
+  border: 1px solid var(--blume-border);
+  border-radius: calc(var(--blume-radius) + 0.25rem);
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.section-more svg {
+  color: var(--blume-accent);
+  transition: translate 140ms ease;
+}
+
+.section-more a:hover {
+  border-color: var(--blume-accent);
+}
+
+.section-more a:focus-visible {
+  outline: 2px solid var(--blume-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-more a:hover svg {
+    translate: 0.1875rem;
+  }
 }
 
 .section-head p a,
-.feature-copy p a,
-.section-footnote a {
+.feature-copy p a {
   color: var(--blume-accent);
   text-decoration-line: underline;
   text-underline-offset: 3px;
