@@ -60,7 +60,7 @@ async function drawSlide(chromeBrowser: Browser) {
   })
   await page.evaluate((text) => {
     const slide = document.querySelector("[data-slide-hero]")
-    const heading = slide?.querySelector("[data-slide-title]")
+    const heading = slide?.querySelector<HTMLElement>("[data-slide-title]")
 
     if (!(slide && heading)) {
       throw new Error("The opener has no title to replace.")
