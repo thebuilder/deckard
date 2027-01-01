@@ -178,10 +178,22 @@ void main() {
 
 /*
  * How the city arrives: a scan runs out from the viewer and draws it in lines,
- * and a second one behind it fills them in. uArrival goes from 0 to 1. Before
- * the scan gets there a pixel has the color of the page.
+ * and a second one fills them in. uArrival holds how far each of them is, from
+ * 0 to 1. Before the first scan gets there a pixel has the color of the page.
  */
 const arrival = /* glsl */ `
+uniform sampler2D uDepth;
+uniform mat4 uInverse;
+uniform vec3 uEye;
+uniform vec2 uArrival;
+varying vec2 vUV;
+
+/* The point that a pixel shows. */
+vec3 pointAt(float z) {
+  vec4 q = uInverse * vec4(vUV * 2. - 1., z * 2. - 1., 1.);
+  return q.xyz / q.w;
+}
+
 #ifdef DAY
 const vec3 PAGE = vec3(1.);
 const vec3 LINE = vec3(.02, .44, .54);
@@ -225,8 +237,8 @@ vec3 arrive(vec3 city, vec3 p, float z, float dist) {
   float far = mix(clamp(log(dist / 46.) / log(14.), 0., 1.), 1., isSky);
   vec3 cell = floor(p / 6. + .01);
   float tile = fract(sin(dot(cell, vec3(12.99, 78.23, 37.72))) * 43758.5) * (1. - isSky);
-  float lines = uArrival * 2.1 - .05;
-  float solid = (uArrival - .3) * 1.95 - .05;
+  float lines = uArrival.x * 1.3 - .05;
+  float solid = uArrival.y * 1.42 - .05;
   float isDrawn = smoothstep(far - .01, far + .05, lines);
   float isSolid = smoothstep(0., .1, solid - far - tile * .16);
   float drawn = max(edges(z), grid(p, 6.) * .38) * (1. - isSky);
@@ -239,19 +251,31 @@ vec3 arrive(vec3 city, vec3 p, float z, float dist) {
 }
 `
 
+/* For shaders that only leave depth behind. */
+export const bareFragment = /* glsl */ `
+void main() {
+  gl_FragColor = vec4(0.);
+}
+`
+
+/* The city in lines, drawn from nothing but its depth. */
+export const linesFragment = /* glsl */ `
+${arrival}
+void main() {
+  float z = texture(uDepth, vUV).r;
+  vec3 p = pointAt(z);
+  gl_FragColor = vec4(arrive(PAGE, p, z, length(p - uEye)), 1.);
+}
+`
+
 /* Joins the image, adds the glow of the lens, and maps to display range. */
 export const finalFragment = /* glsl */ `
 ${sane}
 uniform sampler2D uMain;
 uniform sampler2D uSoft;
 uniform sampler2D uWide;
-uniform sampler2D uDepth;
-uniform mat4 uInverse;
-uniform vec3 uEye;
 uniform vec2 uHazeRes;
 uniform float uTime;
-uniform float uArrival;
-varying vec2 vUV;
 
 ${arrival}
 vec3 curve(vec3 x) {
@@ -268,8 +292,7 @@ vec3 curve(vec3 x) {
 
 void main() {
   float z = texture(uDepth, vUV).r;
-  vec4 q = uInverse * vec4(vUV * 2. - 1., z * 2. - 1., 1.);
-  vec3 p = q.xyz / q.w;
+  vec3 p = pointAt(z);
   float dist = length(p - uEye);
   vec2 g = vUV * uHazeRes - .5;
   vec2 f = fract(g);
@@ -311,7 +334,7 @@ void main() {
     )
   ) - .5;
   c += grain * GRAIN;
-  if (uArrival < 1.) {
+  if (uArrival.y < 1.) {
     c = arrive(c, p, z, dist);
   }
   gl_FragColor = vec4(c, 1.);

@@ -6,6 +6,7 @@
 
 .hero {
   --hero-page: 255 255 255;
+  --hero-line: rgb(4 96 118);
   --hero-corner: 0.4;
   --hero-settle: 16%;
   --hero-scrim: linear-gradient(
@@ -28,6 +29,7 @@
 
 :root[data-theme="dark"] .hero {
   --hero-page: 8 13 16;
+  --hero-line: rgb(94 214 232);
   --hero-corner: 0.74;
   --hero-scrim: linear-gradient(
     rgb(8 13 16 / 0.88),
@@ -143,6 +145,91 @@
   color: var(--blume-foreground);
 }
 
+/* What the scene is loading, where the big billboard is about to hang. */
+.hero-boot {
+  position: absolute;
+  inset-block-start: 21%;
+  inset-inline-start: 66%;
+  z-index: -1;
+  width: 17rem;
+  padding: 0.75rem 1rem;
+  font-family: var(--blume-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--hero-line);
+  pointer-events: none;
+  background-color: rgb(var(--hero-page) / 0.8);
+  /* A scene that is there at once shows no list. */
+  animation: hero-boot-in 0.2s 0.15s backwards;
+}
+
+.hero-boot[data-over] {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.25s 0.15s,
+    visibility 0s 0.4s;
+}
+
+.hero-boot li {
+  display: none;
+  gap: 0.6em;
+  align-items: center;
+}
+
+.hero-boot li[data-done]::before {
+  flex: 1;
+  order: 1;
+  height: 0.3em;
+  content: "";
+  border-block-end: 2px dotted;
+  opacity: 0.45;
+}
+
+/* The steps that are done, and the one that runs. */
+.hero-boot li:is([data-done], :first-child, [data-done] + li) {
+  display: flex;
+}
+
+.hero-boot li::after {
+  order: 2;
+  width: 0.55em;
+  height: 1em;
+  content: "";
+  background-color: currentcolor;
+  animation: hero-boot-blink 0.8s steps(2, jump-none) infinite;
+}
+
+.hero-boot li[data-done]::after {
+  width: auto;
+  height: auto;
+  content: "ok";
+  background: none;
+  animation: none;
+}
+
+.hero[data-still] .hero-boot {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .hero-boot {
+    display: none;
+  }
+}
+
+@keyframes hero-boot-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-boot-blink {
+  to {
+    opacity: 0;
+  }
+}
+
 .hero-pause {
   position: absolute;
   inset-block-end: 1rem;
@@ -228,6 +315,13 @@
   .hero-copy {
     width: 100%;
     max-width: 32rem;
+  }
+
+  .hero-boot {
+    position: static;
+    align-self: flex-end;
+    max-width: 62%;
+    margin-block-start: 3.5rem;
   }
 }
 

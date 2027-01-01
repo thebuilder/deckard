@@ -1,15 +1,15 @@
 /*
- * Runs the hero city on the page: loads it behind its still, follows the
- * pointer and the color mode, and stops the loop while the hero is off screen
- * or the tab is hidden.
+ * Runs the hero city on the page: loads it, follows the pointer and the color
+ * mode, and stops the loop while the hero is off screen or the tab is hidden.
  *
- * The page is empty behind the copy until the scene is ready, and then a scan
- * draws the city. Readers who asked for less motion get a still instead, and so
+ * A list beside the copy ticks off what has loaded. As soon as the scene's code
+ * is there a scan draws the city in lines, and when the rest has loaded a second
+ * one fills them in. Readers who asked for less motion get a still instead, and so
  * does everyone whose browser cannot run the scene.
  */
 
 import { citySlides } from "../../lib/hero-city"
-import type { City, CityPointer } from "./city/scene"
+import type { City, CityPointer, CityStep } from "./city/scene"
 import { startOpeningSlides } from "./city/slide-files"
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)")
@@ -29,8 +29,11 @@ const tapMs = 120
 /* Around the copy, in pixels, where the pointer counts as reading. */
 const readingMargin = 24
 
-/* The scan that draws the city. */
-const arrivalSeconds = 2.6
+/* The scan that draws the city in lines, and the one that fills them in, which
+ * starts when the first has come this far. */
+const linesSeconds = 1.2
+const fillSeconds = 1.4
+const fillFrom = 0.5
 
 /* After the graphics context is lost. */
 const restartMs = 300
@@ -56,6 +59,11 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
     return
   }
 
+  const boot = hero.querySelector<HTMLElement>("[data-hero-boot]")
+  const tickOff = (step: CityStep | "code" | "street") => {
+    boot?.querySelector(`[data-step="${step}"]`)?.setAttribute("data-done", "")
+  }
+
   startOpeningSlides(citySlides(mode))
 
   const { createCity } = await import("./city/scene")
@@ -63,6 +71,8 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
   if (signal.aborted) {
     return
   }
+
+  tickOff("code")
 
   // Frames left to draw while nothing moves by itself.
   let owed = settleFrames
@@ -79,6 +89,11 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
     city = await createCity({
       canvas,
       mode,
+      onStep: (step) => {
+        if (!signal.aborted) {
+          tickOff(step)
+        }
+      },
       wake: () => {
         owed = settleFrames
       },
@@ -94,6 +109,8 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
     return
   }
 
+  tickOff("street")
+
   const pointer: CityPointer = {
     down: false,
     drag: 0,
@@ -107,7 +124,9 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
 
   let seconds = 0
   let last = 0
-  let arrived = 0
+  let lines = 0
+  let solid = 0
+  let isReady = false
   let request = 0
   let isVisible = true
   let isPaused = pause.getAttribute("aria-pressed") === "true"
@@ -135,22 +154,31 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
     })
   }
 
+  const scan = (step: number) => {
+    lines = isPaused ? 1 : Math.min(1, lines + step / linesSeconds)
+
+    if (isReady && lines >= fillFrom) {
+      solid = isPaused ? 1 : Math.min(1, solid + step / fillSeconds)
+    }
+
+    city.arrive(lines, solid)
+  }
+
   const tick = (now: number) => {
     const passed = (now - last) / 1000
     const step = Math.min(passed, maxStepSeconds)
     const isStill = isPaused && !pointer.down
 
     last = now
-    slow = passed > slowSeconds ? slow + 1 : 0
+    slow = isReady && passed > slowSeconds ? slow + 1 : 0
 
     if (slow >= slowFrames) {
       giveUp()
       return
     }
 
-    if (arrived < 1) {
-      arrived = isPaused ? 1 : Math.min(1, arrived + step / arrivalSeconds)
-      city.arrive(arrived)
+    if (solid < 1) {
+      scan(step)
     }
 
     if (!isStill || owed > 0) {
@@ -293,13 +321,21 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
 
   hold()
   resize()
-  city.arrive(0)
+  city.arrive(0, 0)
   city.frame(0, 0, pointer, true)
   resizes.observe(root)
   resizes.observe(copy)
   views.observe(root)
   pause.hidden = false
   root.dataset.live = ""
+
+  await city.ready
+
+  if (!signal.aborted) {
+    isReady = true
+    owed = settleFrames
+    boot?.setAttribute("data-over", "")
+  }
 }
 
 let running: AbortController | null = null
@@ -333,6 +369,12 @@ function start() {
   }
 
   shownHero = hero
+
+  for (const mark of ["data-done", "data-over"]) {
+    for (const marked of hero.querySelectorAll(`[${mark}]`)) {
+      marked.removeAttribute(mark)
+    }
+  }
 
   /* The styles show the still. */
   if (reducedMotion.matches) {

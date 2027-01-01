@@ -19,6 +19,7 @@ import {
   bloomFragment,
   finalFragment,
   hazeFragment,
+  linesFragment,
   screenTriangle,
   softFragment,
   streakFragment,
@@ -118,6 +119,7 @@ export function createPasses({ keep, renderer, uniforms, world }: PassOptions) {
   const bloomPass = createPass(bloomFragment)
   const widePass = createPass(wideFragment)
   const finalPass = createPass(finalFragment)
+  const linesPass = createPass(linesFragment)
 
   const run = (pass: ShaderMaterial, target: WebGLRenderTarget | null) => {
     sheet.material = pass
@@ -146,32 +148,55 @@ export function createPasses({ keep, renderer, uniforms, world }: PassOptions) {
     )
   }
 
-  const drawCity = (target: WebGLRenderTarget, camera: PerspectiveCamera) => {
+  const drawCity = (
+    scene: Scene,
+    target: WebGLRenderTarget,
+    camera: PerspectiveCamera
+  ) => {
     uniforms.uRes.value.set(target.width, target.height)
     renderer.setRenderTarget(target)
     renderer.clear()
-    renderer.render(world.scene, camera)
+    renderer.render(scene, camera)
+  }
+
+  /*
+   * What a program writes to decides how it is built, so the target is set
+   * first. Otherwise it would be built again at the first picture.
+   */
+  const prepare = (
+    pass: ShaderMaterial,
+    scenes: readonly Scene[]
+  ): Promise<unknown> => {
+    /* compileAsync logs a warning in browsers that cannot report on a compiling
+     * program. There the first picture waits. */
+    const canReport = renderer.extensions.has("KHR_parallel_shader_compile")
+    const compile = (scene: Scene) => {
+      if (canReport) {
+        return renderer.compileAsync(scene, flatCamera)
+      }
+
+      renderer.compile(scene, flatCamera)
+
+      return Promise.resolve(scene)
+    }
+
+    sheet.material = pass
+    renderer.setRenderTarget(null)
+
+    const last = compile(flat)
+
+    renderer.setRenderTarget(main)
+
+    const others = scenes.map(compile)
+
+    renderer.setRenderTarget(null)
+
+    return Promise.all([last, ...others])
   }
 
   return {
-    /*
-     * Shaders compile while the textures are made. What a program writes to
-     * decides how it is built, so the target is set first. Otherwise every one
-     * of them would be built again at the first picture.
-     */
+    /* Shaders compile while the textures are made. */
     compile() {
-      /* compileAsync logs a warning in browsers that cannot report on a
-       * compiling program. There the first picture waits. */
-      const canReport = renderer.extensions.has("KHR_parallel_shader_compile")
-      const prepare = (scene: Scene) => {
-        if (canReport) {
-          return renderer.compileAsync(scene, flatCamera)
-        }
-
-        renderer.compile(scene, flatCamera)
-
-        return Promise.resolve(scene)
-      }
       const passes = new Scene()
 
       for (const pass of [
@@ -184,34 +209,30 @@ export function createPasses({ keep, renderer, uniforms, world }: PassOptions) {
         passes.add(new Mesh(world.quad, pass))
       }
 
-      sheet.material = finalPass
-      renderer.setRenderTarget(null)
-
-      const final = prepare(flat)
-
-      renderer.setRenderTarget(main)
-
-      const others = [world.scene, world.casters, passes].map(prepare)
-
-      renderer.setRenderTarget(null)
-
-      return Promise.all([final, ...others])
+      return prepare(finalPass, [world.scene, world.casters, passes])
     },
+    compileLines: () => prepare(linesPass, [world.outline]),
     draw(viewer: Viewer) {
       const { camera } = viewer
 
       world.touchLive()
       frameMirror(viewer)
       world.setMirrored(true)
-      drawCity(mirror, camera)
+      drawCity(world.scene, mirror, camera)
       run(streakPass, streak)
       world.setMirrored(false)
-      drawCity(main, camera)
+      drawCity(world.scene, main, camera)
       run(hazePass, haze)
       run(softPass, soft)
       run(bloomPass, bloom)
       run(widePass, wide)
       run(finalPass, null)
+    },
+    /* The opening scan, which needs no textures and no light. */
+    drawLines({ camera }: Viewer) {
+      world.touchLive()
+      drawCity(world.outline, main, camera)
+      run(linesPass, null)
     },
     resize({ height, level, scale, width }: PictureSize) {
       const mainSamples = level > 1 ? 0 : samples
