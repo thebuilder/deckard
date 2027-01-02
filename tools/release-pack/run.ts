@@ -38,7 +38,7 @@ const packages: Package[] = [
       "styles.css",
       "blocks.css",
       "colors.css",
-      "slide-list.css",
+      "popups.css",
       "README.md",
       "LICENSE",
     ],

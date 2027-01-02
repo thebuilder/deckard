@@ -1,6 +1,6 @@
 @import "./colors.css";
 @import "./blocks.css";
-@import "./slide-list.css";
+@import "./popups.css";
 
 /*
  * Registered here rather than in the app: the path is relative to this file, so

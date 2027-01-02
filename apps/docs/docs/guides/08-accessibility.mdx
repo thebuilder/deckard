@@ -10,7 +10,8 @@ The runtime gives every slide landmarks, names every control, and keeps the deck
 ## What the runtime already does
 
 - The shell renders `<header>`, `<main>`, `<footer>`, and a `<nav aria-label="Deck controls">`. Your slide body lands inside `<main>`.
-- Every control in the cluster has an `aria-label`: the slide list, the overview, the presenter popout, the colour mode toggle, and previous and next.
+- Every control in the cluster has an `aria-label`: the slide list, the overview, the presenter popout, the colour mode toggle, and previous and next. A tooltip shows the same name with the key for it on hover and on keyboard focus, and `aria-keyshortcuts` carries the key.
+- The lines that resize the presenter window take focus as separators. The arrow keys move one, in larger steps with `Shift`.
 - The controls cluster is invisible at rest but stays in the accessibility tree and in tab order. Tabbing into it reveals it. On a phone or a tablet it stays visible in a row under the slide.
 - Unrevealed step content carries `aria-hidden` and `inert`, so a screen reader and the tab order both skip it until it appears.
 - The slide title becomes the document title, through `generateMetadata`.
@@ -28,7 +29,7 @@ No command checks these.
 
 ## Keyboard
 
-Every binding is on `window`, so the deck responds wherever focus sits.
+Every binding is on the page, so the deck responds wherever focus sits.
 
 | Keys | What happens |
 | --- | --- |

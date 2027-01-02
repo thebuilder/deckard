@@ -1,12 +1,12 @@
 "use client"
 
+import { useShortcut } from "@ui-sdk/react/shortcuts"
 import { List } from "lucide-react"
 import { useRouter } from "next/navigation"
 import type { ComponentType } from "react"
 import { useCallback, useEffect, useState } from "react"
 import type { SlideSummary } from "../deck/types"
-import { Button } from "../ui/button"
-
+import { ControlButton } from "./control-button"
 import type { SlideListDialogProps } from "./slide-list-dialog"
 import { useSlideStepper } from "./slide-stepper"
 
@@ -60,22 +60,11 @@ export function SlideCommandCenter({
     onOpenChange?.(isOpen)
   }, [isOpen, onOpenChange])
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      const isCommandShortcut =
-        event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey)
-
-      if (!isCommandShortcut) {
-        return
-      }
-
-      event.preventDefault()
-      setIsOpen((open) => !open)
-    }
-
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
+  const toggle = useCallback(() => {
+    setIsOpen((open) => !open)
   }, [])
+
+  useShortcut("mod+k", toggle)
 
   // Someone who opens the list starts typing at once. Until it is there to take
   // the keys, a letter would reach the deck as a shortcut.
@@ -122,17 +111,9 @@ export function SlideCommandCenter({
 
   return (
     <>
-      <Button
-        aria-label="Go to slide"
-        className="border-border/70 bg-background/80 deck-dark:bg-background/80 text-muted-foreground hover:bg-accent/70 deck-dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
-        onClick={openDialog}
-        size="icon-sm"
-        title="Go to slide (Cmd K)"
-        type="button"
-        variant="outline"
-      >
+      <ControlButton label="Go to slide" onClick={openDialog} shortcut="mod+k">
         <List />
-      </Button>
+      </ControlButton>
 
       {SlideListDialog ? (
         <SlideListDialog

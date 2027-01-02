@@ -3,6 +3,7 @@ import type { Root } from "react-dom/client"
 import { createRoot } from "react-dom/client"
 import { renderToString } from "react-dom/server"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
+import { userEvent } from "vitest/browser"
 import type { SlideSummary } from "../deck/types"
 import type {
   PresenterChannelMessage,
@@ -12,7 +13,7 @@ import {
   PRESENTER_CHANNEL_NAME,
   PRESENTER_PREVIEW_READY_MESSAGE,
 } from "../types/presenter"
-import { PresenterConsole } from "./presenter-console"
+import { PresenterConsole } from "./presenter-console-view"
 
 const canvas = {
   fit: "contain",
@@ -136,6 +137,7 @@ async function mountConsole() {
 }
 
 beforeEach(() => {
+  window.localStorage.clear()
   connectDeck()
   container = document.createElement("div")
   document.body.append(container)
@@ -220,6 +222,28 @@ describe("PresenterConsole", () => {
     await mountConsole()
 
     expect(elapsed()).toBe(paused)
+  })
+
+  it("moves the notes, and not the deck, with the keys on their handle", async () => {
+    const moves: PresenterChannelMessage[] = []
+    deck.addEventListener("message", ({ data }) => {
+      if (data.type !== "request-state") {
+        moves.push(data)
+      }
+    })
+    await mountConsole()
+
+    const handle = container.querySelector<HTMLElement>(
+      '[aria-label="Resize notes"]'
+    )
+    const size = () => Number(handle?.ariaValueNow)
+
+    await vi.waitUntil(() => size() === 70)
+    handle?.focus()
+    await userEvent.keyboard("{ArrowUp}")
+
+    expect(size()).toBeLessThan(70)
+    expect(moves).toEqual([])
   })
 
   it("prerenders the same markup whatever time the build runs at", () => {

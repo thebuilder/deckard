@@ -1,16 +1,16 @@
 "use client"
 
+import { useShortcut } from "@ui-sdk/react/shortcuts"
 import { MonitorUp } from "lucide-react"
 import { useCallback, useEffect, useMemo, useRef } from "react"
 import type { SlideSummary } from "../deck/types"
 import { deckId } from "../lib/deck-id"
-import { isTypingTarget } from "../lib/event-target"
 import type {
   PresenterChannelMessage,
   PresenterSlideState,
 } from "../types/presenter"
 import { PRESENTER_CHANNEL_NAME } from "../types/presenter"
-import { Button } from "../ui/button"
+import { ControlButton } from "./control-button"
 import { useSlideStepper } from "./slide-stepper"
 
 interface PresenterSyncProps {
@@ -178,31 +178,8 @@ export function PresenterKeyboardShortcut({
   enabled?: boolean
   href?: string
 }) {
-  useEffect(() => {
-    if (!enabled) {
-      return
-    }
-
-    function onKeyDown(event: KeyboardEvent) {
-      if (
-        event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey ||
-        event.shiftKey ||
-        event.key.toLowerCase() !== "p" ||
-        isTypingTarget(event.target)
-      ) {
-        return
-      }
-
-      event.preventDefault()
-      openPresenterWindow(href)
-    }
-
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [enabled, href])
+  const open = useCallback(() => openPresenterWindow(href), [href])
+  useShortcut(enabled ? "p" : null, open)
 
   return null
 }
@@ -215,16 +192,8 @@ export function PresenterPopoutButton({
   const open = useCallback(() => openPresenterWindow(href), [href])
 
   return (
-    <Button
-      aria-label="Open presenter view"
-      className="border-border/70 bg-background/80 deck-dark:bg-background/80 text-muted-foreground hover:bg-accent/70 deck-dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
-      onClick={open}
-      size="icon-sm"
-      title="Open presenter view"
-      type="button"
-      variant="outline"
-    >
+    <ControlButton label="Open presenter view" onClick={open} shortcut="p">
       <MonitorUp />
-    </Button>
+    </ControlButton>
   )
 }

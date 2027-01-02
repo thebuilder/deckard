@@ -16,6 +16,7 @@ import type { SlideSummary } from "../deck/types"
 import { cn } from "../lib/utils"
 import { Button } from "../ui/button"
 import { SlideshowColorModeToggle } from "./color-mode-toggle"
+import { ControlButton } from "./control-button"
 import { OverviewButton } from "./overview-controls"
 import { PresenterPopoutButton } from "./presenter-controls"
 import { SlideCommandCenter } from "./slide-command-center"
@@ -337,7 +338,7 @@ export function DeckControls({
         <Button
           aria-expanded={isRevealed}
           aria-label={isRevealed ? "Hide deck controls" : "Show deck controls"}
-          className="border-border/70 bg-background/80 deck-dark:bg-background/80 text-muted-foreground pointer-events-auto backdrop-blur-sm pointer-coarse:hidden"
+          className="border-border/70 bg-background/80 text-muted-foreground pointer-events-auto backdrop-blur-sm pointer-coarse:hidden"
           onClick={togglePinned}
           size="icon-sm"
           type="button"
@@ -376,33 +377,26 @@ export function DeckControls({
 
         {/* aria-disabled, so a button someone is on keeps the focus when the
             deck reaches its end. */}
-        <Button
+        <ControlButton
           aria-disabled={!hasPrevious}
-          aria-label="Previous slide"
-          className="border-border/70 bg-background/80 deck-dark:bg-background/80 text-muted-foreground hover:bg-accent/70 deck-dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
           data-deck-move="previous"
+          label="Previous slide"
           onClick={goPrevious}
-          size="icon-sm"
-          title="Previous slide"
-          type="button"
-          variant="outline"
+          shortcut="arrowleft"
         >
           <ArrowLeft />
-        </Button>
+        </ControlButton>
 
-        <Button
+        <ControlButton
           aria-disabled={!hasNext}
-          aria-label="Next slide"
-          className="backdrop-blur-sm"
           data-deck-move="next"
+          label="Next slide"
           onClick={goNext}
-          size="icon-sm"
-          title="Next slide"
-          type="button"
+          shortcut="arrowright"
           variant="default"
         >
           <ArrowRight />
-        </Button>
+        </ControlButton>
       </div>
     </nav>
   )

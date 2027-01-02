@@ -18,11 +18,13 @@ there, against their own `deck/` directory.
   `@layer base`, which `styles.css` imports. Blocks carry `data-slide-*`
   attributes and no classes, a theme restyles the parts from
   `@layer components`, and a class on one slide wins over both. `colors.css`
-  beside it holds the page colors around the slide, and `slide-list.css` styles
-  the `Cmd/Ctrl + K` list. The list is the one control built on UI SDK. It loads
-  after the slide, in a chunk of its own, and `@ui-sdk/react` and `@ui-sdk/core`
-  are pinned to one exact version while they are in beta: move both together and
-  run the browser tests.
+  beside it holds the page colors around the slide, and `popups.css` styles
+  the `Cmd/Ctrl + K` list and the tooltips. Those, the letter shortcuts, and the
+  presenter's resizable panels are UI SDK. The list, the tooltips, and the
+  presenter window each load in a chunk of their own, after the slide, because
+  every route shares one module. `@ui-sdk/react` and `@ui-sdk/core` are pinned to
+  one exact version while they are in beta: move both together and run the
+  browser tests.
 - `apps/playground` is the deck: the reference presentation and the app every
   visual check runs against. It exercises every feature, so it is a test surface
   rather than a template. It imports its theme from `@thebuilder/deckard-themes`, so a

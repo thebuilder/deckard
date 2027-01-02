@@ -9,7 +9,7 @@ const shipped: BlockFile[] = [
     name: "media.tsx",
     source: 'import { Title } from "@/app/slides/blocks/typography"',
   },
-  { name: "metrics.tsx", source: "metrics" },
+  { name: "metrics.tsx", source: "metrics\n" },
   { name: "typography.tsx", source: "typography" },
 ]
 
@@ -62,7 +62,14 @@ describe("planBlocks", () => {
 
   it("leaves a block that already matches alone", () => {
     expect(
-      plan({ "metrics.tsx": "metrics" }, { wanted: "metrics.tsx" }).unchanged
+      plan({ "metrics.tsx": "metrics\n" }, { wanted: "metrics.tsx" }).unchanged
+    ).toEqual(["metrics.tsx"])
+  })
+
+  it("reads Windows line endings as the same block", () => {
+    expect(
+      plan({ "metrics.tsx": "metrics\r\n" }, { wanted: "metrics.tsx" })
+        .unchanged
     ).toEqual(["metrics.tsx"])
   })
 })

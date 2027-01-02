@@ -13,9 +13,10 @@ import {
   DialogContent,
   DialogTitle,
 } from "@ui-sdk/react/dialog"
+import { useShortcut } from "@ui-sdk/react/shortcuts"
 import { SearchIcon } from "lucide-react"
 import type { KeyboardEvent } from "react"
-import { useCallback, useMemo } from "react"
+import { useCallback, useMemo, useRef } from "react"
 import { slideCountLabel } from "../deck/slide-summary"
 import type { SlideSummary } from "../deck/types"
 
@@ -102,6 +103,11 @@ export default function SlideListDialog({
 }: SlideListDialogProps) {
   const filter = useMemo(() => createSlideFilter(slides), [slides])
 
+  const content = useRef<HTMLDivElement>(null)
+
+  // The page's own shortcuts pause while the list is open.
+  useShortcut("mod+k", () => onOpenChange(false), { layer: content })
+
   // One press closes the list, with or without something typed in it.
   const closeOnEscape = useCallback(
     (event: KeyboardEvent) => {
@@ -117,7 +123,7 @@ export default function SlideListDialog({
   return (
     <Dialog container={document.body} onOpenChange={onOpenChange} open={isOpen}>
       <DialogBackdrop data-deck-slide-list-backdrop="" />
-      <DialogContent data-deck-page="" data-deck-slide-list="">
+      <DialogContent data-deck-page="" data-deck-slide-list="" ref={content}>
         <DialogTitle className="sr-only">{deckTitle}</DialogTitle>
         <Command filter={filter} onAction={onSelect}>
           {/* biome-ignore lint/a11y/noLabelWithoutControl: CommandInput renders the input */}

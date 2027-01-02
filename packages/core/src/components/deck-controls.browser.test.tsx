@@ -46,6 +46,7 @@ function deckControls(presenterHref: string | undefined) {
       currentNumber={2}
       deckTitle="Test deck"
       next={slides[2]}
+      overviewHref="/overview"
       presenterHref={presenterHref}
       previous={slides[0]}
       showColorModeToggle={true}
@@ -407,9 +408,7 @@ describe("DeckControls", () => {
 
     expect(isRevealed()).toBe(false)
 
-    window.dispatchEvent(
-      new KeyboardEvent("keydown", { bubbles: true, key: "k", metaKey: true })
-    )
+    await userEvent.keyboard("{Control>}k{/Control}")
 
     await vi.waitUntil(isRevealed)
   })
@@ -501,6 +500,48 @@ describe("DeckControls", () => {
     remountControls()
 
     expect(document.activeElement).toBe(document.body)
+  })
+
+  it.each(["select", "input", "dialog"])(
+    "leaves the letters to a %s on the slide",
+    async (kind) => {
+      const open = vi.spyOn(window, "open").mockReturnValue(null)
+      const mode = document.documentElement.className
+      mountControls()
+      const field = document.createElement(kind === "dialog" ? "div" : kind)
+      if (kind === "dialog") {
+        field.role = "dialog"
+        field.tabIndex = 0
+      }
+      container.append(field)
+      field.focus()
+      await userEvent.keyboard(kind === "dialog" ? "o" : "opd")
+
+      expect(pushed).toEqual([])
+      expect(open).not.toHaveBeenCalled()
+      expect(document.documentElement.className).toBe(mode)
+      open.mockRestore()
+    }
+  )
+
+  it("shows a tooltip with the key that does the same", async () => {
+    mountControls()
+    movePointerOntoControls()
+    await vi.waitUntil(isRevealed)
+    await vi.waitUntil(() => button("Show all slides").ariaKeyShortcuts)
+    await userEvent.hover(button("Show all slides"))
+
+    await expect
+      .element(page.getByRole("tooltip"))
+      .toHaveTextContent("Show all slides\u2066O\u2069")
+  })
+
+  it("keeps the focus on a button while its tooltip loads", async () => {
+    mountControls()
+    button("Next slide").focus()
+    await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
+
+    expect(document.activeElement).toBe(button("Next slide"))
   })
 
   it("navigates from the revealed buttons", async () => {
