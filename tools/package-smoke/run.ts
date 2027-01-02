@@ -13,6 +13,16 @@ const repoRoot = path.resolve(toolDirectory, "../..")
 const fixtureSource = path.join(toolDirectory, "fixture")
 const keepScratch = process.argv.includes("--keep")
 
+const blocksPath = "app/slides/blocks"
+const blockFiles = fs.readdirSync(
+  path.join(repoRoot, "apps/playground", blocksPath)
+)
+
+// An edit to an installed block. A second `add blocks` has to keep it, and
+// Tailwind has to build its class.
+const ownershipMark = "mt-[13px]"
+const ownershipRule = "13px"
+
 // Classes only the runtime writes. Tailwind can only reach them through the
 // @source the package stylesheet registers against its own compiled output.
 const runtimeUtilities = ["backdrop-blur-sm", "data-slide-chrome"]
@@ -117,6 +127,53 @@ function assertBuiltInTheme(css: string) {
   }
 }
 
+function assertOwnStyles(css: string) {
+  if (!css.includes(ownershipRule)) {
+    throw new Error(
+      "The edit to an installed block never reached the built CSS, so a second add blocks replaced it"
+    )
+  }
+
+  // The fixture sets no colors of its own.
+  if (!css.includes("[data-deck-page]")) {
+    throw new Error("The built CSS sets no page colors")
+  }
+}
+
+function editInstalledBlocks(directory: string) {
+  for (const block of blockFiles) {
+    const file = path.join(directory, blocksPath, block)
+
+    if (!fs.lstatSync(file).isFile() || fs.statSync(file).size === 0) {
+      throw new Error(`deckard add blocks wrote no usable ${block}`)
+    }
+
+    fs.accessSync(file, fs.constants.W_OK)
+  }
+
+  fs.appendFileSync(
+    path.join(directory, blocksPath, "typography.tsx"),
+    `\nexport const ownershipToken = "${ownershipMark}"\n`
+  )
+}
+
+// The layout create-next-app offers.
+function moveUnderSrc(directory: string) {
+  const tsconfig = path.join(directory, "tsconfig.json")
+
+  fs.mkdirSync(path.join(directory, "src"))
+
+  for (const name of ["app", "deck"]) {
+    fs.renameSync(path.join(directory, name), path.join(directory, "src", name))
+  }
+
+  fs.writeFileSync(
+    tsconfig,
+    fs.readFileSync(tsconfig, "utf8").replace('["./*"]', '["./src/*"]')
+  )
+  fs.rmSync(path.join(directory, ".next"), { force: true, recursive: true })
+}
+
 // The licence has to be in the tarball beside the binaries it covers.
 function assertPackedFonts(tarball: string) {
   const result = spawnSync("tar", ["-tzf", tarball], { encoding: "utf8" })
@@ -214,20 +271,10 @@ const appDirectory = path.join(scratch, "app")
 
 try {
   assertPlainConsumer()
-  run(
-    "pnpm",
-    [
-      "--filter",
-      "@thebuilder/deckard-core",
-      "--filter",
-      "@thebuilder/deckard-themes",
-      "run",
-      "build",
-    ],
-    repoRoot
-  )
+  run("pnpm", ["cli:build"], repoRoot)
   pack("@thebuilder/deckard-core", scratch, "deckard-core")
   pack("@thebuilder/deckard-themes", scratch, "deckard-themes")
+  pack("@thebuilder/deckard-cli", scratch, "deckard-cli")
   fs.cpSync(fixtureSource, appDirectory, { recursive: true })
 
   run(
@@ -235,6 +282,9 @@ try {
     ["install", "--prefer-offline", "--ignore-workspace"],
     appDirectory
   )
+  run("pnpm", ["exec", "deckard", "add", "blocks"], appDirectory)
+  editInstalledBlocks(appDirectory)
+  run("pnpm", ["exec", "deckard", "add", "blocks"], appDirectory)
   run("pnpm", ["run", "typecheck"], appDirectory)
   run("pnpm", ["run", "build"], appDirectory)
 
@@ -244,9 +294,21 @@ try {
   assertBuiltInTheme(css)
   assertPackedFonts(path.join(scratch, "deckard-themes.tgz"))
   assertBuiltFonts(appDirectory, css)
+  assertOwnStyles(css)
+
+  moveUnderSrc(appDirectory)
+  run("pnpm", ["exec", "deckard", "add", "blocks"], appDirectory)
+  run("pnpm", ["exec", "deckard", "validate"], appDirectory)
+  run("pnpm", ["run", "typecheck"], appDirectory)
+
+  if (fs.existsSync(path.join(appDirectory, "app"))) {
+    throw new Error(
+      "deckard wrote beside src/ in an app that keeps its code there"
+    )
+  }
 
   process.stdout.write(
-    "\n@thebuilder/deckard-core and @thebuilder/deckard-themes build and style a standalone Next.js app\n"
+    "\nThe packed packages and deckard add blocks work in a standalone Next.js app\n"
   )
 } finally {
   if (keepScratch) {

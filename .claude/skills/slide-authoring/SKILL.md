@@ -25,43 +25,42 @@ size. `apps/playground/deck/deck.ts` names it, and its document sits in
 Compose the body from the blocks in `apps/playground/app/slides/blocks/`. Write
 new markup only when none of these fits.
 
-| Block                                 | Use it for                                       |
-| ------------------------------------- | ------------------------------------------------ |
-| `HeroSlide` (templates.tsx)           | the opener, one headline and a credit row        |
-| `HeroSplitSlide` (templates.tsx)      | the opener with its facts stood up in a rail     |
-| `HeroCenteredSlide` (templates.tsx)   | the centered opener                              |
-| `BreakerSlide` (templates.tsx)        | a section divider, with an optional lead         |
-| `MinimalBreakerSlide` (templates.tsx) | a centered title                                 |
-| `StatementSlide` (templates.tsx)      | one sentence at display size                     |
-| `CodeSplitSlide` (templates.tsx)      | a block one side, notes the other                |
-| `ContentSlideCard` (templates.tsx)    | intro copy above a bordered panel                |
-| `OpenContentSlide` (templates.tsx)    | the same intro with no panel                     |
-| `FocusSlide` (templates.tsx)          | one block, no heading                            |
-| `BulletList` (collections.tsx)        | three to six points, `ordered` to number them    |
-| `RevealList` (collections.tsx)        | points revealed in order with `SlideStep`        |
-| `ContentsList` (collections.tsx)      | an agenda: each section and its slide number     |
-| `ColumnGrid` (collections.tsx)        | parallel points as ruled columns                 |
-| `FeatureGrid` (collections.tsx)       | three parallel cards                             |
-| `CardGrid` (collections.tsx)          | cards on two or three columns, one in the accent |
-| `StatGrid` (metrics.tsx)              | two to four figures with their comparisons       |
-| `QuoteSlide` (prose.tsx)              | someone else's sentence, attributed on a rule    |
-| `ProseSlide` (prose.tsx)              | running copy, with short notes beside it         |
-| `DataTable` (tables.tsx)              | columns of figures, one row highlighted          |
-| `Timeline` (tables.tsx)               | milestones as columns on one rule                |
-| `LogList` (tables.tsx)                | timestamped rows with a status                   |
-| `ImageShowcaseSlide` (media.tsx)      | copy left, one image right, caption under it     |
-| `MediaPair` (media.tsx)               | two captioned frames side by side                |
-| `MediaGallery` (media.tsx)            | captioned frames on a grid                       |
-| `FullscreenMediaSlide` (media.tsx)    | an image or video bleeding to every canvas edge  |
-| `SlideHeading` (typography.tsx)       | your own layout, with the deck's type rhythm     |
+| Block                               | Use it for                                       |
+| ----------------------------------- | ------------------------------------------------ |
+| `HeroSlide` (templates.tsx)         | the opener, one headline and a credit row        |
+| `HeroSplitSlide` (templates.tsx)    | the opener with its facts stood up in a rail     |
+| `HeroCenteredSlide` (templates.tsx) | the centered opener                              |
+| `BreakerSlide` (templates.tsx)      | a section divider, with an optional lead         |
+| `StatementSlide` (templates.tsx)    | one sentence at display size                     |
+| `CodeSplitSlide` (templates.tsx)    | a block one side, notes the other                |
+| `ContentSlideCard` (templates.tsx)  | intro copy above a bordered panel                |
+| `OpenContentSlide` (templates.tsx)  | the same intro with no panel                     |
+| `FocusSlide` (templates.tsx)        | one block, no heading                            |
+| `BulletList` (collections.tsx)      | three to six points, `ordered` to number them    |
+| `RevealList` (collections.tsx)      | points revealed in order with `SlideStep`        |
+| `ContentsList` (collections.tsx)    | an agenda: each section and its slide number     |
+| `ColumnGrid` (collections.tsx)      | parallel points as ruled columns                 |
+| `FeatureGrid` (collections.tsx)     | three parallel cards                             |
+| `CardGrid` (collections.tsx)        | cards on two or three columns, one in the accent |
+| `StatGrid` (metrics.tsx)            | two to four figures with their comparisons       |
+| `QuoteSlide` (prose.tsx)            | someone else's sentence, attributed on a rule    |
+| `ProseSlide` (prose.tsx)            | running copy, with short notes beside it         |
+| `DataTable` (tables.tsx)            | columns of figures, one row highlighted          |
+| `Timeline` (tables.tsx)             | milestones as columns on one rule                |
+| `LogList` (tables.tsx)              | timestamped rows with a status                   |
+| `ImageShowcaseSlide` (media.tsx)    | copy left, one image right, caption under it     |
+| `MediaPair` (media.tsx)             | two captioned frames side by side                |
+| `MediaGallery` (media.tsx)          | captioned frames on a grid                       |
+| `FullscreenMediaSlide` (media.tsx)  | an image or video bleeding to every canvas edge  |
+| `SlideHeading` (typography.tsx)     | your own layout, with the deck's type rhythm     |
 
 Prefer an explicit variant component over a boolean prop. `ContentSlideCard`,
 `OpenContentSlide`, and `FocusSlide` are three components rather than one with a
 `variant` prop, and so are `HeroSlide`, `HeroSplitSlide`, and
 `HeroCenteredSlide`. Which one to reach for is under "Card, open, or focus".
 
-Every block is left aligned and fills the padded frame. `HeroCenteredSlide` and
-`MinimalBreakerSlide` are the only two that centre anything. No `mx-auto` on a
+Every block is left aligned and fills the padded frame. `HeroCenteredSlide`
+is the only one that centres anything. No `mx-auto` on a
 block's outer element, and cap a measure only where prose needs it, in canvas
 pixels the way `blocks.css` does.
 

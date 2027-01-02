@@ -55,9 +55,9 @@ there, against their own `deck/` directory.
   dependency versions, and the package manager pins are copied in from the
   playground and the root `package.json`. Edit `template-src` or the playground,
   never `template`.
-- `tools/package-smoke` packs the package and builds a scratch app against it.
-- `tools/blocks-smoke` runs `deckard add blocks` in a scratch app that sets no
-  colors of its own, edits a block, and builds it.
+- `tools/package-smoke` packs the three packages and installs them in a scratch
+  app that sets no colors of its own. It runs `deckard add blocks`, edits a
+  block, builds the app, and then moves its code under `src/`.
 - `tools/cli-smoke` installs the packed CLI outside the workspace and runs
   `deckard init` through it, once under pnpm and once under npm, then builds,
   validates, and screenshots what it generated. It also ejects the theme,
@@ -86,8 +86,7 @@ All of these run from the root.
 | `pnpm deck:screenshots`    | one PNG per slide at canvas size, `--light` for light mode, `--sheet` for the grid too         |
 | `pnpm deck:contact-sheet`  | every screenshot in one grid image for review                                                  |
 | `pnpm export:pdf`          | one PDF page per slide at canvas size                                                          |
-| `pnpm smoke:package`       | packs `@thebuilder/deckard-core` and builds a scratch app against it                           |
-| `pnpm smoke:blocks`        | runs `deckard add blocks` in a scratch app and builds it                                       |
+| `pnpm smoke:package`       | packs the packages, runs `deckard add blocks` in a scratch app, and builds it                  |
 | `pnpm smoke:cli`           | `deckard init` from the packed CLI on pnpm and npm, then build, validate, shoot it             |
 
 `deck:validate` takes about a second. Run it after any structural change: a new

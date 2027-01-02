@@ -2,7 +2,7 @@ import { ColorModeProvider } from "@thebuilder/deckard-core/components"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 
-import { deck } from "../deck/deck"
+import { deck } from "@/deck/deck"
 
 import "./globals.css"
 

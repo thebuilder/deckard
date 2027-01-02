@@ -26,7 +26,6 @@ The blocks install into `app/slides/blocks/` as source you own. Compose from the
 | `HeroSplitSlide` | `templates.tsx` | The opener with its facts in a side rail. |
 | `HeroCenteredSlide` | `templates.tsx` | The centered opener. |
 | `BreakerSlide` | `templates.tsx` | A section divider, left aligned. |
-| `MinimalBreakerSlide` | `templates.tsx` | A centered title. |
 | `StatementSlide` | `templates.tsx` | One sentence at display size. |
 | `CodeSplitSlide` | `templates.tsx` | A block one side, notes the other. |
 | `ContentSlideCard` | `templates.tsx` | Intro copy above a bordered panel. |
@@ -50,7 +49,7 @@ The blocks install into `app/slides/blocks/` as source you own. Compose from the
 | `FullscreenMediaSlide` | `media.tsx` | Image or video bleeding to every canvas edge. |
 | `SlideHeading` | `typography.tsx` | Your own layout, with the deck's type rhythm. |
 
-Blocks are left aligned and fill the padded frame. `HeroCenteredSlide` and `MinimalBreakerSlide` are centered.
+Blocks are left aligned and fill the padded frame. `HeroCenteredSlide` is centered.
 
 `StatGrid` takes two to four items and `MediaPair` takes two. The other collections take any number.
 
@@ -120,7 +119,7 @@ const discovered = discoverSlides(
 export const slides: SlideDefinition[] = [
   { slug: "intro", title: "Deckard", body: <HeroSlide /> },
   ...discovered,
-  { title: "Questions", body: <MinimalBreakerSlide /> },
+  { title: "Questions", body: <BreakerSlide /> },
 ]
 ```
 

@@ -12,7 +12,7 @@ Slide blocks are React components in your app, in `app/slides/blocks/`. Change w
 | File | Contains |
 | --- | --- |
 | `typography.tsx` | `SlideHeading`, `HiddenSlideTitle`. The blocks that show a title depend on it. |
-| `templates.tsx` | `HeroSlide`, `HeroSplitSlide`, `HeroCenteredSlide`, `BreakerSlide`, `MinimalBreakerSlide`, `StatementSlide`, `CodeSplitSlide`, `ContentSlideCard`, `OpenContentSlide`, `FocusSlide`. |
+| `templates.tsx` | `HeroSlide`, `HeroSplitSlide`, `HeroCenteredSlide`, `BreakerSlide`, `StatementSlide`, `CodeSplitSlide`, `ContentSlideCard`, `OpenContentSlide`, `FocusSlide`. |
 | `collections.tsx` | `RevealList`, `BulletList`, `ContentsList`, `ColumnGrid`, `FeatureGrid`, `CardGrid`. |
 | `prose.tsx` | `QuoteSlide`, `ProseSlide`. |
 | `tables.tsx` | `DataTable`, `Timeline`, `LogList`. |
@@ -145,7 +145,6 @@ Every block is imported from `@/app/slides/blocks`. An optional `title` falls ba
 | `HeroSplitSlide` | `rail: { term, detail }[]` | `title`, `description` |
 | `HeroCenteredSlide` | | `title`, `description`, `meta: string[]` |
 | `BreakerSlide` | | `title`, `description` |
-| `MinimalBreakerSlide` | | `title` |
 | `StatementSlide` | `statement` | `source` |
 | `CodeSplitSlide` | `children`, `notes: ReactNode[]` | |
 | `ContentSlideCard`, `OpenContentSlide` | `children` | `title`, `description` |

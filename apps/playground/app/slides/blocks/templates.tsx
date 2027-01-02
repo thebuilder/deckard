@@ -212,17 +212,6 @@ export function BreakerSlide({ title, description }: SlideIntroProps) {
   )
 }
 
-/* A centered section title. Use BreakerSlide when the section needs a lead. */
-export function MinimalBreakerSlide({ title }: { title?: React.ReactNode }) {
-  const resolvedTitle = useResolvedSlideTitle(title)
-
-  return (
-    <section data-slide-breaker="centered">
-      {resolvedTitle ? <h1 data-slide-title="">{resolvedTitle}</h1> : null}
-    </section>
-  )
-}
-
 /* One sentence at display size with an optional attribution. It is a paragraph
  * rather than an h1, so a theme that sets headings in capitals leaves it alone.
  * Pairs with background: "accent". */

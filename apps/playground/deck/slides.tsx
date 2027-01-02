@@ -26,7 +26,6 @@ import {
   HeroCenteredSlide,
   HeroSlide,
   HeroSplitSlide,
-  MinimalBreakerSlide,
   OpenContentSlide,
   StatementSlide,
 } from "@/app/slides/blocks/templates"
@@ -218,7 +217,7 @@ With a single screen, describe it instead.`,
   {
     slug: "blocks",
     title: "Blocks",
-    body: <MinimalBreakerSlide title="Blocks" />,
+    body: <BreakerSlide title="Blocks" />,
     background: "breaker",
   },
   {
@@ -639,7 +638,7 @@ Point at the last line. The spread adds every file in deck/slides, which the nex
   {
     slug: "shipping",
     title: "Shipping",
-    body: <MinimalBreakerSlide title="Checking a deck before you present it" />,
+    body: <BreakerSlide title="Checking a deck before you present it" />,
     background: "breaker",
   },
   {

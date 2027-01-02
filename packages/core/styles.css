@@ -446,8 +446,7 @@
  *   [data-slide-rail-row]          one row of it
  *   [data-slide-rail-term]         the label on one rail row
  *   [data-slide-rail-detail]       the value under it
- *   [data-slide-breaker]           the section divider layout, valued
- *                                  "centered" when it is
+ *   [data-slide-breaker]           the section divider layout
  *   [data-slide-statement]         the one-sentence layout
  *   [data-slide-statement-text]    the sentence, which is display type and not
  *                                  a heading element

@@ -148,11 +148,6 @@
     height: 100%;
   }
 
-  [data-slide-breaker="centered"] {
-    align-items: center;
-    text-align: center;
-  }
-
   [data-slide-statement] {
     gap: 2.5rem;
   }

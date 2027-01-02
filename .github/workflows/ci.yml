@@ -101,7 +101,7 @@ jobs:
           cache: pnpm
           node-version: 24
       - run: pnpm install --frozen-lockfile
-      - run: pnpm smoke
+      - run: pnpm smoke:package
 
   # release:pack is the CLI smoke plus a clean build, a pack, and a look inside
   # each tarball, which costs seconds against the smoke's minute. So the release
