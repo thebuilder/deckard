@@ -143,6 +143,25 @@ describe("DeckOverview", () => {
     expect(document.activeElement?.getAttribute("aria-current")).toBe("true")
   })
 
+  it("marks the slide it was opened from, and no slide with a current item of its own", () => {
+    mount("?slide=s4")
+
+    const thumbnails = [
+      ...container.querySelectorAll<HTMLElement>("[data-overview-thumbnail]"),
+    ]
+    const item = document.createElement("i")
+
+    item.setAttribute("aria-current", "step")
+    thumbnails.at(-1)?.append(item)
+
+    const ringed = thumbnails.filter(
+      (thumbnail) => getComputedStyle(thumbnail).boxShadow !== "none"
+    )
+
+    expect(ringed).toHaveLength(1)
+    expect(ringed[0]).not.toBe(thumbnails.at(-1))
+  })
+
   it("moves through the grid by column and by row", () => {
     mount("?slide=s2")
 

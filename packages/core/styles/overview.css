@@ -124,7 +124,8 @@
     color: var(--foreground);
   }
 
-  [data-overview-slide]:has([aria-current]) [data-overview-thumbnail] {
+  [data-overview-slide]:has(> [data-overview-link][aria-current])
+    [data-overview-thumbnail] {
     border-color: var(--foreground);
     box-shadow: 0 0 0 1px var(--foreground);
   }

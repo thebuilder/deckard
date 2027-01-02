@@ -2,6 +2,11 @@ import fs from "node:fs"
 import process from "node:process"
 import type { Deck, DeckRoutes } from "@thebuilder/deckard-core"
 
+import {
+  readCssRules,
+  splitTopLevel,
+  withoutLayers,
+} from "../deck/css-rules.ts"
 import { loadDeck } from "../deck/deck-module.ts"
 import { toolingPackages } from "../deck/tooling.ts"
 import { write } from "../output.ts"
@@ -189,6 +194,16 @@ function checkTooling(): Check {
 
 const stylesheet = inSource("app/globals.css")
 
+const spacing = /(?:^|[;\s])(?:margin|padding)[\w-]*\s*:/u
+
+/** Whether the app clears the spacing of every element outside a cascade layer. */
+export function hasUnlayeredReset(css: string): boolean {
+  return readCssRules(withoutLayers(css)).some(
+    ({ body, selector }) =>
+      spacing.test(body) && splitTopLevel(selector, ",").includes("*")
+  )
+}
+
 function checkStylesheet(): Check {
   const css = read(stylesheet)
 
@@ -196,6 +211,15 @@ function checkStylesheet(): Check {
     return {
       detail: `${stylesheet} is missing`,
       fix: "The deck stylesheet is imported from the app stylesheet the root layout loads.",
+      name: "styles",
+      ok: false,
+    }
+  }
+
+  if (hasUnlayeredReset(css)) {
+    return {
+      detail: `${stylesheet} sets margin or padding on * outside a cascade layer, which clears the spacing of every slide`,
+      fix: "Remove the rule, or wrap it in @layer base { ... }. Deckard resets its own pages and slides.",
       name: "styles",
       ok: false,
     }

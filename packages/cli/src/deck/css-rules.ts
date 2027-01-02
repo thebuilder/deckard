@@ -1,4 +1,5 @@
 const commentPattern = /\/\*[\s\S]*?\*\//g
+const layerBlock = /@layer\b[^;{]*\{/u
 const opaqueAtRule = /^@(?:font-face|keyframes|property|page|counter-style)\b/u
 
 export interface CssRule {
@@ -100,6 +101,21 @@ export function readCssRules(css: string): CssRule[] {
   readBlock(css.replaceAll(commentPattern, ""), "", rules)
 
   return rules
+}
+
+/** The stylesheet without its `@layer` blocks. */
+export function withoutLayers(css: string): string {
+  const source = css.replaceAll(commentPattern, "")
+  const [layer] = layerBlock.exec(source) ?? []
+
+  if (!layer) {
+    return source
+  }
+
+  const start = source.indexOf(layer)
+  const close = closingBrace(source, start + layer.length - 1)
+
+  return source.slice(0, start) + withoutLayers(source.slice(close + 1))
 }
 
 /** Splits on `separator` outside brackets and quotes. */
