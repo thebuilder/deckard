@@ -609,6 +609,24 @@
       background-color: var(--slide-accent-fill);
     }
 
+    &[data-slide-background="accent"]
+      :is(
+        [data-stat-item]:first-child,
+        [data-slide-column]:first-child,
+        [data-slide-timeline-item]:has([data-slide-timeline-done]),
+        [data-slide-media-figure]
+      ) {
+      --slide-accent-ink: var(--background);
+    }
+
+    &[data-slide-background="accent"] [data-slide-frame] {
+      --slide-poster-tone: color-mix(
+        in oklab,
+        var(--slide-accent-ink) 28%,
+        transparent
+      );
+    }
+
     /* Figures. Two split the canvas. With three, the first runs the full height and
      * the others share the other half. Four make a quarter each. */
 
@@ -619,11 +637,11 @@
     }
 
     [data-stat-grid]:has(> :nth-child(3)) {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
     }
 
     [data-stat-grid]:has(> :nth-child(4)) {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     [data-stat-item] {

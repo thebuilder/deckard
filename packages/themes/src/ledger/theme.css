@@ -164,6 +164,10 @@
       color: var(--foreground);
     }
 
+    [data-slide-media-overlay] [data-slide-lead] {
+      color: var(--muted-foreground);
+    }
+
     /* The art is one ball in halftone. A mask holds the dots, which grow where the
      * ball turns from the light, and the spot color is a flat disc that missed its
      * mark. A scene sets the dots and the place of the disc. */
@@ -512,7 +516,7 @@
     /* With no halftone to stand on, the figures are set as rows across the page. */
 
     &:not([data-slide-art="full"]) [data-stat-grid] {
-      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-columns: minmax(0, 1fr);
       grid-auto-rows: 1fr;
     }
 
@@ -651,6 +655,7 @@
     }
 
     [data-slide-timeline-marker][data-slide-timeline-done] {
+      background-color: var(--slide-accent-fill);
       mask: none;
     }
 

@@ -675,9 +675,6 @@
       background-color: var(--slide-accent-fill);
     }
 
-    /* The row is painted as one piece from its first cell, because a browser paints its background cell
-     * by cell and leaves seams between them. */
-
     [data-slide-card-title] {
       font-size: calc(var(--slide-subheading-size) * 1.2);
     }

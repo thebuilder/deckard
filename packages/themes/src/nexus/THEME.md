@@ -109,11 +109,10 @@ With progress off, the hand rests in the middle of its travel.
 
 - Define every color in both the light and the dark block. `deckard validate`
   fails when a token is dark-only.
-- Move `--primary`, `--primary-foreground`, `--ring`, `--accent`, and
-  `--slide-accent-soft` together.
-- Keep text at 4.5:1 or better against `--background`, `--card`,
-  `--slide-surface-muted`, and `--slide-accent-soft`. Muted text on a tinted card
-  is the pair to check first.
+- Move `--primary`, `--primary-foreground`, `--ring`, and `--accent` together.
+- Keep text at 4.5:1 or better against `--background`, `--card`, and
+  `--slide-surface-muted`, and `--slide-accent-ink` against `--slide-accent-fill`.
+  Muted text on a muted card is the pair to check first.
 - Scope every rule to `.nexus-theme`. A rule on `:root` or `.dark` also changes the
   deck controls and the presenter window.
 - Copy the two-part dark selector when you add a dark rule. A deck can set its own

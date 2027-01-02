@@ -1028,7 +1028,7 @@
     /* The caption under a picture sits on the sheet the picture is mounted on. */
 
     &[data-slide-art="full"]:has([data-slide-media])
-      [data-slide-media-caption] {
+      :is([data-slide-media-caption], [data-slide-media-credit]) {
       color: var(--cotton-ink);
     }
 
@@ -1354,6 +1354,14 @@
 
     &[data-slide-background="accent"] {
       --cotton-tomato: var(--cotton-orange);
+    }
+
+    &[data-slide-background="accent"] [data-slide-card-accent] {
+      --slide-accent-ink: var(--cotton-ink);
+    }
+
+    &[data-slide-background="accent"] [data-slide-table-row] {
+      --foreground: var(--cotton-ink);
     }
 
     /* Header and footer. Each label is a scrap of the slide's own paper, so it shows

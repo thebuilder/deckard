@@ -726,6 +726,10 @@
       margin-block-end: 1.5rem;
     }
 
+    [data-slide-timeline-marker][data-slide-timeline-done] {
+      background-color: var(--slide-accent-fill);
+    }
+
     /* Cards are slats. Each one runs in from the left edge of the canvas, and the
      * accent card is the one the light falls on. */
 
@@ -795,8 +799,7 @@
       line-height: 1.25;
     }
 
-    /* The row is painted as one piece from its first cell, because a browser paints its background cell
-     * by cell and leaves seams between them. */
+    /* The highlighted row runs in from the edge of the canvas. */
 
     [data-slide-table-highlight] > :first-child::before {
       inset-inline-start: calc(var(--slide-padding-inline) * -1);
@@ -853,24 +856,34 @@
     /* The wall behind the code is the blind itself, one slat to a line, beside notes
      * and on a slide of its own. */
 
-    [data-slide-code] {
+    :is([data-slide-split-main], [data-slide-focus-body]) > [data-slide-code] {
       align-content: center;
     }
-    [data-slide-code-surface] {
+
+    :is([data-slide-split-main], [data-slide-focus-body])
+      > [data-slide-code]
+      [data-slide-code-surface] {
       background: none;
       border: 0;
     }
-    [data-slide-code-text] {
+
+    :is([data-slide-split-main], [data-slide-focus-body])
+      > [data-slide-code]
+      [data-slide-code-text] {
       overflow: visible;
     }
 
-    [data-slide-code] .shiki {
+    :is([data-slide-split-main], [data-slide-focus-body])
+      > [data-slide-code]
+      .shiki {
       position: relative;
       padding-inline: 0;
       overflow: visible;
     }
 
-    [data-slide-code] .shiki::before {
+    :is([data-slide-split-main], [data-slide-focus-body])
+      > [data-slide-code]
+      .shiki::before {
       position: absolute;
       inset-block: calc(0.9em - 1.7em * 3) calc(0.9em - 1.7em * 2);
       inset-inline: calc(var(--slide-padding-inline) * -1) 0;

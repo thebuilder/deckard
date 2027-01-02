@@ -689,9 +689,6 @@
         color-mix(in oklab, var(--aurora-rim) 55%, transparent);
     }
 
-    /* The row is painted as one piece from its first cell, because a browser paints its background cell
-     * by cell and leaves seams between them. */
-
     [data-slide-card-title] {
       font-size: calc(var(--slide-subheading-size) * 1.25);
     }

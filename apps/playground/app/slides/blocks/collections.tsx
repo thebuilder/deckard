@@ -129,7 +129,7 @@ export function FeatureGrid({
 }
 
 export interface GridCard {
-  /* Tints the card with --slide-accent-soft. Mark one card per grid. */
+  /* Fills the card with --slide-accent-fill. Mark one card per grid. */
   accent?: boolean
   description: string
   title: string

@@ -343,6 +343,7 @@
         transparent
       );
       --border: color-mix(in oklab, var(--slide-accent-ink) 45%, transparent);
+      --quorum-lead: var(--slide-accent-ink);
       --slide-surface-muted: transparent;
       --slide-surface-border: var(--border);
       --slide-chrome-foreground: var(--muted-foreground);
@@ -634,7 +635,7 @@
     [data-slide-list],
     [data-slide-columns] {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) !important;
+      grid-template-columns: minmax(0, 1fr);
       grid-auto-rows: minmax(0, 1fr);
       gap: 0;
       align-content: stretch;
@@ -680,7 +681,7 @@
     [data-stat-grid] {
       --quorum-rows: 3;
 
-      grid-template-columns: minmax(auto, 1.75fr) minmax(14rem, 1fr) !important;
+      grid-template-columns: minmax(auto, 1.75fr) minmax(14rem, 1fr);
       column-gap: 3rem;
     }
 
@@ -1017,6 +1018,11 @@
 
     [data-slide-split-main] {
       --foreground: var(--quorum-panel-ink);
+      --muted-foreground: color-mix(
+        in oklab,
+        var(--quorum-panel-ink) 75%,
+        transparent
+      );
       --slide-code-size: 2.25rem;
 
       position: absolute;

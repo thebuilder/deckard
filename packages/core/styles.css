@@ -61,8 +61,8 @@
     --slide-surface-border: var(--border);
     --slide-surface-shadow: none;
 
-    /* The tint that marks one item in a set: the recommended card in a grid,
-     * the total row in a table. Restated on the canvas below. */
+    /* A pale tint of the accent, for a theme to paint with. The blocks mark one
+     * item in a set with --slide-accent-fill. Restated on the canvas below. */
     --slide-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
 
     /* The accent as an area, and the text on it. --primary is the accent as
@@ -283,7 +283,9 @@
     :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
     --primary: var(--slide-accent-ink);
     --primary-foreground: var(--background);
+    --muted: color-mix(in oklab, var(--slide-accent-ink) 14%, transparent);
     --muted-foreground: var(--slide-accent-ink);
+    --destructive: var(--slide-accent-ink);
     --slide-accent-fill: var(--slide-accent-ink);
     --slide-accent-soft: color-mix(
       in oklab,

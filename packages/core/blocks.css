@@ -241,7 +241,7 @@
   [data-slide-focus-body] {
     display: grid;
     flex: 1;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     align-items: center;
     min-height: 0;
     overflow: hidden;
@@ -703,7 +703,6 @@
   [data-slide-media] {
     display: grid;
     gap: var(--slide-content-gap);
-    width: 100%;
     height: 100%;
     padding-block: calc(var(--slide-item-gap) + var(--slide-chrome-top, 0px))
       calc(var(--slide-item-gap) + var(--slide-chrome-bottom, 0px));
