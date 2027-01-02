@@ -156,7 +156,7 @@ npm run deck:validate
     }
     ```
 
-    The second import brings the `--slide-*` tokens, the block styles, and the colors around the slide. Keep the rest of your stylesheet: colors your app sets on `:root` stay on its own pages, and [change the deck's](/guides/themes#around-the-slide) separately. The last rule stops animations during a PDF export.
+    The second import brings the `--slide-*` tokens, the block styles, and the colors around the slide. Keep the rest of your stylesheet: colors your app sets on `:root` stay on its own pages, and [change the deck's](/guides/themes#around-the-slide) separately. The last rule stops animations during a PDF export. [Tailwind is optional](/reference/requirements#tailwind): in an app without it, leave out the first import and the `@custom-variant` line.
 
   </Step>
   <Step title="Add the slide blocks">

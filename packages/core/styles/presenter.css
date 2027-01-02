@@ -1,0 +1,327 @@
+/*
+ * The presenter window. Two columns on a wide screen, split where the presenter
+ * drags them. Narrower than that they stack into one the page scrolls, because a
+ * phone cannot hold both.
+ */
+@layer base {
+  [data-deck-presenter] {
+    --presenter-line: color-mix(in oklab, var(--border) 60%, transparent);
+    --presenter-margin: 1.25rem;
+
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    color: var(--foreground);
+    background-color: var(--background);
+  }
+
+  [data-presenter-bar] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    padding-block: 0.75rem;
+    padding-inline: var(--presenter-margin);
+    border-block-end: 1px solid var(--presenter-line);
+  }
+
+  [data-presenter-status] {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 10rem;
+  }
+
+  [data-presenter-status] [role="status"] {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  [data-presenter-status] a {
+    color: var(--foreground);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  [data-presenter-slide] {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    min-width: 0;
+  }
+
+  [data-presenter-position],
+  [data-presenter-clock] {
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  [data-presenter-clock] {
+    min-width: 8ch;
+  }
+
+  [data-presenter-slide-title] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  [data-presenter-tools] {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  [data-presenter-elapsed] {
+    margin-inline-end: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    line-height: 2rem;
+    color: var(--muted-foreground);
+    letter-spacing: -0.025em;
+    transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-presenter-elapsed="running"] {
+    color: var(--foreground);
+  }
+
+  [data-presenter-notes-size] {
+    color: var(--muted-foreground);
+  }
+
+  [data-presenter-notes-size] span {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  [data-presenter-columns] {
+    flex: 1;
+  }
+
+  [data-presenter-current] {
+    display: flex;
+    justify-content: center;
+    padding: var(--presenter-margin);
+  }
+
+  /* The frame a preview of a slide sits in. */
+  [data-presenter-preview] {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--preview-aspect-ratio);
+    overflow: hidden;
+    background-color: var(--muted);
+    box-shadow: 0 0 0 1px var(--presenter-line);
+  }
+
+  [data-presenter-preview] iframe {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-presenter-preview] iframe[data-active] {
+    opacity: 1;
+  }
+
+  [data-presenter-empty] {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+  }
+
+  [data-presenter-notes] {
+    padding-block: 1.25rem;
+    padding-inline: var(--presenter-margin);
+  }
+
+  [data-presenter-notes] p {
+    max-width: 70ch;
+    white-space: pre-wrap;
+  }
+
+  [data-presenter-side] {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: var(--presenter-margin);
+  }
+
+  [data-presenter-side] h2 {
+    font-size: 0.75rem;
+    line-height: 1rem;
+    color: var(--muted-foreground);
+  }
+
+  [data-presenter-next] [data-presenter-preview] {
+    margin-block-start: 0.5rem;
+  }
+
+  [data-presenter-next] > p {
+    margin-block-start: 0.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    white-space: nowrap;
+  }
+
+  /* Out to the edge of the button text, so the titles line up with the heading. */
+  [data-presenter-flow] {
+    margin-block-start: 0.25rem;
+    margin-inline: -0.625rem;
+  }
+
+  [data-presenter-flow] button {
+    gap: 0.75rem;
+    align-items: baseline;
+    justify-content: flex-start;
+    width: 100%;
+    height: auto;
+    padding-block: 0.25rem;
+    font-weight: 400;
+  }
+
+  [data-presenter-flow] button:not([aria-current], :hover) {
+    color: var(--muted-foreground);
+  }
+
+  [data-presenter-flow] [data-presenter-flow-number] {
+    min-width: 1.5rem;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1rem;
+  }
+
+  [data-presenter-flow] [data-presenter-flow-title] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  [data-presenter-flow] [aria-current] [data-presenter-flow-number] {
+    color: var(--primary);
+  }
+
+  [data-presenter-flow] [aria-current] [data-presenter-flow-title] {
+    font-weight: 500;
+  }
+
+  [data-presenter-move] {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  [data-presenter-handle] {
+    background-color: var(--presenter-line);
+    transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-presenter-handle][data-orientation="horizontal"] {
+    width: 1px;
+  }
+
+  [data-presenter-handle][data-orientation="vertical"] {
+    height: 1px;
+  }
+
+  [data-presenter-handle]:is([data-hovering], [data-dragging], :focus-visible) {
+    background-color: var(--ring);
+  }
+
+  [data-presenter-handle]:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  @media (width >= 40rem) {
+    [data-deck-presenter] {
+      --presenter-margin: 1.5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    [data-deck-presenter] {
+      height: 100svh;
+      overflow: hidden;
+    }
+
+    [data-presenter-columns] {
+      min-height: 0;
+    }
+
+    [data-presenter-rows] {
+      height: 100%;
+    }
+
+    [data-presenter-panel] {
+      min-width: 0;
+      min-height: 0;
+    }
+
+    :is([data-presenter-notes], [data-presenter-side]) {
+      overflow-y: auto;
+    }
+
+    /* The slide fits whatever the notes leave, measured off this box. */
+    [data-presenter-current] {
+      container-type: size;
+    }
+
+    [data-presenter-current] [data-presenter-preview] {
+      width: min(100cqw, calc(100cqh * var(--preview-aspect-ratio)));
+    }
+
+    [data-presenter-move] {
+      margin-block-start: auto;
+    }
+  }
+
+  /* Stacked, a panel is as tall as what it holds. UI SDK writes the sizes it
+   * splits the columns by as inline styles, which !important outranks. */
+  @media (width < 64rem) {
+    [data-presenter-columns] {
+      flex-direction: column !important;
+    }
+
+    [data-presenter-rows] {
+      display: block !important;
+    }
+
+    [data-presenter-panel] {
+      flex: none !important;
+      overflow: visible !important;
+    }
+
+    [data-presenter-notes] {
+      min-height: 12rem !important;
+    }
+
+    [data-presenter-notes],
+    [data-presenter-side] {
+      border-block-start: 1px solid var(--presenter-line);
+    }
+
+    [data-presenter-move] {
+      order: -1;
+    }
+
+    [data-presenter-handle] {
+      display: none;
+    }
+  }
+}

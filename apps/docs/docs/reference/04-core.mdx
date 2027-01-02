@@ -6,7 +6,7 @@ sidebar:
   icon: box
 ---
 
-The package ships as ESM with type declarations. An app needs no `transpilePackages` entry and no Tailwind `@source` of its own.
+The package ships as ESM with type declarations. An app needs no `transpilePackages` entry, and [Tailwind is optional](/reference/requirements#tailwind).
 
 ## Entry points
 
@@ -20,9 +20,7 @@ The package ships as ESM with type declarations. An app needs no `transpilePacka
 | `@thebuilder/deckard-core/next` | The route adapters |
 | `@thebuilder/deckard-core/share-card` | `createSlideShareCard`, kept off `/next` because `next/og` loads a WebAssembly renderer |
 | `@thebuilder/deckard-core/slide-from-module` | `slideFromModule` |
-| `@thebuilder/deckard-core/ui` | `Button`, the one the deck controls use, and `buttonVariants`, its classes |
-| `@thebuilder/deckard-core/utils` | `cn` |
-| `@thebuilder/deckard-core/styles.css` | The `--slide-*` token contract, the plain look of every block part, and the page colors |
+| `@thebuilder/deckard-core/styles.css` | The `--slide-*` token contract, the plain look of every block part, the page colors, and the deck controls, overview, and presenter window |
 
 ## @thebuilder/deckard-core
 

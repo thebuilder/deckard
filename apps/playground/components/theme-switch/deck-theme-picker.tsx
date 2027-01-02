@@ -1,8 +1,6 @@
 "use client"
 
 import type { SlideTheme } from "@thebuilder/deckard-core"
-import { Button } from "@thebuilder/deckard-core/ui"
-import { cn } from "@thebuilder/deckard-core/utils"
 import { ChevronDown } from "lucide-react"
 import type { ChangeEvent } from "react"
 import { useCallback } from "react"
@@ -22,20 +20,14 @@ function ThemeButton({
   }, [theme.id])
 
   return (
-    <Button
+    <button
       aria-pressed={isCurrent}
-      className={cn(
-        "text-xs font-medium",
-        !isCurrent &&
-          "border-border/70 bg-background/80 dark:bg-background/80 backdrop-blur-sm"
-      )}
+      className="border-border/70 bg-background/80 not-aria-pressed:hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground focus-visible:border-ring focus-visible:ring-ring/50 h-7 rounded-[min(var(--radius-md),12px)] border px-2.5 text-xs font-medium whitespace-nowrap backdrop-blur-sm outline-none focus-visible:ring-3 aria-pressed:border-transparent"
       onClick={select}
-      size="sm"
       type="button"
-      variant={isCurrent ? "default" : "outline"}
     >
       {theme.id}
-    </Button>
+    </button>
   )
 }
 

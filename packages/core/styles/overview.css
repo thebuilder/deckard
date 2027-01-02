@@ -1,0 +1,135 @@
+/* Every slide of the deck as a thumbnail. */
+@layer base {
+  [data-deck-overview] {
+    --overview-margin: 1rem;
+
+    min-height: 100svh;
+    padding-block-end: 2rem;
+    padding-inline: var(--overview-margin);
+    color: var(--foreground);
+    background-color: var(--background);
+  }
+
+  [data-overview-header] {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+    padding-inline: var(--overview-margin);
+    margin-block-end: 0.5rem;
+    margin-inline: calc(var(--overview-margin) * -1);
+    background-color: var(--background);
+  }
+
+  [data-overview-header] h1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.5rem;
+    white-space: nowrap;
+  }
+
+  [data-overview-grid] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 0.75rem;
+  }
+
+  @media (width >= 40rem) {
+    [data-deck-overview] {
+      --overview-margin: 1.5rem;
+    }
+
+    [data-overview-grid] {
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+      gap: 2rem 1.5rem;
+    }
+  }
+
+  @media (width >= 64rem) {
+    [data-deck-overview] {
+      --overview-margin: 2rem;
+    }
+  }
+
+  /* The margin keeps the sticky header off a slide that scrolls into view. */
+  [data-overview-slide] {
+    position: relative;
+    scroll-margin-block: 4rem;
+  }
+
+  [data-overview-thumbnail] {
+    position: relative;
+    content-visibility: auto;
+    overflow: hidden;
+    outline-offset: 4px;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius, 0.5rem) * 0.75);
+  }
+
+  [data-overview-canvas] {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    user-select: none;
+    transform: scale(var(--deck-overview-scale, 0));
+    transform-origin: top left;
+  }
+
+  [data-overview-link] {
+    display: flex;
+    gap: 0.5rem;
+    margin-block-start: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--muted-foreground);
+    outline: none;
+  }
+
+  /* The link covers the thumbnail above it. */
+  [data-overview-link]::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+  }
+
+  [data-overview-number] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-overview-title] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (hover: hover) {
+    [data-overview-slide]:hover [data-overview-thumbnail] {
+      border-color: color-mix(in oklab, var(--foreground) 40%, transparent);
+    }
+
+    [data-overview-slide]:hover [data-overview-link] {
+      color: var(--foreground);
+    }
+  }
+
+  /* The slide the overview was opened from. */
+  [data-overview-link][aria-current] {
+    color: var(--foreground);
+  }
+
+  [data-overview-slide]:has([aria-current]) [data-overview-thumbnail] {
+    border-color: var(--foreground);
+    box-shadow: 0 0 0 1px var(--foreground);
+  }
+
+  [data-overview-slide]:has(:focus-visible) [data-overview-thumbnail] {
+    outline: 3px solid var(--ring);
+  }
+}

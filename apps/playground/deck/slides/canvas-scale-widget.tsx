@@ -1,7 +1,7 @@
 "use client"
 
-import { Button } from "@thebuilder/deckard-core/ui"
 import { useCallback, useState } from "react"
+import { ChoiceButton } from "./choice-button"
 
 export interface Screen {
   height: number
@@ -30,15 +30,9 @@ function ScreenButton({
   }, [onSelect, screen.id])
 
   return (
-    <Button
-      aria-pressed={isSelected}
-      className="h-14 px-6 text-[length:var(--slide-support-size)]"
-      onClick={handleClick}
-      type="button"
-      variant={isSelected ? "default" : "outline"}
-    >
+    <ChoiceButton isSelected={isSelected} onClick={handleClick}>
       {screen.label}
-    </Button>
+    </ChoiceButton>
   )
 }
 

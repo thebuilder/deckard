@@ -1,12 +1,10 @@
-@import "./colors.css";
-@import "./blocks.css";
-@import "./popups.css";
-
-/*
- * Registered here rather than in the app: the path is relative to this file, so
- * it resolves inside the package wherever the package manager put it.
- */
-@source "./dist/**/*.js";
+@import "./styles/reset.css";
+@import "./styles/colors.css";
+@import "./styles/blocks.css";
+@import "./styles/shell.css";
+@import "./styles/overview.css";
+@import "./styles/presenter.css";
+@import "./styles/popups.css";
 
 /*
  * The token contract. A deck theme redefines these on the canvas and wins,
@@ -27,9 +25,14 @@
    * follow the theme's. */
   :root,
   [data-slide-canvas] {
-    --slide-font-heading: var(--font-sans);
-    --slide-font-body: var(--font-sans);
-    --slide-font-mono: var(--font-mono);
+    --slide-font-heading: var(
+      --font-sans,
+      ui-sans-serif,
+      system-ui,
+      sans-serif
+    );
+    --slide-font-body: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+    --slide-font-mono: var(--font-mono, ui-monospace, monospace);
 
     /* The frame runs the full canvas, so these are the slide's margins. */
     --slide-padding-inline: 7rem;
@@ -373,7 +376,7 @@
 /*
  * Block part contract.
  *
- * The parts a block names so a theme can reach them. blocks.css gives each one
+ * The parts a block names so a theme can reach them. styles/blocks.css gives each one
  * a plain look, and a theme restyles the ones it cares about, ::before and
  * ::after included.
  *
@@ -566,6 +569,7 @@
   }
 
   [data-slide-step="hidden"] {
+    pointer-events: none;
     opacity: 0;
   }
 

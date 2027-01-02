@@ -18,14 +18,20 @@ const blockFiles = fs.readdirSync(
   path.join(repoRoot, "apps/playground", blocksPath)
 )
 
-// An edit to an installed block. A second `add blocks` has to keep it, and
-// Tailwind has to build its class.
-const ownershipMark = "mt-[13px]"
-const ownershipRule = "13px"
+// An edit to an installed block. A second `add blocks` has to keep it.
+const editedBlock = "typography.tsx"
+const ownershipMark = "edited by the deck"
 
-// Classes only the runtime writes. Tailwind can only reach them through the
-// @source the package stylesheet registers against its own compiled output.
-const runtimeUtilities = ["backdrop-blur-sm", "data-slide-chrome"]
+// A part from each stylesheet the package's own one imports.
+const runtimeParts = [
+  "[data-deck-button]",
+  "[data-deck-overview]",
+  "[data-deck-page]",
+  "[data-deck-presenter]",
+  "[data-deck-slide-list]",
+  "[data-slide-canvas]",
+  "[data-slide-card]",
+]
 
 // A face is named <family>[-<weight>][-italic]-<subset>.woff2 and its licence is
 // <family>.OFL.txt.
@@ -80,13 +86,14 @@ function assertPlainConsumer() {
     throw new Error("The fixture must build without transpilePackages")
   }
 
-  const css = fs.readFileSync(
-    path.join(fixtureSource, "app/globals.css"),
+  const manifest = fs.readFileSync(
+    path.join(fixtureSource, "package.json"),
     "utf8"
   )
 
-  if (css.includes("@source")) {
-    throw new Error("The fixture must build without a consumer-level @source")
+  // The deck deckard init writes has it, and the CLI smoke builds that one.
+  if (manifest.includes("tailwindcss")) {
+    throw new Error("The fixture must build without Tailwind")
   }
 }
 
@@ -102,12 +109,10 @@ function builtCss(directory: string) {
 }
 
 function assertRuntimeStyles(css: string) {
-  const missing = runtimeUtilities.filter((utility) => !css.includes(utility))
+  const missing = runtimeParts.filter((part) => !css.includes(part))
 
   if (missing.length > 0) {
-    throw new Error(
-      `The built CSS is missing runtime utilities: ${missing.join(", ")}`
-    )
+    throw new Error(`The built CSS does not style: ${missing.join(", ")}`)
   }
 }
 
@@ -127,16 +132,11 @@ function assertBuiltInTheme(css: string) {
   }
 }
 
-function assertOwnStyles(css: string) {
-  if (!css.includes(ownershipRule)) {
-    throw new Error(
-      "The edit to an installed block never reached the built CSS, so a second add blocks replaced it"
-    )
-  }
+function assertKeptEdit(directory: string) {
+  const file = path.join(directory, blocksPath, editedBlock)
 
-  // The fixture sets no colors of its own.
-  if (!css.includes("[data-deck-page]")) {
-    throw new Error("The built CSS sets no page colors")
+  if (!fs.readFileSync(file, "utf8").includes(ownershipMark)) {
+    throw new Error("A second add blocks replaced an edited block")
   }
 }
 
@@ -152,7 +152,7 @@ function editInstalledBlocks(directory: string) {
   }
 
   fs.appendFileSync(
-    path.join(directory, blocksPath, "typography.tsx"),
+    path.join(directory, blocksPath, editedBlock),
     `\nexport const ownershipToken = "${ownershipMark}"\n`
   )
 }
@@ -285,6 +285,7 @@ try {
   run("pnpm", ["exec", "deckard", "add", "blocks"], appDirectory)
   editInstalledBlocks(appDirectory)
   run("pnpm", ["exec", "deckard", "add", "blocks"], appDirectory)
+  assertKeptEdit(appDirectory)
   run("pnpm", ["run", "typecheck"], appDirectory)
   run("pnpm", ["run", "build"], appDirectory)
 
@@ -294,7 +295,6 @@ try {
   assertBuiltInTheme(css)
   assertPackedFonts(path.join(scratch, "deckard-themes.tgz"))
   assertBuiltFonts(appDirectory, css)
-  assertOwnStyles(css)
 
   moveUnderSrc(appDirectory)
   run("pnpm", ["exec", "deckard", "add", "blocks"], appDirectory)

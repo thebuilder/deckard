@@ -14,13 +14,19 @@ there, against their own `deck/` directory.
   runtime. It compiles to `dist/` with `tsc`, and apps consume the build. Turbo
   builds it before an app builds, and `pnpm dev` runs its `tsc --watch`
   alongside the app.
-  The plain look of every block part is `packages/core/blocks.css`, in
-  `@layer base`, which `styles.css` imports. Blocks carry `data-slide-*`
-  attributes and no classes, a theme restyles the parts from
+  Its CSS is `packages/core/styles.css`, which holds the tokens and the canvas
+  and imports the files in `packages/core/styles/`. None of it needs Tailwind:
+  `reset.css` carries the browser defaults the rest starts from, and Tailwind
+  styles only what a deck writes itself. Runtime components carry `data-deck-*`
+  and `data-slide-*` attributes, and a browser test can import `styles.css` and
+  read the computed style.
+  The plain look of every block part is `styles/blocks.css`, in
+  `@layer base`. Blocks carry no classes, a theme restyles the parts from
   `@layer components`, and a class on one slide wins over both. `colors.css`
-  beside it holds the page colors around the slide, and `popups.css` styles
-  the `Cmd/Ctrl + K` list and the tooltips. Those, the letter shortcuts, and the
-  presenter's resizable panels are UI SDK. The list, the tooltips, and the
+  holds the page colors around the slide, `shell.css` the deck controls and
+  their buttons, `overview.css` and `presenter.css` those two pages, and
+  `popups.css` the `Cmd/Ctrl + K` list and the tooltips. Those two, the letter
+  shortcuts, and the presenter's resizable panels are UI SDK. The list, the tooltips, and the
   presenter window each load in a chunk of their own, after the slide, because
   every route shares one module. `@ui-sdk/react` and `@ui-sdk/core` are pinned to
   one exact version while they are in beta: move both together and run the
@@ -56,7 +62,7 @@ there, against their own `deck/` directory.
   playground and the root `package.json`. Edit `template-src` or the playground,
   never `template`.
 - `tools/package-smoke` packs the three packages and installs them in a scratch
-  app that sets no colors of its own. It runs `deckard add blocks`, edits a
+  app that sets no colors of its own and has no Tailwind. It runs `deckard add blocks`, edits a
   block, builds the app, and then moves its code under `src/`.
 - `tools/cli-smoke` installs the packed CLI outside the workspace and runs
   `deckard init` through it, once under pnpm and once under npm, then builds,
@@ -119,8 +125,8 @@ color, or a slide, it is deck content.
 A presentation built on Deckard is a plain Next.js app: `app/`, `components/`,
 `deck/`, `public/`, `package.json`, plus one `@import "@thebuilder/deckard-core/styles.css"`
 and one theme imported from `@thebuilder/deckard-themes`.
-No `transpilePackages`, no Tailwind `@source`. Nothing about the workspace
-layout leaks into the app someone generates from the framework. `deckard init`
+No `transpilePackages`, no Tailwind `@source`. `init` sets Tailwind up for the
+deck's own classes, and a deck can leave it out. Nothing about the workspace layout leaks into the app someone generates from the framework. `deckard init`
 is what generates it, so a change to that shape belongs in
 `packages/cli/template-src` and has to survive `pnpm smoke:cli`.
 
@@ -135,8 +141,8 @@ is what generates it, so a change to that shape belongs in
   id is its `slug` or its 1-based position, matched exactly, so a slugged slide
   has no numeric URL. Numeric slugs are rejected.
 - Authoring blocks: `apps/playground/app/slides/blocks/`, one file per family.
-  Their look is `packages/core/blocks.css`.
-- Chrome and shell behavior: `packages/core/src/components/slide-shell.tsx`.
+  Their look is `packages/core/styles/blocks.css`.
+- Chrome and shell behavior: `packages/core/src/components/slide/slide-shell.tsx`.
 - The fixed canvas: `slide-viewport.tsx` fits and centers it,
   `slide-canvas.tsx` is the 1920x1080 coordinate space, and the size comes from
   `deck.ts` through `packages/core/src/deck/canvas.ts`.
@@ -154,10 +160,10 @@ is what generates it, so a change to that shape belongs in
 
 ## The package boundary
 
-- Apps import the runtime through the package exports only: `@thebuilder/deckard-core`, `/components`, `/code-block`, `/discovery`, `/layout`, `/next`, `/share-card`, `/slide-from-module`, `/ui`, `/utils`, `/styles.css`, and `@thebuilder/deckard-themes` for the presets. Never a deep path into `packages/core/src` or `packages/themes/src`.
+- Apps import the runtime through the package exports only: `@thebuilder/deckard-core`, `/components`, `/code-block`, `/discovery`, `/layout`, `/next`, `/share-card`, `/slide-from-module`, `/styles.css`, and `@thebuilder/deckard-themes` for the presets. Never a deep path into `packages/core/src` or `packages/themes/src`.
 - The runtime depends on the token contract, never on a preset. Presets live in `@thebuilder/deckard-themes`, a theme is data the deck chooses, and `packages/core` must not reference it: the dependency runs one way, `@thebuilder/deckard-themes` takes `SlideTheme` from `@thebuilder/deckard-core` as a type-only import and names it a peer, so nothing crosses at runtime. A theme's stylesheet is copied into `dist` next to its compiled module by `scripts/copy-theme-assets.ts`, which is why importing the module carries its CSS.
 - New runtime code goes in `packages/core` and gets an export. New deck content goes in `apps/playground`. If a component names the deck, a color, or a slide, it is deck content.
-- A new export means adding it to the matching index file, and a new subpath means adding it to the `exports` map in `packages/core/package.json`, where every entry points at `dist`. `packages/core/src/index.ts`, `src/components/index.ts`, and `src/ui/index.ts` are the only barrels, and biome allows barrels only there.
+- A new export means adding it to the matching index file, and a new subpath means adding it to the `exports` map in `packages/core/package.json`, where every entry points at `dist`. `packages/core/src/index.ts` and `src/components/index.ts` are the only barrels, and biome allows barrels only there.
 - Route files belong to `@thebuilder/deckard-core/next`. An app's `app/slides/[id]/page.tsx`, `app/presenter/page.tsx`, `app/overview/page.tsx`, `app/sitemap.ts`, and `app/page.tsx` are re-exports of `createSlideRoute`, `createPresenterPage`, `createOverviewPage`, `createDeckSitemap`, and `createFirstSlideRedirect`. `app/slides/[id]/opengraph-image.tsx` re-exports `createSlideShareCard` from `@thebuilder/deckard-core/share-card`, an entry of its own because `next/og` loads a WebAssembly renderer. The share card route is optional, so `deckard doctor` does not require it. Every absolute URL a deck publishes, the sitemap and the `metadataBase` in the root layout and the slide route, comes from `deckSiteUrl()` in `@thebuilder/deckard-core`. `apps/playground` is the one exception: its two decks, `/slides` and `/example`, render the slide page and the overview themselves so the theme picker can hand the canvas another built-in, and still take `generateMetadata` and `generateStaticParams` from `createSlideRoute`. The switch is in `apps/playground/components/theme-switch/`, and `deckard init` writes the re-export. A slide URL takes `?theme=<id>` and `?mode=light|dark`, and a page that frames the deck hides the in-deck picker and can post `{ type: "deckard:view", theme, mode }` to it, which is how the docs site drives its embedded decks.
 - The slide route is static. Nothing in it may read the request: `presenterPreview` and `step` are read on the client, so the whole deck prerenders.
 - Nothing heavy or async belongs in the components barrel. `CodeBlock` sits behind its own entry point because shiki loads WebAssembly, and a discovered slide module that reaches it through the barrel would throw.
