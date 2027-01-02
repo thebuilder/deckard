@@ -1,4 +1,5 @@
 import type { Deck, ResolvedSlide, SlideTheme } from "@thebuilder/deckard-core"
+import { inSource } from "../project.ts"
 
 import type { ThemeAuditInput } from "./theme-audit.ts"
 import { auditSources, auditTheme } from "./theme-audit.ts"
@@ -66,7 +67,7 @@ function checkSlide(
   hasSourceFile: (sourcePath: string) => boolean
 ) {
   const problems: string[] = []
-  const source = slide.sourcePath ?? "deck/slides.tsx"
+  const source = slide.sourcePath ?? inSource("deck/slides.tsx")
 
   if (slide.body === undefined || slide.body === null) {
     problems.push(

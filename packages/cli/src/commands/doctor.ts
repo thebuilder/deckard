@@ -10,7 +10,12 @@ import {
   addDevCommand,
   deckPackageManager,
 } from "../package-manager.ts"
-import { projectPath, projectRoot, resolveFromProject } from "../project.ts"
+import {
+  inSource,
+  projectPath,
+  projectRoot,
+  resolveFromProject,
+} from "../project.ts"
 
 interface Check {
   detail: string
@@ -44,22 +49,35 @@ export function routeAdapters({
   slides,
 }: DeckRoutes): RouteAdapter[] {
   return [
-    { adapter: "createSlideRoute", file: `app${slides}/[id]/page.tsx` },
+    {
+      adapter: "createSlideRoute",
+      file: inSource(`app${slides}/[id]/page.tsx`),
+    },
     ...(presenter
       ? [
           {
             adapter: "createPresenterPage",
-            file: `app${presenter}/page.tsx`,
+            file: inSource(`app${presenter}/page.tsx`),
           },
         ]
       : []),
     ...(overview
-      ? [{ adapter: "createOverviewPage", file: `app${overview}/page.tsx` }]
+      ? [
+          {
+            adapter: "createOverviewPage",
+            file: inSource(`app${overview}/page.tsx`),
+          },
+        ]
       : []),
-    { adapter: "createDeckSitemap", file: "app/sitemap.ts" },
+    { adapter: "createDeckSitemap", file: inSource("app/sitemap.ts") },
     // A deck that moves off /slides usually shares the app with a page at /.
     ...(slides === defaultRoutes.slides
-      ? [{ adapter: "createFirstSlideRedirect", file: "app/page.tsx" }]
+      ? [
+          {
+            adapter: "createFirstSlideRedirect",
+            file: inSource("app/page.tsx"),
+          },
+        ]
       : []),
   ]
 }
@@ -169,12 +187,14 @@ function checkTooling(): Check {
   }
 }
 
+const stylesheet = inSource("app/globals.css")
+
 function checkStylesheet(): Check {
-  const css = read("app/globals.css")
+  const css = read(stylesheet)
 
   if (css === null) {
     return {
-      detail: "app/globals.css is missing",
+      detail: `${stylesheet} is missing`,
       fix: "The deck stylesheet is imported from the app stylesheet the root layout loads.",
       name: "styles",
       ok: false,
@@ -185,9 +205,9 @@ function checkStylesheet(): Check {
 
   return {
     detail: imported
-      ? "app/globals.css imports the slide token contract"
-      : `app/globals.css never imports ${styleImport}`,
-    fix: `Add ${styleImport}; to app/globals.css. It carries the --slide-* tokens and registers the runtime's own Tailwind source.`,
+      ? `${stylesheet} imports the slide token contract`
+      : `${stylesheet} never imports ${styleImport}`,
+    fix: `Add ${styleImport}; to ${stylesheet}. It carries the --slide-* tokens and registers the runtime's own Tailwind source.`,
     name: "styles",
     ok: imported,
   }
@@ -220,7 +240,7 @@ async function checkDeck(): Promise<{ check: Check; deck?: Deck }> {
 
     return {
       check: {
-        detail: `deck/deck.ts loads ${deck.slides.length} slides for "${deck.title}"`,
+        detail: `${inSource("deck/deck.ts")} loads ${deck.slides.length} slides for "${deck.title}"`,
         name: "deck",
         ok: true,
       },

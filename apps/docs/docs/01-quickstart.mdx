@@ -162,7 +162,7 @@ npm run deck:validate
     pnpm deckard add blocks
     ```
 
-    This writes the block source to `app/slides/blocks/`. `app/` and `deck/` have to sit next to `package.json`, not under `src/`, and `@/*` has to map to `./*` in `tsconfig.json`, which is what `create-next-app` writes without `src/`.
+    This writes the block source to `app/slides/blocks/`. If your app keeps its code in `src/`, the blocks go to `src/app/slides/blocks/`, and the files below go under `src/` too. The blocks import each other through `@/`, the alias `create-next-app` sets up.
 
   </Step>
   <Step title="Write the deck">

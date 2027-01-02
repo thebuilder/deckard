@@ -153,6 +153,25 @@ function assertBuiltStylesheet(appDirectory: string) {
   )
 }
 
+function moveUnderSrc(appDirectory: string) {
+  const tsconfig = path.join(appDirectory, "tsconfig.json")
+
+  fs.mkdirSync(path.join(appDirectory, "src"))
+
+  for (const directory of ["app", "deck"]) {
+    fs.renameSync(
+      path.join(appDirectory, directory),
+      path.join(appDirectory, "src", directory)
+    )
+  }
+
+  fs.writeFileSync(
+    tsconfig,
+    fs.readFileSync(tsconfig, "utf8").replace('["./*"]', '["./src/*"]')
+  )
+  fs.rmSync(path.join(appDirectory, ".next"), { force: true, recursive: true })
+}
+
 const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "deckard-blocks-"))
 const smokeApp = path.join(scratch, "app")
 
@@ -178,6 +197,16 @@ try {
   await run("pnpm", ["run", "typecheck"], smokeApp)
   await run("pnpm", ["run", "build"], smokeApp)
   assertBuiltStylesheet(smokeApp)
+
+  // The same app with its code under src/, which create-next-app offers.
+  moveUnderSrc(smokeApp)
+  await run("pnpm", ["exec", "deckard", "add", "blocks"], smokeApp)
+  await run("pnpm", ["exec", "deckard", "validate"], smokeApp)
+  await run("pnpm", ["run", "typecheck"], smokeApp)
+  assert(
+    !fs.existsSync(path.join(smokeApp, "app")),
+    "deckard wrote beside src/ in an app that keeps its code there"
+  )
 
   process.stdout.write(
     "\ndeckard add blocks installs and builds in an existing Next.js app\n"

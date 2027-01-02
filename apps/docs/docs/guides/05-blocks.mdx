@@ -30,7 +30,7 @@ deckard add blocks
 
 `deckard add block metrics` writes one file, and `typography.tsx` with it when that file imports it and the deck has none. It does not write `index.ts`, so in a deck without one, import from `@/app/slides/blocks/metrics`. Neither command replaces a file you have edited unless you pass `--overwrite`. The [CLI reference](/reference/cli#deckard-add-blocks) has the details.
 
-The blocks import each other through `@/`, so `app/` has to sit next to `package.json`, not under `src/`, and `@/*` has to map to `./*` in `tsconfig.json`.
+The blocks import each other through `@/`, the alias `create-next-app` sets up. In an app with `src/app`, they go to `src/app/slides/blocks/`.
 
 ## Composing
 

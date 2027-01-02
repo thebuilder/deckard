@@ -3,7 +3,7 @@ import path from "node:path"
 
 import type { BuiltInThemeId } from "@thebuilder/deckard-themes/ids"
 
-import { projectPath, resolveFromProject } from "../project.ts"
+import { inSource, projectPath, resolveFromProject } from "../project.ts"
 import { defaultThemeId, themeIds } from "./built-in-themes.ts"
 import type { ThemeImportKind } from "./deck-source.ts"
 import { deckSourcePath, findThemeImport } from "./deck-source.ts"
@@ -18,7 +18,7 @@ export type BuiltInTheme = BuiltInThemeId
 
 export const defaultTheme: BuiltInTheme = defaultThemeId
 
-export const localThemeDirectory = "deck/theme"
+export const localThemeDirectory = inSource("deck/theme")
 
 export interface ThemeStylesheet {
   css: string | null

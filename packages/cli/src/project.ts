@@ -1,3 +1,4 @@
+import fs from "node:fs"
 import { createRequire } from "node:module"
 import path from "node:path"
 import process from "node:process"
@@ -8,6 +9,22 @@ export const projectRoot = process.cwd()
 
 export function projectPath(...segments: string[]): string {
   return path.join(projectRoot, ...segments)
+}
+
+/**
+ * Where app/, deck/, and the "@/" alias start: the root, or src/ in an app that
+ * keeps its code there. Next.js reads a root app/ first, so this does too.
+ */
+export function sourceDirectory(root: string): "" | "src" {
+  const has = (...segments: string[]) =>
+    fs.existsSync(path.join(root, ...segments))
+
+  return !has("app") && has("src", "app") ? "src" : ""
+}
+
+/** A path under that directory, from the project root, for reading and for messages. */
+export function inSource(relativePath: string): string {
+  return path.posix.join(sourceDirectory(projectRoot), relativePath)
 }
 
 // Resolved against the deck, not against the CLI: the app installs its own

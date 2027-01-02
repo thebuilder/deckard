@@ -4,9 +4,10 @@ import type { ParsedArgs } from "../args.ts"
 import { booleanFlag } from "../args.ts"
 import { templatePath } from "../init/scaffold.ts"
 import { write } from "../output.ts"
-import { projectPath } from "../project.ts"
+import { inSource, projectPath } from "../project.ts"
 
-const blocksDirectory = "app/slides/blocks"
+const blocksPath = "app/slides/blocks"
+const blocksDirectory = inSource(blocksPath)
 const barrel = "index.ts"
 const extension = ".tsx"
 
@@ -74,7 +75,7 @@ export function planBlocks({
 }
 
 function shippedBlocks(): BlockFile[] {
-  const directory = templatePath(blocksDirectory)
+  const directory = templatePath(blocksPath)
 
   return fs
     .readdirSync(directory)
@@ -104,11 +105,9 @@ export function addBlocks(name: string | undefined, args: ParsedArgs): void {
     )
   }
 
-  if (!fs.existsSync(projectPath("app"))) {
+  if (!fs.existsSync(projectPath(inSource("app")))) {
     throw new Error(
-      fs.existsSync(projectPath("src/app"))
-        ? "The app directory is under src/. A deck needs app/ and deck/ next to package.json."
-        : "No app directory here. Run this from the deck root, next to package.json."
+      "No app directory here. Run this from the deck root, next to package.json."
     )
   }
 

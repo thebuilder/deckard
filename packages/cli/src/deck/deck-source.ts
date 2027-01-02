@@ -1,3 +1,5 @@
+import { inSource } from "../project.ts"
+
 export type ThemeImportKind = "builtin" | "local"
 
 interface ThemeImport {
@@ -6,7 +8,7 @@ interface ThemeImport {
   name: string | null
 }
 
-export const deckSourcePath = "deck/deck.ts"
+export const deckSourcePath = inSource("deck/deck.ts")
 const themesSpecifier = "@thebuilder/deckard-themes"
 const localThemeSpecifier = "@/deck/theme"
 
@@ -123,7 +125,7 @@ function withThemeProperty(source: string, value: string): string {
 
   if (!themePropertyPattern.test(source)) {
     throw new Error(
-      "deck/deck.ts does not pass a theme to defineDeck, so there is nothing to rewrite. Add `theme` to the call and try again."
+      `${deckSourcePath} does not pass a theme to defineDeck, so there is nothing to rewrite. Add \`theme\` to the call and try again.`
     )
   }
 

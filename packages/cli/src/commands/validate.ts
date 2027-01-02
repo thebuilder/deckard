@@ -17,10 +17,10 @@ import {
   readThemeStylesheet,
 } from "../deck/theme-source.ts"
 import { write } from "../output.ts"
-import { projectPath } from "../project.ts"
+import { inSource, projectPath } from "../project.ts"
 
 function hasSlideModule(sourcePath: string) {
-  return fs.existsSync(projectPath("deck", sourcePath))
+  return fs.existsSync(projectPath(inSource("deck"), sourcePath))
 }
 
 function themeContext({

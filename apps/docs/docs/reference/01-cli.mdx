@@ -38,6 +38,10 @@ Every command except `init` takes the current working directory as the deck. The
 | [`deckard add blocks`](#deckard-add-blocks) | Copy the slide blocks into `app/slides/blocks`. |
 | [`deckard eject theme`](#deckard-eject-theme) | Copy the built-in the deck uses into `deck/theme`. |
 
+## Where files are
+
+Run every command next to `package.json`. Paths such as `app/` and `deck/deck.ts` are read from there, or from `src/` in an app with `src/app` and no `app/` beside it. `init` writes a deck without `src/`.
+
 ## How flags parse
 
 - **String flags** take `--flag value` and `--flag=value` alike. A missing value, or a next token starting with `-`, is an error.
@@ -326,7 +330,7 @@ It refuses when `deck/theme/` already exists, when the deck already imports from
   <Step title="Build, unless it is fresh">
     A stamp at `.next/deckard-build.json` is compared against the newest file
     under `app/`, `assets/`, `components/`, `deck/`, `hooks/`, `lib/`,
-    `public/`, plus `next.config.*`, `package.json`,
+    `public/`, and `src/`, plus `next.config.*`, `package.json`,
     `postcss.config.*`, `tsconfig.json`, and the installed
     `@thebuilder/deckard-core` and `@thebuilder/deckard-themes`.
     `--skip-build` skips the comparison.

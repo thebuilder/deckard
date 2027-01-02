@@ -72,7 +72,7 @@ Look for the same layout several times in a row, and for slides that all end abo
 
 ## Build reuse
 
-The screenshot, overflow, and PDF commands share one harness. It stamps `.next/deckard-build.json` after a build and compares that timestamp against the newest file under `app/`, `assets/`, `components/`, `deck/`, `hooks/`, `lib/`, and `public/`, plus `next.config.*`, `package.json`, `postcss.config.*`, `tsconfig.json`, and the installed `@thebuilder/deckard-core` and `@thebuilder/deckard-themes`. A stale stamp triggers `next build`.
+The screenshot, overflow, and PDF commands share one harness. It stamps `.next/deckard-build.json` after a build and compares that timestamp against the newest file under `app/`, `assets/`, `components/`, `deck/`, `hooks/`, `lib/`, `public/`, and `src/`, plus `next.config.*`, `package.json`, `postcss.config.*`, `tsconfig.json`, and the installed `@thebuilder/deckard-core` and `@thebuilder/deckard-themes`. A stale stamp triggers `next build`.
 
 `--skip-build` reuses whatever is there regardless. `--port <n>` moves off the default when something else has the port; the harness refuses to start if anything already answers on it.
 
