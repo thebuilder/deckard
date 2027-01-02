@@ -135,9 +135,8 @@ is what generates it, so a change to that shape belongs in
 - Slide model, id resolution, validation: `packages/core/src/deck/*`. A slide
   id is its `slug` or its 1-based position, matched exactly, so a slugged slide
   has no numeric URL. Numeric slugs are rejected.
-- Authoring blocks: `apps/playground/app/slides/blocks/`, split into
-  `templates.tsx`, `typography.tsx`, `collections.tsx`, `media.tsx`, and
-  `metrics.tsx`.
+- Authoring blocks: `apps/playground/app/slides/blocks/`, one file per family.
+  Their look is `packages/core/blocks.css`.
 - Chrome and shell behavior: `packages/core/src/components/slide-shell.tsx`.
 - The fixed canvas: `slide-viewport.tsx` fits and centers it,
   `slide-canvas.tsx` is the 1920x1080 coordinate space, and the size comes from

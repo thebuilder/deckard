@@ -4,7 +4,7 @@ import type { Deck, SlideTheme } from "@thebuilder/deckard-core"
 import type { Plugin } from "vite"
 import { createServer } from "vite"
 
-import { inSource, projectPath, projectRoot } from "../project.ts"
+import { deckDirectory, projectPath, projectRoot } from "../project.ts"
 import { deckSourcePath } from "./deck-source.ts"
 
 const serverOnlyStubId = "\0deckard-server-only"
@@ -48,7 +48,7 @@ async function loadModule(id: string): Promise<Record<string, unknown>> {
       alias: [
         {
           find: appAliasPattern,
-          replacement: `${projectPath(inSource("."))}/`,
+          replacement: `${projectPath(deckDirectory(projectRoot))}/`,
         },
       ],
     },

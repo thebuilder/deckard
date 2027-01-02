@@ -22,7 +22,11 @@
  * markup as long as those attributes stay.
  */
 @layer base {
-  :root {
+  /* On the canvas as well as the page, because a custom property resolves var()
+   * on the element that declares it: a token that follows another one has to
+   * follow the theme's. */
+  :root,
+  [data-slide-canvas] {
     --slide-font-heading: var(--font-sans);
     --slide-font-body: var(--font-sans);
     --slide-font-mono: var(--font-mono);
@@ -62,7 +66,7 @@
     --slide-surface-shadow: none;
 
     /* A pale tint of the accent, for a theme to paint with. The blocks mark one
-     * item in a set with --slide-accent-fill. Restated on the canvas below. */
+     * item in a set with --slide-accent-fill. */
     --slide-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
 
     /* The accent as an area, and the text on it. --primary is the accent as
@@ -92,12 +96,9 @@
       transparent
     );
 
-    /* Background decoration: grid lines, scanlines, a hatch, and a text halo. */
+    /* Background decoration: grid lines, and a text halo. */
     --slide-grid-color: transparent;
     --slide-grid-size: 44px;
-    --slide-rule: var(--border);
-    --slide-scanline: none;
-    --slide-hatch: none;
     --slide-halo: none;
 
     /* The shader field behind a variant a theme names in its `motion` map. The
@@ -111,13 +112,15 @@
     --slide-motion-color-5: initial;
     --slide-motion-speed: 1;
 
-    /* A line drawn in a gradient. See the canvas rule below. */
-    --slide-hairline: 1px;
+    /* A line drawn in a gradient. A 1px stop falls between two screen pixels when
+     * the canvas is scaled down, and the line goes missing. This is one screen
+     * pixel at any scale under 1, and one canvas pixel above it. */
+    --slide-hairline: calc(1px / clamp(0.05, var(--deckard-scale, 1), 1));
 
     --slide-chrome-foreground: var(--muted-foreground);
     --slide-chrome-emphasis: var(--foreground);
     --slide-chrome-size: var(--slide-label-size);
-    --slide-chrome-tracking: 0.08em;
+    --slide-chrome-tracking: 0;
     --slide-chrome-gap: 1rem;
     --slide-progress-track: transparent;
     --slide-progress-fill: var(--slide-accent-fill);
@@ -128,19 +131,14 @@
     --slide-footer-space: 6rem;
   }
 
-  /* A custom property resolves var() on the element that declares it, and on
-   * :root --primary is the app's color. Declared here it takes the theme's. */
   [data-slide-canvas] {
-    --slide-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
-    --slide-accent-fill: var(--primary);
-    --slide-accent-ink: var(--primary-foreground);
-
-    /* A 1px stop in a gradient falls between two screen pixels when the canvas
-     * is scaled down, and the line goes missing. This is one screen pixel at any
-     * scale under 1, and one canvas pixel above it. */
-    --slide-hairline: calc(1px / clamp(0.05, var(--deckard-scale, 1), 1));
-    --slide-frame-start: var(--slide-padding-block);
-    --slide-frame-end: var(--slide-padding-block);
+    /* The rest of the Tailwind color names, from the ones a theme sets. */
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --input: var(--border);
 
     position: relative;
     overflow: hidden;
@@ -176,7 +174,8 @@
     z-index: 10;
     display: flex;
     align-items: stretch;
-    padding-block: var(--slide-frame-start) var(--slide-frame-end);
+    padding-block: var(--slide-frame-start, var(--slide-padding-block))
+      var(--slide-frame-end, var(--slide-padding-block));
     padding-inline: var(--slide-padding-inline);
   }
 
@@ -368,8 +367,6 @@
     --background: var(--slide-accent-fill);
     --foreground: var(--slide-accent-ink);
     --slide-halo: none;
-    --slide-scanline: none;
-    --slide-hatch: none;
   }
 }
 

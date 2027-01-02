@@ -130,8 +130,13 @@ export function addBlocks(name: string | undefined, args: ParsedArgs): void {
   }
 
   for (const file of plan.kept) {
+    const next =
+      file === barrel
+        ? "Add any export it is missing by hand."
+        : `To replace it: deckard add block ${path.basename(file, extension)} --overwrite`
+
     write(
-      `Kept ${blocksDirectory}/${file}, which differs from the shipped one. To replace it: deckard add block ${path.basename(file, extension)} --overwrite`
+      `Kept ${blocksDirectory}/${file}, which differs from the shipped one. ${next}`
     )
   }
 }

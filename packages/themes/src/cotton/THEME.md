@@ -8,7 +8,7 @@ dark mode is the same colored paper on plum.
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.cotton-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
 `deck/deck.ts` passes to `defineDeck`. The deck controls, the slide list, and
-the presenter window use the app's own tokens and are not affected.
+the presenter window have their own colors and are not affected.
 
 ## Typography
 
@@ -109,8 +109,7 @@ and color.
 - Move `--primary`, `--primary-foreground`, and `--ring` together.
 - Keep `--cotton-ink` at 4.5:1 or better on every sheet, and
   `--primary-foreground` on `--primary`. `--cotton-ink` on `--cotton-leaf` is the pair to check first.
-- Scope every rule to `.cotton-theme`. A rule on `:root` or `.dark` also changes the
-  deck controls and the presenter window.
+- Scope every rule to `.cotton-theme`. `deckard validate` fails on a rule outside it.
 - Copy the two-part dark selector when you add a dark rule. A deck can set its own
   mode on the canvas, so `.dark` on the document is one of two switches.
 - If you rename the class, rename it in `index.ts` too.

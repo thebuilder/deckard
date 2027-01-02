@@ -458,9 +458,7 @@ function readPalettes(
       (rest === "" || (mode === "dark" && darkPattern.test(rest)))
     )
   }
-  const root = collect(contractRules, (selector) => selector === ":root")
   const canvas = new Map([
-    ...root,
     ...collect(contractRules, (selector) => selector === "[data-slide-canvas]"),
     ...collect(rules, isPalette),
   ])

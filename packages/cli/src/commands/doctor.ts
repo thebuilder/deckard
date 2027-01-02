@@ -207,7 +207,7 @@ function checkStylesheet(): Check {
     detail: imported
       ? `${stylesheet} imports the slide token contract`
       : `${stylesheet} never imports ${styleImport}`,
-    fix: `Add ${styleImport}; to ${stylesheet}. It carries the --slide-* tokens and registers the runtime's own Tailwind source.`,
+    fix: `Add ${styleImport}; to ${stylesheet}. It carries the --slide-* tokens, the look of the blocks, and the colors around the slide.`,
     name: "styles",
     ok: imported,
   }

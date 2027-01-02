@@ -11,20 +11,14 @@
     --background: oklch(0.995 0.002 250);
     --foreground: oklch(0.235 0.045 262);
     --card: oklch(0.995 0.002 250);
-    --card-foreground: oklch(0.235 0.045 262);
-    --popover: oklch(0.995 0.002 250);
-    --popover-foreground: oklch(0.235 0.045 262);
     --primary: oklch(0.49 0.2 262);
     --primary-foreground: oklch(0.99 0.004 250);
     --secondary: oklch(0.935 0.012 250);
-    --secondary-foreground: oklch(0.235 0.045 262);
     --muted: oklch(0.955 0.008 250);
     --muted-foreground: oklch(0.47 0.03 262);
     --accent: oklch(0.935 0.012 250);
-    --accent-foreground: oklch(0.375 0.13 262);
     --destructive: oklch(0.525 0.18 25);
     --border: oklch(0.82 0.015 255);
-    --input: oklch(0.82 0.015 255);
     --ring: oklch(0.49 0.2 262);
     --radius: 0rem;
 
@@ -55,16 +49,13 @@
 
     --slide-radius: 0rem;
     --slide-radius-lg: 0rem;
-    --slide-surface: oklch(0.995 0.002 250);
-    --slide-surface-muted: oklch(0.955 0.008 250);
-    --slide-surface-border: oklch(0.82 0.015 255);
-    --slide-accent-soft: oklch(0.935 0.012 250);
 
     --slide-grid-color: oklch(0.235 0.045 262 / 9%);
     --slide-grid-size: 4rem;
-    --slide-rule: oklch(0.82 0.015 255);
 
     /* The panel at the left of every slide, its type, and the field beside it. */
+    /* The line between rows. It keeps this color on an accent slide. */
+    --quorum-rule: var(--border);
     --quorum-panel: 12rem;
     --quorum-gutter: 4rem;
     --quorum-row-start: 0rem;
@@ -90,10 +81,6 @@
     );
     --quorum-taken-field: var(--slide-accent-fill);
 
-    --slide-chrome-foreground: var(--muted-foreground);
-    --slide-chrome-emphasis: var(--foreground);
-    --slide-chrome-tracking: 0;
-    --slide-progress-fill: var(--slide-accent-fill);
     --slide-header-space: 5.5rem;
     --slide-footer-space: 4rem;
     --slide-bleed-start: var(--slide-padding-block);
@@ -115,28 +102,17 @@
       --background: oklch(0.175 0.022 262);
       --foreground: oklch(0.965 0.006 250);
       --card: oklch(0.175 0.022 262);
-      --card-foreground: oklch(0.965 0.006 250);
-      --popover: oklch(0.175 0.022 262);
-      --popover-foreground: oklch(0.965 0.006 250);
       --primary: oklch(0.72 0.14 258);
       --primary-foreground: oklch(0.17 0.03 262);
       --secondary: oklch(0.26 0.03 262);
-      --secondary-foreground: oklch(0.965 0.006 250);
       --muted: oklch(0.225 0.026 262);
       --muted-foreground: oklch(0.755 0.02 255);
       --accent: oklch(0.26 0.03 262);
-      --accent-foreground: oklch(0.865 0.09 258);
       --destructive: oklch(0.7 0.16 25);
       --border: oklch(0.37 0.03 262);
-      --input: oklch(0.37 0.03 262);
       --ring: oklch(0.72 0.14 258);
 
-      --slide-surface: oklch(0.175 0.022 262);
-      --slide-surface-muted: oklch(0.225 0.026 262);
-      --slide-surface-border: oklch(0.37 0.03 262);
-      --slide-accent-soft: oklch(0.26 0.03 262);
       --slide-grid-color: oklch(0.965 0.006 250 / 9%);
-      --slide-rule: oklch(0.37 0.03 262);
 
       --quorum-panel-color: oklch(0.34 0.095 262);
       --quorum-sheet: oklch(0.175 0.022 262);
@@ -174,7 +150,6 @@
         oklch(from var(--primary) 0.37 min(c, 0.03) h)
       );
       --slide-surface-border: var(--border);
-      --slide-rule: var(--border);
       --quorum-panel-color: light-dark(
         oklch(from var(--primary) 0.235 min(c, 0.045) h),
         oklch(from var(--primary) 0.34 min(c, 0.095) h)
@@ -581,7 +556,7 @@
 
     &:not([data-slide-art="off"]) [data-slide-hero] [data-slide-rail] > * {
       padding-inline: var(--quorum-gutter) var(--slide-padding-inline);
-      border-block-end: 1px solid var(--slide-rule);
+      border-block-end: 1px solid var(--quorum-rule);
     }
 
     [data-slide-hero] :is([data-slide-rail-term], [data-slide-rail-detail]) {
@@ -645,7 +620,7 @@
       margin-inline: calc(var(--quorum-row-start) * -1)
         calc(var(--quorum-row-end) * -1);
       border: 0;
-      border-block-start: 1px solid var(--slide-rule);
+      border-block-start: 1px solid var(--quorum-rule);
     }
 
     [data-stat-item],
@@ -662,7 +637,7 @@
       padding: 0.5rem var(--quorum-row-end) 0.5rem var(--quorum-row-start);
       background: none;
       border: 0;
-      border-block-end: 1px solid var(--slide-rule);
+      border-block-end: 1px solid var(--quorum-rule);
     }
 
     [data-stat-item]:last-child,
@@ -1046,7 +1021,7 @@
       grid-auto-rows: minmax(0, 1fr);
       gap: 0;
       align-content: stretch;
-      border-block-start: 1px solid var(--slide-rule);
+      border-block-start: 1px solid var(--quorum-rule);
     }
 
     [data-slide-note] {
@@ -1057,7 +1032,7 @@
     }
 
     [data-slide-note] + [data-slide-note] {
-      border-block-start: 1px solid var(--slide-rule);
+      border-block-start: 1px solid var(--quorum-rule);
     }
 
     [data-slide-note-text] {

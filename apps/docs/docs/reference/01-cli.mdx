@@ -98,9 +98,9 @@ Takes no flags. Loads `deck/deck.ts`, without building the app, and reports on:
   - a rule outside the theme's class
   - a `[data-slide-background]` rule for a role the theme does not animate, which never matches
   - a font or an image that is not at the path in `url()`
-- **styles**: the deck's own files in `app/`, `components/`, `deck/`, `hooks/`, `lib/`, `src/`, and `styles/`. It reports a `--slide-*` token nothing defines, or a near miss for one that exists, with the file and the line. In a `.css` file it also reports a declaration a browser drops, with the selector. A value it cannot judge, such as one built from `var()`, `env()`, or a Tailwind function, passes.
+- **styles**: the deck's own files in `app/`, `components/`, `deck/`, `hooks/`, `lib/`, `src/`, and `styles/`. It reports a near miss for a token that exists, and a `--slide-*` token nothing defines, with the file and the line. Outside a `.css` file the second is a `note:`. In a `.css` file it also reports a declaration a browser drops, with the selector. A value it cannot judge, such as one built from `var()`, `env()`, or a Tailwind function, passes.
 
-Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read. A line that starts with `note:` does not fail the run: a share card color that no longer matches the stylesheet, a token nothing reads, or a part name in the deck that is a near miss for one a theme styles.
+Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read. A line that starts with `note:` does not fail the run: a share card color that no longer matches the stylesheet, a token nothing reads, a `--slide-*` token that code reads and nothing defines, or a part name in the deck that is a near miss for one a theme styles.
 
 The contrast check needs 4.5:1 for text and 3:1 for the accent where it colors a list number. It reads `oklch()`, `oklab()`, `rgb()`, hex, and `color-mix()` in `oklab`, and skips a pair written any other way.
 
@@ -111,7 +111,7 @@ deckard validate
 
 deck  FAILED
       Slides 4 and 5 both use the slug "keyboard". Slide ids must be unique.
-      Raised while loading deck/deck.ts, which resolves deck/slides.tsx and every deck/slides/*.slide.tsx module.
+      Raised while loading deck/deck.ts, and every slide it imports.
 
 deckard validate found 1 problem
 ```
@@ -137,7 +137,7 @@ Each failure prints what to do about it, and the run keeps going, so one run sho
 
 ```text
 FAIL styles  app/globals.css never imports @import "@thebuilder/deckard-core/styles.css"
-             Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens and registers the runtime's own Tailwind source.
+             Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens, the look of the blocks, and the colors around the slide.
 ```
 
 Run `doctor` when a deck that used to work stops, and `validate` when the slides changed.

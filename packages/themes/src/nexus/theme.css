@@ -11,20 +11,14 @@
     --background: oklch(0.962 0.003 250);
     --foreground: oklch(0.2 0.012 255);
     --card: oklch(0.928 0.005 250);
-    --card-foreground: oklch(0.2 0.012 255);
-    --popover: oklch(0.928 0.005 250);
-    --popover-foreground: oklch(0.2 0.012 255);
     --primary: oklch(0.545 0.195 36);
     --primary-foreground: oklch(0.99 0 0);
     --secondary: oklch(0.89 0.007 250);
-    --secondary-foreground: oklch(0.2 0.012 255);
     --muted: oklch(0.928 0.005 250);
     --muted-foreground: oklch(0.44 0.012 255);
     --accent: oklch(0.89 0.007 250);
-    --accent-foreground: oklch(0.38 0.13 36);
     --destructive: oklch(0.53 0.2 27);
     --border: oklch(0.81 0.008 250);
-    --input: oklch(0.81 0.008 250);
     --ring: oklch(0.545 0.195 36);
     --radius: 0rem;
 
@@ -50,17 +44,10 @@
 
     --slide-radius: 0rem;
     --slide-radius-lg: 0rem;
-    --slide-surface: oklch(0.928 0.005 250);
     --slide-surface-muted: oklch(0.89 0.007 250);
     --slide-surface-border: oklch(0.78 0.008 250);
     --slide-grid-color: oklch(0.2 0.012 255 / 8%);
     --slide-grid-size: 4.5rem;
-    --slide-hatch: repeating-linear-gradient(
-      to right,
-      var(--slide-grid-color) 0 2px,
-      transparent 2px 16px
-    );
-    --slide-rule: oklch(0.78 0.008 250);
 
     /* The ink of the dial, and the sheen on its face. */
     --nexus-tick: oklch(0.2 0.012 255 / 62%);
@@ -68,13 +55,9 @@
     --nexus-sheen: oklch(1 0 0 / 85%);
     --nexus-shade: oklch(0.2 0.02 255 / 7%);
 
-    --slide-chrome-foreground: var(--muted-foreground);
-    --slide-chrome-emphasis: var(--foreground);
     --slide-header-space: 7.5rem;
     --slide-footer-space: 6.5rem;
-    --slide-chrome-tracking: 0;
     --slide-chrome-gap: 2rem;
-    --slide-progress-fill: var(--slide-accent-fill);
 
     /*
      * The dial. One image of concentric tick rings, used as a mask, so the ticks
@@ -126,27 +109,19 @@
       --background: oklch(0.165 0.012 255);
       --foreground: oklch(0.965 0.004 250);
       --card: oklch(0.205 0.014 255);
-      --card-foreground: oklch(0.965 0.004 250);
-      --popover: oklch(0.205 0.014 255);
-      --popover-foreground: oklch(0.965 0.004 250);
       --primary: oklch(0.715 0.19 45);
       --primary-foreground: oklch(0.16 0.02 45);
       --secondary: oklch(0.26 0.016 255);
-      --secondary-foreground: oklch(0.965 0.004 250);
       --muted: oklch(0.205 0.014 255);
       --muted-foreground: oklch(0.74 0.01 250);
       --accent: oklch(0.26 0.016 255);
-      --accent-foreground: oklch(0.82 0.13 50);
       --destructive: oklch(0.7 0.19 22);
       --border: oklch(0.35 0.016 255);
-      --input: oklch(0.35 0.016 255);
       --ring: oklch(0.715 0.19 45);
 
-      --slide-surface: oklch(0.205 0.014 255);
       --slide-surface-muted: oklch(0.26 0.016 255);
       --slide-surface-border: oklch(0.37 0.016 255);
       --slide-grid-color: oklch(0.965 0.004 250 / 7%);
-      --slide-rule: oklch(0.37 0.016 255);
       --nexus-tick: oklch(0.965 0.004 250 / 60%);
       /* An accent with no hue of its own goes light here, or the ticks would outshine
        * the hand. */

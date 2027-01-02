@@ -4,7 +4,6 @@ import {
   pdfExportColorMode,
 } from "@thebuilder/deckard-core"
 import { ColorModeProvider } from "@thebuilder/deckard-core/components"
-import { cn } from "@thebuilder/deckard-core/utils"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { deck } from "@/deck/deck"
@@ -25,7 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
 
   return (
     <html
-      className={cn(pdfColorMode)}
+      className={pdfColorMode}
       data-pdf-export={isPdfExport() ? "true" : undefined}
       lang="en"
       suppressHydrationWarning

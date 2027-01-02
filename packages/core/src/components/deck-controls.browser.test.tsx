@@ -70,6 +70,10 @@ function mountControls(
   })
 }
 
+function nextTooltip() {
+  return page.getByRole("tooltip", { name: "Next slide" })
+}
+
 // A slide navigation unmounts the cluster and mounts a new one.
 function remountControls() {
   actNow(() => root.unmount())
@@ -534,6 +538,46 @@ describe("DeckControls", () => {
     await expect
       .element(page.getByRole("tooltip"))
       .toHaveTextContent("Show all slides\u2066O\u2069")
+  })
+
+  it("names a button once, with its tooltip closed or open", async () => {
+    mountControls()
+    await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
+    const next = page.getByRole("button", { exact: true, name: "Next slide" })
+
+    await expect.element(next).toHaveAccessibleDescription("")
+    button("Next slide").focus()
+    await expect.element(page.getByRole("tooltip")).toBeInTheDocument()
+    await expect.element(next).toHaveAccessibleDescription("")
+  })
+
+  it("keeps the tooltip closed on the slide a press moved to", async () => {
+    mountControls()
+    await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
+    button("Next slide").focus()
+    await userEvent.keyboard("{Enter}")
+    remountControls()
+    await vi.waitUntil(() => document.activeElement === button("Next slide"))
+    await wait(700)
+
+    expect(nextTooltip().query()).toBeNull()
+    button("Previous slide").focus()
+    await wait(50)
+    button("Next slide").focus()
+    await expect.element(nextTooltip()).toBeInTheDocument()
+  })
+
+  it("opens the tooltip again once the pointer comes back", async () => {
+    mountControls()
+    await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
+    await userEvent.click(button("Next slide"))
+    remountControls()
+    await wait(700)
+
+    expect(nextTooltip().query()).toBeNull()
+    await userEvent.hover(document.body)
+    await userEvent.hover(button("Next slide"))
+    await expect.element(nextTooltip()).toBeInTheDocument()
   })
 
   it("keeps the focus on a button while its tooltip loads", async () => {

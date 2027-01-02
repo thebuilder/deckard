@@ -265,7 +265,7 @@ The capture commands read the slide list from `deck/deck.ts`. Check that the arr
 
 ```text
 FAIL styles  app/globals.css never imports @import "@thebuilder/deckard-core/styles.css"
-             Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens and registers the runtime's own Tailwind source.
+             Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens, the look of the blocks, and the colors around the slide.
 ```
 
 The import has to read exactly `@import "@thebuilder/deckard-core/styles.css"`, double quotes included.

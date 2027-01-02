@@ -5,7 +5,8 @@
  * element beats both.
  */
 @layer base {
-  /* Headlines and running copy. */
+  /* Headlines and running copy. The measures are canvas pixels, so a title breaks
+   * on the same line whatever face the theme sets it in. */
 
   [data-slide-title],
   [data-slide-statement-text] {

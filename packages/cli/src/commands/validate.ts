@@ -63,7 +63,7 @@ async function deckSections(): Promise<Section[]> {
         name: "deck",
         problems: [error instanceof Error ? error.message : String(error)],
         summary: [
-          "Raised while loading deck/deck.ts, which resolves deck/slides.tsx and every deck/slides/*.slide.tsx module.",
+          `Raised while loading ${inSource("deck/deck.ts")}, and every slide it imports.`,
         ],
       },
     ]

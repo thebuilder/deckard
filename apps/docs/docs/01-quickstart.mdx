@@ -53,7 +53,6 @@ sidebar:
   - deck/
     - deck.ts (the defineDeck config)
     - slides.tsx (the slide array)
-  - lib/utils.ts
   - public/
   - AGENTS.md (what a coding agent needs to know about the deck)
   - CLAUDE.md (points Claude Code at AGENTS.md)
@@ -145,6 +144,9 @@ npm run deck:validate
     ```css app/globals.css
     @import "tailwindcss";
     @import "@thebuilder/deckard-core/styles.css";
+
+    /* Makes dark: follow the deck's own light and dark switch. */
+    @custom-variant dark (&:is(.dark *));
 
     html[data-pdf-export="true"] *,
     html[data-pdf-export="true"] *::before,

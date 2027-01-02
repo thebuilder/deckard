@@ -22,9 +22,24 @@ export function sourceDirectory(root: string): "" | "src" {
   return !has("app") && has("src", "app") ? "src" : ""
 }
 
-/** A path under that directory, from the project root, for reading and for messages. */
+/**
+ * Where deck/ is: beside app/, or at the root of an app that keeps the rest of
+ * its code in src/.
+ */
+export function deckDirectory(root: string): "" | "src" {
+  const has = (...segments: string[]) =>
+    fs.existsSync(path.join(root, ...segments))
+
+  return has("deck") && !has("src", "deck") ? "" : sourceDirectory(root)
+}
+
+/** A path under those directories, from the project root, for reading and for messages. */
 export function inSource(relativePath: string): string {
-  return path.posix.join(sourceDirectory(projectRoot), relativePath)
+  const directory = relativePath.startsWith("deck")
+    ? deckDirectory(projectRoot)
+    : sourceDirectory(projectRoot)
+
+  return path.posix.join(directory, relativePath)
 }
 
 // Resolved against the deck, not against the CLI: the app installs its own

@@ -11,20 +11,14 @@
     --background: oklch(0.975 0.008 240);
     --foreground: oklch(0.25 0.075 262);
     --card: oklch(0.935 0.02 245);
-    --card-foreground: oklch(0.25 0.075 262);
-    --popover: oklch(0.975 0.008 240);
-    --popover-foreground: oklch(0.25 0.075 262);
     --primary: oklch(0.47 0.21 262);
     --primary-foreground: oklch(0.985 0.006 240);
     --secondary: oklch(0.915 0.025 245);
-    --secondary-foreground: oklch(0.25 0.075 262);
     --muted: oklch(0.935 0.02 245);
     --muted-foreground: oklch(0.44 0.06 260);
     --accent: oklch(0.915 0.025 245);
-    --accent-foreground: oklch(0.25 0.075 262);
     --destructive: oklch(0.54 0.2 27);
     --border: oklch(0.79 0.04 250);
-    --input: oklch(0.79 0.04 250);
     --ring: oklch(0.47 0.21 262);
     --radius: 0;
 
@@ -61,12 +55,8 @@
     --slide-radius: 0;
     --slide-radius-lg: 0;
     --slide-surface: var(--background);
-    --slide-surface-muted: oklch(0.935 0.02 245);
-    --slide-surface-border: oklch(0.79 0.04 250);
-    --slide-accent-soft: color-mix(in oklab, var(--primary) 12%, transparent);
     --slide-grid-color: color-mix(in oklab, var(--foreground) 10%, transparent);
     --slide-grid-size: 3.75rem;
-    --slide-rule: oklch(0.79 0.04 250);
 
     /* The sheet under the drawing, the object line, and the line that measures
      * it. A drawing has two pens. */
@@ -80,10 +70,6 @@
     --blueprint-heavy: 5px;
     --blueprint-thin: 2px;
 
-    --slide-chrome-foreground: var(--muted-foreground);
-    --slide-chrome-emphasis: var(--foreground);
-    --slide-chrome-tracking: 0;
-    --slide-progress-fill: var(--slide-accent-fill);
     /* Dark mode is the blueprint: a prussian sheet drawn in near-white. */
 
     &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
@@ -91,25 +77,15 @@
       --background: oklch(0.325 0.115 258);
       --foreground: oklch(0.975 0.012 225);
       --card: oklch(0.375 0.118 257);
-      --card-foreground: oklch(0.975 0.012 225);
-      --popover: oklch(0.375 0.118 257);
-      --popover-foreground: oklch(0.975 0.012 225);
       --primary: oklch(0.87 0.105 208);
       --primary-foreground: oklch(0.27 0.1 259);
       --secondary: oklch(0.42 0.115 256);
-      --secondary-foreground: oklch(0.975 0.012 225);
       --muted: oklch(0.375 0.118 257);
       --muted-foreground: oklch(0.87 0.04 230);
       --accent: oklch(0.42 0.115 256);
-      --accent-foreground: oklch(0.975 0.012 225);
       --destructive: oklch(0.8 0.115 35);
       --border: oklch(0.56 0.095 250);
-      --input: oklch(0.56 0.095 250);
       --ring: oklch(0.87 0.105 208);
-
-      --slide-surface-muted: oklch(0.375 0.118 257);
-      --slide-surface-border: oklch(0.56 0.095 250);
-      --slide-rule: oklch(0.56 0.095 250);
     }
 
     /* Type. */

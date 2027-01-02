@@ -5,7 +5,7 @@ sidebar:
   icon: blocks
 ---
 
-Slide blocks are React components in your app, in `app/slides/blocks/`. Edit them to suit your theme.
+Slide blocks are React components in your app, in `app/slides/blocks/`. Change what a block renders here, and how it looks in the theme: a class on a block wins over every theme.
 
 ## The files
 
@@ -31,6 +31,25 @@ deckard add blocks
 `deckard add block metrics` writes one file, and `typography.tsx` with it when that file imports it and the deck has none. It does not write `index.ts`, so in a deck without one, import from `@/app/slides/blocks/metrics`. Neither command replaces a file you have edited unless you pass `--overwrite`. The [CLI reference](/reference/cli#deckard-add-blocks) has the details.
 
 The blocks import each other through `@/`, the alias `create-next-app` sets up. In an app with `src/app`, they go to `src/app/slides/blocks/`.
+
+## Writing your own
+
+1. Write the component in `app/slides/blocks/`. Give each part a `data-slide-*` attribute and no class, so a theme can restyle it. Put `data-slide-surface` on the outer element when it paints a border or a background.
+2. Give the parts their default look in `app/globals.css`, in `@layer base`, with the slide tokens:
+
+    ```css app/globals.css
+    @layer base {
+      [data-slide-checklist] {
+        display: grid;
+        gap: 2rem;
+        font-size: var(--slide-body-size);
+      }
+    }
+    ```
+
+3. Export it from `app/slides/blocks/index.ts`.
+
+`deckard validate` accepts a part in a theme once a block in the deck renders it.
 
 ## Composing
 
@@ -108,7 +127,7 @@ Put at most one bordered surface on a slide. [Writing slides](/guides/writing-sl
 }
 ```
 
-`FullscreenMediaSlide` takes `variant` (`"background"`, the default, bleeds to every edge; `"framed"` insets it in a bordered surface) and `overlay` (`"none"`, `"subtle"`, `"medium"` by default, `"strong"`) for the scrim behind `children`. An autoplaying video is muted, looping, and without controls by default, and does not play in the presenter preview.
+`FullscreenMediaSlide` takes `variant` (`"background"`, the default, bleeds to every edge; `"framed"` gives it a border and a radius, for the default layout where the frame has padding) and `overlay` (`"none"`, `"subtle"`, `"medium"` by default, `"strong"`) for the scrim behind `children`. An autoplaying video is muted, looping, and without controls by default, and does not play in the presenter preview.
 
 The media blocks take `next/image` sources. Set `unoptimized` for an SVG served from `public/`, which skips the image optimizer.
 

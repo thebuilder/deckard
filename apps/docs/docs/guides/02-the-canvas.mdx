@@ -39,7 +39,7 @@ Size slide content against the canvas, with `h-full`, percentages, and fixed val
 
 Style with semantic tokens (`bg-card`, `text-muted-foreground`, `border-border`) or slide tokens (`--slide-title-size`, `--slide-code-size`, `--slide-surface`), never a hardcoded color and never a raw font size where a token exists. Changing how something looks is a `theme.css` edit, not a component edit. See the [token contract](/reference/tokens).
 
-Outside the canvas, the deck controls, slide list, overview, presenter console, and dialogs keep the app tokens from `app/globals.css`, so they stay readable whatever the deck looks like.
+Outside the canvas, the deck controls, slide list, overview, presenter console, and dialogs have [colors of their own](/guides/themes#around-the-slide), so they stay readable whatever the deck looks like.
 
 ## Overflow
 

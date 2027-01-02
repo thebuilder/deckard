@@ -11,20 +11,14 @@
     --background: oklch(0.962 0.012 300);
     --foreground: oklch(0.235 0.07 295);
     --card: oklch(0.995 0.003 300);
-    --card-foreground: oklch(0.235 0.07 295);
-    --popover: oklch(0.995 0.003 300);
-    --popover-foreground: oklch(0.235 0.07 295);
     --primary: oklch(0.565 0.21 30);
     --primary-foreground: oklch(0.995 0.003 300);
     --secondary: oklch(0.915 0.022 300);
-    --secondary-foreground: oklch(0.235 0.07 295);
     --muted: oklch(0.915 0.022 300);
     --muted-foreground: oklch(0.415 0.055 295);
     --accent: oklch(0.83 0.165 80);
-    --accent-foreground: oklch(0.235 0.07 295);
     --destructive: oklch(0.53 0.2 15);
     --border: oklch(0.86 0.025 300);
-    --input: oklch(0.86 0.025 300);
     --ring: oklch(0.565 0.21 30);
     --radius: 0.25rem;
 
@@ -57,13 +51,8 @@
 
     --slide-radius: 0.25rem;
     --slide-radius-lg: 0.25rem;
-    --slide-surface: oklch(0.995 0.003 300);
-    --slide-surface-muted: oklch(0.915 0.022 300);
-    --slide-surface-border: oklch(0.86 0.025 300);
-    --slide-accent-soft: color-mix(in oklab, var(--primary) 14%, transparent);
     --slide-grid-color: color-mix(in oklab, var(--foreground) 9%, transparent);
     --slide-grid-size: 4rem;
-    --slide-rule: oklch(0.86 0.025 300);
 
     /* The sheets of paper, and the ink that reads on every one of them but the
      * accent. */
@@ -91,10 +80,6 @@
     --cotton-lift: drop-shadow(0 3px 4px oklch(0.2 0.06 295 / 30%))
       drop-shadow(6px 18px 22px oklch(0.2 0.06 295 / 24%));
 
-    --slide-chrome-foreground: var(--muted-foreground);
-    --slide-chrome-emphasis: var(--foreground);
-    --slide-chrome-tracking: 0;
-    --slide-progress-fill: var(--slide-accent-fill);
     --cotton-cut-1: none;
     --cotton-cut-2: none;
     --cotton-cut-3: none;
@@ -136,26 +121,15 @@
       --background: oklch(0.255 0.07 298);
       --foreground: oklch(0.975 0.012 300);
       --card: oklch(0.335 0.08 298);
-      --card-foreground: oklch(0.975 0.012 300);
-      --popover: oklch(0.335 0.08 298);
-      --popover-foreground: oklch(0.975 0.012 300);
       --primary: oklch(0.7 0.185 33);
       --primary-foreground: oklch(0.2 0.06 298);
       --secondary: oklch(0.375 0.08 298);
-      --secondary-foreground: oklch(0.975 0.012 300);
       --muted: oklch(0.335 0.08 298);
       --muted-foreground: oklch(0.835 0.035 300);
       --accent: oklch(0.375 0.08 298);
-      --accent-foreground: oklch(0.975 0.012 300);
       --destructive: oklch(0.76 0.14 15);
       --border: oklch(0.445 0.08 298);
-      --input: oklch(0.445 0.08 298);
       --ring: oklch(0.7 0.185 33);
-
-      --slide-surface: oklch(0.335 0.08 298);
-      --slide-surface-muted: oklch(0.335 0.08 298);
-      --slide-surface-border: oklch(0.445 0.08 298);
-      --slide-rule: oklch(0.445 0.08 298);
 
       --cotton-marigold: oklch(0.8 0.155 78);
       --cotton-orange: oklch(0.71 0.165 60);

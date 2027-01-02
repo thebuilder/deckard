@@ -825,7 +825,7 @@ export function PresenterConsole({
             <ResizablePanel
               className={cn(
                 panelClass,
-                "border-border/60 min-h-48 px-5 py-5 max-lg:border-t sm:px-6 lg:min-h-0 lg:overflow-y-auto"
+                "border-border/60 px-5 py-5 max-lg:min-h-48! max-lg:border-t sm:px-6 lg:overflow-y-auto"
               )}
               defaultSize={30}
               id="presenter-notes"
@@ -852,7 +852,7 @@ export function PresenterConsole({
             panelClass,
             "border-border/60 flex flex-col gap-8 p-5 max-lg:border-t sm:p-6 lg:overflow-y-auto"
           )}
-          defaultSize="22rem"
+          defaultSize={25}
           id="presenter-side"
           maxSize={50}
           minSize={15}

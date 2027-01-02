@@ -7,7 +7,8 @@ renders each slide on a fixed 1920x1080 canvas.
   object with a `body`, and usually a `slug`, a `title`, and `notes`.
 - `deck/deck.ts`: the title, the theme, the header, and the footer.
 - `app/slides/blocks/`: the layouts a slide is built from. They belong to this
-  deck, so edit them or add to them.
+  deck: change what a block renders here, and how it looks in the theme. For a
+  new one, see "Adding a block".
 - `deck/theme/`: the theme, once `deckard eject theme` has copied one in. Until
   then `deck.ts` imports a built-in from `@thebuilder/deckard-themes`.
 
@@ -54,6 +55,14 @@ fresh contact sheet. These flags shorten the loop:
   slide renders, not in that file.
 - `notes` ships in the page's HTML. Keep secrets out of it.
 
+## Adding a block
+
+1. Write the component in `app/slides/blocks/`. Give each part a `data-slide-*`
+   attribute and no class, so a theme can restyle it. Put `data-slide-surface` on
+   the outer element when it paints a border or a background.
+2. Give the parts their default look in `app/globals.css`, in `@layer base`.
+3. Export it from `app/slides/blocks/index.ts`.
+
 ## Changing the theme
 
 `deckard add theme <name>` switches to another built-in.
@@ -79,7 +88,8 @@ For a look of your own:
    share image cannot read CSS.
 4. Run `deck:validate`. It reports text that is hard to read, a token or a part
    name nothing knows, a value a browser drops, a rule outside the theme's class,
-   and a missing font. It reads your slides too.
+   and a missing font. It reads your slides too. A line that starts with `note:`
+   does not fail the run, and can be a mistake in a slide.
 
 The tokens a theme may set, and the `data-slide-*` parts it may style, are listed
 with a comment each in `node_modules/@thebuilder/deckard-core/styles.css`. The

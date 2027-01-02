@@ -136,7 +136,7 @@ function assertBuiltStylesheet(appDirectory: string) {
   )
 
   assert(
-    css.includes("--card-foreground:"),
+    css.includes("[data-deck-page]"),
     "the built stylesheet sets no page colors, so the package did not carry its own"
   )
 

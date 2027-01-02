@@ -44,13 +44,15 @@ The frame those gutters leave is the whole slide, left aligned and uncapped: con
 The `--slide-motion-*` tokens are read off the canvas by the animated background, and only for a variant the theme names in `motion`. See [Motion backgrounds](/reference/core#motion-backgrounds). A theme sets them per variant and per color mode the way it sets everything else it paints:
 
 ```css
-.aurora-theme .slide-background[data-slide-background="hero"] {
-  --slide-motion-color-1: var(--background);
-  --slide-motion-color-2: #b6ff2e;
-  --slide-motion-color-3: #19e68c;
-  --slide-motion-color-4: #2a6bff;
-  --slide-motion-color-5: #8a3cf0;
-  background: radial-gradient(at 80% 0, #19e68c, #2a6bff 30%, var(--background) 60%);
+@layer components {
+  .aurora-theme .slide-background[data-slide-background="hero"] {
+    --slide-motion-color-1: var(--background);
+    --slide-motion-color-2: #b6ff2e;
+    --slide-motion-color-3: #19e68c;
+    --slide-motion-color-4: #2a6bff;
+    --slide-motion-color-5: #8a3cf0;
+    background: radial-gradient(at 80% 0, #19e68c, #2a6bff 30%, var(--background) 60%);
+  }
 }
 ```
 
@@ -122,6 +124,8 @@ The runtime and the blocks render these. `styles.css` gives each part a plain lo
 | `data-slide-art` | `"full"`, `"quiet"`, or `"off"`, on the canvas: the artwork set with [`customizeTheme`](/reference/core#customizetheme) |
 | `data-slide-accent` | `"custom"`, on the canvas of a deck that set its own accent |
 | `data-slide-role` | `"hero"`, `"breaker"`, `"statement"`, or `"closing"`, on the canvas of a slide with that background |
+| `data-slide-layout` | `"default"` or `"fullscreen"`, on the canvas |
+| `data-slide-color-mode` | `"light"` or `"dark"`, on the canvas of a theme that has only that mode |
 | `data-slide-frame` | The slide frame the overflow check measures |
 | `data-slide-background` | The background element, valued with the variant name |
 | `data-slide-motion` | The canvas inside it, valued with the field: `aurora`, `waves`, or `wash` |

@@ -60,16 +60,16 @@ function readRootBlock(css: string) {
 
 function readTokens() {
   const block = readRootBlock(readStylesheet())
-  const tokens = [...block.matchAll(/--([a-zA-Z0-9-]+)\s*:\s*([^;]+);/g)].map(
-    (match) => ({
-      name: match[1],
-      value: match[2]
-        .replace(/\s+/gu, " ")
-        .replace(/\(\s+/gu, "(")
-        .replace(/\s+\)/gu, ")")
-        .trim(),
-    })
-  )
+  const tokens = [
+    ...block.matchAll(/--(slide-[a-zA-Z0-9-]+)\s*:\s*([^;]+);/g),
+  ].map((match) => ({
+    name: match[1],
+    value: match[2]
+      .replace(/\s+/gu, " ")
+      .replace(/\(\s+/gu, "(")
+      .replace(/\s+\)/gu, ")")
+      .trim(),
+  }))
 
   if (tokens.length === 0) {
     throw new Error(

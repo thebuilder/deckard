@@ -9,6 +9,7 @@ interface ThemeImport {
 }
 
 export const deckSourcePath = inSource("deck/deck.ts")
+
 const themesSpecifier = "@thebuilder/deckard-themes"
 const localThemeSpecifier = "@/deck/theme"
 
@@ -141,7 +142,7 @@ export function applyBuiltInTheme(source: string, name: string): string {
 
   if (!current) {
     throw new Error(
-      `deck/deck.ts imports no theme. Add \`import { ${name} } from "${themesSpecifier}"\` and pass it to defineDeck.`
+      `${deckSourcePath} imports no theme. Add \`import { ${name} } from "${themesSpecifier}"\` and pass it to defineDeck.`
     )
   }
 

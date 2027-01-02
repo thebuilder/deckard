@@ -23,7 +23,7 @@ The runtime gives every slide landmarks, names every control, and keeps the deck
 No command checks these.
 
 - **No live region.** Moving to the next slide or revealing a step announces nothing beyond what the browser reports for a route change.
-- **No focus management on navigation.** Nothing calls `focus()` when the slide changes. The overview does focus the slide it was opened from.
+- **Focus does not move to the new slide.** A keyboard press on Previous or Next keeps the focus on that button. The overview does focus the slide it was opened from.
 - **No skip link.**
 - **No accessible name on `<main>` or on the canvas.** The deck is named only by the brand text in the header.
 
@@ -108,13 +108,11 @@ The token pairs to check when you change a colour:
 
 | Background | Foreground |
 | --- | --- |
-| `--background` | `--foreground` |
-| `--card` | `--card-foreground` |
-| `--popover` | `--popover-foreground` |
+| `--background` | `--foreground`, `--muted-foreground` |
+| `--card` | `--foreground`, `--muted-foreground` |
+| `--slide-surface`, `--slide-surface-muted` | `--foreground`, `--muted-foreground` |
+| `--secondary`, `--accent` | `--foreground` |
 | `--primary` | `--primary-foreground` |
-| `--secondary` | `--secondary-foreground` |
-| `--muted` | `--muted-foreground` |
-| `--accent` | `--accent-foreground` |
 
 `--slide-chrome-foreground` sits on the canvas background and defaults to `--muted-foreground`, which is the token most likely to be too quiet once you darken a background.
 

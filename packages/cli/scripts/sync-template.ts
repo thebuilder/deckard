@@ -12,15 +12,7 @@ const repoRoot = path.resolve(packageRoot, "../..")
 const templateSource = path.join(packageRoot, "template-src")
 const templateRoot = path.join(packageRoot, "template")
 
-const blocks = [
-  "collections.tsx",
-  "media.tsx",
-  "metrics.tsx",
-  "prose.tsx",
-  "tables.tsx",
-  "templates.tsx",
-  "typography.tsx",
-]
+const blocksSource = "apps/playground/app/slides/blocks"
 
 // The versions a generated deck installs are the versions the reference deck
 // runs, so a Next or Tailwind bump reaches new decks without a second edit.
@@ -85,8 +77,8 @@ function versionsFile(): string {
 
 function generated(): GeneratedFile[] {
   return [
-    ...blocks.map((file) => ({
-      contents: read("apps/playground/app/slides/blocks", file),
+    ...fs.readdirSync(path.join(repoRoot, blocksSource)).map((file) => ({
+      contents: read(blocksSource, file),
       target: path.join("app/slides/blocks", file),
     })),
     { contents: versionsFile(), target: "versions.json" },

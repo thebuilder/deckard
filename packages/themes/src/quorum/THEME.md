@@ -10,7 +10,7 @@ progress bar. The theme opens in light.
 `theme.css` holds the colors, sizes, backgrounds, header, and footer, scoped to
 `.quorum-theme` on the slide canvas. `index.ts` exports the `SlideTheme` that
 `deck/deck.ts` passes to `defineDeck`. The deck controls, the slide list, and
-the presenter window use the app's own tokens and are not affected.
+the presenter window have their own colors and are not affected.
 
 ## Typography
 
@@ -119,8 +119,7 @@ picture has a line along the foot of the field. `--slide-chrome-size` and
 - Keep text at 4.5:1 or better against `--background`, `--card`, and
   `--slide-surface-muted`, and `--slide-accent-ink` against `--slide-accent-fill`.
   Muted text on a muted card is the pair to check first.
-- Scope every rule to `.quorum-theme`. A rule on `:root` or `.dark` also changes
-  the deck controls and the presenter window.
+- Scope every rule to `.quorum-theme`. `deckard validate` fails on a rule outside it.
 - Copy the two-part dark selector when you add a dark rule. A deck can set its
   own mode on the canvas, so `.dark` on the document is one of two switches.
 - If you rename the class, rename it in `index.ts` too.

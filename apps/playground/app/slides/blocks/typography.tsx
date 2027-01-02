@@ -12,8 +12,6 @@ export function HiddenSlideTitle() {
   return title ? <h1 data-slide-hidden-title="">{title}</h1> : null
 }
 
-/* The measures are canvas pixels, so a title breaks on the same line whatever
- * face the theme sets it in. */
 export function SlideHeading({
   title,
   description,

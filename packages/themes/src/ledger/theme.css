@@ -11,20 +11,14 @@
     --background: oklch(0.945 0.004 235);
     --foreground: oklch(0.17 0.006 260);
     --card: oklch(0.905 0.005 235);
-    --card-foreground: oklch(0.17 0.006 260);
-    --popover: oklch(0.975 0.003 235);
-    --popover-foreground: oklch(0.17 0.006 260);
     --primary: oklch(0.53 0.225 3);
     --primary-foreground: oklch(0.985 0.002 235);
     --secondary: oklch(0.875 0.005 235);
-    --secondary-foreground: oklch(0.17 0.006 260);
     --muted: oklch(0.905 0.005 235);
     --muted-foreground: oklch(0.37 0.008 260);
     --accent: oklch(0.875 0.005 235);
-    --accent-foreground: oklch(0.17 0.006 260);
     --destructive: oklch(0.5 0.2 27);
     --border: oklch(0.68 0.006 250);
-    --input: oklch(0.68 0.006 250);
     --ring: oklch(0.53 0.225 3);
     --radius: 0rem;
 
@@ -59,12 +53,9 @@
     --slide-radius: 0rem;
     --slide-radius-lg: 0rem;
     --slide-surface: oklch(0.975 0.003 235);
-    --slide-surface-muted: oklch(0.905 0.005 235);
     --slide-surface-border: oklch(0.17 0.006 260);
-    --slide-accent-soft: color-mix(in oklab, var(--primary) 14%, transparent);
     --slide-grid-color: oklch(0.17 0.006 260 / 16%);
     --slide-grid-size: 4rem;
-    --slide-rule: oklch(0.17 0.006 260);
 
     /* The black plate and the spot plate. The black one prints on top. */
     --ledger-ink: var(--foreground);
@@ -86,11 +77,7 @@
     );
     --ledger-scotch-space: 1.4375rem;
 
-    --slide-chrome-foreground: var(--muted-foreground);
-    --slide-chrome-emphasis: var(--foreground);
     --slide-chrome-size: 1.625rem;
-    --slide-chrome-tracking: 0;
-    --slide-progress-fill: var(--slide-accent-fill);
     --ledger-dots: linear-gradient(transparent, transparent);
     --ledger-disc: 0;
     --ledger-disc-x: 50%;
@@ -105,27 +92,19 @@
       --background: oklch(0.165 0.005 260);
       --foreground: oklch(0.95 0.004 235);
       --card: oklch(0.23 0.006 260);
-      --card-foreground: oklch(0.95 0.004 235);
-      --popover: oklch(0.23 0.006 260);
-      --popover-foreground: oklch(0.95 0.004 235);
       --primary: oklch(0.72 0.185 2);
       --primary-foreground: oklch(0.165 0.005 260);
       --secondary: oklch(0.29 0.007 260);
-      --secondary-foreground: oklch(0.95 0.004 235);
       --muted: oklch(0.23 0.006 260);
       --muted-foreground: oklch(0.79 0.006 250);
       --accent: oklch(0.29 0.007 260);
-      --accent-foreground: oklch(0.95 0.004 235);
       --destructive: oklch(0.72 0.17 30);
       --border: oklch(0.45 0.007 260);
-      --input: oklch(0.45 0.007 260);
       --ring: oklch(0.72 0.185 2);
 
       --slide-surface: oklch(0.23 0.006 260);
-      --slide-surface-muted: oklch(0.23 0.006 260);
       --slide-surface-border: oklch(0.95 0.004 235);
       --slide-grid-color: oklch(0.95 0.004 235 / 16%);
-      --slide-rule: oklch(0.95 0.004 235);
 
       --ledger-solid: oklch(0.29 0.007 260);
       --ledger-reverse: oklch(0.95 0.004 235);
@@ -859,7 +838,6 @@
     &[data-slide-background="accent"]
       :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
       --slide-surface-border: var(--slide-accent-ink);
-      --slide-rule: var(--slide-accent-ink);
     }
 
     /* The dots print in paper when the accent is as dark as the ink, and the disc

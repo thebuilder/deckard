@@ -14,20 +14,14 @@
     --background: oklch(0.965 0.004 240);
     --foreground: oklch(0.165 0.006 265);
     --card: oklch(0.995 0.002 240);
-    --card-foreground: oklch(0.165 0.006 265);
-    --popover: oklch(0.995 0.002 240);
-    --popover-foreground: oklch(0.165 0.006 265);
     --primary: oklch(0.56 0.23 28);
     --primary-foreground: oklch(0.99 0.002 240);
     --secondary: oklch(0.895 0.007 245);
-    --secondary-foreground: oklch(0.165 0.006 265);
     --muted: oklch(0.895 0.007 245);
     --muted-foreground: oklch(0.4 0.01 260);
     --accent: oklch(0.895 0.007 245);
-    --accent-foreground: oklch(0.165 0.006 265);
     --destructive: oklch(0.505 0.21 27);
     --border: oklch(0.165 0.006 265);
-    --input: oklch(0.165 0.006 265);
     --ring: oklch(0.56 0.23 28);
     --radius: 0rem;
 
@@ -56,14 +50,9 @@
 
     --slide-radius: 0rem;
     --slide-radius-lg: 0rem;
-    --slide-surface: oklch(0.995 0.002 240);
-    --slide-surface-muted: oklch(0.895 0.007 245);
-    --slide-surface-border: oklch(0.165 0.006 265);
-    --slide-accent-soft: oklch(0.56 0.23 28);
 
     --slide-grid-color: oklch(0.165 0.006 265 / 16%);
     --slide-grid-size: 4rem;
-    --slide-rule: oklch(0.165 0.006 265);
 
     /* The sheet and the ink, which keep their value on a slide that swaps its
      * field, and a second grey for a panel beside another. */
@@ -88,8 +77,6 @@
     --slide-poster-rule: 0.5rem;
 
     --slide-chrome-foreground: var(--foreground);
-    --slide-chrome-emphasis: var(--foreground);
-    --slide-chrome-tracking: 0;
     --slide-chrome-gap: 3rem;
     --slide-header-space: 7rem;
     --slide-footer-space: 4rem;
@@ -109,28 +96,17 @@
       --background: oklch(0.155 0.006 265);
       --foreground: oklch(0.965 0.004 240);
       --card: oklch(0.215 0.008 265);
-      --card-foreground: oklch(0.965 0.004 240);
-      --popover: oklch(0.215 0.008 265);
-      --popover-foreground: oklch(0.965 0.004 240);
       --primary: oklch(0.645 0.235 29);
       --primary-foreground: oklch(0.155 0.006 265);
       --secondary: oklch(0.275 0.01 265);
-      --secondary-foreground: oklch(0.965 0.004 240);
       --muted: oklch(0.275 0.01 265);
       --muted-foreground: oklch(0.78 0.008 250);
       --accent: oklch(0.275 0.01 265);
-      --accent-foreground: oklch(0.965 0.004 240);
       --destructive: oklch(0.7 0.19 27);
       --border: oklch(0.965 0.004 240);
-      --input: oklch(0.965 0.004 240);
       --ring: oklch(0.645 0.235 29);
 
-      --slide-surface: oklch(0.215 0.008 265);
-      --slide-surface-muted: oklch(0.275 0.01 265);
-      --slide-surface-border: oklch(0.965 0.004 240);
-      --slide-accent-soft: oklch(0.645 0.235 29);
       --slide-grid-color: oklch(0.965 0.004 240 / 14%);
-      --slide-rule: oklch(0.965 0.004 240);
       --slide-poster-sheet: oklch(0.155 0.006 265);
       --slide-poster-ink: oklch(0.965 0.004 240);
       --slide-poster-tone: oklch(0.345 0.012 265);
@@ -142,7 +118,6 @@
      * into the panels beside it. Those panels turn gray for it. */
 
     &[data-slide-accent="custom"] {
-      --slide-accent-soft: var(--slide-accent-fill);
       --slide-poster-block: light-dark(
         oklch(
           from var(--slide-accent-fill)

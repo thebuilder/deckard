@@ -12,7 +12,8 @@ that array. Everything else is metadata.
 `apps/playground` is this repository's deck. A presentation someone builds on
 Deckard is their own Next.js app with the same `deck/` layout, and every rule
 below applies there unchanged. Paths in this skill are written for this repo, so
-drop the `apps/playground/` prefix when the deck is a standalone app.
+drop the `apps/playground/` prefix when the deck is a standalone app. An app with
+`src/app` keeps them under `src/`.
 
 Read the `THEME.md` of the theme the deck renders before you touch a color or a
 size. `apps/playground/deck/deck.ts` names it, and its document sits in
@@ -24,35 +25,35 @@ size. `apps/playground/deck/deck.ts` names it, and its document sits in
 Compose the body from the blocks in `apps/playground/app/slides/blocks/`. Write
 new markup only when none of these fits.
 
-| Block                                 | Use it for                                        |
-| ------------------------------------- | ------------------------------------------------- |
-| `HeroSlide` (templates.tsx)           | the opener, one headline and a credit row         |
-| `HeroSplitSlide` (templates.tsx)      | the opener with its facts stood up in a rail      |
-| `HeroCenteredSlide` (templates.tsx)   | the centered opener                               |
-| `BreakerSlide` (templates.tsx)        | a section divider, with an optional lead          |
-| `MinimalBreakerSlide` (templates.tsx) | a centered title                                  |
-| `StatementSlide` (templates.tsx)      | one sentence at display size                      |
-| `CodeSplitSlide` (templates.tsx)      | a block one side, notes the other                 |
-| `ContentSlideCard` (templates.tsx)    | intro copy above a bordered panel                 |
-| `OpenContentSlide` (templates.tsx)    | the same intro with no panel                      |
-| `FocusSlide` (templates.tsx)          | one block, no heading                             |
-| `BulletList` (collections.tsx)        | three to six points, `ordered` to number them     |
-| `RevealList` (collections.tsx)        | points revealed in order with `SlideStep`         |
-| `ContentsList` (collections.tsx)      | an agenda: each section and its slide number      |
-| `ColumnGrid` (collections.tsx)        | parallel points as ruled columns                  |
-| `FeatureGrid` (collections.tsx)       | three parallel cards                              |
-| `CardGrid` (collections.tsx)          | cards on two or three columns, one of them tinted |
-| `StatGrid` (metrics.tsx)              | two to four figures with their comparisons        |
-| `QuoteSlide` (prose.tsx)              | someone else's sentence, attributed on a rule     |
-| `ProseSlide` (prose.tsx)              | running copy, with short notes beside it          |
-| `DataTable` (tables.tsx)              | columns of figures, one row highlighted           |
-| `Timeline` (tables.tsx)               | milestones as columns on one rule                 |
-| `LogList` (tables.tsx)                | timestamped rows with a status                    |
-| `ImageShowcaseSlide` (media.tsx)      | copy left, one image right, caption under it      |
-| `MediaPair` (media.tsx)               | two captioned frames side by side                 |
-| `MediaGallery` (media.tsx)            | captioned frames on a grid                        |
-| `FullscreenMediaSlide` (media.tsx)    | an image or video bleeding to every canvas edge   |
-| `SlideHeading` (typography.tsx)       | your own layout, with the deck's type rhythm      |
+| Block                                 | Use it for                                       |
+| ------------------------------------- | ------------------------------------------------ |
+| `HeroSlide` (templates.tsx)           | the opener, one headline and a credit row        |
+| `HeroSplitSlide` (templates.tsx)      | the opener with its facts stood up in a rail     |
+| `HeroCenteredSlide` (templates.tsx)   | the centered opener                              |
+| `BreakerSlide` (templates.tsx)        | a section divider, with an optional lead         |
+| `MinimalBreakerSlide` (templates.tsx) | a centered title                                 |
+| `StatementSlide` (templates.tsx)      | one sentence at display size                     |
+| `CodeSplitSlide` (templates.tsx)      | a block one side, notes the other                |
+| `ContentSlideCard` (templates.tsx)    | intro copy above a bordered panel                |
+| `OpenContentSlide` (templates.tsx)    | the same intro with no panel                     |
+| `FocusSlide` (templates.tsx)          | one block, no heading                            |
+| `BulletList` (collections.tsx)        | three to six points, `ordered` to number them    |
+| `RevealList` (collections.tsx)        | points revealed in order with `SlideStep`        |
+| `ContentsList` (collections.tsx)      | an agenda: each section and its slide number     |
+| `ColumnGrid` (collections.tsx)        | parallel points as ruled columns                 |
+| `FeatureGrid` (collections.tsx)       | three parallel cards                             |
+| `CardGrid` (collections.tsx)          | cards on two or three columns, one in the accent |
+| `StatGrid` (metrics.tsx)              | two to four figures with their comparisons       |
+| `QuoteSlide` (prose.tsx)              | someone else's sentence, attributed on a rule    |
+| `ProseSlide` (prose.tsx)              | running copy, with short notes beside it         |
+| `DataTable` (tables.tsx)              | columns of figures, one row highlighted          |
+| `Timeline` (tables.tsx)               | milestones as columns on one rule                |
+| `LogList` (tables.tsx)                | timestamped rows with a status                   |
+| `ImageShowcaseSlide` (media.tsx)      | copy left, one image right, caption under it     |
+| `MediaPair` (media.tsx)               | two captioned frames side by side                |
+| `MediaGallery` (media.tsx)            | captioned frames on a grid                       |
+| `FullscreenMediaSlide` (media.tsx)    | an image or video bleeding to every canvas edge  |
+| `SlideHeading` (typography.tsx)       | your own layout, with the deck's type rhythm     |
 
 Prefer an explicit variant component over a boolean prop. `ContentSlideCard`,
 `OpenContentSlide`, and `FocusSlide` are three components rather than one with a
@@ -62,7 +63,7 @@ Prefer an explicit variant component over a boolean prop. `ContentSlideCard`,
 Every block is left aligned and fills the padded frame. `HeroCenteredSlide` and
 `MinimalBreakerSlide` are the only two that centre anything. No `mx-auto` on a
 block's outer element, and cap a measure only where prose needs it, in canvas
-pixels the way `typography.tsx` does.
+pixels the way `blocks.css` does.
 
 `StatGrid` takes two to four items and `MediaPair` takes two. The other
 collections take any number, and the overflow check reports when there are too
@@ -111,7 +112,7 @@ its outer element, so a card wrapped around it says so.
 Themes style blocks through data attributes, such as `data-slide-title`,
 `data-slide-list-marker`, and `data-stat-meter`, decorative `::before` content
 included. The full list is the block part contract at the bottom of
-`@thebuilder/deckard-core/styles.css`. A new block adds its parts to that list.
+`@thebuilder/deckard-core/styles.css`.
 
 A slide with a role background also carries `data-slide-role` on the canvas, so a
 theme can treat the opener or the last slide differently.
@@ -120,12 +121,28 @@ A block carries these attributes and no classes. Its plain look is in
 `packages/core/blocks.css`, in `@layer base`, and a theme restyles it from
 `@layer components`. A class on the element wins over both. Blocks take no
 `className`, so for one slide's exception write the markup in the slide or add a
-prop to the block. A new block's default styles go in `blocks.css`, or in the
-deck's own stylesheet under `@layer base` when the block stays in the deck.
+prop to the block.
 
-`pnpm deck:validate` fails on a part or a token nothing knows, a property or a
+To add a block to a standalone deck:
+
+1. Write the component in `app/slides/blocks/` and export it from `index.ts`.
+2. Put its default look in `app/globals.css`, in `@layer base`.
+
+To add one to this repository:
+
+1. Write the component in `apps/playground/app/slides/blocks/`. A new file also
+   needs an export in `packages/cli/template-src/app/slides/blocks/index.ts`.
+2. Put its default look in `packages/core/blocks.css`.
+3. Name its parts in the contract comment in `packages/core/styles.css` and in
+   `apps/docs/docs/reference/05-tokens.mdx`, and its props in
+   `apps/docs/docs/guides/05-blocks.mdx`.
+4. Run `pnpm deck:check-themes`, then look at it in each theme.
+
+`pnpm deck:validate` reads the theme and the deck's own slides and stylesheets. It
+fails on a part or a token the stylesheets name and nothing knows, a property or a
 value a browser drops, a rule outside the theme's class, a missing font, and text
-under 4.5:1. It reads the theme and the deck's own slides and stylesheets.
+under 4.5:1. An unknown token or part in a `.tsx` file can be a `note:`, which
+does not fail the run, so read the notes.
 
 Put real content, such as a status table or a boot log, in a block rather than in
 theme CSS.
@@ -214,7 +231,8 @@ font size where a token exists. Changing how a background variant looks is a
 `theme.css` edit, not a component edit.
 
 Outside the canvas, in the deck controls, slide list, overview, presenter console, and
-dialogs, keep the app tokens from `app/globals.css`.
+dialogs, keep the colors in `packages/core/colors.css`. An app changes them on
+`[data-deck-page]`, not on `:root`.
 
 The deck header and footer are inside the canvas and belong to the theme. Core
 renders `[data-slide-header]` and `[data-slide-footer]` with named parts for the

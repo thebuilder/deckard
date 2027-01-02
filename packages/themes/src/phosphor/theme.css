@@ -13,20 +13,14 @@
     --background: oklch(0.985 0.006 150);
     --foreground: oklch(0.255 0.05 150);
     --card: oklch(0.985 0.006 150);
-    --card-foreground: oklch(0.255 0.05 150);
-    --popover: oklch(0.985 0.006 150);
-    --popover-foreground: oklch(0.255 0.05 150);
     --primary: oklch(0.42 0.115 150);
     --primary-foreground: oklch(0.985 0.01 150);
     --secondary: oklch(0.925 0.04 150);
-    --secondary-foreground: oklch(0.255 0.05 150);
     --muted: oklch(0.925 0.04 150);
     --muted-foreground: oklch(0.42 0.045 150);
     --accent: oklch(0.925 0.04 150);
-    --accent-foreground: oklch(0.32 0.1 148);
     --destructive: oklch(0.5 0.19 27);
     --border: oklch(0.6 0.07 150);
-    --input: oklch(0.6 0.07 150);
     --ring: oklch(0.42 0.115 150);
     --radius: 0rem;
 
@@ -59,11 +53,7 @@
 
     --slide-radius: 0rem;
     --slide-radius-lg: 0rem;
-    --slide-surface: oklch(0.985 0.006 150);
     --slide-surface-muted: oklch(0.985 0.006 150);
-    --slide-surface-border: oklch(0.6 0.07 150);
-    --slide-accent-soft: oklch(0.42 0.115 150);
-    --slide-rule: oklch(0.6 0.07 150);
 
     /* One character cell. The art, the meters, and the progress row are made of
      * them. */
@@ -78,9 +68,6 @@
     --slide-bleed-inline: 3rem;
     --slide-art-strength: 88%;
 
-    --slide-chrome-foreground: var(--muted-foreground);
-    --slide-chrome-emphasis: var(--foreground);
-    --slide-chrome-tracking: 0;
     --slide-chrome-gap: 2.5rem;
     --slide-header-space: 6rem;
     --slide-footer-space: 4.5rem;
@@ -121,27 +108,17 @@
       --background: oklch(0.15 0.016 155);
       --foreground: oklch(0.915 0.075 150);
       --card: oklch(0.15 0.016 155);
-      --card-foreground: oklch(0.915 0.075 150);
-      --popover: oklch(0.15 0.016 155);
-      --popover-foreground: oklch(0.915 0.075 150);
       --primary: oklch(0.86 0.19 150);
       --primary-foreground: oklch(0.15 0.02 150);
       --secondary: oklch(0.25 0.035 155);
-      --secondary-foreground: oklch(0.915 0.075 150);
       --muted: oklch(0.25 0.035 155);
       --muted-foreground: oklch(0.75 0.075 150);
       --accent: oklch(0.25 0.035 155);
-      --accent-foreground: oklch(0.915 0.075 150);
       --destructive: oklch(0.7 0.19 25);
       --border: oklch(0.5 0.09 150);
-      --input: oklch(0.5 0.09 150);
       --ring: oklch(0.86 0.19 150);
 
-      --slide-surface: oklch(0.15 0.016 155);
       --slide-surface-muted: oklch(0.15 0.016 155);
-      --slide-surface-border: oklch(0.5 0.09 150);
-      --slide-accent-soft: oklch(0.86 0.19 150);
-      --slide-rule: oklch(0.5 0.09 150);
       --slide-halo: 0 0 0.22em oklch(0.86 0.19 150 / 50%);
       --slide-bar: transparent;
       --slide-margin-strip: 0rem;
@@ -162,7 +139,6 @@
         oklch(from var(--primary) 0.925 min(c, 0.06) h)
       );
       --card: var(--background);
-      --card-foreground: var(--foreground);
       --muted: light-dark(
         oklch(from var(--primary) 0.925 min(c, 0.04) h),
         oklch(from var(--primary) 0.25 min(c, 0.035) h)
@@ -178,8 +154,6 @@
       --slide-surface: var(--background);
       --slide-surface-muted: var(--background);
       --slide-surface-border: var(--border);
-      --slide-accent-soft: var(--slide-accent-fill);
-      --slide-rule: var(--border);
       --slide-bar: light-dark(
         oklch(from var(--primary) 0.935 min(c, 0.035) h),
         transparent

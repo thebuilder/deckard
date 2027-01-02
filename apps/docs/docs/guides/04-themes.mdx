@@ -5,7 +5,7 @@ sidebar:
   icon: palette
 ---
 
-A theme owns every audience-facing color, size, and background in the deck, including the header and the footer. Its stylesheet is scoped to a class that `SlideCanvas` puts on the canvas element, so the deck controls, slide list, and presenter console keep the app tokens and stay readable whatever the deck looks like.
+A theme owns every audience-facing color, size, and background in the deck, including the header and the footer. Its stylesheet is scoped to a class that `SlideCanvas` puts on the canvas element, so the deck controls, slide list, and presenter window keep [their own colors](#around-the-slide) and stay readable whatever the deck looks like.
 
 A theme is a directory:
 
@@ -165,9 +165,10 @@ Each built-in's card takes `--background`, `--foreground`, `--muted-foreground`,
 
 The [token reference](/reference/tokens) lists all of them. A theme sets:
 
+- **Colors**: `--background`, `--foreground`, `--card`, `--muted`, `--muted-foreground`, `--secondary`, `--accent`, `--primary`, `--primary-foreground`, `--border`, and `--ring`. Text on a card, a popover, `--secondary`, or `--accent` is `--foreground` unless the theme sets its own.
 - **Type**: the font families and the size scale.
 - **Surfaces**: the radii, a surface color, a muted surface, a border, a shadow.
-- **Backgrounds**: a grid color and pitch, a rule color, and the `--slide-scanline`, `--slide-hatch` and `--slide-halo` effects, which the `background` variants paint with.
+- **Backgrounds**: the color and the pitch of the lines on `"grid"`, and `--slide-halo`, a glow for text.
 - **Chrome**: the colours and type of the header and footer, plus `--slide-header-space` and `--slide-footer-space` for how much canvas each gets.
 - **Media**: a foreground pair and the overlay gradients for text over photography.
 - **Figures**: `--slide-figure-size`, its unit size, and the height of a `StatGrid` meter.

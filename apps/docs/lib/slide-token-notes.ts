@@ -87,10 +87,6 @@ export const slideTokenNotes: Record<string, TokenNote> = {
     group: "backgrounds",
     note: "The `text-shadow` a theme puts behind display type",
   },
-  "slide-hatch": {
-    group: "backgrounds",
-    note: "A diagonal fill, which the `spotlight` variant uses",
-  },
   "slide-header-space": {
     group: "chrome",
     note: "Canvas padding reserved for the header",
@@ -168,14 +164,6 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   "slide-rail-size": {
     group: "spacing",
     note: "The fixed side column on `HeroSplitSlide` and `ProseSlide`",
-  },
-  "slide-rule": {
-    group: "backgrounds",
-    note: "Hairlines a theme draws on the sheet, such as corner brackets",
-  },
-  "slide-scanline": {
-    group: "backgrounds",
-    note: "A repeating line mask over the canvas",
   },
   "slide-subheading-size": { group: "type", note: "An `h3` inside a block" },
   "slide-support-size": {
