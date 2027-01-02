@@ -75,21 +75,38 @@
     --slide-chrome-tracking: 0;
     --slide-chrome-gap: 2rem;
     --slide-progress-fill: var(--slide-accent-fill);
+
+    /*
+     * The dial. One image of concentric tick rings, used as a mask, so the ticks
+     * take their color from the theme. Each layout sets where the center is and how
+     * large the dial is, in canvas pixels, and the canvas shows the arc that
+     * crosses it.
+     */
     --nexus-rings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' fill='none' stroke='%23000'%3E%3Cg transform='rotate(-90 1000 1000)'%3E%3Ccircle cx='1000' cy='1000' r='994' stroke-width='.9'/%3E%3Ccircle cx='1000' cy='1000' r='979' stroke-width='14' pathLength='1440' stroke-dasharray='.2 .8' stroke-dashoffset='.1' stroke-opacity='.75'/%3E%3Ccircle cx='1000' cy='1000' r='971' stroke-width='30' pathLength='288' stroke-dasharray='.06 .94' stroke-dashoffset='.03'/%3E%3Ccircle cx='1000' cy='1000' r='960' stroke-width='52' pathLength='72' stroke-dasharray='.028 .972' stroke-dashoffset='.014'/%3E%3C/g%3E%3C/svg%3E");
     --nexus-face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' fill='none' stroke='%23000'%3E%3Cg transform='rotate(-90 1000 1000)'%3E%3Ccircle cx='1000' cy='1000' r='920' stroke-width='.7' stroke-opacity='.6'/%3E%3Ccircle cx='1000' cy='1000' r='874' stroke-width='62' pathLength='48' stroke-dasharray='.05 .95' stroke-dashoffset='.025' stroke-opacity='.8'/%3E%3Ccircle cx='1000' cy='1000' r='828' stroke-width='.7' stroke-opacity='.6'/%3E%3Ccircle cx='1000' cy='1000' r='816' stroke-width='10' pathLength='720' stroke-dasharray='.14 .86' stroke-dashoffset='.07' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* The center and the radius of the outer ring. On a content slide the dial
+     * stands to the left of the canvas and the copy starts past its edge. */
     --nexus-x: -1530px;
     --nexus-y: 540px;
     --nexus-r: 1700px;
     --nexus-inset: 16.5rem;
+
+    /* The hand in degrees clockwise from twelve, where its travel starts and ends,
+     * and how far in from the rim it reaches. */
     --nexus-from: 74;
     --nexus-to: 106;
     --nexus-reach: 400px;
+
+    /* Where the ticks fade to leave room for copy on the face. */
     --nexus-clear: linear-gradient(black, black);
 
     --nexus-size: calc(var(--nexus-r) * 2);
     --nexus-corner: calc(var(--nexus-x) - var(--nexus-r))
       calc(var(--nexus-y) - var(--nexus-r));
     --nexus-ground: var(--background);
+
+    /* A tick scale along an edge: a long tick every fifth. */
     --nexus-scale:
       repeating-linear-gradient(
         to right,
@@ -103,6 +120,7 @@
         transparent 2px 16px
       )
       top / 100% 50% no-repeat;
+
     &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
     &:where([data-slide-color-mode="dark"]) {
       --background: oklch(0.165 0.012 255);
@@ -131,7 +149,7 @@
       --slide-rule: oklch(0.37 0.016 255);
       --nexus-tick: oklch(0.965 0.004 250 / 60%);
       /* An accent with no hue of its own goes light here, or the ticks would outshine
-   * the hand. */
+       * the hand. */
       --nexus-hand-ink: oklch(
         from var(--primary) calc(l + max(0, 1 - c / 0.06) * (0.96 - l)) c h
       );
@@ -164,21 +182,6 @@
     [data-slide-lead] {
       line-height: 1.4;
     }
-
-    /*
- * The dial. One image of concentric tick rings, used as a mask, so the ticks
- * take their color from the theme. Each layout sets where the center is and how
- * large the dial is, in canvas pixels, and the canvas shows the arc that
- * crosses it.
- */
-
-    /* The center and the radius of the outer ring. On a content slide the dial
-   * stands to the left of the canvas and the copy starts past its edge. */
-
-    /* The hand in degrees clockwise from twelve, where its travel starts and ends,
-   * and how far in from the rim it reaches. */
-
-    /* Where the ticks fade to leave room for copy on the face. */
 
     /* The face: a sheen turned on a lathe, and the shadow the rim drops outside. */
 
@@ -242,8 +245,8 @@
     }
 
     /* The hand and the ticks it has passed. The progress element draws them, so the
- * hand moves on with every slide. ::after on the background draws them where
- * the layout sets the hand itself, or the deck shows no progress. */
+     * hand moves on with every slide. ::after on the background draws them where
+     * the layout sets the hand itself, or the deck shows no progress. */
 
     .slide-background::after,
     [data-slide-progress] {
@@ -303,7 +306,7 @@
     }
 
     /* An opener: a dome of the dial over the whole canvas, with the title on its
- * face. */
+     * face. */
 
     &:is(
       [data-slide-role="hero"],
@@ -323,7 +326,7 @@
     }
 
     /* A section break: the dial stands to the right and its hand points at the
- * title. */
+     * title. */
 
     &[data-slide-role="breaker"] {
       --nexus-x: 2280px;
@@ -378,7 +381,7 @@
     }
 
     /* Figures and milestones: a shallow dome across the slide, title above it. Its
- * ticks fade toward the sides, where the outer columns hang. */
+     * ticks fade toward the sides, where the outer columns hang. */
 
     &:has([data-stat-grid], [data-slide-timeline]) {
       --nexus-x: 1010px;
@@ -511,7 +514,7 @@
     }
 
     /* A hero with a rail sets the rail in one row along the foot, so the art keeps
- * the upper right. */
+     * the upper right. */
 
     [data-slide-hero]:has([data-slide-rail]) {
       grid-template-rows: minmax(0, 1fr) auto;
@@ -534,8 +537,6 @@
     [data-slide-hero] [data-slide-rail-detail] {
       font-size: var(--slide-body-size);
     }
-
-    /* A tick scale along an edge: a long tick every fifth. */
 
     /* Figures. The outer columns hang lower, as the dome does. */
 
@@ -675,7 +676,7 @@
     }
 
     /* The row is painted as one piece from its first cell, because a browser paints its background cell
- * by cell and leaves seams between them. */
+     * by cell and leaves seams between them. */
 
     [data-slide-card-title] {
       font-size: calc(var(--slide-subheading-size) * 1.2);
@@ -695,15 +696,12 @@
     }
 
     /* Code beside notes. The code takes the height of the slide and steps down as
- * it gets longer. */
-
-    [data-slide-split] {
-      padding-block: 0;
-    }
+     * it gets longer. */
 
     [data-slide-split] {
       grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
       align-content: center;
+      padding-block: 0;
     }
 
     [data-slide-split-main]:has(.shiki) {
@@ -743,7 +741,7 @@
     }
 
     /* The panel carries the scale down its edge, one long tick to a line, beside notes
- * and on a slide of its own. */
+     * and on a slide of its own. */
 
     [data-slide-code-surface] {
       border-width: 0;
@@ -892,7 +890,7 @@
     }
 
     /* Images are shown whole. Beside text the frame takes the proportions of its
- * image, which next/image positions inline. */
+     * image, which next/image positions inline. */
 
     [data-slide-media-frame] {
       background-color: transparent;
@@ -905,8 +903,8 @@
     }
 
     /* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
+     * one level down, because remapping --primary on the element that reads it for
+     * the field would paint the field in its own ink. */
 
     &[data-slide-background="accent"] {
       --nexus-tick: color-mix(
@@ -920,12 +918,9 @@
       --slide-progress-fill: var(--slide-accent-ink);
     }
 
-    /* On the accent the ink is the fill, so what is filled takes the field as its
- * ink. */
-
     /* The amount of artwork. Quiet keeps a small dial in the corner of a role slide
- * and takes it off the content. Off removes the ticks and sets the type larger.
- */
+     * and takes it off the content. Off removes the ticks and sets the type larger.
+     */
 
     &[data-slide-art="quiet"][data-slide-canvas] {
       --nexus-x: 2010px;

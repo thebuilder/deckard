@@ -72,6 +72,7 @@
     --slide-chrome-size: 1.375rem;
     --slide-chrome-tracking: 0;
     --slide-progress-fill: var(--border);
+
     &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
     &:where([data-slide-color-mode="dark"]) {
       --background: oklch(0.185 0.008 250);
@@ -142,7 +143,7 @@
     }
 
     /* Layout. The title stands at the top of the frame and the content on its bottom
- * margin, so the space between them is the slide's own. */
+     * margin, so the space between them is the slide's own. */
 
     [data-slide-hero-copy] {
       justify-content: space-between;

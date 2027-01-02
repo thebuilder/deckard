@@ -42,16 +42,6 @@
       }
     },
     {
-      "includes": ["packages/themes/src/*/theme.css"],
-      "linter": {
-        "rules": {
-          "suspicious": {
-            "noDuplicateSelectors": "off"
-          }
-        }
-      }
-    },
-    {
       "includes": [
         "packages/core/src/next/routes.tsx",
         "packages/core/src/next/share-card.tsx"

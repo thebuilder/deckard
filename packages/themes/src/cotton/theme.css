@@ -66,7 +66,7 @@
     --slide-rule: oklch(0.86 0.025 300);
 
     /* The sheets of paper, and the ink that reads on every one of them but the
-   * accent. */
+     * accent. */
     --cotton-tomato: var(--slide-accent-fill);
     --cotton-marigold: oklch(0.83 0.165 80);
     --cotton-orange: oklch(0.75 0.17 62);
@@ -104,6 +104,8 @@
     --cotton-fill-1: none;
     --cotton-fill-2: none;
     --cotton-fill-3: none;
+
+    /* From the end of the body to the edge of the canvas. */
     --cotton-under: calc(var(--slide-padding-block) + var(--slide-item-gap));
     --cotton-disc: polygon(
       99.4% 48.5%,
@@ -188,7 +190,7 @@
     }
 
     /* With the deck's own accent, the other sheets keep their distance from it on
- * the color wheel and take on as much color as it has. */
+     * the color wheel and take on as much color as it has. */
 
     &[data-slide-accent="custom"] {
       --cotton-marigold: oklch(
@@ -259,10 +261,10 @@
     }
 
     /* The cut paper. A scene is three piles of sheets, each a mask that holds the
- * cut edges, a fill that colors the sheets in it, and the shadow they throw on
- * the pile underneath. From the bottom up, the canvas and its pseudo-elements
- * hold the first pile, .slide-background the second, and the two meet again in
- * the third. A scene sets the nine properties and nothing here changes. */
+     * cut edges, a fill that colors the sheets in it, and the shadow they throw on
+     * the pile underneath. From the bottom up, the canvas and its pseudo-elements
+     * hold the first pile, .slide-background the second, and the two meet again in
+     * the third. A scene sets the nine properties and nothing here changes. */
 
     .slide-background {
       background-image: var(--cotton-shade-2);
@@ -580,9 +582,7 @@
     }
 
     /* Content slides. A set is a row of large sheets that run off the canvas on
- * three sides, each one lying over the edge of the last. */
-    /* From the end of the body to the edge of the canvas. */
-
+     * three sides, each one lying over the edge of the last. */
     &:has([data-slide-footer]) {
       --cotton-under: calc(var(--slide-footer-space) + var(--slide-item-gap));
     }
@@ -734,10 +734,12 @@
     }
 
     [data-stat-unit] {
+      margin: 0;
       letter-spacing: -0.02em;
     }
 
     [data-stat-caption] {
+      grid-row: 3;
       min-block-size: 2lh;
       margin: 0;
       font-size: 2.125rem;
@@ -749,17 +751,16 @@
     [data-stat-value] {
       display: flex;
       flex-wrap: wrap;
+      grid-row: 2;
       gap: 0.08em;
       align-content: flex-start;
       align-items: baseline;
     }
 
-    [data-stat-unit] {
-      margin: 0;
-    }
-
     [data-stat-meter] {
       flex: 0 0 100%;
+      background-color: color-mix(in oklab, var(--cotton-ink) 18%, transparent);
+      border: 0;
     }
 
     /* The rows are shared, so the figures line up whatever wraps under them. */
@@ -775,14 +776,6 @@
       grid-row: span 3;
     }
 
-    [data-stat-value] {
-      grid-row: 2;
-    }
-
-    [data-stat-caption] {
-      grid-row: 3;
-    }
-
     [data-stat-grid]:has(> :nth-child(2):last-child) {
       --slide-figure-size: 17.5rem;
       --slide-figure-unit-size: 6rem;
@@ -794,7 +787,7 @@
     }
 
     /* Cards in one row are columns too. With more rows, each row lies over the foot
- * of the last, and the bottom one runs off the canvas. */
+     * of the last, and the bottom one runs off the canvas. */
 
     [data-slide-card] {
       --cotton-drop: 2rem;
@@ -939,7 +932,7 @@
     }
 
     /* The plan is one long sheet that runs off the canvas, with a disc on its top
- * edge for every milestone. */
+     * edge for every milestone. */
 
     [data-slide-timeline] {
       --cotton-size: 19rem;
@@ -1026,7 +1019,7 @@
     }
 
     /* A picture is shown whole. Beside copy the frame takes its shape, and in a row
- * the frames match and the pictures fit inside them. */
+     * the frames match and the pictures fit inside them. */
 
     [data-slide-media]:not(:has([data-slide-media-item])) {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
@@ -1044,7 +1037,7 @@
     }
 
     /* Code is on a sheet of plain paper, and its notes are on a scrap laid over the
- * edge of it. */
+     * edge of it. */
 
     [data-slide-code] {
       display: grid;
@@ -1209,7 +1202,7 @@
     }
 
     /* Under a heading, a list or a table lies on a sheet that runs off the canvas,
- * and the markers are white. */
+     * and the markers are white. */
 
     [data-slide-content-body]:has(
       > :is([data-slide-list], [data-slide-table])
@@ -1268,6 +1261,7 @@
 
     [data-slide-table-heading] {
       padding-block: 0.25rem;
+      padding-inline: 1.75rem;
       font-family: var(--slide-font-heading);
       font-weight: 600;
       color: inherit;
@@ -1280,10 +1274,6 @@
     }
 
     [data-slide-table-cell] {
-      padding-inline: 1.75rem;
-    }
-
-    [data-slide-table-heading] {
       padding-inline: 1.75rem;
     }
 
@@ -1354,27 +1344,20 @@
       line-height: 1.24;
     }
 
-    [data-stat-meter] {
-      background-color: color-mix(in oklab, var(--cotton-ink) 18%, transparent);
-      border: 0;
-    }
-
     [data-stat-meter] > span {
       background-color: var(--cotton-ink);
     }
 
     /* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
+     * one level down, because remapping --primary on the element that reads it for
+     * the field would paint the field in its own ink. */
 
     &[data-slide-background="accent"] {
       --cotton-tomato: var(--cotton-orange);
     }
 
-    /* An accent block on the accent field is printed the other way round. */
-
     /* Header and footer. Each label is a scrap of the slide's own paper, so it shows
- * only where it lies on something else. */
+     * only where it lies on something else. */
 
     [data-slide-header],
     [data-slide-footer] {

@@ -7,8 +7,8 @@
 
 @layer components {
   /* The display cut: one weight, and a width axis so a headline can be set narrow.
- * The overrides trim the line to the capitals, which centers a headline in its
- * box and lets a large figure stand close to an edge. */
+   * The overrides trim the line to the capitals, which centers a headline in its
+   * box and lets a large figure stand close to an edge. */
 
   .atelier-theme {
     --background: oklch(0.965 0.004 240);
@@ -66,7 +66,7 @@
     --slide-rule: oklch(0.165 0.006 265);
 
     /* The sheet and the ink, which keep their value on a slide that swaps its
-   * field, and a second grey for a panel beside another. */
+     * field, and a second grey for a panel beside another. */
     --slide-poster-sheet: oklch(0.965 0.004 240);
     --slide-poster-ink: oklch(0.165 0.006 265);
     --slide-poster-tone: oklch(0.83 0.011 250);
@@ -103,6 +103,7 @@
     --slide-disc-fill: var(--slide-accent-fill);
     --slide-disc-ink: var(--slide-accent-ink);
     --slide-field-ink: var(--foreground);
+
     &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
     &:where([data-slide-color-mode="dark"]) {
       --background: oklch(0.155 0.006 265);
@@ -138,7 +139,7 @@
     }
 
     /* An accent as dark as the ink, or as light as the sheet in dark mode, would melt
- * into the panels beside it. Those panels turn gray for it. */
+     * into the panels beside it. Those panels turn gray for it. */
 
     &[data-slide-accent="custom"] {
       --slide-accent-soft: var(--slide-accent-fill);
@@ -176,7 +177,7 @@
     }
 
     /* Where the chrome leaves off. A full-bleed part reads these, so it reaches the
- * edge of the canvas when a deck turns the header or the footer off. */
+     * edge of the canvas when a deck turns the header or the footer off. */
 
     &:has([data-slide-header]) {
       --slide-bleed-start: var(--slide-header-space);
@@ -201,8 +202,8 @@
     }
 
     /* Headlines are set in narrow capitals. Card and column titles keep the case
- * they are written in, and so does a figure, so "6.2s" does not turn into
- * "6.2S". */
+     * they are written in, and so does a figure, so "6.2s" does not turn into
+     * "6.2S". */
 
     :is(
       h1,
@@ -273,8 +274,8 @@
     }
 
     /* The disc: one circle on the background, cropped by the canvas. Each layout
- * moves it, and the same three numbers split the ink of the type crossing its
- * edge, so a word reads on both sides of it. */
+     * moves it, and the same three numbers split the ink of the type crossing its
+     * edge, so a word reads on both sides of it. */
 
     &:is([data-slide-role="hero"], :has([data-slide-hero])) {
       --slide-disc-x: calc(var(--canvas-width) * 0.735);
@@ -358,7 +359,7 @@
     }
 
     /* The display layouts take the whole canvas, so the disc and the split ink
- * share one origin. */
+     * share one origin. */
 
     [data-slide-hero],
     [data-slide-breaker],
@@ -457,7 +458,7 @@
     }
 
     /* Without the disc an opener and a section break keep a panel of the accent along
- * the bottom, and the lead stands on it. */
+     * the bottom, and the lead stands on it. */
 
     &[data-slide-art="off"]:not([data-slide-role="closing"])
       [data-slide-hero]:has([data-slide-hero-copy]),
@@ -484,8 +485,8 @@
     }
 
     /* The accent field. The frame's ink is remapped one level down, because
- * remapping --primary on the element that reads it for the field would paint
- * the field in its own ink. */
+     * remapping --primary on the element that reads it for the field would paint
+     * the field in its own ink. */
 
     &[data-slide-background="accent"]
       :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
@@ -542,7 +543,7 @@
     }
 
     /* Content slides. The body of a slide built from panels runs from the title to
- * three edges of the canvas. */
+     * three edges of the canvas. */
 
     [data-slide-content] {
       gap: 2.5rem;
@@ -609,7 +610,7 @@
     }
 
     /* Figures. Two split the canvas. With three, the first runs the full height and
- * the others share the other half. Four make a quarter each. */
+     * the others share the other half. Four make a quarter each. */
 
     [data-stat-grid] {
       grid-auto-rows: minmax(0, 1fr);
@@ -1055,16 +1056,13 @@
     }
 
     [data-slide-table-row] {
+      position: relative;
+      z-index: 0;
       border: 0;
     }
 
     /* One fill behind each row, because a fill per cell leaves a hairline between
- * columns on a scaled canvas. */
-
-    [data-slide-table-row] {
-      position: relative;
-      z-index: 0;
-    }
+     * columns on a scaled canvas. */
 
     tr:is(
         [data-slide-table-head] > *,
@@ -1114,7 +1112,7 @@
     }
 
     /* A quotation, on the dark field. The mark is two quarter discs, and a longer
- * quotation takes its height from it. */
+     * quotation takes its height from it. */
 
     [data-slide-quote] {
       justify-content: flex-start;
@@ -1164,7 +1162,7 @@
     }
 
     /* Media. Two or more pictures each get a panel. One picture stands on a field
- * that fills the right of the canvas, behind the header. */
+     * that fills the right of the canvas, behind the header. */
 
     [data-slide-media-frame] {
       background-color: transparent;
@@ -1236,19 +1234,16 @@
     [data-slide-split] {
       --slide-code-size: 2.25rem;
       --slide-split-edge: 72rem;
-
-      padding: 0;
-    }
-
-    [data-slide-split] {
       grid-template-columns:
         calc(var(--slide-split-edge) - var(--slide-padding-inline) - 3rem)
         minmax(0, 1fr);
       gap: 7rem;
+
+      padding: 0;
     }
 
     /* Code stands on the dark field and its notes on the accent. Both run off the
- * canvas, and both hang from the same rule. */
+     * canvas, and both hang from the same rule. */
 
     [data-slide-code-surface] {
       background-color: var(--muted);

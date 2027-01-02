@@ -35,7 +35,7 @@
       sans-serif;
 
     /* The body sans, because every part the blocks set in mono is metadata here.
-   * Code names its own monospaced stack below. */
+     * Code names its own monospaced stack below. */
     --slide-font-mono:
       "Jost", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
       sans-serif;
@@ -87,6 +87,9 @@
     );
     --noir-strength: 0.42;
     --noir-wall: color-mix(in oklab, var(--slide-accent-fill) 16%, transparent);
+
+    /* The plane: where it hangs, how big it is, and how it turns. On a content
+     * slide it is a slice down the right edge, in a margin of its own. */
     --noir-margin: 12.5rem;
     --noir-x: 2000px;
     --noir-y: 190px;
@@ -96,8 +99,12 @@
     --noir-origin: 100% 0%;
     --noir-slat: 62px;
     --noir-opacity: 0.8;
+
+    /* The near end of the cast, and how far the light runs before it is gone. */
     --noir-near: 42%;
     --noir-far: 68%;
+
+    /* The sashes of the window, with the cords of the blind across them. */
     --noir-panes: linear-gradient(
       to right,
       transparent 0.5%,
@@ -122,13 +129,18 @@
       black 57% 95%,
       transparent
     );
+
+    /* Film grain, which also keeps the wide gradients from banding. */
     --noir-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .45 .34 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+
+    /* The pool the light leaves on the wall around it. */
     --noir-pool: radial-gradient(
       70% 90% at 100% 20%,
       var(--noir-wall),
       transparent
     );
     font-variant-numeric: lining-nums;
+
     &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
     &:where([data-slide-color-mode="dark"]) {
       --background: oklch(0.138 0.006 60);
@@ -195,6 +207,7 @@
     }
 
     [data-stat-value] {
+      margin-inline-start: -0.03em;
       font-weight: 300;
       letter-spacing: -0.03em;
     }
@@ -237,22 +250,11 @@
     }
 
     /*
- * The light. One window with a venetian blind, cast on the wall: a plane of
- * slats, cut into panes, turned in perspective. ::before holds the near end of
- * the cast, where the edges are sharp, and ::after the far end, where they have
- * gone soft. Each slide role turns the plane another way.
- */
-    /* The plane: where it hangs, how big it is, and how it turns. On a content
-   * slide it is a slice down the right edge, in a margin of its own. */
-
-    /* The near end of the cast, and how far the light runs before it is gone. */
-
-    /* The sashes of the window, with the cords of the blind across them. */
-
-    /* Film grain, which also keeps the wide gradients from banding. */
-
-    /* The pool the light leaves on the wall around it. */
-
+     * The light. One window with a venetian blind, cast on the wall: a plane of
+     * slats, cut into panes, turned in perspective. ::before holds the near end of
+     * the cast, where the edges are sharp, and ::after the far end, where they have
+     * gone soft. Each slide role turns the plane another way.
+     */
     .slide-background::before,
     .slide-background::after {
       position: absolute;
@@ -307,7 +309,7 @@
     }
 
     /* The wall between the light and the copy: the pool of light on it, and the
- * dark the copy is set in. The canvas paints it over the background layer. */
+     * dark the copy is set in. The canvas paints it over the background layer. */
 
     &::after {
       position: absolute;
@@ -368,7 +370,7 @@
     }
 
     /* A statement or a quotation: a tall narrow window, its light falling steeply
- * down the right side. */
+     * down the right side. */
 
     &:is(
       [data-slide-role="statement"],
@@ -385,7 +387,7 @@
     }
 
     /* The accent field is a dark color in light mode and a light one in dark mode,
- * so the blind casts light on the first and shadow on the second. */
+     * so the blind casts light on the first and shadow on the second. */
 
     &[data-slide-background="accent"] {
       --noir-core: oklch(from var(--slide-accent-fill) 0.88 min(c, 0.075) h);
@@ -412,7 +414,7 @@
     }
 
     /* The ink on a custom accent can sit closer to the field, so the light is
- * softer and the glow moves away from the ink. */
+     * softer and the glow moves away from the ink. */
 
     &[data-slide-background="accent"][data-slide-accent="custom"] {
       --noir-strength: 0.5;
@@ -435,7 +437,7 @@
     }
 
     /* The amount of artwork. Quiet keeps a small patch of the cast in the corner of
- * a role slide. */
+     * a role slide. */
 
     &[data-slide-art="quiet"][data-slide-canvas] {
       --noir-x: 1960px;
@@ -492,7 +494,7 @@
     }
 
     /* Layout. Copy hangs on the left margin and the light keeps the right. Rows that
- * end in a column of their own stop short of the soft edge. */
+     * end in a column of their own stop short of the soft edge. */
 
     &[data-slide-art="full"]:has(
       [data-slide-log],
@@ -533,6 +535,7 @@
     [data-slide-hero] [data-slide-title],
     [data-slide-breaker] [data-slide-title] {
       max-inline-size: 1220px;
+      padding-block-end: 0.12em;
       margin-inline-start: -0.04em;
       line-height: 0.9;
       letter-spacing: -0.025em;
@@ -540,11 +543,6 @@
 
     [data-slide-hero] {
       padding-block: 0;
-    }
-
-    [data-slide-hero] [data-slide-title],
-    [data-slide-breaker] [data-slide-title] {
-      padding-block-end: 0.12em;
     }
 
     /* With no light to leave room for, the title takes the width. */
@@ -575,7 +573,7 @@
     }
 
     /* A hero with a rail sets the rail in one row along the foot, so the art keeps
- * the upper right. */
+     * the upper right. */
 
     [data-slide-hero]:has([data-slide-rail]) {
       grid-template-rows: minmax(0, 1fr) auto;
@@ -615,11 +613,13 @@
     }
 
     /* Figures and milestones climb to the right, along the rake of the light. The
- * body is a container, so the climb takes the height the title leaves. */
+     * body is a container, so the climb takes the height the title leaves. */
 
     [data-slide-content-body]:has(
       > :is([data-stat-grid], [data-slide-timeline])
     ) {
+      display: grid;
+      align-content: end;
       container-type: size;
     }
 
@@ -683,15 +683,10 @@
       block-size: auto;
     }
 
-    [data-slide-content-body]:has(
-      > :is([data-stat-grid], [data-slide-timeline])
-    ) {
-      display: grid;
-      align-content: end;
-    }
-
     [data-stat-item] {
       flex: 1 1 0;
+      padding-block-start: 0;
+      border-block-start-width: 0;
     }
 
     [data-stat-grid]:not(:has(> :nth-child(3))) {
@@ -704,15 +699,6 @@
       --noir-climb: 5rem;
       --slide-figure-size: 9rem;
       --slide-figure-unit-size: 3rem;
-    }
-
-    [data-stat-item] {
-      padding-block-start: 0;
-      border-block-start-width: 0;
-    }
-
-    [data-stat-value] {
-      margin-inline-start: -0.03em;
     }
 
     [data-stat-meter] {
@@ -741,7 +727,7 @@
     }
 
     /* Cards are slats. Each one runs in from the left edge of the canvas, and the
- * accent card is the one the light falls on. */
+     * accent card is the one the light falls on. */
 
     [data-slide-grid] {
       display: flex;
@@ -810,7 +796,7 @@
     }
 
     /* The row is painted as one piece from its first cell, because a browser paints its background cell
- * by cell and leaves seams between them. */
+     * by cell and leaves seams between them. */
 
     [data-slide-table-highlight] > :first-child::before {
       inset-inline-start: calc(var(--slide-padding-inline) * -1);
@@ -825,14 +811,11 @@
     }
 
     /* Code beside notes. The code takes the height of the slide and steps down as
- * it gets longer. */
-
-    [data-slide-split] {
-      padding-block: 0;
-    }
+     * it gets longer. */
 
     [data-slide-split] {
       grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      padding-block: 0;
     }
 
     [data-slide-split-main]:has(.shiki) {
@@ -868,7 +851,7 @@
     }
 
     /* The wall behind the code is the blind itself, one slat to a line, beside notes
- * and on a slide of its own. */
+     * and on a slide of its own. */
 
     [data-slide-code] {
       align-content: center;
@@ -947,7 +930,7 @@
     }
 
     /* A contents list is a credit roll: numbers on one side of an axis and titles
- * on the other. */
+     * on the other. */
 
     [data-slide-content-body] > [data-slide-contents] {
       align-content: end;
@@ -1008,7 +991,7 @@
     }
 
     /* Columns turn into rows that share the height of the slide, as cards do, with a
- * line between them in place of a slat. */
+     * line between them in place of a slat. */
 
     [data-slide-columns] {
       display: flex;
@@ -1049,19 +1032,12 @@
     }
 
     /* Images are shown whole. Beside text the frame takes the proportions of its
- * image, which next/image positions inline. */
+     * image, which next/image positions inline. */
 
     [data-slide-media-frame] {
       background-color: transparent;
       border-width: 0;
     }
-
-    /* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
-
-    /* On the accent the ink is the fill, so what is filled takes the field as its
- * ink. */
 
     /* Deck chrome. */
 

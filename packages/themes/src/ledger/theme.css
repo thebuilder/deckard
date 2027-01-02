@@ -156,6 +156,7 @@
     [data-slide-statement-text],
     [data-slide-quote-text] {
       line-height: 0.96;
+      text-wrap: pretty;
     }
 
     [data-slide-lead] {
@@ -164,8 +165,8 @@
     }
 
     /* The art is one ball in halftone. A mask holds the dots, which grow where the
- * ball turns from the light, and the spot color is a flat disc that missed its
- * mark. A scene sets the dots and the place of the disc. */
+     * ball turns from the light, and the spot color is a flat disc that missed its
+     * mark. A scene sets the dots and the place of the disc. */
 
     .slide-background,
     .slide-background::before,
@@ -241,7 +242,7 @@
     }
 
     /* Figures stand on a strip of it. The top of the strip is empty, and the clip
- * keeps its edge from showing as a line where the canvas is scaled. */
+     * keeps its edge from showing as a line where the canvas is scaled. */
 
     &[data-slide-art="full"]:has([data-stat-grid]) .slide-background::after {
       inset-block-start: auto;
@@ -282,15 +283,11 @@
     }
 
     [data-slide-hero] {
+      gap: 0;
       align-items: stretch;
       justify-content: flex-start;
+      padding-block: calc(var(--ledger-scotch-space) + 0.75rem) 0;
       text-align: start;
-    }
-
-    [data-slide-title],
-    [data-slide-statement-text],
-    [data-slide-quote-text] {
-      text-wrap: pretty;
     }
 
     [data-slide-title] {
@@ -318,12 +315,7 @@
       font-size: 3rem;
     }
 
-    [data-slide-hero] {
-      gap: 0;
-      padding-block: calc(var(--ledger-scotch-space) + 0.75rem) 0;
-    }
-
-    [data-slide-breaker] [data-slide-lead] {
+    :is([data-slide-hero], [data-slide-breaker]) > [data-slide-lead] {
       margin-block-start: 1.25rem;
     }
 
@@ -389,7 +381,7 @@
     }
 
     /* Quiet and off give the page to the headline, and the lead goes to the foot
- * under a rule of its own. */
+     * under a rule of its own. */
 
     &:not([data-slide-art="full"])
       :is([data-slide-hero], [data-slide-breaker]) {
@@ -477,12 +469,20 @@
       padding-inline-start: 0;
     }
 
+    /* A unit that does not fit beside its figure drops under it. */
+
     [data-stat-value] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.08em;
+      align-content: flex-start;
+      align-items: baseline;
       line-height: 0.9;
       letter-spacing: -0.03em;
     }
 
     [data-stat-unit] {
+      margin: 0;
       color: var(--foreground);
       letter-spacing: -0.01em;
     }
@@ -495,25 +495,8 @@
     }
 
     [data-stat-meter] {
-      border: 2px solid var(--foreground);
-    }
-
-    /* A unit that does not fit beside its figure drops under it. */
-
-    [data-stat-value] {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.08em;
-      align-content: flex-start;
-      align-items: baseline;
-    }
-
-    [data-stat-unit] {
-      margin: 0;
-    }
-
-    [data-stat-meter] {
       flex: 0 0 100%;
+      border: 2px solid var(--foreground);
     }
 
     [data-stat-grid]:has(> :nth-child(2):last-child) {
@@ -750,14 +733,14 @@
     }
 
     /* A picture is shown whole. Beside copy the frame takes its shape, and in a row
- * the frames match and the pictures fit inside them. */
+     * the frames match and the pictures fit inside them. */
 
     [data-slide-media]:not(:has([data-slide-media-item])) {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }
 
     /* Code is a column of its own, the height of the page, with the notes set beside
- * it. */
+     * it. */
 
     [data-slide-code] {
       display: grid;
@@ -860,8 +843,8 @@
     }
 
     /* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
+     * one level down, because remapping --primary on the element that reads it for
+     * the field would paint the field in its own ink. */
 
     &[data-slide-background="accent"] {
       --ledger-ink: var(--ledger-overprint);
@@ -874,10 +857,8 @@
       --slide-rule: var(--slide-accent-ink);
     }
 
-    /* An accent block on the accent field is printed the other way round. */
-
     /* The dots print in paper when the accent is as dark as the ink, and the disc
- * keeps a tone the dots show on. */
+     * keeps a tone the dots show on. */
 
     &[data-slide-accent="custom"] {
       --ledger-spot: oklch(

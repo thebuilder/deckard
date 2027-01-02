@@ -7,7 +7,7 @@
 
 @layer components {
   /* The dot matrix, for display type and figures. Its full stop and comma are
- * drawn as crosses, so those two come from JetBrains Mono. */
+   * drawn as crosses, so those two come from JetBrains Mono. */
 
   .phosphor-theme {
     --background: oklch(0.985 0.006 150);
@@ -66,11 +66,11 @@
     --slide-rule: oklch(0.6 0.07 150);
 
     /* One character cell. The art, the meters, and the progress row are made of
-   * them. */
+     * them. */
     --slide-cell: 1.5rem;
 
     /* The paper in light mode: the printed bars, and the strips down both sides
-   * with the feed holes in them. Dark mode has neither. */
+     * with the feed holes in them. Dark mode has neither. */
     --slide-bar: oklch(0.935 0.035 150);
     --slide-margin-strip: 3rem;
 
@@ -95,6 +95,9 @@
     );
     --slide-row-bar: light-dark(var(--slide-bar), transparent);
     --slide-row-rule: light-dark(transparent, var(--slide-surface-border));
+
+    /* What the screen draws in the accent: the art, the cursor, and the cells. A
+     * dark accent is lifted, because a tube glows. */
     --slide-tube: var(--slide-accent-fill);
     --slide-hole: color-mix(
       in oklab,
@@ -103,11 +106,16 @@
     );
     --slide-bleed-start: var(--slide-padding-block);
     --slide-bleed-end: 0rem;
+
+    /* The pictures, as masks. Three are a grid of cells in five sizes: a mountain,
+     * a chain of them, and the trace of a voice. The other two are one strip of
+     * cells that grow along it, for an edge that dissolves. */
     --slide-cells-range: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 45'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m67 16h2v1h-2zm1 1h2v1h-2zm-2 1h3v1h-3zm1 1h1v1h-1zm2 0h3v1h-3zm-2 1h1v1h-1zm2 0h1v1h-1zm-1 1h2v1h-2zm5 0h1v1h-1zm2 0h1v1h-1zm-11 1h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm-10 1h3v1h-3zm4 0h4v1h-4zm5 0h1v1h-1zm5 0h1v1h-1zm-23 1h2v1h-2zm8 0h3v1h-3zm4 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm-23 1h2v1h-2zm7 0h1v1h-1zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm-16 1h1v1h-1zm6 0h1v1h-1zm4 0h2v1h-2zm5 0h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm-29 1h1v1h-1zm6 0h3v1h-3zm8 0h2v1h-2zm3 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h3v1h-3zm-29 1h1v1h-1zm6 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm10 0h1v1h-1zm2 0h2v1h-2zm-30 1h1v1h-1zm7 0h2v1h-2zm6 0h7v1h-7zm8 0h1v1h-1zm8 0h2v1h-2zm-24 1h1v1h-1zm2 0h10v1h-10zm19 0h7v1h-7zm-19 1h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm10 0h2v1h-2zm3 0h2v1h-2zm-21 1h2v1h-2zm17 0h2v1h-2zm5 0h1v1h-1zm-26 1h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm8 0h1v1h-1zm6 0h2v1h-2zm3 0h2v1h-2zm3 0h1v1h-1zm-28 1h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm6 0h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-44 1h3v1h-3zm16 0h1v1h-1zm2 0h4v1h-4zm5 0h1v1h-1zm7 0h1v1h-1zm6 0h6v1h-6zm-70 1h2v1h-2zm14 0h2v1h-2zm5 0h3v1h-3zm6 0h2v1h-2zm8 0h3v1h-3zm8 0h1v1h-1zm6 0h3v1h-3zm4 0h2v1h-2zm5 0h2v1h-2zm11 0h3v1h-3zm4 0h3v1h-3zm6 0h1v1h-1zm-75 1h1v1h-1zm14 0h1v1h-1zm3 0h2v1h-2zm5 0h3v1h-3zm9 0h2v1h-2zm7 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h4v1h-4zm5 0h2v1h-2zm9 0h1v1h-1zm2 0h3v1h-3zm6 0h2v1h-2zm-71 1h2v1h-2zm8 0h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm10 0h1v1h-1zm12 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm10 0h1v1h-1zm2 0h2v1h-2zm6 0h1v1h-1zm-71 1h2v1h-2zm7 0h1v1h-1zm7 0h2v1h-2zm27 0h1v1h-1zm6 0h1v1h-1zm17 0h2v1h-2zm5 0h1v1h-1zm7 0h2v1h-2zm-78 1h1v1h-1zm2 0h1v1h-1zm4 0h3v1h-3zm8 0h2v1h-2zm14 0h1v1h-1zm13 0h3v1h-3zm21 0h8v1h-8zm9 0h1v1h-1zm7 0h1v1h-1zm-72 1h1v1h-1zm5 0h3v1h-3zm14 0h1v1h-1zm2 0h1v1h-1zm14 0h1v1h-1zm20 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm-55 1h2v1h-2zm14 0h3v1h-3zm17 0h2v1h-2zm3 0h1v1h-1zm8 0h3v1h-3zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm9 0h2v1h-2zm-69 1h2v1h-2zm15 0h2v1h-2zm5 0h1v1h-1zm12 0h3v1h-3zm22 0h2v1h-2zm3 0h3v1h-3zm12 0h1v1h-1zm-72 1h1v1h-1zm2 0h1v1h-1zm16 0h1v1h-1zm2 0h4v1h-4zm14 0h2v1h-2zm12 0h1v1h-1zm2 0h3v1h-3zm8 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm12 0h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m66 14h1v1h-1zm1 1h1v1h-1zm-1 2h1v1h-1zm-2 1h2v1h-2zm5 0h2v1h-2zm-6 1h4v1h-4zm5 0h1v1h-1zm-6 1h5v1h-5zm9 0h2v1h-2zm4 0h1v1h-1zm-14 1h1v1h-1zm4 0h2v1h-2zm5 0h3v1h-3zm-16 1h1v1h-1zm9 0h1v1h-1zm6 0h1v1h-1zm6 0h2v1h-2zm-13 1h1v1h-1zm4 0h1v1h-1zm9 0h2v1h-2zm-15 1h2v1h-2zm5 0h1v1h-1zm-6 1h2v1h-2zm3 0h3v1h-3zm12 0h1v1h-1zm2 0h2v1h-2zm-27 1h1v1h-1zm3 0h1v1h-1zm3 0h5v1h-5zm6 0h3v1h-3zm12 0h2v1h-2zm4 0h1v1h-1zm-23 1h1v1h-1zm4 0h2v1h-2zm3 0h2v1h-2zm15 0h1v1h-1zm-29 1h1v1h-1zm10 0h2v1h-2zm3 0h1v1h-1zm14 0h1v1h-1zm5 0h1v1h-1zm-33 1h1v1h-1zm7 0h1v1h-1zm3 0h4v1h-4zm17 0h2v1h-2zm5 0h2v1h-2zm-34 1h3v1h-3zm7 0h1v1h-1zm2 0h1v1h-1zm12 0h1v1h-1zm7 0h1v1h-1zm-29 1h3v1h-3zm6 0h5v1h-5zm12 0h1v1h-1zm10 0h4v1h-4zm-30 1h4v1h-4zm7 0h6v1h-6zm11 0h3v1h-3zm6 0h1v1h-1zm4 0h5v1h-5zm-35 1h1v1h-1zm6 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm7 0h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm7 0h1v1h-1zm-44 1h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm17 0h2v1h-2zm3 0h2v1h-2zm8 0h1v1h-1zm-44 1h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm3 0h1v1h-1zm12 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm9 0h2v1h-2zm-78 1h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm8 0h1v1h-1zm3 0h1v1h-1zm8 0h1v1h-1zm12 0h1v1h-1zm4 0h1v1h-1zm5 0h2v1h-2zm5 0h1v1h-1zm11 0h6v1h-6zm9 0h1v1h-1zm-70 1h2v1h-2zm4 0h1v1h-1zm6 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm11 0h1v1h-1zm3 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm7 0h1v1h-1zm-78 1h1v1h-1zm3 0h2v1h-2zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm3 0h2v1h-2zm7 0h2v1h-2zm5 0h4v1h-4zm11 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm5 0h4v1h-4zm9 0h2v1h-2zm-71 1h2v1h-2zm3 0h2v1h-2zm14 0h2v1h-2zm5 0h3v1h-3zm4 0h1v1h-1zm8 0h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm11 0h2v1h-2zm5 0h3v1h-3zm4 0h1v1h-1zm-71 1h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h2v1h-2zm3 0h2v1h-2zm12 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm11 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm18 0h1v1h-1zm-79 1h2v1h-2zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm15 0h1v1h-1zm2 0h1v1h-1zm13 0h2v1h-2zm3 0h5v1h-5zm10 0h4v1h-4zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h2v1h-2zm-78 1h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm19 0h2v1h-2zm3 0h3v1h-3zm8 0h3v1h-3zm5 0h1v1h-1zm15 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm-67 1h2v1h-2zm16 0h1v1h-1zm3 0h3v1h-3zm4 0h2v1h-2zm7 0h4v1h-4zm15 0h2v1h-2zm3 0h8v1h-8zm22 0h1v1h-1zm-72 1h1v1h-1zm2 0h1v1h-1zm15 0h1v1h-1zm3 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h6v1h-6zm16 0h1v1h-1zm3 0h1v1h-1zm4 0h2v1h-2zm19 0h2v1h-2z'/%3E%3Cpath fill='url(%23c)' d='M0 0m66 16h1v1h-1zm-1 1h1v1h-1zm-3 4h3v1h-3zm-2 1h3v1h-3zm14 0h1v1h-1zm-20 1h1v1h-1zm7 0h1v1h-1zm13 1h1v1h-1zm-26 1h1v1h-1zm5 0h1v1h-1zm3 0h1v1h-1zm17 0h1v1h-1zm5 0h1v1h-1zm-30 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm19 0h1v1h-1zm-25 1h2v1h-2zm3 0h4v1h-4zm10 0h1v1h-1zm11 0h4v1h-4zm-25 1h1v1h-1zm3 0h2v1h-2zm3 0h2v1h-2zm7 0h1v1h-1zm11 0h4v1h-4zm-25 1h1v1h-1zm6 0h2v1h-2zm20 0h2v1h-2zm-21 1h1v1h-1zm20 0h2v1h-2zm-28 1h1v1h-1zm18 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm-22 1h1v1h-1zm17 0h1v1h-1zm2 0h3v1h-3zm-33 1h1v1h-1zm9 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm20 0h1v1h-1zm-39 1h3v1h-3zm4 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm15 0h1v1h-1zm5 0h1v1h-1zm-38 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm2 0h6v1h-6zm20 0h1v1h-1zm5 0h1v1h-1zm-64 1h2v1h-2zm5 0h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm5 0h1v1h-1zm7 0h1v1h-1zm2 0h2v1h-2zm11 0h3v1h-3zm18 0h1v1h-1zm18 0h1v1h-1zm-79 1h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm6 0h1v1h-1zm7 0h2v1h-2zm8 0h2v1h-2zm4 0h2v1h-2zm17 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm7 0h1v1h-1zm7 0h1v1h-1zm-78 1h1v1h-1zm6 0h3v1h-3zm7 0h2v1h-2zm25 0h3v1h-3zm20 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm-63 1h1v1h-1zm4 0h3v1h-3zm8 0h3v1h-3zm7 0h1v1h-1zm7 0h3v1h-3zm6 0h1v1h-1zm5 0h3v1h-3zm9 0h1v1h-1zm7 0h1v1h-1zm4 0h6v1h-6zm20 0h1v1h-1zm-66 1h1v1h-1zm14 0h1v1h-1zm6 0h1v1h-1zm3 0h3v1h-3zm4 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm3 0h5v1h-5zm20 0h2v1h-2zm-74 1h1v1h-1zm6 0h1v1h-1zm20 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm19 0h1v1h-1zm3 0h1v1h-1zm16 0h3v1h-3zm-69 1h1v1h-1zm12 0h1v1h-1zm4 0h2v1h-2zm7 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm19 0h3v1h-3zm18 0h1v1h-1zm2 0h3v1h-3zm-70 1h2v1h-2zm16 0h2v1h-2zm11 0h2v1h-2zm3 0h2v1h-2zm15 0h2v1h-2zm4 0h1v1h-1zm19 0h1v1h-1zm2 0h2v1h-2zm-66 1h2v1h-2zm11 0h2v1h-2zm3 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm15 0h2v1h-2zm3 0h1v1h-1zm8 0h3v1h-3zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2z'/%3E%3Cpath fill='url(%23d)' d='M0 0m66 15h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-3 5h1v1h-1zm13 0h2v1h-2zm-20 1h1v1h-1zm6 0h1v1h-1zm14 0h1v1h-1zm-21 1h1v1h-1zm6 0h1v1h-1zm-7 3h1v1h-1zm-3 1h3v1h-3zm21 0h2v1h-2zm-22 1h3v1h-3zm17 0h1v1h-1zm5 0h1v1h-1zm-22 1h2v1h-2zm16 0h2v1h-2zm-17 1h1v1h-1zm16 0h2v1h-2zm-17 1h1v1h-1zm16 0h4v1h-4zm-21 1h1v1h-1zm20 0h4v1h-4zm-30 1h1v1h-1zm2 0h2v1h-2zm29 0h2v1h-2zm-51 1h2v1h-2zm14 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm9 0h1v1h-1zm20 0h1v1h-1zm16 0h2v1h-2zm-68 1h1v1h-1zm20 0h3v1h-3zm31 0h1v1h-1zm16 0h1v1h-1zm2 0h1v1h-1zm-50 1h3v1h-3zm10 0h1v1h-1zm37 0h1v1h-1zm2 0h2v1h-2zm-53 1h1v1h-1zm12 0h2v1h-2zm5 0h1v1h-1zm11 0h1v1h-1zm3 0h1v1h-1zm22 0h1v1h-1zm-56 1h4v1h-4zm17 0h1v1h-1zm13 0h1v1h-1zm24 0h2v1h-2zm-55 1h3v1h-3zm4 0h1v1h-1zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm21 0h2v1h-2zm16 0h2v1h-2zm-70 1h2v1h-2zm4 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm4 0h2v1h-2zm22 0h1v1h-1zm-71 1h3v1h-3zm14 0h3v1h-3zm4 0h2v1h-2zm15 0h1v1h-1zm15 0h1v1h-1zm22 0h2v1h-2zm3 0h1v1h-1zm-74 1h3v1h-3zm4 0h1v1h-1zm10 0h6v1h-6zm33 0h1v1h-1zm24 0h1v1h-1zm2 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m72 25h1v1h-1zm-26 6h1v1h-1zm22 0h1v1h-1zm-23 1h1v1h-1zm-1 1h1v1h-1zm-5 2h2v1h-2zm20 0h2v1h-2zm18 0h1v1h-1zm-39 1h2v1h-2zm21 0h1v1h-1zm-36 1h1v1h-1zm14 0h2v1h-2zm21 0h1v1h-1zm18 0h1v1h-1zm-55 1h3v1h-3zm14 0h2v1h-2zm16 0h1v1h-1zm6 0h1v1h-1zm18 0h1v1h-1zm-57 1h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm16 0h1v1h-1zm6 0h1v1h-1zm17 0h3v1h-3zm-69 1h1v1h-1zm12 0h4v1h-4zm16 0h2v1h-2zm16 0h2v1h-2zm3 0h1v1h-1zm21 0h2v1h-2zm-69 1h2v1h-2zm11 0h5v1h-5zm8 0h1v1h-1zm25 0h5v1h-5zm24 0h2v1h-2zm-70 1h2v1h-2zm12 0h4v1h-4zm32 0h1v1h-1zm2 0h3v1h-3zm23 0h2v1h-2zm-70 1h1v1h-1zm4 0h1v1h-1zm7 0h4v1h-4zm7 0h1v1h-1zm26 0h5v1h-5zm25 0h2v1h-2zm-66 1h1v1h-1zm8 0h3v1h-3zm32 0h4v1h-4zm25 0h2v1h-2z'/%3E%3C/svg%3E");
     --slide-cells-ridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 18'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m61 5h1v1h-1zm0 2h3v1h-3zm0 1h1v1h-1zm2 0h1v1h-1zm-52 1h1v1h-1zm13 0h2v1h-2zm37 0h1v1h-1zm-36 1h1v1h-1zm19 0h1v1h-1zm17 0h5v1h-5zm-34 1h2v1h-2zm34 0h2v1h-2zm3 0h2v1h-2zm-64 1h1v1h-1zm12 0h2v1h-2zm12 0h2v1h-2zm3 0h2v1h-2zm19 0h2v1h-2zm14 0h2v1h-2zm3 0h2v1h-2zm12 0h2v1h-2zm-72 1h2v1h-2zm8 0h2v1h-2zm13 0h1v1h-1zm2 0h2v1h-2zm19 0h3v1h-3zm14 0h2v1h-2zm3 0h2v1h-2zm3 0h4v1h-4zm10 0h1v1h-1zm-71 1h1v1h-1zm7 0h2v1h-2zm11 0h2v1h-2zm3 0h2v1h-2zm3 0h1v1h-1zm17 0h2v1h-2zm13 0h6v1h-6zm7 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm-78 1h1v1h-1zm11 0h1v1h-1zm2 0h3v1h-3zm8 0h7v1h-7zm23 0h2v1h-2zm5 0h1v1h-1zm10 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm11 0h1v1h-1zm2 0h2v1h-2zm-66 1h1v1h-1zm2 0h2v1h-2zm7 0h3v1h-3zm4 0h2v1h-2zm9 0h2v1h-2zm9 0h1v1h-1zm2 0h4v1h-4zm10 0h3v1h-3zm5 0h3v1h-3zm4 0h1v1h-1zm2 0h3v1h-3zm10 0h1v1h-1zm2 0h1v1h-1zm-74 1h1v1h-1zm2 0h1v1h-1zm7 0h2v1h-2zm7 0h1v1h-1zm4 0h2v1h-2zm10 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm6 0h1v1h-1zm2 0h5v1h-5zm13 0h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m61 6h2v1h-2zm-37 2h2v1h-2zm36 0h1v1h-1zm-34 1h1v1h-1zm18 0h1v1h-1zm15 0h2v1h-2zm3 0h3v1h-3zm-51 1h1v1h-1zm11 0h2v1h-2zm4 0h2v1h-2zm19 0h1v1h-1zm13 0h3v1h-3zm-58 1h3v1h-3zm11 0h1v1h-1zm10 0h6v1h-6zm23 0h2v1h-2zm13 0h3v1h-3zm9 0h1v1h-1zm9 0h1v1h-1zm-73 1h2v1h-2zm9 0h1v1h-1zm9 0h3v1h-3zm9 0h1v1h-1zm15 0h2v1h-2zm10 0h3v1h-3zm4 0h2v1h-2zm7 0h3v1h-3zm-63 1h1v1h-1zm11 0h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1zm5 0h3v1h-3zm5 0h1v1h-1zm11 0h1v1h-1zm4 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm7 0h1v1h-1zm12 0h1v1h-1zm-76 1h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm5 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm16 0h1v1h-1zm4 0h3v1h-3zm7 0h1v1h-1zm3 0h1v1h-1zm11 0h2v1h-2zm4 0h1v1h-1zm2 0h4v1h-4zm-71 1h1v1h-1zm6 0h1v1h-1zm3 0h1v1h-1zm7 0h2v1h-2zm14 0h5v1h-5zm8 0h3v1h-3zm5 0h3v1h-3zm9 0h4v1h-4zm5 0h1v1h-1zm6 0h3v1h-3zm10 0h1v1h-1zm3 0h1v1h-1zm-75 1h3v1h-3zm6 0h1v1h-1zm5 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm12 0h2v1h-2zm5 0h2v1h-2zm3 0h1v1h-1zm31 0h1v1h-1zm-70 1h1v1h-1zm5 0h2v1h-2zm5 0h5v1h-5zm6 0h3v1h-3zm14 0h2v1h-2zm3 0h5v1h-5zm6 0h1v1h-1zm10 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm14 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1z'/%3E%3Cpath fill='url(%23c)' d='M0 0m60 6h1v1h-1zm-36 1h1v1h-1zm-24 1h1v1h-1zm59 0h1v1h-1zm-36 1h1v1h-1zm35 0h1v1h-1zm-58 1h2v1h-2zm10 0h1v1h-1zm11 0h1v1h-1zm35 0h2v1h-2zm-44 1h1v1h-1zm8 0h1v1h-1zm23 0h1v1h-1zm3 0h1v1h-1zm9 0h2v1h-2zm5 0h1v1h-1zm-59 1h1v1h-1zm18 0h1v1h-1zm4 0h1v1h-1zm17 0h4v1h-4zm17 0h1v1h-1zm17 0h1v1h-1zm-74 1h2v1h-2zm10 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm12 0h2v1h-2zm18 0h2v1h-2zm4 0h1v1h-1zm-69 1h2v1h-2zm9 0h1v1h-1zm2 0h1v1h-1zm14 0h3v1h-3zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm13 0h2v1h-2zm18 0h1v1h-1zm-68 1h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm6 0h3v1h-3zm38 0h1v1h-1zm16 0h5v1h-5zm-67 1h1v1h-1zm4 0h3v1h-3zm10 0h1v1h-1zm15 0h1v1h-1zm5 0h3v1h-3zm16 0h1v1h-1zm4 0h2v1h-2zm11 0h6v1h-6zm10 0h2v1h-2zm-72 1h3v1h-3zm25 0h2v1h-2zm5 0h1v1h-1zm6 0h1v1h-1zm10 0h1v1h-1zm4 0h3v1h-3zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1z'/%3E%3Cpath fill='url(%23d)' d='M0 0m59 7h2v1h-2zm-36 1h1v1h-1zm35 0h1v1h-1zm-58 1h2v1h-2zm21 0h2v1h-2zm36 0h1v1h-1zm-37 1h1v1h-1zm22 0h2v1h-2zm32 0h1v1h-1zm-65 1h1v1h-1zm10 0h1v1h-1zm22 0h2v1h-2zm-31 1h1v1h-1zm63 0h1v1h-1zm-64 1h1v1h-1zm23 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm19 0h1v1h-1zm-42 1h3v1h-3zm9 0h1v1h-1zm2 0h1v1h-1zm11 0h2v1h-2zm18 0h2v1h-2zm-66 1h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm2 0h1v1h-1zm7 0h3v1h-3zm13 0h1v1h-1zm2 0h1v1h-1zm16 0h1v1h-1zm-41 1h1v1h-1zm2 0h2v1h-2zm22 0h1v1h-1zm-23 1h2v1h-2zm22 0h1v1h-1zm17 0h1v1h-1zm2 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m43 9h1v1h-1zm-33 2h1v1h-1zm63 0h2v1h-2zm-64 1h1v1h-1zm23 0h1v1h-1zm21 0h1v1h-1zm19 0h1v1h-1zm-64 1h1v1h-1zm23 0h1v1h-1zm21 0h1v1h-1zm19 0h1v1h-1zm-64 1h1v1h-1zm22 0h1v1h-1zm22 0h1v1h-1zm-50 1h2v1h-2zm27 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm18 0h1v1h-1zm2 0h1v1h-1zm-52 1h3v1h-3zm27 0h1v1h-1zm2 0h1v1h-1zm19 0h4v1h-4zm-48 1h3v1h-3zm25 0h4v1h-4zm22 0h4v1h-4zm30 0h1v1h-1z'/%3E%3C/svg%3E");
     --slide-cells-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 45'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m51 5h1v1h-1zm3 1h1v1h-1zm-1 1h1v1h-1zm-10 1h2v1h-2zm7 0h1v1h-1zm-3 1h1v1h-1zm8 0h1v1h-1zm-9 1h1v1h-1zm6 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-17 1h1v1h-1zm14 0h1v1h-1zm-40 1h1v1h-1zm17 0h1v1h-1zm12 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm4 0h1v1h-1zm-5 1h1v1h-1zm6 0h1v1h-1zm-49 1h1v1h-1zm13 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm-40 1h1v1h-1zm-4 1h1v1h-1zm3 0h1v1h-1zm46 0h1v1h-1zm3 1h1v1h-1zm6 0h1v1h-1zm-65 1h1v1h-1zm-10 2h1v1h-1zm2 0h1v1h-1zm-2 4h1v1h-1zm2 0h1v1h-1zm8 2h1v1h-1zm59 1h1v1h-1zm6 0h1v1h-1zm-58 1h1v1h-1zm3 0h1v1h-1zm46 0h1v1h-1zm-45 1h1v1h-1zm-5 1h1v1h-1zm13 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm-2 1h1v1h-1zm6 0h1v1h-1zm-50 1h1v1h-1zm17 0h1v1h-1zm12 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm4 0h1v1h-1zm-23 1h1v1h-1zm14 0h1v1h-1zm-13 1h1v1h-1zm6 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-15 1h1v1h-1zm8 0h1v1h-1zm-12 1h2v1h-2zm7 0h1v1h-1zm3 1h1v1h-1zm1 1h1v1h-1zm-3 1h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m54 5h1v1h-1zm-3 1h1v1h-1zm10 0h1v1h-1zm-17 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm2 0h2v1h-2zm8 0h1v1h-1zm-18 1h2v1h-2zm7 0h4v1h-4zm8 0h1v1h-1zm2 0h3v1h-3zm-17 1h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm-10 1h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-31 1h1v1h-1zm8 0h2v1h-2zm4 0h2v1h-2zm3 0h1v1h-1zm5 0h4v1h-4zm5 0h1v1h-1zm-43 1h1v1h-1zm7 0h1v1h-1zm10 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm8 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm-45 1h1v1h-1zm7 0h2v1h-2zm10 0h1v1h-1zm5 0h1v1h-1zm7 0h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm4 0h3v1h-3zm4 0h1v1h-1zm-55 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h3v1h-3zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm2 0h2v1h-2zm-55 1h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm6 0h1v1h-1zm-60 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm40 0h2v1h-2zm3 0h1v1h-1zm-69 1h1v1h-1zm2 0h3v1h-3zm17 0h1v1h-1zm45 0h2v1h-2zm3 0h3v1h-3zm-74 1h1v1h-1zm6 0h1v1h-1zm-5 1h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-4 4h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-5 1h1v1h-1zm6 0h1v1h-1zm1 1h1v1h-1zm2 0h3v1h-3zm17 0h1v1h-1zm45 0h2v1h-2zm3 0h3v1h-3zm-64 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm40 0h2v1h-2zm3 0h1v1h-1zm-62 1h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm6 0h1v1h-1zm-56 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h3v1h-3zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm2 0h2v1h-2zm-52 1h1v1h-1zm7 0h2v1h-2zm10 0h1v1h-1zm5 0h1v1h-1zm7 0h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm4 0h3v1h-3zm4 0h1v1h-1zm-52 1h1v1h-1zm7 0h1v1h-1zm10 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm8 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm-27 1h1v1h-1zm8 0h2v1h-2zm4 0h2v1h-2zm3 0h1v1h-1zm5 0h4v1h-4zm5 0h1v1h-1zm-19 1h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-25 1h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm-10 1h2v1h-2zm7 0h4v1h-4zm8 0h1v1h-1zm2 0h3v1h-3zm-9 1h1v1h-1zm2 0h2v1h-2zm8 0h1v1h-1zm-17 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm10 0h1v1h-1zm-7 1h1v1h-1z'/%3E%3Cpath fill='url(%23c)' d='M0 0m54 9h1v1h-1zm-3 1h1v1h-1zm10 0h1v1h-1zm-17 1h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm7 0h1v1h-1zm-18 1h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-18 1h1v1h-1zm3 0h2v1h-2zm4 0h4v1h-4zm5 0h1v1h-1zm3 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-31 1h1v1h-1zm6 0h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm3 0h4v1h-4zm5 0h1v1h-1zm-43 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm4 0h1v1h-1zm-49 1h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm4 0h3v1h-3zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-55 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h4v1h-4zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm-54 1h4v1h-4zm5 0h5v1h-5zm10 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm-70 1h3v1h-3zm4 0h3v1h-3zm18 0h1v1h-1zm42 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm-78 1h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm-14 1h1v1h-1zm0 2h1v1h-1zm1 1h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm-5 1h3v1h-3zm4 0h3v1h-3zm18 0h1v1h-1zm42 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm-64 1h4v1h-4zm5 0h5v1h-5zm10 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm-63 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h4v1h-4zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm-50 1h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm4 0h3v1h-3zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-52 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm4 0h1v1h-1zm-31 1h1v1h-1zm6 0h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm3 0h4v1h-4zm5 0h1v1h-1zm-19 1h1v1h-1zm3 0h2v1h-2zm4 0h4v1h-4zm5 0h1v1h-1zm3 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-25 1h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-17 1h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm10 0h1v1h-1zm-7 1h1v1h-1z'/%3E%3Cpath fill='url(%23d)' d='M0 0m44 13h1v1h-1zm10 0h1v1h-1zm-3 1h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm-18 1h2v1h-2zm3 0h1v1h-1zm4 0h5v1h-5zm8 0h1v1h-1zm2 0h3v1h-3zm-17 1h3v1h-3zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h3v1h-3zm6 0h3v1h-3zm-40 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm6 0h2v1h-2zm3 0h5v1h-5zm6 0h3v1h-3zm4 0h8v1h-8zm9 0h1v1h-1zm4 0h1v1h-1zm-49 1h1v1h-1zm6 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm3 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-59 1h1v1h-1zm4 0h4v1h-4zm5 0h5v1h-5zm6 0h4v1h-4zm5 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm8 0h1v1h-1zm4 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm7 0h1v1h-1zm2 0h1v1h-1zm-69 1h1v1h-1zm2 0h3v1h-3zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h8v1h-8zm-71 1h1v1h-1zm2 0h5v1h-5zm-2 2h1v1h-1zm2 0h5v1h-5zm6 1h1v1h-1zm2 0h3v1h-3zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h8v1h-8zm-60 1h1v1h-1zm4 0h4v1h-4zm5 0h5v1h-5zm6 0h4v1h-4zm5 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm8 0h1v1h-1zm4 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm7 0h1v1h-1zm2 0h1v1h-1zm-59 1h1v1h-1zm6 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm3 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-52 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm6 0h2v1h-2zm3 0h5v1h-5zm6 0h3v1h-3zm4 0h8v1h-8zm9 0h1v1h-1zm4 0h1v1h-1zm-25 1h3v1h-3zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h3v1h-3zm6 0h3v1h-3zm-16 1h2v1h-2zm3 0h1v1h-1zm4 0h5v1h-5zm8 0h1v1h-1zm2 0h3v1h-3zm-9 1h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm-17 1h1v1h-1zm10 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m44 17h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1zm-11 1h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-41 1h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm6 0h3v1h-3zm4 0h3v1h-3zm4 0h7v1h-7zm8 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm-51 1h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h7v1h-7zm8 0h7v1h-7zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-69 1h1v1h-1zm6 0h72v1h-72zm-8 1h80v1h-80zm2 1h1v1h-1zm6 0h72v1h-72zm9 1h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h7v1h-7zm8 0h7v1h-7zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-51 1h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm6 0h3v1h-3zm4 0h3v1h-3zm4 0h7v1h-7zm8 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm-25 1h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-17 1h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1z'/%3E%3C/svg%3E");
     --slide-cells-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 1'%3E%3Cpath d='M.428 .428h.144v.144h-.144zM1.403 .403h.194v.194h-.194zM2.375 .375h.25v.25h-.25zM3.346 .346h.309v.309h-.309zM4.315 .315h.37v.37h-.37zM5.283 .283h.434v.434h-.434zM6.25 .25h.499v.499h-.499zM7.217 .217h.566v.566h-.566zM8.183 .183h.634v.634h-.634zM9.148 .148h.703v.703h-.703zM10.113 .113h.774v.774h-.774zM11.078 .078h.845v.845h-.845zM12.041 .041h.917v.917h-.917zM13.005 .005h.99v.99h-.99z'/%3E%3C/svg%3E");
     --slide-cells-rise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 12'%3E%3Cpath d='M.426 .426h.149v.149h-.149zM.396 1.396h.209v.209h-.209zM.362 2.362h.275v.275h-.275zM.327 3.327h.345v.345h-.345zM.291 4.291h.419v.419h-.419zM.253 5.253h.495v.495h-.495zM.214 6.214h.573v.573h-.573zM.174 7.174h.652v.652h-.652zM.133 8.133h.734v.734h-.734zM.092 9.092h.816v.816h-.816zM.05 10.05h.9v.9h-.9zM.007 11.007h.986v.986h-.986z'/%3E%3C/svg%3E");
+
     &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
     &:where([data-slide-color-mode="dark"]) {
       --background: oklch(0.15 0.016 155);
@@ -141,9 +149,10 @@
       --slide-art-strength: 100%;
     }
 
-    /* A deck's own accent tints the whole display. */
+    /* A deck's own accent tints the whole display. :where() keeps this under the
+     * accent background, which sets the same colors. */
 
-    &[data-slide-accent="custom"] {
+    &:where([data-slide-accent="custom"]) {
       --background: light-dark(
         oklch(from var(--primary) 0.985 min(c, 0.006) h),
         oklch(from var(--primary) 0.15 min(c, 0.016) h)
@@ -177,17 +186,16 @@
       );
     }
 
-    &[data-slide-accent="custom"]:where(.dark, .dark *):where(
+    &:where([data-slide-accent="custom"]):where(.dark, .dark *):where(
       :not([data-slide-color-mode="light"])
     ),
-    &[data-slide-accent="custom"]:where([data-slide-color-mode="dark"]) {
+    &:where([data-slide-accent="custom"]):where(
+      [data-slide-color-mode="dark"]
+    ) {
       --slide-halo: 0 0 0.22em oklch(from var(--primary) l c h / 50%);
     }
-    /* What the screen draws in the accent: the art, the cursor, and the cells. A
-   * dark accent is lifted, because a tube glows. */
-
     /* The printed bars. Behind running text they fade, and a block with rows
-   * prints them as its rows. */
+     * prints them as its rows. */
 
     &:has([data-slide-header]) {
       --slide-bleed-start: var(--slide-header-space);
@@ -224,8 +232,8 @@
     }
 
     /* The screen. Light mode is a printout: bars four cells tall, and a strip with
- * feed holes down each side. Dark mode is a tube that falls off toward its
- * corners. */
+     * feed holes down each side. Dark mode is a tube that falls off toward its
+     * corners. */
 
     .slide-background {
       background-color: var(--background);
@@ -317,8 +325,8 @@
     }
 
     /* The accent field is the whole screen in reverse video. The frame's ink is
- * remapped one level down, because remapping --primary on the element that
- * reads it for the field would paint the field in its own ink. */
+     * remapped one level down, because remapping --primary on the element that
+     * reads it for the field would paint the field in its own ink. */
 
     &[data-slide-background="accent"] {
       --slide-art-color: var(--slide-accent-ink);
@@ -362,8 +370,8 @@
     }
 
     /* The art: a field of cells, dense where the light falls and sparse in the shade.
- * It takes the height the words leave, so a headline of any length stands clear
- * of it, and both offsets land on whole cells. */
+     * It takes the height the words leave, so a headline of any length stands clear
+     * of it, and both offsets land on whole cells. */
 
     [data-slide-hero]::after,
     [data-slide-breaker]::after,
@@ -396,7 +404,7 @@
     }
 
     /* A section break runs a chain of them from edge to edge, and so does a slide
- * with a rail over its right side. */
+     * with a rail over its right side. */
 
     :is(
       [data-slide-breaker],
@@ -491,7 +499,7 @@
     }
 
     /* With the art off, the type drops to the foot of the screen and the credits
- * turn into the status line. */
+     * turn into the status line. */
 
     &[data-slide-art="off"]
       :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
@@ -515,7 +523,7 @@
     }
 
     /* Content slides. The title is a bar in reverse video across the screen, and its
- * far end breaks up into cells. */
+     * far end breaks up into cells. */
 
     [data-slide-content] {
       gap: 2rem;
@@ -561,7 +569,7 @@
     }
 
     /* Panes. A figure, a card, and a column are each a window with its name in the
- * strip along the top. */
+     * strip along the top. */
 
     [data-stat-item],
     [data-slide-card],
@@ -601,7 +609,7 @@
     }
 
     /* Figures. The first takes the width of the screen and the rest share the row
- * under it. Two take a row each. */
+     * under it. Two take a row each. */
 
     [data-stat-grid] {
       grid-template-rows: minmax(0, 5fr) minmax(0, 3fr);
@@ -769,17 +777,13 @@
 
     [data-slide-card]::after,
     [data-slide-column]::after {
-      pointer-events: none;
-      content: "";
-      background-color: var(--slide-pane-cells, var(--slide-surface-border));
-    }
-
-    [data-slide-card]::after,
-    [data-slide-column]::after {
       flex: 1;
       min-height: 0;
       max-height: 18rem;
       margin-block-start: auto;
+      pointer-events: none;
+      content: "";
+      background-color: var(--slide-pane-cells, var(--slide-surface-border));
       mask:
         var(--slide-cells-rise) 0 100% / var(--slide-cell) 18rem round no-repeat,
         linear-gradient(#000 0 0) 0 100% / 100%
@@ -832,7 +836,7 @@
     }
 
     /* A timeline is a column of cells for each milestone: solid once it has landed,
- * and a grid of points until then. */
+     * and a grid of points until then. */
 
     [data-slide-timeline] {
       grid-template-rows: auto auto auto minmax(0, 1fr);
@@ -1035,7 +1039,7 @@
     }
 
     /* One fill behind the row, because a fill per cell leaves a hairline between
- * columns on a scaled canvas. */
+     * columns on a scaled canvas. */
 
     [data-slide-log] {
       grid-auto-rows: minmax(0, 1fr);
@@ -1194,9 +1198,6 @@
 
     [data-slide-split] {
       --slide-code-size: 2.25rem;
-    }
-
-    [data-slide-split] {
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
       gap: 3rem;
     }
@@ -1278,7 +1279,7 @@
     }
 
     /* Code runs on a tube in both modes. The layer on top puts every syntax color in
- * the one color the tube has, and keeps how light each is. */
+     * the one color the tube has, and keeps how light each is. */
 
     [data-slide-code] {
       --foreground: oklch(from var(--primary) 0.93 min(c, 0.06) h);
@@ -1336,9 +1337,5 @@
     [data-slide-media]:not(:has(> [data-slide-media-item])) {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
     }
-
-    /* The pictures, as masks. Three are a grid of cells in five sizes: a mountain,
- * a chain of them, and the trace of a voice. The other two are one strip of cells that grow along
- * it, for an edge that dissolves. */
   }
 }

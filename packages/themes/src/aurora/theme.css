@@ -102,6 +102,7 @@
     --aurora-offset: 0px;
     --aurora-horizon: 0px;
     --aurora-foot: var(--slide-footer-space);
+
     &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
     &:where([data-slide-color-mode="dark"]) {
       --background: oklch(0.165 0.022 220);
@@ -174,16 +175,18 @@
     }
 
     [data-stat-value] {
+      margin-block-end: 0.05em;
       font-weight: 300;
+      line-height: 0.8;
       letter-spacing: -0.045em;
     }
 
     /*
- * The landscape. Two images of the same three ridgelines, both used as masks so
- * the theme colors them: the silhouettes, which let more of the sky through the
- * farther they are, and the light on their crests. They stand on
- * --aurora-horizon, the height of the flat ground along the bottom edge.
- */
+     * The landscape. Two images of the same three ridgelines, both used as masks so
+     * the theme colors them: the silhouettes, which let more of the sky through the
+     * farther they are, and the light on their crests. They stand on
+     * --aurora-horizon, the height of the flat ground along the bottom edge.
+     */
 
     .slide-background {
       background-color: var(--background);
@@ -274,15 +277,15 @@
     }
 
     /*
- * The three variants with a motion field: hero, breaker, and statement.
- *
- * The light rises from the bottom edge, highest toward the right. A hero keeps
- * its copy low, so the theme flips the light to the top edge there. A statement
- * can run to several lines, so its light stays lower.
- *
- * ::before paints a still version in the same place and colors, for a browser
- * with no WebGL 2 and for previews.
- */
+     * The three variants with a motion field: hero, breaker, and statement.
+     *
+     * The light rises from the bottom edge, highest toward the right. A hero keeps
+     * its copy low, so the theme flips the light to the top edge there. A statement
+     * can run to several lines, so its light stays lower.
+     *
+     * ::before paints a still version in the same place and colors, for a browser
+     * with no WebGL 2 and for previews.
+     */
 
     .slide-background:is(
       [data-slide-background="hero"],
@@ -380,7 +383,7 @@
     }
 
     /* The header and the counter sit on the field, so they take the ink, and in dark
- * mode the sky darkens toward the edge behind the header. */
+     * mode the sky darkens toward the edge behind the header. */
 
     &:is(
       [data-slide-background="hero"],
@@ -406,7 +409,7 @@
     }
 
     /* Role slides. An opener and a close set the copy low, on the ground. A break
- * and a statement set it high, in the dark of the sky. */
+     * and a statement set it high, in the dark of the sky. */
 
     [data-slide-hero],
     [data-slide-breaker],
@@ -461,7 +464,7 @@
     }
 
     /* A hero with a rail sets the rail in one row along the foot, so the art keeps
- * the upper right. */
+     * the upper right. */
 
     [data-slide-hero]:has([data-slide-rail]) {
       grid-template-rows: minmax(0, 1fr) auto;
@@ -478,16 +481,13 @@
       flex-wrap: wrap;
       gap: 1.5rem 4rem;
       justify-content: space-between;
+      min-block-size: 9rem;
+      padding-block-start: 2rem;
+      border-width: 0;
     }
 
     [data-slide-hero] [data-slide-rail-detail] {
       font-size: var(--slide-body-size);
-    }
-
-    [data-slide-hero] [data-slide-rail] {
-      min-block-size: 9rem;
-      padding-block-start: 2rem;
-      border-width: 0;
     }
 
     &[data-slide-canvas]:has([data-slide-hero] [data-slide-rail]) {
@@ -498,8 +498,8 @@
     }
 
     /* Figures stand on the ground in front of the range. Milestones stand on the
- * horizon, with their words below it. The caption and the milestone take a fixed
- * height, so the range falls in the same place whatever they say. */
+     * horizon, with their words below it. The caption and the milestone take a fixed
+     * height, so the range falls in the same place whatever they say. */
 
     &:has([data-stat-grid]) {
       --aurora-rise: 210px;
@@ -562,11 +562,6 @@
       color: var(--foreground);
     }
 
-    [data-stat-value] {
-      margin-block-end: 0.05em;
-      line-height: 0.8;
-    }
-
     [data-stat-unit] {
       font-weight: 400;
       letter-spacing: -0.02em;
@@ -621,7 +616,7 @@
     }
 
     /* Cards are panes with light rising in them from the foot. The chosen one is lit
- * from edge to edge. */
+     * from edge to edge. */
 
     [data-slide-card],
     [data-slide-panel],
@@ -695,7 +690,7 @@
     }
 
     /* The row is painted as one piece from its first cell, because a browser paints its background cell
- * by cell and leaves seams between them. */
+     * by cell and leaves seams between them. */
 
     [data-slide-card-title] {
       font-size: calc(var(--slide-subheading-size) * 1.25);
@@ -715,14 +710,11 @@
     }
 
     /* Code beside notes. The code takes the height of the slide and steps down as
- * it gets longer. */
-
-    [data-slide-split] {
-      padding-block: 0;
-    }
+     * it gets longer. */
 
     [data-slide-split] {
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      padding-block: 0;
     }
 
     [data-slide-split-main]:has(.shiki) {
@@ -865,7 +857,7 @@
     }
 
     /* Images are shown whole. Beside text the frame takes the proportions of its
- * image, which next/image positions inline. */
+     * image, which next/image positions inline. */
 
     [data-slide-media-frame] {
       background-color: transparent;
@@ -878,8 +870,8 @@
     }
 
     /* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
+     * one level down, because remapping --primary on the element that reads it for
+     * the field would paint the field in its own ink. */
 
     &[data-slide-background="accent"] {
       --slide-motion-color-3: var(--slide-accent-ink);
@@ -896,7 +888,7 @@
     }
 
     /* On a custom accent the ground moves away from the ink. That is toward white on
- * a light accent, where it would not show, so there it is darkened instead. */
+     * a light accent, where it would not show, so there it is darkened instead. */
 
     &[data-slide-background="accent"][data-slide-accent="custom"] {
       --aurora-ground: oklch(
@@ -934,12 +926,9 @@
       );
     }
 
-    /* On the accent the ink is the fill, so what is filled takes the field as its
- * ink. */
-
     /* The amount of artwork. Quiet keeps the light at the edge of a role slide and
- * clears the content. Off paints two flat tones that meet at the horizon. Both
- * set cards on flat plates. */
+     * clears the content. Off paints two flat tones that meet at the horizon. Both
+     * set cards on flat plates. */
 
     &[data-slide-art="quiet"] {
       --aurora-height: 46%;
@@ -972,7 +961,7 @@
     }
 
     /* With no ridges to stand over, a break sits in the middle of the slide and a
- * statement on its foot. */
+     * statement on its foot. */
 
     &:not([data-slide-art="full"])[data-slide-role="breaker"]
       [data-slide-breaker] {

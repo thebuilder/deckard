@@ -104,9 +104,12 @@
       calc(var(--quorum-seats-x) - var(--quorum-seats-r))
       calc(var(--quorum-seats-y) - var(--quorum-seats-r)) /
       calc(var(--quorum-seats-r) * 2) calc(var(--quorum-seats-r) * 2) no-repeat;
+
+    /* The seats, as masks: rows around a point, with every seat on a spoke. */
     --quorum-seats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-106 -106 212 212'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-dasharray='0 1'%3E%3Ccircle r='97.50' stroke-width='5.05' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='90.40' stroke-width='4.69' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='83.82' stroke-width='4.34' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='77.71' stroke-width='4.03' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='72.05' stroke-width='3.74' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='66.81' stroke-width='3.46' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='61.94' stroke-width='3.21' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='57.43' stroke-width='2.98' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='53.25' stroke-width='2.76' pathLength='80' stroke-dashoffset='-.5'/%3E%3C/g%3E%3C/svg%3E");
     --quorum-seats-taken: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-106 -106 212 212'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-dasharray='0 1'%3E%3Ccircle r='97.50' stroke-width='5.51' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='90.40' stroke-width='5.11' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='83.82' stroke-width='4.74' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='77.71' stroke-width='4.39' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='72.05' stroke-width='4.07' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='66.81' stroke-width='3.78' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='61.94' stroke-width='3.50' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='57.43' stroke-width='3.25' pathLength='80' stroke-dashoffset='-.5'/%3E%3Ccircle r='53.25' stroke-width='3.01' pathLength='80' stroke-dashoffset='-.5'/%3E%3C/g%3E%3C/svg%3E");
     --quorum-house-seats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-106 -106 212 212'%3E%3Cg fill='none' stroke='%23000' stroke-linecap='round' stroke-dasharray='0 1'%3E%3Ccircle r='96.00' stroke-width='8.80' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='84.89' stroke-width='7.78' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='75.06' stroke-width='6.88' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='66.37' stroke-width='6.08' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='58.69' stroke-width='5.38' pathLength='48' stroke-dashoffset='-.5'/%3E%3Ccircle r='51.90' stroke-width='4.76' pathLength='48' stroke-dashoffset='-.5'/%3E%3C/g%3E%3C/svg%3E");
+
     &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
     &:where([data-slide-color-mode="dark"]) {
       --background: oklch(0.175 0.022 262);
@@ -178,7 +181,7 @@
       );
 
       /* A black or gray accent is the color of the seats already, so the seats go
-   * gray for it and the taken ones stand out. */
+       * gray for it and the taken ones stand out. */
       --quorum-seat-field: light-dark(
         oklch(
           from var(--primary) calc(0.235 + (1 - min(c * 12, 1)) * 0.5)
@@ -195,6 +198,15 @@
           )
           max(l, 0.8) c h
       );
+
+      /* A gray accent is no brighter than the ink in dark, so there the first
+       * figure is lifted to it. */
+      --quorum-lead: light-dark(
+        var(--primary),
+        oklch(
+          from var(--primary) calc(l + (1 - min(c * 12, 1)) * (0.97 - l)) c h
+        )
+      );
     }
 
     &:has([data-slide-header]) {
@@ -202,7 +214,7 @@
     }
 
     /* The proportion of panel to field. A slide with no title of its own keeps a
- * strip, and the layouts that open, divide, and close a deck widen it. */
+     * strip, and the layouts that open, divide, and close a deck widen it. */
 
     &:has(
       [data-slide-content],
@@ -223,6 +235,8 @@
 
     &:has([data-slide-statement]) {
       --quorum-panel: 96rem;
+      --quorum-seats-y: calc(var(--canvas-height) / 2);
+      --quorum-seats-r: 40rem;
     }
 
     &[data-slide-art="off"]:has(
@@ -258,18 +272,6 @@
       letter-spacing: -0.015em;
     }
 
-    /* A gray accent is no brighter than the ink in dark, so there the first figure
- * is lifted to it. */
-
-    &[data-slide-accent="custom"] {
-      --quorum-lead: light-dark(
-        var(--primary),
-        oklch(
-          from var(--primary) calc(l + (1 - min(c * 12, 1)) * (0.97 - l)) c h
-        )
-      );
-    }
-
     /* The panel. */
 
     .slide-background {
@@ -299,9 +301,9 @@
     }
 
     /* The accent variant paints the field. On the layouts that open, divide, and
- * close a deck it paints the panel instead, and the field stays the sheet. The
- * ink is remapped one level below the canvas, because remapping --primary on the
- * element that reads it for the field would paint the field in its own ink. */
+     * close a deck it paints the panel instead, and the field stays the sheet. The
+     * ink is remapped one level below the canvas, because remapping --primary on the
+     * element that reads it for the field would paint the field in its own ink. */
 
     &[data-slide-background="accent"]:has(
       [data-slide-hero],
@@ -361,8 +363,8 @@
     }
 
     /* The art: the seats of an assembly, set around a point on the edge of the
- * canvas. A seat changes color where the rows cross from the panel to the field,
- * and the progress bar is the same seats again, taken one spoke at a time. */
+     * canvas. A seat changes color where the rows cross from the panel to the field,
+     * and the progress bar is the same seats again, taken one spoke at a time. */
 
     &:has([data-slide-breaker]) {
       --quorum-seats-y: 0rem;
@@ -370,11 +372,6 @@
 
     &[data-slide-role="closing"] {
       --quorum-seats-y: var(--canvas-height);
-    }
-
-    &:has([data-slide-statement]) {
-      --quorum-seats-y: calc(var(--canvas-height) / 2);
-      --quorum-seats-r: 40rem;
     }
 
     &:has([data-slide-hero] [data-slide-rail]) {
@@ -459,11 +456,7 @@
 
     &:not([data-slide-art="full"]) [data-slide-content] [data-slide-intro] {
       inset-block-end: calc(var(--slide-footer-space) + 2rem);
-    }
-
-    &:not([data-slide-art="full"]) [data-slide-content] [data-slide-intro] {
       justify-content: space-between;
-      height: 100%;
     }
 
     /* The layouts that open, divide, and close. */
@@ -620,7 +613,7 @@
     }
 
     /* Rows. They share the height of the field, and their rules run from the panel
- * to the edge of the canvas. */
+     * to the edge of the canvas. */
 
     [data-slide-content] {
       padding-block: 0;
@@ -682,7 +675,7 @@
     }
 
     /* Figures, in the serif, as tall as their rows allow. The widest one sets where
- * the captions start. */
+     * the captions start. */
 
     [data-stat-grid] {
       --quorum-rows: 3;
@@ -771,7 +764,7 @@
     }
 
     /* A timeline is a schedule. The text is at the left, and the right half is the
- * time: each milestone fills its own part of it, from rule to rule. */
+     * time: each milestone fills its own part of it, from rule to rule. */
 
     [data-slide-timeline] {
       --quorum-rows: 4;
@@ -945,7 +938,7 @@
     }
 
     /* One fill behind the row, because a fill per cell leaves a hairline between
- * columns on a scaled canvas. */
+     * columns on a scaled canvas. */
 
     [data-slide-table-highlight] > [data-slide-table-cell]:first-child::before {
       background-color: var(--quorum-panel-color);
@@ -1018,11 +1011,8 @@
     /* Beside notes, code stands on the panel, and the notes are rows on the field. */
 
     [data-slide-split] {
-      padding-block: 0;
-    }
-
-    [data-slide-split] {
       display: block;
+      padding-block: 0;
     }
 
     [data-slide-split-main] {
@@ -1087,7 +1077,7 @@
     }
 
     /* The picture sets the height of its frame, so it runs from the panel to the
- * edge of the canvas with no band beside it. */
+     * edge of the canvas with no band beside it. */
 
     &:has([data-slide-header]) [data-slide-media-figure] {
       inset-block-start: var(--slide-header-space);
@@ -1105,7 +1095,7 @@
     }
 
     /* Header and footer. The deck name stands on the panel and the rest of the row
- * on the field. Progress runs along the foot of the field. */
+     * on the field. Progress runs along the foot of the field. */
 
     [data-slide-header] {
       padding-inline-start: calc(var(--quorum-panel) + var(--quorum-gutter));
@@ -1129,7 +1119,7 @@
     }
 
     /* Seats at the top right, or a panel that fills the slide, put the whole row on
- * the panel. */
+     * the panel. */
 
     &:is(
         [data-slide-canvas]:has([data-slide-statement]),
@@ -1244,7 +1234,7 @@
     }
 
     /* On a content slide the house is at the foot of the panel, around the slide
- * number. */
+     * number. */
 
     &[data-slide-art="full"]:has(
       [data-slide-content],
@@ -1321,7 +1311,5 @@
       color: var(--foreground);
       background-color: var(--quorum-panel-color);
     }
-
-    /* The seats, as masks: rows around a point, with every seat on a spoke. */
   }
 }
