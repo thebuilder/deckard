@@ -1,1623 +1,1372 @@
 /* Atelier theme. Every rule is scoped to .atelier-theme, the class on the slide canvas. */
 
-/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
- * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
- * resolve from node_modules and from deck/theme after an eject. */
+@layer theme, base, components, utilities;
 
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 400 800;
-  font-stretch: 100%;
-  font-display: block;
-  src: url("../fonts/archivo-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+@import "../fonts/archivo.css";
+@import "../fonts/space-mono.css";
 
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 400 800;
-  font-stretch: 100%;
-  font-display: block;
-  src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+@layer components {
+  /* The display cut: one weight, and a width axis so a headline can be set narrow.
+   * The overrides trim the line to the capitals, which centers a headline in its
+   * box and lets a large figure stand close to an edge. */
 
-/* The display cut: one weight, and a width axis so a headline can be set narrow.
- * The overrides trim the line to the capitals, which centers a headline in its
- * box and lets a large figure stand close to an edge. */
+  .atelier-theme {
+    --background: oklch(0.965 0.004 240);
+    --foreground: oklch(0.165 0.006 265);
+    --card: oklch(0.995 0.002 240);
+    --primary: oklch(0.56 0.23 28);
+    --primary-foreground: oklch(0.99 0.002 240);
+    --secondary: oklch(0.895 0.007 245);
+    --muted: oklch(0.895 0.007 245);
+    --muted-foreground: oklch(0.4 0.01 260);
+    --accent: oklch(0.895 0.007 245);
+    --destructive: oklch(0.505 0.21 27);
+    --border: oklch(0.165 0.006 265);
+    --ring: oklch(0.56 0.23 28);
+    --radius: 0rem;
 
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 900;
-  font-stretch: 62% 125%;
-  font-display: block;
-  ascent-override: 78%;
-  descent-override: 8%;
-  line-gap-override: 0%;
-  src: url("../fonts/archivo-900-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+    --slide-font-heading:
+      "Archivo", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+      sans-serif;
+    --slide-font-body:
+      "Archivo", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+      sans-serif;
+    --slide-font-mono:
+      "Space Mono", var(--font-mono, ui-monospace), ui-monospace,
+      SFMono-Regular, Menlo, Consolas, monospace;
 
-@font-face {
-  font-family: "Archivo";
-  font-style: normal;
-  font-weight: 900;
-  font-stretch: 62% 125%;
-  font-display: block;
-  ascent-override: 78%;
-  descent-override: 8%;
-  line-gap-override: 0%;
-  src: url("../fonts/archivo-900-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    --slide-padding-inline: 6rem;
+    --slide-padding-block: 5rem;
+    --slide-content-gap: 3rem;
 
-@font-face {
-  font-family: "Space Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("../fonts/space-mono-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+    --slide-title-size: 14.5rem;
+    --slide-heading-size: 7rem;
+    --slide-subheading-size: 3rem;
+    --slide-body-size: 2.125rem;
 
-@font-face {
-  font-family: "Space Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("../fonts/space-mono-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    --slide-figure-size: 22rem;
+    --slide-figure-unit-size: 6rem;
+    --slide-meter-size: 1.5rem;
 
-@font-face {
-  font-family: "Space Mono";
-  font-style: normal;
-  font-weight: 700;
-  font-display: block;
-  src: url("../fonts/space-mono-700-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+    --slide-radius: 0rem;
+    --slide-radius-lg: 0rem;
 
-@font-face {
-  font-family: "Space Mono";
-  font-style: normal;
-  font-weight: 700;
-  font-display: block;
-  src: url("../fonts/space-mono-700-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    --slide-grid-color: oklch(0.165 0.006 265 / 16%);
+    --slide-grid-size: 4rem;
 
-.atelier-theme {
-  --background: oklch(0.965 0.004 240);
-  --foreground: oklch(0.165 0.006 265);
-  --card: oklch(0.995 0.002 240);
-  --card-foreground: oklch(0.165 0.006 265);
-  --popover: oklch(0.995 0.002 240);
-  --popover-foreground: oklch(0.165 0.006 265);
-  --primary: oklch(0.56 0.23 28);
-  --primary-foreground: oklch(0.99 0.002 240);
-  --secondary: oklch(0.895 0.007 245);
-  --secondary-foreground: oklch(0.165 0.006 265);
-  --muted: oklch(0.895 0.007 245);
-  --muted-foreground: oklch(0.4 0.01 260);
-  --accent: oklch(0.895 0.007 245);
-  --accent-foreground: oklch(0.165 0.006 265);
-  --destructive: oklch(0.505 0.21 27);
-  --border: oklch(0.165 0.006 265);
-  --input: oklch(0.165 0.006 265);
-  --ring: oklch(0.56 0.23 28);
-  --radius: 0rem;
+    /* The sheet and the ink, which keep their value on a slide that swaps its
+     * field, and a second grey for a panel beside another. */
+    --slide-poster-sheet: oklch(0.965 0.004 240);
+    --slide-poster-ink: oklch(0.165 0.006 265);
+    --slide-poster-tone: oklch(0.83 0.011 250);
 
-  --slide-font-heading:
-    "Archivo", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
-    sans-serif;
-  --slide-font-body:
-    "Archivo", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
-    sans-serif;
-  --slide-font-mono:
-    "Space Mono", var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular,
-    Menlo, Consolas, monospace;
+    /* The panel that stands against the accent, and the words on it. */
+    --slide-poster-block: var(--slide-poster-ink);
+    --slide-poster-block-ink: var(--slide-poster-sheet);
 
-  --slide-padding-inline: 6rem;
-  --slide-padding-block: 5rem;
-  --slide-content-gap: 3rem;
-  --slide-item-gap: 1.625rem;
+    /* The dark field behind code. */
+    --slide-code-field: var(--slide-night);
 
-  --slide-title-size: 14.5rem;
-  --slide-heading-size: 7rem;
-  --slide-subheading-size: 3rem;
-  --slide-lead-size: 2.625rem;
-  --slide-body-size: 2.125rem;
-  --slide-code-size: 1.75rem;
-  --slide-support-size: 1.75rem;
-  --slide-label-size: 1.5rem;
+    /* The dark field behind a section break and a quotation. */
+    --slide-night: oklch(0.165 0.006 265);
 
-  --slide-figure-size: 22rem;
-  --slide-figure-unit-size: 6rem;
-  --slide-meter-size: 1.5rem;
+    /* The footer bar behind the progress fill. Dark in both modes. */
+    --slide-strip: oklch(0.165 0.006 265);
 
-  --slide-radius: 0rem;
-  --slide-radius-lg: 0rem;
-  --slide-surface: oklch(0.995 0.002 240);
-  --slide-surface-muted: oklch(0.895 0.007 245);
-  --slide-surface-border: oklch(0.165 0.006 265);
-  --slide-surface-shadow: none;
-  --slide-accent-soft: oklch(0.56 0.23 28);
+    /* The width of every heavy rule in the theme. */
+    --slide-poster-rule: 0.5rem;
 
-  --slide-grid-color: oklch(0.165 0.006 265 / 16%);
-  --slide-grid-size: 4rem;
-  --slide-rule: oklch(0.165 0.006 265);
+    --slide-chrome-foreground: var(--foreground);
+    --slide-chrome-gap: 3rem;
+    --slide-header-space: 7rem;
+    --slide-footer-space: 4rem;
+    --slide-bleed-start: var(--slide-padding-block);
+    --slide-bleed-end: 0rem;
+    --slide-bleed-gap: var(--slide-padding-block);
+    --slide-field-accent: var(--slide-accent-fill);
+    --slide-disc-x: var(--canvas-width);
+    --slide-disc-y: var(--canvas-height);
+    --slide-disc-r: 0px;
+    --slide-disc-fill: var(--slide-accent-fill);
+    --slide-disc-ink: var(--slide-accent-ink);
+    --slide-field-ink: var(--foreground);
 
-  /* The sheet and the ink, which keep their value on a slide that swaps its
-   * field, and a second grey for a panel beside another. */
-  --slide-poster-sheet: oklch(0.965 0.004 240);
-  --slide-poster-ink: oklch(0.165 0.006 265);
-  --slide-poster-tone: oklch(0.83 0.011 250);
+    &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
+    &:where([data-slide-color-mode="dark"]) {
+      --background: oklch(0.155 0.006 265);
+      --foreground: oklch(0.965 0.004 240);
+      --card: oklch(0.215 0.008 265);
+      --primary: oklch(0.645 0.235 29);
+      --primary-foreground: oklch(0.155 0.006 265);
+      --secondary: oklch(0.275 0.01 265);
+      --muted: oklch(0.275 0.01 265);
+      --muted-foreground: oklch(0.78 0.008 250);
+      --accent: oklch(0.275 0.01 265);
+      --destructive: oklch(0.7 0.19 27);
+      --border: oklch(0.965 0.004 240);
+      --ring: oklch(0.645 0.235 29);
 
-  /* The panel that stands against the accent, and the words on it. */
-  --slide-poster-block: var(--slide-poster-ink);
-  --slide-poster-block-ink: var(--slide-poster-sheet);
+      --slide-grid-color: oklch(0.965 0.004 240 / 14%);
+      --slide-poster-sheet: oklch(0.155 0.006 265);
+      --slide-poster-ink: oklch(0.965 0.004 240);
+      --slide-poster-tone: oklch(0.345 0.012 265);
+      --slide-night: oklch(0.275 0.01 265);
+      --slide-strip: oklch(0.345 0.012 265);
+    }
 
-  /* The dark field behind code. */
-  --slide-code-field: var(--slide-night);
+    /* An accent as dark as the ink, or as light as the sheet in dark mode, would melt
+     * into the panels beside it. Those panels turn gray for it. */
 
-  /* The dark field behind a section break and a quotation. */
-  --slide-night: oklch(0.165 0.006 265);
+    &[data-slide-accent="custom"] {
+      --slide-poster-block: light-dark(
+        oklch(
+          from var(--slide-accent-fill)
+            calc(0.165 + clamp(0, (0.36 - l) * 99, 1) * 0.555) 0.008 260
+        ),
+        oklch(
+          from var(--slide-accent-fill)
+            calc(0.965 - clamp(0, (l - 0.92) * 99, 1) * 0.3) 0.008 260
+        )
+      );
+      --slide-poster-block-ink: light-dark(
+        oklch(
+          from var(--slide-accent-fill)
+            calc(0.965 - clamp(0, (0.36 - l) * 99, 1) * 0.8) 0.006 260
+        ),
+        oklch(0.155 0.006 265)
+      );
+      --slide-code-field: light-dark(
+        oklch(
+          from var(--slide-accent-fill)
+            calc(0.165 + clamp(0, (0.36 - l) * 99, 1) * 0.16) 0.008 260
+        ),
+        oklch(0.275 0.01 265)
+      );
+      --slide-strip: light-dark(
+        oklch(
+          from var(--slide-accent-fill)
+            calc(0.165 + clamp(0, (0.36 - l) * 99, 1) * 0.35) 0.008 260
+        ),
+        oklch(0.345 0.012 265)
+      );
+    }
 
-  /* The footer bar behind the progress fill. Dark in both modes. */
-  --slide-strip: oklch(0.165 0.006 265);
+    /* Where the chrome leaves off. A full-bleed part reads these, so it reaches the
+     * edge of the canvas when a deck turns the header or the footer off. */
 
-  /* The width of every heavy rule in the theme. */
-  --slide-poster-rule: 0.5rem;
+    &:has([data-slide-header]) {
+      --slide-bleed-start: var(--slide-header-space);
+    }
 
-  --slide-chrome-foreground: var(--foreground);
-  --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: transparent;
-  --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0;
-  --slide-chrome-gap: 3rem;
-  --slide-progress-track: transparent;
-  --slide-header-space: 7rem;
-  --slide-footer-space: 4rem;
-  color-scheme: light;
-}
+    &:has([data-slide-footer]) {
+      --slide-bleed-end: var(--slide-footer-space);
+      --slide-bleed-gap: 0rem;
+    }
 
-.atelier-theme:where(.dark, .dark *):where(
-  :not([data-slide-color-mode="light"])
-),
-.atelier-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.155 0.006 265);
-  --foreground: oklch(0.965 0.004 240);
-  --card: oklch(0.215 0.008 265);
-  --card-foreground: oklch(0.965 0.004 240);
-  --popover: oklch(0.215 0.008 265);
-  --popover-foreground: oklch(0.965 0.004 240);
-  --primary: oklch(0.645 0.235 29);
-  --primary-foreground: oklch(0.155 0.006 265);
-  --secondary: oklch(0.275 0.01 265);
-  --secondary-foreground: oklch(0.965 0.004 240);
-  --muted: oklch(0.275 0.01 265);
-  --muted-foreground: oklch(0.78 0.008 250);
-  --accent: oklch(0.275 0.01 265);
-  --accent-foreground: oklch(0.965 0.004 240);
-  --destructive: oklch(0.7 0.19 27);
-  --border: oklch(0.965 0.004 240);
-  --input: oklch(0.965 0.004 240);
-  --ring: oklch(0.645 0.235 29);
+    /* Type. */
 
-  --slide-surface: oklch(0.215 0.008 265);
-  --slide-surface-muted: oklch(0.275 0.01 265);
-  --slide-surface-border: oklch(0.965 0.004 240);
-  --slide-surface-shadow: none;
-  --slide-accent-soft: oklch(0.645 0.235 29);
-  --slide-grid-color: oklch(0.965 0.004 240 / 14%);
-  --slide-rule: oklch(0.965 0.004 240);
-  --slide-poster-sheet: oklch(0.155 0.006 265);
-  --slide-poster-ink: oklch(0.965 0.004 240);
-  --slide-poster-tone: oklch(0.345 0.012 265);
-  --slide-night: oklch(0.275 0.01 265);
-  --slide-strip: oklch(0.345 0.012 265);
-  color-scheme: dark;
-}
-
-/* An accent as dark as the ink, or as light as the sheet in dark mode, would melt
- * into the panels beside it. Those panels turn gray for it. */
-
-.atelier-theme[data-slide-accent="custom"] {
-  --slide-accent-soft: var(--slide-accent-fill);
-  --slide-poster-block: light-dark(
-    oklch(
-      from var(--slide-accent-fill)
-        calc(0.165 + clamp(0, (0.36 - l) * 99, 1) * 0.555) 0.008 260
-    ),
-    oklch(
-      from var(--slide-accent-fill)
-        calc(0.965 - clamp(0, (l - 0.92) * 99, 1) * 0.3) 0.008 260
-    )
-  );
-  --slide-poster-block-ink: light-dark(
-    oklch(
-      from var(--slide-accent-fill)
-        calc(0.965 - clamp(0, (0.36 - l) * 99, 1) * 0.8) 0.006 260
-    ),
-    oklch(0.155 0.006 265)
-  );
-  --slide-code-field: light-dark(
-    oklch(
-      from var(--slide-accent-fill)
-        calc(0.165 + clamp(0, (0.36 - l) * 99, 1) * 0.16) 0.008 260
-    ),
-    oklch(0.275 0.01 265)
-  );
-  --slide-strip: light-dark(
-    oklch(
-      from var(--slide-accent-fill)
-        calc(0.165 + clamp(0, (0.36 - l) * 99, 1) * 0.35) 0.008 260
-    ),
-    oklch(0.345 0.012 265)
-  );
-}
-
-/* Where the chrome leaves off. A full-bleed part reads these, so it reaches the
- * edge of the canvas when a deck turns the header or the footer off. */
-
-.atelier-theme {
-  --slide-bleed-start: var(--slide-padding-block);
-  --slide-bleed-end: 0rem;
-  --slide-bleed-gap: var(--slide-padding-block);
-}
-
-.atelier-theme:has([data-slide-header]) {
-  --slide-bleed-start: var(--slide-header-space);
-}
-
-.atelier-theme:has([data-slide-footer]) {
-  --slide-bleed-end: var(--slide-footer-space);
-  --slide-bleed-gap: 0rem;
-}
-
-/* Type. */
-
-.atelier-theme {
-  font-family: var(--slide-font-body);
-}
-
-.atelier-theme :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--slide-font-heading);
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-}
-
-/* Headlines are set in narrow capitals. Card and column titles keep the case
- * they are written in, and so does a figure, so "6.2s" does not turn into
- * "6.2S". */
-
-.atelier-theme
-  :is(
     h1,
     h2,
-    [data-slide-statement-text],
-    [data-stat-value],
-    [data-slide-contents-folio]
-  ) {
-  font-family: var(--slide-font-heading);
-  font-weight: 900;
-  font-stretch: 75%;
-  line-height: 0.86;
-  letter-spacing: -0.025em;
-}
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
 
-.atelier-theme :is(h1, h2, [data-slide-statement-text]) {
-  text-transform: uppercase;
-  word-spacing: 0.11em;
-}
+    /* Headlines are set in narrow capitals. Card and column titles keep the case
+     * they are written in, and so does a figure, so "6.2s" does not turn into
+     * "6.2S". */
 
-.atelier-theme
-  :is(
+    :is(
+      h1,
+      h2,
+      [data-slide-statement-text],
+      [data-stat-value],
+      [data-slide-contents-folio]
+    ) {
+      font-family: var(--slide-font-heading);
+      font-weight: 900;
+      font-stretch: 75%;
+      line-height: 0.86;
+      letter-spacing: -0.025em;
+    }
+
+    :is(h1, h2, [data-slide-statement-text]) {
+      text-transform: uppercase;
+      word-spacing: 0.11em;
+    }
+
     [data-slide-card-title],
     [data-slide-column-title],
     [data-slide-timeline-label],
-    [data-slide-reveal-title]
-  ) {
-  font-weight: 900;
-  font-stretch: 75%;
-  line-height: 0.98;
-  letter-spacing: -0.015em;
-}
+    [data-slide-reveal-title] {
+      font-weight: 900;
+      font-stretch: 75%;
+      line-height: 0.98;
+      letter-spacing: -0.015em;
+    }
 
-.atelier-theme [data-slide-title] {
-  max-width: none;
-}
+    [data-slide-title] {
+      max-width: none;
+    }
 
-.atelier-theme [data-slide-intro] [data-slide-title] {
-  line-height: 0.91;
-}
+    [data-slide-intro] [data-slide-title] {
+      line-height: 0.91;
+    }
 
-.atelier-theme
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement])
-  :is([data-slide-title], [data-slide-statement-text]) {
-  font-stretch: 70%;
-}
+    [data-slide-hero] :is([data-slide-title], [data-slide-statement-text]),
+    [data-slide-breaker] :is([data-slide-title], [data-slide-statement-text]),
+    [data-slide-statement]
+      :is([data-slide-title], [data-slide-statement-text]) {
+      font-stretch: 70%;
+    }
 
-.atelier-theme [data-slide-lead] {
-  max-width: 62rem;
-  font-weight: 600;
-  line-height: 1.22;
-}
+    [data-slide-lead] {
+      max-width: 62rem;
+      font-weight: 600;
+      line-height: 1.22;
+    }
 
-.atelier-theme :is(code, kbd, pre, samp) {
-  font-family: var(--slide-font-mono);
-  text-transform: none;
-  letter-spacing: 0;
-}
+    /* The dark field. color-scheme picks the dark half of a deck's own accent. */
 
-/* The dark field. color-scheme picks the dark half of a deck's own accent. */
+    &:is(
+      [data-slide-role="breaker"],
+      [data-slide-background="default"]:has([data-slide-quote])
+    ) {
+      --background: var(--slide-night);
+      --foreground: oklch(0.965 0.004 240);
+      --muted-foreground: oklch(0.82 0.008 250);
+      --primary: oklch(0.645 0.235 29);
+      --primary-foreground: oklch(0.155 0.006 265);
+      --slide-surface-border: oklch(0.965 0.004 240);
+      --slide-poster-sheet: oklch(0.155 0.006 265);
+      --slide-poster-ink: oklch(0.965 0.004 240);
+      --slide-strip: oklch(0.345 0.012 265);
+      color-scheme: dark;
+    }
 
-.atelier-theme:is(
-  [data-slide-role="breaker"],
-  [data-slide-background="default"]:has([data-slide-quote])
-) {
-  --background: var(--slide-night);
-  --foreground: oklch(0.965 0.004 240);
-  --muted-foreground: oklch(0.82 0.008 250);
-  --primary: oklch(0.645 0.235 29);
-  --primary-foreground: oklch(0.155 0.006 265);
-  --slide-surface-border: oklch(0.965 0.004 240);
-  --slide-poster-sheet: oklch(0.155 0.006 265);
-  --slide-poster-ink: oklch(0.965 0.004 240);
-  --slide-strip: oklch(0.345 0.012 265);
-  color-scheme: dark;
-}
+    /* The disc: one circle on the background, cropped by the canvas. Each layout
+     * moves it, and the same three numbers split the ink of the type crossing its
+     * edge, so a word reads on both sides of it. */
 
-/* The disc: one circle on the background, cropped by the canvas. Each layout
- * moves it, and the same three numbers split the ink of the type crossing its
- * edge, so a word reads on both sides of it. */
+    &:is([data-slide-role="hero"], :has([data-slide-hero])) {
+      --slide-disc-x: calc(var(--canvas-width) * 0.735);
+      --slide-disc-y: calc(var(--canvas-height) * 0.52);
+      --slide-disc-r: calc(var(--canvas-height) * 0.7);
+    }
 
-.atelier-theme {
-  --slide-field-accent: var(--slide-accent-fill);
-  --slide-disc-x: var(--canvas-width);
-  --slide-disc-y: var(--canvas-height);
-  --slide-disc-r: 0px;
-  --slide-disc-fill: var(--slide-accent-fill);
-  --slide-disc-ink: var(--slide-accent-ink);
-  --slide-field-ink: var(--foreground);
-}
+    &:has([data-slide-hero] > [data-slide-title]) {
+      --slide-disc-x: calc(var(--canvas-width) * 0.5);
+      --slide-disc-y: calc(var(--canvas-height) * 0.5);
+    }
 
-.atelier-theme:is([data-slide-role="hero"], :has([data-slide-hero])) {
-  --slide-disc-x: calc(var(--canvas-width) * 0.735);
-  --slide-disc-y: calc(var(--canvas-height) * 0.52);
-  --slide-disc-r: calc(var(--canvas-height) * 0.7);
-}
+    &[data-slide-role="breaker"] {
+      --slide-disc-x: calc(var(--canvas-width) * 0.7);
+      --slide-disc-r: calc(var(--canvas-height) * 0.72);
+    }
 
-.atelier-theme:has([data-slide-hero] > [data-slide-title]) {
-  --slide-disc-x: calc(var(--canvas-width) * 0.5);
-  --slide-disc-y: calc(var(--canvas-height) * 0.5);
-}
+    &[data-slide-role="statement"] {
+      --slide-disc-y: 0px;
+      --slide-disc-r: var(--canvas-height);
+    }
 
-.atelier-theme[data-slide-role="breaker"] {
-  --slide-disc-x: calc(var(--canvas-width) * 0.7);
-  --slide-disc-y: var(--canvas-height);
-  --slide-disc-r: calc(var(--canvas-height) * 0.72);
-}
+    &[data-slide-background="accent"] {
+      --slide-disc-r: calc(var(--canvas-height) * 0.66);
+      --slide-disc-fill: var(--slide-poster-block);
+    }
 
-.atelier-theme[data-slide-role="statement"] {
-  --slide-disc-x: var(--canvas-width);
-  --slide-disc-y: 0px;
-  --slide-disc-r: var(--canvas-height);
-}
+    &[data-slide-role="closing"] {
+      --slide-disc-x: calc(var(--canvas-width) * 0.22);
+      --slide-disc-y: calc(var(--canvas-height) * 0.53);
+      --slide-disc-r: calc(var(--canvas-height) * 0.7);
+      --slide-disc-fill: var(--slide-poster-sheet);
+      --slide-disc-ink: var(--slide-poster-ink);
+    }
 
-.atelier-theme[data-slide-background="accent"] {
-  --slide-disc-r: calc(var(--canvas-height) * 0.66);
-  --slide-disc-fill: var(--slide-poster-block);
-}
+    &[data-slide-background="default"]:has(
+      [data-slide-contents],
+      [data-slide-list]
+    ) {
+      --slide-disc-r: calc(var(--canvas-height) * 0.6);
+    }
 
-.atelier-theme[data-slide-role="closing"] {
-  --slide-disc-x: calc(var(--canvas-width) * 0.22);
-  --slide-disc-y: calc(var(--canvas-height) * 0.53);
-  --slide-disc-r: calc(var(--canvas-height) * 0.7);
-  --slide-disc-fill: var(--slide-poster-sheet);
-  --slide-disc-ink: var(--slide-poster-ink);
-}
+    /* Quiet keeps a smaller disc in the top corner of the display layouts. */
 
-.atelier-theme[data-slide-background="default"]:has(
-  [data-slide-contents],
-  [data-slide-list]
-) {
-  --slide-disc-r: calc(var(--canvas-height) * 0.6);
-}
+    &[data-slide-art="quiet"]:is(
+      [data-slide-role],
+      [data-slide-background="accent"],
+      :has([data-slide-hero])
+    ) {
+      --slide-disc-x: var(--canvas-width);
+      --slide-disc-y: 0px;
+      --slide-disc-r: calc(var(--canvas-height) * 0.44);
+    }
 
-/* Quiet keeps a smaller disc in the top corner of the display layouts. */
-
-.atelier-theme[data-slide-art="quiet"]:is(
-  [data-slide-role],
-  [data-slide-background="accent"],
-  :has([data-slide-hero])
-) {
-  --slide-disc-x: var(--canvas-width);
-  --slide-disc-y: 0px;
-  --slide-disc-r: calc(var(--canvas-height) * 0.44);
-}
-
-.atelier-theme[data-slide-art="quiet"][data-slide-background="default"]:has(
-  [data-slide-contents],
-  [data-slide-list]
-),
-.atelier-theme[data-slide-art="off"][data-slide-background]:nth-child(n) {
-  --slide-disc-r: 0px;
-}
-
-.atelier-theme .slide-background {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: var(--background);
-}
-
-.atelier-theme .slide-background::before {
-  position: absolute;
-  inset-block-start: calc(var(--slide-disc-y) - var(--slide-disc-r));
-  inset-inline-start: calc(var(--slide-disc-x) - var(--slide-disc-r));
-  width: calc(var(--slide-disc-r) * 2);
-  height: calc(var(--slide-disc-r) * 2);
-  content: "";
-  background-color: var(--slide-disc-fill);
-  border-radius: 50%;
-}
-
-.atelier-theme .slide-background[data-slide-background="grid"] {
-  background-image:
-    linear-gradient(
-      to right,
-      var(--slide-grid-color) var(--slide-hairline, 1px),
-      transparent 0
+    &[data-slide-art="quiet"][data-slide-background="default"]:has(
+      [data-slide-contents],
+      [data-slide-list]
     ),
-    linear-gradient(
-      to bottom,
-      var(--slide-grid-color) var(--slide-hairline, 1px),
-      transparent 0
-    );
-  background-size: var(--slide-grid-size) var(--slide-grid-size);
-}
-
-.atelier-theme:not([data-slide-role="breaker"])
-  .slide-background[data-slide-background="spotlight"] {
-  background-color: var(--card);
-}
-
-/* The display layouts take the whole canvas, so the disc and the split ink
- * share one origin. */
-
-.atelier-theme
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
-  position: absolute;
-  inset: 0;
-  justify-content: space-between;
-  padding-block: calc(var(--slide-bleed-start) + 1.5rem)
-    calc(var(--slide-bleed-end) + 3.5rem);
-  padding-inline: var(--slide-padding-inline);
-}
-
-.atelier-theme
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]),
-.atelier-theme:is([data-slide-role], :has([data-slide-hero]))
-  [data-slide-header] {
-  color: transparent;
-  background-image: radial-gradient(
-    circle at var(--slide-disc-x) var(--slide-disc-y),
-    var(--slide-disc-ink) calc(var(--slide-disc-r) - 0.5px),
-    var(--slide-field-ink) calc(var(--slide-disc-r) + 0.5px)
-  );
-  background-clip: text;
-}
-
-.atelier-theme
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement])
-  *,
-.atelier-theme:is([data-slide-role], :has([data-slide-hero]))
-  [data-slide-header]
-  * {
-  color: inherit;
-}
-
-.atelier-theme [data-slide-hero-copy] {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  margin: 0;
-}
-
-.atelier-theme [data-slide-hero-copy] [data-slide-lead] {
-  max-width: 34rem;
-}
-
-.atelier-theme [data-slide-hero-meta] {
-  font-weight: 700;
-}
-
-.atelier-theme [data-slide-hero-copy] + [data-slide-hero-meta] {
-  position: absolute;
-  inset-block-end: calc(var(--slide-bleed-end) + 3.5rem);
-  inset-inline-end: var(--slide-padding-inline);
-  margin: 0;
-}
-
-.atelier-theme [data-slide-hero]:has(> [data-slide-title]) {
-  justify-content: center;
-}
-
-.atelier-theme [data-slide-breaker] {
-  align-items: flex-start;
-  text-align: start;
-}
-
-.atelier-theme [data-slide-breaker] [data-slide-title] {
-  font-size: 12.5rem;
-}
-
-.atelier-theme [data-slide-breaker] [data-slide-lead] {
-  max-width: 30rem;
-}
-
-.atelier-theme [data-slide-statement-text] {
-  max-width: 100rem;
-  font-size: 10.5rem;
-}
-
-/* A clipped text fill paints the heading a statement keeps for screen readers. */
-
-.atelier-theme [data-slide-statement] > h1 {
-  font-size: 0;
-}
-
-.atelier-theme [data-slide-statement-source] {
-  font-size: var(--slide-lead-size);
-  font-weight: 700;
-}
-
-.atelier-theme[data-slide-role="closing"] [data-slide-lead] {
-  align-self: flex-end;
-  width: 38rem;
-  max-width: none;
-}
-
-/* With credits on the right, the lead stands inside the disc. */
-
-.atelier-theme[data-slide-role="closing"]
-  [data-slide-hero]:is(:has([data-slide-rail]), :has([data-slide-hero-meta]))
-  [data-slide-lead] {
-  align-self: flex-start;
-}
-
-/* Without the disc an opener and a section break keep a panel of the accent along
- * the bottom, and the lead stands on it. */
-
-.atelier-theme[data-slide-art="off"]:not([data-slide-role="closing"])
-  [data-slide-hero]:has([data-slide-hero-copy]),
-.atelier-theme[data-slide-art="off"][data-slide-role="breaker"]
-  [data-slide-breaker] {
-  color: var(--foreground);
-  background-image: linear-gradient(
-    to top,
-    var(--slide-disc-fill) calc(var(--slide-bleed-end) + 18rem),
-    transparent 0
-  );
-  background-clip: border-box;
-}
-
-.atelier-theme[data-slide-art="off"]:not([data-slide-role="closing"])
-  :is([data-slide-hero]:has([data-slide-hero-copy]), [data-slide-breaker])
-  :is([data-slide-lead], [data-slide-hero-meta]) {
-  color: var(--slide-disc-ink);
-}
-
-.atelier-theme[data-slide-art="off"]
-  :is([data-slide-hero-copy], [data-slide-breaker])
-  [data-slide-lead] {
-  max-width: 50rem;
-}
-
-/* The accent field. The frame's ink is remapped one level down, because
- * remapping --primary on the element that reads it for the field would paint
- * the field in its own ink. */
-
-.atelier-theme[data-slide-background="accent"] {
-  --background: var(--slide-accent-fill);
-  --foreground: var(--slide-accent-ink);
-}
-
-.atelier-theme[data-slide-background="accent"]
-  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --muted-foreground: var(--slide-accent-ink);
-  --slide-surface: transparent;
-  --slide-surface-muted: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 14%,
-    transparent
-  );
-  --slide-surface-border: var(--slide-accent-ink);
-}
-
-/* Header and footer. The footer is a solid bar, and progress fills it. */
-
-.atelier-theme [data-slide-header] {
-  padding-block: 2.25rem 0;
-  font-weight: 700;
-  border: 0;
-}
-
-.atelier-theme [data-slide-header-brand] {
-  font-weight: 900;
-}
-
-.atelier-theme [data-slide-footer] {
-  --slide-progress-fill: var(--slide-field-accent);
-
-  height: var(--slide-footer-space);
-  padding-block: 0;
-  font-weight: 800;
-  color: var(--slide-accent-ink);
-  background-color: var(--slide-strip);
-  border: 0;
-  box-shadow: 0 -1px 0 var(--slide-strip);
-}
-
-.atelier-theme [data-slide-footer]:not(:has([data-slide-progress])) {
-  color: oklch(0.965 0.004 240);
-}
-
-.atelier-theme [data-slide-counter] {
-  position: relative;
-}
-
-/* The fill starts out as wide as the counter, so the number always sits on it. */
-
-.atelier-theme [data-slide-progress] {
-  inset: -1px 0 0;
-  height: auto;
-}
-
-.atelier-theme [data-slide-progress]::after {
-  --slide-counter-space: 14rem;
-
-  width: calc(
-    var(--slide-counter-space) +
-    var(--slide-progress, 0) *
-    (100% - var(--slide-counter-space))
-  );
-}
-
-/* Content slides. The body of a slide built from panels runs from the title to
- * three edges of the canvas. */
-
-.atelier-theme [data-slide-content] {
-  gap: 2.5rem;
-  padding-block: 0;
-}
-
-.atelier-theme
-  :is(
-    [data-slide-content-body]:has(
-      [data-stat-grid],
-      [data-slide-grid],
-      [data-slide-columns],
-      [data-slide-timeline],
-      [data-slide-reveal],
-      [data-slide-table]
-    ),
-    [data-slide-media]:has(> [data-slide-media-item]),
-    [data-slide-panel]
-  ) {
-  margin-block-end: calc(var(--slide-bleed-gap) * -1);
-  margin-inline: calc(var(--slide-padding-inline) * -1);
-}
-
-/* A panel fill sets the ink on top of it. */
-
-.atelier-theme :is([data-stat-item], [data-slide-card], [data-slide-column]) {
-  --muted-foreground: var(--foreground);
-
-  background-color: var(--muted);
-  border: 0;
-}
-
-.atelier-theme
-  :is(
-    [data-stat-item]:first-child,
-    [data-slide-card-accent],
-    [data-slide-column]:first-child,
-    [data-slide-timeline-item]:has([data-slide-timeline-done])
-  ) {
-  --foreground: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-
-  color: var(--foreground);
-  background-color: var(--slide-accent-fill);
-}
-
-.atelier-theme
-  :is(
-    [data-stat-item]:nth-child(2),
-    [data-slide-card]:last-child:not([data-slide-card-accent]):nth-child(n),
-    [data-slide-column]:nth-child(2)
-  ) {
-  --foreground: var(--slide-poster-block-ink);
-  --muted-foreground: var(--slide-poster-block-ink);
-
-  color: var(--foreground);
-  background-color: var(--slide-poster-block);
-}
-
-.atelier-theme [data-slide-card]:nth-child(even) {
-  background-color: var(--slide-poster-tone);
-}
-
-.atelier-theme [data-slide-card][data-slide-card-accent] {
-  background-color: var(--slide-accent-fill);
-}
-
-/* Figures. Two split the canvas. With three, the first runs the full height and
- * the others share the other half. Four make a quarter each. */
-
-.atelier-theme [data-stat-grid] {
-  grid-auto-rows: minmax(0, 1fr);
-  gap: 0;
-  align-content: stretch;
-}
-
-.atelier-theme [data-stat-grid]:has(> :nth-child(3)) {
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important;
-}
-
-.atelier-theme [data-stat-grid]:has(> :nth-child(4)) {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-
-.atelier-theme [data-stat-item] {
-  flex-direction: column;
-  gap: 1.5rem;
-  justify-content: space-between;
-  padding: 2.25rem 3rem 3.5rem;
-  contain: paint;
-}
-
-.atelier-theme
-  :is(
-    [data-stat-item]:first-child,
-    [data-stat-item]:nth-child(3):not(:last-child)
-  ) {
-  padding-inline-start: var(--slide-padding-inline);
-}
-
-.atelier-theme [data-stat-item]:nth-child(4) {
-  background-color: var(--slide-poster-tone);
-}
-
-.atelier-theme
-  [data-stat-grid]:has(> :nth-child(3):last-child)
-  [data-stat-item]:first-child {
-  grid-row: span 2;
-}
-
-.atelier-theme [data-stat-caption] {
-  margin: 0;
-  font-size: 2.25rem;
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-/* The height of the row sizes the figure, so a long title takes room from it. */
-
-.atelier-theme [data-slide-content-body] {
-  container-type: size;
-}
-
-.atelier-theme [data-stat-value] {
-  font-size: var(--slide-figure-fit, var(--slide-figure-size));
-  font-stretch: 62%;
-  line-height: 0.74;
-  letter-spacing: -0.01em;
-}
-
-.atelier-theme [data-slide-content-body] [data-stat-value] {
-  --slide-figure-fit: min(
-    var(--slide-figure-size),
-    max(5rem, (50cqh - 10.5rem) / 0.74)
-  );
-}
-
-.atelier-theme [data-stat-unit] {
-  letter-spacing: -0.01em;
-}
-
-/* A unit that does not fit beside its figure goes under it. */
-
-.atelier-theme [data-stat-value]:has(> [data-stat-unit]) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.2em calc(var(--slide-figure-unit-size) * 0.2);
-  align-items: baseline;
-}
-
-.atelier-theme [data-stat-value] > [data-stat-unit] {
-  margin: 0;
-}
-
-.atelier-theme [data-stat-value] > [data-stat-unit] ~ [data-stat-meter] {
-  flex-basis: 100%;
-}
-
-.atelier-theme
-  [data-stat-grid]:has(> :nth-child(3):last-child)
-  [data-stat-item]:first-child
-  [data-stat-value] {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    1.1,
-    max(8rem, (100cqh - 18rem) / 0.74)
-  );
-}
-
-.atelier-theme
-  [data-stat-grid]:has(> :nth-child(2):last-child)
-  [data-stat-value] {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    0.88,
-    max(8rem, (100cqh - 18rem) / 0.74)
-  );
-}
-
-/* A low panel has no room for a second line. */
-
-.atelier-theme [data-stat-grid]:has(> :nth-child(4)) [data-stat-value] {
-  --slide-figure-unit-size: 4.5rem;
-}
-
-.atelier-theme
-  [data-slide-content-body]
-  [data-stat-grid]:has(> :nth-child(3):last-child)
-  > :not(:first-child)
-  [data-stat-value]:has(> [data-stat-unit]) {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    0.62,
-    max(5rem, (50cqh - 10.5rem) / 0.74)
-  );
-  --slide-figure-unit-size: 4.5rem;
-}
-
-.atelier-theme
-  [data-slide-content-body]
-  [data-stat-grid]:has(> :nth-child(4))
-  [data-stat-value]:has(> [data-stat-unit]) {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    0.66,
-    max(5rem, (50cqh - 10.5rem) / 0.74)
-  );
-}
-
-.atelier-theme [data-stat-meter] {
-  margin-block-start: 3rem;
-  background-color: color-mix(in oklab, currentcolor 22%, transparent);
-  border: 0;
-}
-
-.atelier-theme [data-stat-meter] > span {
-  background-color: currentcolor;
-}
-
-/* Cards. */
-
-.atelier-theme [data-slide-grid] {
-  grid-auto-rows: minmax(0, 1fr);
-  gap: 0;
-  height: 100%;
-}
-
-.atelier-theme [data-slide-card] {
-  gap: 1.5rem;
-  justify-content: space-between;
-  padding: 2.5rem 3rem 3rem;
-}
-
-/* The last card takes the rest of a row it does not fill. */
-
-.atelier-theme
-  :is(
-    [data-slide-grid]:not([style*="repeat(2"]) > :nth-child(3n + 2):last-child,
-    [data-slide-grid][style*="repeat(2"] > :nth-child(odd):last-child
-  ) {
-  grid-column: span 2;
-}
-
-.atelier-theme
-  [data-slide-grid]:not([style*="repeat(2"])
-  > :nth-child(3n + 1):last-child {
-  grid-column: span 3;
-}
-
-.atelier-theme [data-slide-card-title] {
-  font-size: 4.5rem;
-}
-
-.atelier-theme [data-slide-card-body] {
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-/* Columns are cards without a frame, so they take the same panels. */
-
-.atelier-theme [data-slide-columns] {
-  gap: 0;
-  align-content: stretch;
-  align-items: stretch;
-}
-
-.atelier-theme [data-slide-column] {
-  justify-content: space-between;
-  padding: 2.5rem 3rem 3rem;
-}
-
-.atelier-theme [data-slide-column-title] {
-  font-size: 4rem;
-}
-
-.atelier-theme [data-slide-column-text] {
-  font-size: var(--slide-body-size);
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.atelier-theme
-  :is(
-    [data-slide-column]:first-child,
-    [data-slide-grid]:not([style*="repeat(2"]) > :nth-child(3n + 1),
-    [data-slide-grid][style*="repeat(2"] > :nth-child(odd)
-  ) {
-  padding-inline-start: var(--slide-padding-inline);
-}
-
-/* A timeline is a flight of panels, each one a step higher than the last. */
-
-.atelier-theme [data-slide-timeline] {
-  grid-template-rows: minmax(0, 1fr);
-  gap: var(--slide-poster-rule);
-  align-content: stretch;
-}
-
-.atelier-theme [data-slide-timeline-item] {
-  --slide-step: min(3.25rem, 5cqh);
-
-  gap: 1rem;
-  padding: 2rem 2rem 2.5rem;
-  background-color: var(--muted);
-}
-
-.atelier-theme [data-slide-timeline]:not(:has(> :nth-child(5))) > :first-child {
-  padding-inline-start: var(--slide-padding-inline);
-}
-
-.atelier-theme [data-slide-timeline-item]:nth-last-child(2) {
-  margin-block-start: var(--slide-step);
-}
-
-.atelier-theme [data-slide-timeline-item]:nth-last-child(3) {
-  margin-block-start: calc(var(--slide-step) * 2);
-}
-
-.atelier-theme [data-slide-timeline-item]:nth-last-child(4) {
-  margin-block-start: calc(var(--slide-step) * 3);
-}
-
-.atelier-theme [data-slide-timeline-item]:nth-last-child(5) {
-  margin-block-start: calc(var(--slide-step) * 4);
-}
-
-.atelier-theme [data-slide-timeline-item]:nth-last-child(6) {
-  margin-block-start: calc(var(--slide-step) * 5);
-}
-
-.atelier-theme [data-slide-timeline-marker] {
-  display: none;
-}
-
-.atelier-theme [data-slide-timeline-date] {
-  order: -1;
-  font-weight: 700;
-  color: inherit;
-}
-
-.atelier-theme [data-slide-timeline-label] {
-  font-size: 4.5rem;
-}
-
-.atelier-theme
-  [data-slide-timeline]:has(> :nth-child(5))
-  [data-slide-timeline-label] {
-  font-size: 3.25rem;
-}
-
-.atelier-theme [data-slide-timeline-detail] {
-  margin-block-start: auto;
-  font-size: 1.875rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: inherit;
-}
-
-/* Contents and lists keep to the left of the disc. */
-
-.atelier-theme [data-slide-contents] {
-  grid-auto-rows: minmax(0, 1fr);
-  width: 72rem;
-  height: 100%;
-  border: 0;
-}
-
-.atelier-theme [data-slide-contents-item] {
-  grid-template-columns: 9rem minmax(0, 1fr);
-  gap: 2rem;
-  align-items: center;
-  padding: 0;
-  border: 0;
-  border-block-start: var(--slide-poster-rule) solid var(--slide-surface-border);
-}
-
-.atelier-theme [data-slide-contents-title] {
-  font-size: 3.25rem;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
-.atelier-theme [data-slide-contents-folio] {
-  order: -1;
-  font-size: 6rem;
-  color: var(--primary);
-  text-align: start;
-}
-
-.atelier-theme [data-slide-list] {
-  width: 72rem;
-}
-
-.atelier-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  :is([data-slide-contents], [data-slide-list]) {
-  width: auto;
-}
-
-.atelier-theme [data-slide-list-item] {
-  gap: 2rem;
-  padding-block: 1.75rem;
-  border: 0;
-  border-block-start: var(--slide-poster-rule) solid var(--slide-surface-border);
-}
-
-.atelier-theme [data-slide-list-text] {
-  font-size: 2.375rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.atelier-theme
-  [data-slide-list]:not([data-slide-list-ordered])
-  [data-slide-list-marker]::before {
-  width: 2rem;
-  height: 2rem;
-  margin-block-start: 0.45rem;
-  background-color: var(--primary);
-}
-
-.atelier-theme [data-slide-list-ordered] [data-slide-list-marker] {
-  font-size: 3.5rem;
-  font-weight: 900;
-  font-stretch: 75%;
-  line-height: 0.9;
-}
-
-/* A reveal list is a stack of bands. */
-
-.atelier-theme [data-slide-reveal] {
-  grid-auto-rows: minmax(0, 1fr);
-  gap: 0;
-  height: 100%;
-}
-
-.atelier-theme [data-slide-reveal-item] {
-  --muted-foreground: var(--foreground);
-
-  display: grid;
-  grid-template-columns: 34rem minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
-  height: 100%;
-  padding: 0 var(--slide-padding-inline);
-  background-color: var(--muted);
-  border: 0;
-}
-
-.atelier-theme
-  [data-slide-reveal]
-  > :nth-child(even)
-  [data-slide-reveal-item]:not([data-slide-reveal-item-accent]) {
-  background-color: var(--slide-poster-tone);
-}
-
-.atelier-theme [data-slide-reveal-item][data-slide-reveal-item-accent] {
-  --foreground: var(--slide-accent-ink);
-
-  color: var(--foreground);
-  background-color: var(--slide-accent-fill);
-}
-
-.atelier-theme [data-slide-reveal-title] {
-  font-size: 4.5rem;
-}
-
-.atelier-theme [data-slide-reveal-description] {
-  margin: 0;
-  font-size: var(--slide-body-size);
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-/* A panel is one field of color under the title. */
-
-.atelier-theme [data-slide-panel] {
-  --foreground: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-  --slide-surface-border: currentcolor;
-
-  flex: 1;
-  align-content: start;
-  padding: 3.5rem var(--slide-padding-inline);
-  font-size: 2.75rem;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--foreground);
-  background-color: var(--slide-accent-fill);
-  border: 0;
-}
-
-.atelier-theme [data-slide-panel] > p:only-child {
-  max-width: 96rem;
-  font-family: var(--slide-font-heading);
-  font-size: 4.25rem;
-  font-weight: 800;
-  font-stretch: 80%;
-  line-height: 1.14;
-  word-spacing: 0.1em;
-  letter-spacing: -0.015em;
-}
-
-/* Tables and logs. */
-
-.atelier-theme [data-slide-table] {
-  height: 100%;
-}
-
-.atelier-theme [data-slide-table-head] tr {
-  position: relative;
-  z-index: 0;
-  border: 0;
-}
-
-.atelier-theme [data-slide-table-heading] {
-  height: 4.5rem;
-  padding-block: 0;
-  font-weight: 800;
-  color: var(--slide-poster-block-ink);
-}
-
-.atelier-theme [data-slide-table-cell] {
-  font-size: 2.125rem;
-  font-weight: 600;
-}
-
-.atelier-theme
-  :is([data-slide-table-heading], [data-slide-table-cell]):first-child {
-  padding-inline-start: var(--slide-padding-inline);
-}
-
-.atelier-theme
-  :is([data-slide-table-heading], [data-slide-table-cell]):last-child {
-  padding-inline-end: var(--slide-padding-inline);
-}
-
-.atelier-theme [data-slide-table-row] {
-  border: 0;
-}
-
-.atelier-theme [data-slide-table-row][data-slide-table-highlight] {
-  color: var(--slide-accent-ink);
-}
-
-/* One fill behind each row, because a fill per cell leaves a hairline between
- * columns on a scaled canvas. */
-
-.atelier-theme [data-slide-table-row] {
-  position: relative;
-  z-index: 0;
-}
-
-.atelier-theme
-  tr:is(
-    [data-slide-table-head] > *,
-    :nth-child(even),
-    [data-slide-table-highlight]
-  )
-  > :first-child::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  background-color: var(--muted);
-}
-
-.atelier-theme
-  [data-slide-table-head]
-  tr
-  > [data-slide-table-heading]:first-child::before {
-  background-color: var(--slide-poster-block);
-}
-
-.atelier-theme
-  [data-slide-table-row][data-slide-table-highlight]
-  > [data-slide-table-cell]:first-child::before {
-  background-color: var(--slide-accent-fill);
-}
-
-.atelier-theme [data-slide-log] {
-  border: 0;
-}
-
-.atelier-theme [data-slide-log-row] {
-  padding-block: 1.75rem;
-  border: 0;
-  border-block-start: var(--slide-poster-rule) solid var(--slide-surface-border);
-}
-
-.atelier-theme [data-slide-log-row] > * {
-  font-size: 2rem;
-}
-
-.atelier-theme [data-slide-log-status] {
-  font-weight: 700;
-}
-
-.atelier-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
-  color: var(--foreground);
-}
-
-.atelier-theme [data-slide-caption] {
-  font-size: 2.25rem;
-  font-weight: 700;
-  color: var(--foreground);
-}
-
-/* A quotation, on the dark field. The mark is two quarter discs, and a longer
- * quotation takes its height from it. */
-
-.atelier-theme [data-slide-quote] {
-  gap: 3rem;
-  justify-content: flex-start;
-  padding-block: 2rem 2.5rem;
-}
-
-.atelier-theme [data-slide-quote]::before {
-  flex: 0 1 19rem;
-  min-height: 0;
-  content: "";
-  background-color: var(--slide-accent-fill);
-  mask:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 200'%3E%3Cpath d='M0 200V100A100 100 0 0 1 100 0V58A42 42 0 0 0 58 100H100V200ZM130 200V100A100 100 0 0 1 230 0V58A42 42 0 0 0 188 100H230V200Z'/%3E%3C/svg%3E")
-    left / contain no-repeat;
-}
-
-.atelier-theme [data-slide-quote-text] {
-  flex: none;
-  max-width: none;
-  font-family: var(--slide-font-heading);
-  font-size: 6.75rem;
-  font-weight: 900;
-  font-stretch: 78%;
-  line-height: 0.98;
-  word-spacing: 0.04em;
-  letter-spacing: -0.015em;
-}
-
-.atelier-theme[data-slide-art="off"] [data-slide-quote]::before {
-  flex-basis: 9rem;
-}
-
-.atelier-theme [data-slide-quote-attribution] {
-  flex: none;
-  padding: 0;
-  margin-block-start: auto;
-  border: 0;
-}
-
-.atelier-theme :is([data-slide-quote-name], [data-slide-quote-source]) {
-  font-size: 2.25rem;
-  font-weight: 600;
-}
-
-.atelier-theme [data-slide-quote-name] {
-  font-weight: 800;
-}
-
-/* Media. Two or more pictures each get a panel. One picture stands on a field
- * that fills the right of the canvas, behind the header. */
-
-.atelier-theme [data-slide-media-frame] {
-  background-color: transparent;
-  border: 0;
-}
-
-.atelier-theme [data-slide-media]:has(> [data-slide-media-item]) {
-  gap: 0;
-  padding: 0;
-}
-
-.atelier-theme [data-slide-media-item] {
-  --muted-foreground: var(--foreground);
-
-  gap: 2rem;
-  padding: 3rem;
-  background-color: var(--muted);
-}
-
-.atelier-theme [data-slide-media-item]:nth-child(3n) {
-  --foreground: var(--slide-poster-block-ink);
-
-  background-color: var(--slide-poster-block);
-}
-
-.atelier-theme [data-slide-media-item]:nth-child(3n + 1) {
-  --foreground: var(--slide-accent-ink);
-
-  background-color: var(--slide-accent-fill);
-}
-
-.atelier-theme [data-slide-media-caption] {
-  font-size: 2.125rem;
-  font-weight: 700;
-}
-
-.atelier-theme [data-slide-media]:not(:has(> [data-slide-media-item])) {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: 8rem;
-  padding: 0;
-}
-
-/* A picture is shown whole, and the frame takes its shape. */
-
-.atelier-theme [data-slide-media-frame] > img {
-  object-fit: contain;
-}
-
-.atelier-theme figure:not([data-slide-media-item]) > [data-slide-media-frame] {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-}
-
-.atelier-theme
-  figure:not([data-slide-media-item])
-  > [data-slide-media-frame]
-  > img {
-  position: static !important;
-  flex: 0 1 auto;
-  block-size: auto !important;
-  min-block-size: 0;
-}
-
-.atelier-theme [data-slide-media] > figure:not([data-slide-media-item]) {
-  --muted-foreground: var(--slide-accent-ink);
-
-  position: relative;
-  gap: 2rem;
-  justify-content: center;
-  padding-block: 0;
-}
-
-.atelier-theme
-  [data-slide-media]
-  > figure:not([data-slide-media-item])::before {
-  position: absolute;
-  inset-block: calc(var(--slide-bleed-start) * -1)
-    calc(var(--slide-bleed-gap) * -1);
-  inset-inline: -4rem calc(var(--slide-padding-inline) * -1);
-  z-index: -1;
-  content: "";
-  background-color: var(--slide-accent-fill);
-}
-
-.atelier-theme[data-slide-layout="default"]:has(
-    [data-slide-media] > figure:not([data-slide-media-item])
-  )
-  [data-slide-header-meta] {
-  color: var(--slide-accent-ink);
-}
-
-/* Code and prose. */
-
-.atelier-theme [data-slide-split] {
-  --slide-code-size: 2.25rem;
-  --slide-split-edge: 72rem;
-
-  padding: 0;
-}
-
-.atelier-theme [data-slide-split] > div {
-  grid-template-columns:
-    calc(var(--slide-split-edge) - var(--slide-padding-inline) - 3rem)
-    minmax(0, 1fr);
-  gap: 7rem;
-  overflow: visible;
-}
-
-/* Code stands on the dark field and its notes on the accent. Both run off the
- * canvas, and both hang from the same rule. */
-
-.atelier-theme [data-slide-surface]:has(.shiki) {
-  background-color: var(--muted);
-  border: 0;
-}
-
-.atelier-theme :is([data-slide-split-main], [data-slide-split-aside]) {
-  position: relative;
-  align-self: stretch;
-  padding-block: 1.5rem 3rem;
-}
-
-.atelier-theme [data-slide-split-main] {
-  display: grid;
-  align-content: start;
-}
-
-.atelier-theme [data-slide-split-main] [data-slide-surface]:has(.shiki) {
-  padding-block-start: 1.75rem;
-  color: oklch(0.965 0.004 240);
-  color-scheme: dark;
-  background: none;
-  border-block-start: var(--slide-poster-rule) solid;
-  backdrop-filter: none;
-}
-
-.atelier-theme [data-slide-split-main] [data-slide-surface] pre {
-  padding: 0;
-}
-
-.atelier-theme :is([data-slide-split-main], [data-slide-split-aside])::before {
-  position: absolute;
-  inset-block: calc(var(--slide-bleed-start) * -1)
-    calc(var(--slide-bleed-gap) * -1);
-  inset-inline: calc(var(--slide-padding-inline) * -1) -3rem;
-  z-index: -1;
-  content: "";
-  background-color: var(--slide-code-field);
-}
-
-.atelier-theme [data-slide-split-aside]::before {
-  inset-inline: -4rem calc(var(--slide-padding-inline) * -1);
-  background-color: var(--slide-accent-fill);
-}
-
-.atelier-theme [data-slide-split-aside] {
-  grid-auto-rows: minmax(0, 1fr);
-  gap: 2rem;
-  align-content: stretch;
-}
-
-.atelier-theme [data-slide-note] {
-  padding-block-start: 1.75rem;
-  border-color: var(--slide-accent-ink);
-  border-block-start-width: var(--slide-poster-rule);
-}
-
-.atelier-theme [data-slide-note-text] {
-  font-family: var(--slide-font-heading);
-  font-size: 3.25rem;
-  font-weight: 800;
-  font-stretch: 78%;
-  line-height: 1.12;
-  color: var(--slide-accent-ink);
-  word-spacing: 0.1em;
-}
-
-.atelier-theme
-  [data-slide-split-aside]:has(> :nth-child(4))
-  [data-slide-note-text] {
-  font-size: 2.25rem;
-}
-
-.atelier-theme:has([data-slide-split])
-  :is([data-slide-header-brand], [data-slide-header-title]) {
-  color: oklch(0.965 0.004 240);
-}
-
-.atelier-theme:has([data-slide-split]) [data-slide-header-meta] {
-  color: var(--slide-accent-ink);
-}
-
-/* Words over a picture stand on a panel of the accent in the corner. */
-
-.atelier-theme [data-slide-media-overlay] {
-  padding: 0;
-  background: none;
-}
-
-.atelier-theme [data-slide-media-overlay] > div {
-  --foreground: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-  --slide-media-foreground: var(--slide-accent-ink);
-
-  width: fit-content;
-  max-width: 84rem;
-  padding: 3rem 4rem calc(var(--slide-bleed-end) + 3.5rem)
-    var(--slide-padding-inline);
-  color: var(--foreground);
-  background-color: var(--slide-accent-fill);
-}
-
-.atelier-theme [data-slide-prose] {
-  justify-content: flex-start;
-  padding: 0;
-}
-
-.atelier-theme [data-slide-prose] > div {
-  flex: 1;
-}
-
-.atelier-theme [data-slide-prose-paragraph] {
-  font-size: 2.5rem;
-  font-weight: 500;
-  line-height: 1.32;
-}
-
-.atelier-theme [data-slide-prose] [data-slide-rail] {
-  padding: 3rem;
-  margin-block-end: calc(var(--slide-bleed-gap) * -1);
-  margin-inline: -3rem calc(var(--slide-padding-inline) * -1);
-  background-color: var(--slide-accent-fill);
-  border: 0;
-}
-
-.atelier-theme [data-slide-prose] [data-slide-rail] [data-slide-rail-detail] {
-  font-size: 2.125rem;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--slide-accent-ink);
+    &[data-slide-art="off"][data-slide-background]:nth-child(n) {
+      --slide-disc-r: 0px;
+    }
+
+    .slide-background {
+      background-color: var(--background);
+    }
+
+    .slide-background::before {
+      position: absolute;
+      inset-block-start: calc(var(--slide-disc-y) - var(--slide-disc-r));
+      inset-inline-start: calc(var(--slide-disc-x) - var(--slide-disc-r));
+      width: calc(var(--slide-disc-r) * 2);
+      height: calc(var(--slide-disc-r) * 2);
+      content: "";
+      background-color: var(--slide-disc-fill);
+      border-radius: 50%;
+    }
+
+    &:not([data-slide-role="breaker"])
+      .slide-background[data-slide-background="spotlight"] {
+      background-color: var(--card);
+    }
+
+    /* The display layouts take the whole canvas, so the disc and the split ink
+     * share one origin. */
+
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement] {
+      position: absolute;
+      inset: 0;
+      justify-content: space-between;
+      padding-block: calc(var(--slide-bleed-start) + 1.5rem)
+        calc(var(--slide-bleed-end) + 3.5rem);
+      padding-inline: var(--slide-padding-inline);
+    }
+
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement],
+    &:is([data-slide-role], :has([data-slide-hero])) [data-slide-header] {
+      color: transparent;
+      background-image: radial-gradient(
+        circle at var(--slide-disc-x) var(--slide-disc-y),
+        var(--slide-disc-ink) calc(var(--slide-disc-r) - 0.5px),
+        var(--slide-field-ink) calc(var(--slide-disc-r) + 0.5px)
+      );
+      background-clip: text;
+    }
+
+    [data-slide-hero] *,
+    [data-slide-breaker] *,
+    [data-slide-statement] *,
+    &:is([data-slide-role], :has([data-slide-hero])) [data-slide-header] * {
+      color: inherit;
+    }
+
+    [data-slide-hero-copy] [data-slide-lead] {
+      max-width: 34rem;
+    }
+
+    [data-slide-hero-meta] {
+      font-weight: 700;
+    }
+
+    [data-slide-hero-copy] + [data-slide-hero-meta] {
+      position: absolute;
+      inset-block-end: calc(var(--slide-bleed-end) + 3.5rem);
+      inset-inline-end: var(--slide-padding-inline);
+      margin: 0;
+    }
+
+    [data-slide-hero]:has(> [data-slide-title]) {
+      justify-content: center;
+    }
+
+    [data-slide-breaker] {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    [data-slide-breaker] [data-slide-title] {
+      font-size: 12.5rem;
+    }
+
+    [data-slide-breaker] [data-slide-lead] {
+      max-width: 30rem;
+    }
+
+    [data-slide-statement-text] {
+      max-width: 100rem;
+      font-size: 10.5rem;
+    }
+
+    /* A clipped text fill paints the heading a statement keeps for screen readers. */
+
+    [data-slide-statement] > h1 {
+      font-size: 0;
+    }
+
+    [data-slide-statement-source] {
+      font-size: var(--slide-lead-size);
+      font-weight: 700;
+    }
+
+    &[data-slide-role="closing"] [data-slide-lead] {
+      align-self: flex-end;
+      width: 38rem;
+      max-width: none;
+    }
+
+    /* With credits on the right, the lead stands inside the disc. */
+
+    &[data-slide-role="closing"]
+      [data-slide-hero]:is(
+        :has([data-slide-rail]),
+        :has([data-slide-hero-meta])
+      )
+      [data-slide-lead] {
+      align-self: flex-start;
+    }
+
+    /* Without the disc an opener and a section break keep a panel of the accent along
+     * the bottom, and the lead stands on it. */
+
+    &[data-slide-art="off"]:not([data-slide-role="closing"])
+      [data-slide-hero]:has([data-slide-hero-copy]),
+    &[data-slide-art="off"][data-slide-role="breaker"] [data-slide-breaker] {
+      color: var(--foreground);
+      background-image: linear-gradient(
+        to top,
+        var(--slide-disc-fill) calc(var(--slide-bleed-end) + 18rem),
+        transparent 0
+      );
+      background-clip: border-box;
+    }
+
+    &[data-slide-art="off"]:not([data-slide-role="closing"])
+      :is([data-slide-hero]:has([data-slide-hero-copy]), [data-slide-breaker])
+      :is([data-slide-lead], [data-slide-hero-meta]) {
+      color: var(--slide-disc-ink);
+    }
+
+    &[data-slide-art="off"]
+      :is([data-slide-hero-copy], [data-slide-breaker])
+      [data-slide-lead] {
+      max-width: 50rem;
+    }
+
+    /* The accent field. The frame's ink is remapped one level down, because
+     * remapping --primary on the element that reads it for the field would paint
+     * the field in its own ink. */
+
+    &[data-slide-background="accent"]
+      :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
+      --slide-surface-border: var(--slide-accent-ink);
+    }
+
+    /* Header and footer. The footer is a solid bar, and progress fills it. */
+
+    [data-slide-header] {
+      padding-block: 2.25rem 0;
+      font-weight: 700;
+      border: 0;
+    }
+
+    [data-slide-header-brand] {
+      font-weight: 900;
+    }
+
+    [data-slide-footer] {
+      --slide-progress-fill: var(--slide-field-accent);
+
+      height: var(--slide-footer-space);
+      padding-block: 0;
+      font-weight: 800;
+      color: var(--slide-accent-ink);
+      background-color: var(--slide-strip);
+      border: 0;
+      box-shadow: 0 -1px 0 var(--slide-strip);
+    }
+
+    [data-slide-footer]:not(:has([data-slide-progress])) {
+      color: oklch(0.965 0.004 240);
+    }
+
+    [data-slide-counter] {
+      position: relative;
+    }
+
+    /* The fill starts out as wide as the counter, so the number always sits on it. */
+
+    [data-slide-progress] {
+      inset: -1px 0 0;
+      height: auto;
+    }
+
+    [data-slide-progress]::after {
+      --slide-counter-space: 14rem;
+
+      width: calc(
+        var(--slide-counter-space) +
+        var(--slide-progress, 0) *
+        (100% - var(--slide-counter-space))
+      );
+    }
+
+    /* Content slides. The body of a slide built from panels runs from the title to
+     * three edges of the canvas. */
+
+    [data-slide-content] {
+      gap: 2.5rem;
+      padding-block: 0;
+    }
+
+    :is(
+      [data-slide-content-body]:has(
+        [data-stat-grid],
+        [data-slide-grid],
+        [data-slide-columns],
+        [data-slide-timeline],
+        [data-slide-reveal],
+        [data-slide-table]
+      ),
+      [data-slide-media]:has(> [data-slide-media-item]),
+      [data-slide-panel]
+    ) {
+      margin-block-end: calc(var(--slide-bleed-gap) * -1);
+      margin-inline: calc(var(--slide-padding-inline) * -1);
+    }
+
+    /* A panel fill sets the ink on top of it. */
+
+    [data-stat-item],
+    [data-slide-card],
+    [data-slide-column] {
+      --muted-foreground: var(--foreground);
+
+      background-color: var(--muted);
+      border: 0;
+    }
+
+    :is(
+      [data-stat-item]:first-child,
+      [data-slide-card-accent],
+      [data-slide-column]:first-child,
+      [data-slide-timeline-item]:has([data-slide-timeline-done])
+    ) {
+      --foreground: var(--slide-accent-ink);
+      --muted-foreground: var(--slide-accent-ink);
+
+      color: var(--foreground);
+      background-color: var(--slide-accent-fill);
+    }
+
+    :is(
+      [data-stat-item]:nth-child(2),
+      [data-slide-card]:last-child:not([data-slide-card-accent]):nth-child(n),
+      [data-slide-column]:nth-child(2)
+    ) {
+      --foreground: var(--slide-poster-block-ink);
+
+      color: var(--foreground);
+      background-color: var(--slide-poster-block);
+    }
+
+    [data-slide-card]:nth-child(even) {
+      background-color: var(--slide-poster-tone);
+    }
+
+    [data-slide-card][data-slide-card-accent] {
+      background-color: var(--slide-accent-fill);
+    }
+
+    &[data-slide-background="accent"]
+      :is(
+        [data-stat-item]:first-child,
+        [data-slide-column]:first-child,
+        [data-slide-timeline-item]:has([data-slide-timeline-done]),
+        [data-slide-media-figure]
+      ) {
+      --slide-accent-ink: var(--background);
+    }
+
+    &[data-slide-background="accent"] [data-slide-frame] {
+      --slide-poster-tone: color-mix(
+        in oklab,
+        var(--slide-accent-ink) 28%,
+        transparent
+      );
+    }
+
+    /* Figures. Two split the canvas. With three, the first runs the full height and
+     * the others share the other half. Four make a quarter each. */
+
+    [data-stat-grid] {
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 0;
+      align-content: stretch;
+    }
+
+    [data-stat-grid]:has(> :nth-child(3)) {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    }
+
+    [data-stat-grid]:has(> :nth-child(4)) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-stat-item] {
+      flex-direction: column;
+      gap: 1.5rem;
+      justify-content: space-between;
+      padding: 2.25rem 3rem 3.5rem;
+      contain: paint;
+    }
+
+    :is(
+      [data-stat-item]:first-child,
+      [data-stat-item]:nth-child(3):not(:last-child)
+    ) {
+      padding-inline-start: var(--slide-padding-inline);
+    }
+
+    [data-stat-item]:nth-child(4) {
+      background-color: var(--slide-poster-tone);
+    }
+
+    [data-stat-grid]:has(> :nth-child(3):last-child)
+      [data-stat-item]:first-child {
+      grid-row: span 2;
+    }
+
+    [data-stat-caption] {
+      margin: 0;
+      font-size: 2.25rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+
+    /* The height of the row sizes the figure, so a long title takes room from it. */
+
+    [data-slide-content-body] {
+      container-type: size;
+    }
+
+    [data-stat-value] {
+      font-size: var(--slide-figure-fit, var(--slide-figure-size));
+      font-stretch: 62%;
+      line-height: 0.74;
+      letter-spacing: -0.01em;
+    }
+
+    [data-slide-content-body] [data-stat-value] {
+      --slide-figure-fit: min(
+        var(--slide-figure-size),
+        max(5rem, (50cqh - 10.5rem) / 0.74)
+      );
+    }
+
+    [data-stat-unit] {
+      letter-spacing: -0.01em;
+    }
+
+    /* A unit that does not fit beside its figure goes under it. */
+
+    [data-stat-value]:has(> [data-stat-unit]) {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2em calc(var(--slide-figure-unit-size) * 0.2);
+      align-items: baseline;
+    }
+
+    [data-stat-value] > [data-stat-unit] {
+      margin: 0;
+    }
+
+    [data-stat-value] > [data-stat-unit] ~ [data-stat-meter] {
+      flex-basis: 100%;
+    }
+
+    [data-stat-grid]:has(> :nth-child(3):last-child)
+      [data-stat-item]:first-child
+      [data-stat-value] {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        1.1,
+        max(8rem, (100cqh - 18rem) / 0.74)
+      );
+    }
+
+    [data-stat-grid]:has(> :nth-child(2):last-child) [data-stat-value] {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        0.88,
+        max(8rem, (100cqh - 18rem) / 0.74)
+      );
+    }
+
+    /* A low panel has no room for a second line. */
+
+    [data-stat-grid]:has(> :nth-child(4)) [data-stat-value] {
+      --slide-figure-unit-size: 4.5rem;
+    }
+
+    [data-slide-content-body]
+      [data-stat-grid]:has(> :nth-child(3):last-child)
+      > :not(:first-child)
+      [data-stat-value]:has(> [data-stat-unit]) {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        0.62,
+        max(5rem, (50cqh - 10.5rem) / 0.74)
+      );
+      --slide-figure-unit-size: 4.5rem;
+    }
+
+    [data-slide-content-body]
+      [data-stat-grid]:has(> :nth-child(4))
+      [data-stat-value]:has(> [data-stat-unit]) {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        0.66,
+        max(5rem, (50cqh - 10.5rem) / 0.74)
+      );
+    }
+
+    [data-stat-meter] {
+      margin-block-start: 3rem;
+      background-color: color-mix(in oklab, currentcolor 22%, transparent);
+      border: 0;
+    }
+
+    [data-stat-meter] > span {
+      background-color: currentcolor;
+    }
+
+    /* Cards. */
+
+    [data-slide-grid] {
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 0;
+      height: 100%;
+    }
+
+    [data-slide-card] {
+      gap: 1.5rem;
+      justify-content: space-between;
+      padding: 2.5rem 3rem 3rem;
+    }
+
+    /* The last card takes the rest of a row it does not fill. */
+
+    :is(
+      [data-slide-grid]:not([data-slide-grid-columns="2"])
+        > :nth-child(3n + 2):last-child,
+      [data-slide-grid-columns="2"] > :nth-child(odd):last-child
+    ) {
+      grid-column: span 2;
+    }
+
+    [data-slide-grid]:not([data-slide-grid-columns="2"])
+      > :nth-child(3n + 1):last-child {
+      grid-column: span 3;
+    }
+
+    [data-slide-card-title] {
+      font-size: 4.5rem;
+    }
+
+    [data-slide-card-body] {
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* Columns are cards without a frame, so they take the same panels. */
+
+    [data-slide-columns] {
+      gap: 0;
+      align-content: stretch;
+      align-items: stretch;
+    }
+
+    [data-slide-column] {
+      justify-content: space-between;
+      padding: 2.5rem 3rem 3rem;
+    }
+
+    [data-slide-column-title] {
+      font-size: 4rem;
+    }
+
+    [data-slide-column-text] {
+      font-size: var(--slide-body-size);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    :is(
+      [data-slide-column]:first-child,
+      [data-slide-grid]:not([data-slide-grid-columns="2"]) > :nth-child(3n + 1),
+      [data-slide-grid-columns="2"] > :nth-child(odd)
+    ) {
+      padding-inline-start: var(--slide-padding-inline);
+    }
+
+    /* A timeline is a flight of panels, each one a step higher than the last. */
+
+    [data-slide-timeline] {
+      grid-template-rows: minmax(0, 1fr);
+      gap: var(--slide-poster-rule);
+      align-content: stretch;
+    }
+
+    [data-slide-timeline-item] {
+      --slide-step: min(3.25rem, 5cqh);
+
+      gap: 1rem;
+      padding: 2rem 2rem 2.5rem;
+      background-color: var(--muted);
+    }
+
+    [data-slide-timeline]:not(:has(> :nth-child(5))) > :first-child {
+      padding-inline-start: var(--slide-padding-inline);
+    }
+
+    [data-slide-timeline-item]:nth-last-child(2) {
+      margin-block-start: var(--slide-step);
+    }
+
+    [data-slide-timeline-item]:nth-last-child(3) {
+      margin-block-start: calc(var(--slide-step) * 2);
+    }
+
+    [data-slide-timeline-item]:nth-last-child(4) {
+      margin-block-start: calc(var(--slide-step) * 3);
+    }
+
+    [data-slide-timeline-item]:nth-last-child(5) {
+      margin-block-start: calc(var(--slide-step) * 4);
+    }
+
+    [data-slide-timeline-item]:nth-last-child(6) {
+      margin-block-start: calc(var(--slide-step) * 5);
+    }
+
+    [data-slide-timeline-marker] {
+      display: none;
+    }
+
+    [data-slide-timeline-date] {
+      order: -1;
+      font-weight: 700;
+      color: inherit;
+    }
+
+    [data-slide-timeline-label] {
+      font-size: 4.5rem;
+    }
+
+    [data-slide-timeline]:has(> :nth-child(5)) [data-slide-timeline-label] {
+      font-size: 3.25rem;
+    }
+
+    [data-slide-timeline-detail] {
+      margin-block-start: auto;
+      font-size: 1.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: inherit;
+    }
+
+    /* Contents and lists keep to the left of the disc. */
+
+    [data-slide-contents] {
+      grid-auto-rows: minmax(0, 1fr);
+      width: 72rem;
+      height: 100%;
+      border: 0;
+    }
+
+    [data-slide-contents-item] {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      align-items: center;
+      padding: 0;
+      border: 0;
+      border-block-start: var(--slide-poster-rule) solid
+        var(--slide-surface-border);
+    }
+
+    [data-slide-contents-title] {
+      font-size: 3.25rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+
+    [data-slide-contents-folio] {
+      order: -1;
+      font-size: 6rem;
+      text-align: start;
+    }
+
+    [data-slide-list] {
+      width: 72rem;
+    }
+
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      :is([data-slide-contents], [data-slide-list]) {
+      width: auto;
+    }
+
+    [data-slide-list-item] {
+      padding-block: 1.75rem;
+      border: 0;
+      border-block-start: var(--slide-poster-rule) solid
+        var(--slide-surface-border);
+    }
+
+    [data-slide-list-text] {
+      font-size: 2.375rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    [data-slide-list="unordered"] [data-slide-list-marker]::before {
+      width: 2rem;
+      height: 2rem;
+      margin-block-start: 0.45rem;
+      background-color: var(--primary);
+    }
+
+    [data-slide-list="ordered"] [data-slide-list-marker] {
+      font-size: 3.5rem;
+      font-weight: 900;
+      font-stretch: 75%;
+      line-height: 0.9;
+    }
+
+    /* A reveal list is a stack of bands. */
+
+    [data-slide-reveal] {
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 0;
+      height: 100%;
+    }
+
+    [data-slide-reveal-item] {
+      --muted-foreground: var(--foreground);
+
+      display: grid;
+      grid-template-columns: 34rem minmax(0, 1fr);
+      gap: 3rem;
+      align-items: center;
+      height: 100%;
+      padding: 0 var(--slide-padding-inline);
+      border: 0;
+    }
+
+    [data-slide-reveal]
+      > :nth-child(even)
+      [data-slide-reveal-item]:not([data-slide-reveal-item-accent]) {
+      background-color: var(--slide-poster-tone);
+    }
+
+    [data-slide-reveal-title] {
+      font-size: 4.5rem;
+    }
+
+    [data-slide-reveal-description] {
+      margin: 0;
+      font-size: var(--slide-body-size);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    /* A panel is one field of color under the title. */
+
+    [data-slide-panel] {
+      --foreground: var(--slide-accent-ink);
+      --muted-foreground: var(--slide-accent-ink);
+      --slide-surface-border: currentcolor;
+
+      flex: 1;
+      align-content: start;
+      padding: 3.5rem var(--slide-padding-inline);
+      font-size: 2.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--foreground);
+      background-color: var(--slide-accent-fill);
+      border: 0;
+    }
+
+    [data-slide-panel] > p:only-child {
+      max-width: 96rem;
+      font-size: 4.25rem;
+      font-weight: 800;
+      font-stretch: 80%;
+      line-height: 1.14;
+      word-spacing: 0.1em;
+      letter-spacing: -0.015em;
+    }
+
+    /* Tables and logs. */
+
+    [data-slide-table] {
+      height: 100%;
+    }
+
+    [data-slide-table-head] tr {
+      position: relative;
+      z-index: 0;
+      border: 0;
+    }
+
+    [data-slide-table-heading] {
+      height: 4.5rem;
+      padding-block: 0;
+      font-weight: 800;
+      color: var(--slide-poster-block-ink);
+    }
+
+    [data-slide-table-cell] {
+      font-size: 2.125rem;
+      font-weight: 600;
+    }
+
+    [data-slide-table-heading]:first-child,
+    [data-slide-table-cell]:first-child {
+      padding-inline-start: var(--slide-padding-inline);
+    }
+
+    [data-slide-table-heading]:last-child,
+    [data-slide-table-cell]:last-child {
+      padding-inline-end: var(--slide-padding-inline);
+    }
+
+    [data-slide-table-row] {
+      position: relative;
+      z-index: 0;
+      border: 0;
+    }
+
+    /* One fill behind each row, because a fill per cell leaves a hairline between
+     * columns on a scaled canvas. */
+
+    tr:is(
+        [data-slide-table-head] > *,
+        :nth-child(even):not([data-slide-table-highlight])
+      )
+      > :first-child::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background-color: var(--muted);
+    }
+
+    [data-slide-table-head]
+      tr
+      > [data-slide-table-heading]:first-child::before {
+      background-color: var(--slide-poster-block);
+    }
+
+    [data-slide-log] {
+      border: 0;
+    }
+
+    [data-slide-log-row] {
+      padding-block: 1.75rem;
+      border: 0;
+      border-block-start: var(--slide-poster-rule) solid
+        var(--slide-surface-border);
+    }
+
+    [data-slide-log-row] > * {
+      font-size: 2rem;
+    }
+
+    [data-slide-log-status] {
+      font-weight: 700;
+    }
+
+    [data-slide-log-tone="ok"] [data-slide-log-status] {
+      color: var(--foreground);
+    }
+
+    [data-slide-caption] {
+      font-size: 2.25rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    /* A quotation, on the dark field. The mark is two quarter discs, and a longer
+     * quotation takes its height from it. */
+
+    [data-slide-quote] {
+      justify-content: flex-start;
+      padding-block: 2rem 2.5rem;
+    }
+
+    [data-slide-quote]::before {
+      flex: 0 1 19rem;
+      min-height: 0;
+      content: "";
+      background-color: var(--slide-accent-fill);
+      mask:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 200'%3E%3Cpath d='M0 200V100A100 100 0 0 1 100 0V58A42 42 0 0 0 58 100H100V200ZM130 200V100A100 100 0 0 1 230 0V58A42 42 0 0 0 188 100H230V200Z'/%3E%3C/svg%3E")
+        left / contain no-repeat;
+    }
+
+    [data-slide-quote-text] {
+      flex: none;
+      max-width: none;
+      font-size: 6.75rem;
+      font-weight: 900;
+      font-stretch: 78%;
+      line-height: 0.98;
+      word-spacing: 0.04em;
+      letter-spacing: -0.015em;
+    }
+
+    &[data-slide-art="off"] [data-slide-quote]::before {
+      flex-basis: 9rem;
+    }
+
+    [data-slide-quote-attribution] {
+      flex: none;
+      padding: 0;
+      margin-block-start: auto;
+      border: 0;
+    }
+
+    [data-slide-quote-name],
+    [data-slide-quote-source] {
+      font-size: 2.25rem;
+      font-weight: 600;
+    }
+
+    [data-slide-quote-name] {
+      font-weight: 800;
+    }
+
+    /* Media. Two or more pictures each get a panel. One picture stands on a field
+     * that fills the right of the canvas, behind the header. */
+
+    [data-slide-media-frame] {
+      background-color: transparent;
+      border: 0;
+    }
+
+    [data-slide-media]:has(> [data-slide-media-item]) {
+      gap: 0;
+      padding: 0;
+    }
+
+    [data-slide-media-item] {
+      --muted-foreground: var(--foreground);
+
+      gap: 2rem;
+      padding: 3rem;
+      background-color: var(--muted);
+    }
+
+    [data-slide-media-item]:nth-child(3n) {
+      --foreground: var(--slide-poster-block-ink);
+
+      background-color: var(--slide-poster-block);
+    }
+
+    [data-slide-media-item]:nth-child(3n + 1) {
+      --foreground: var(--slide-accent-ink);
+
+      background-color: var(--slide-accent-fill);
+    }
+
+    [data-slide-media-caption] {
+      font-size: 2.125rem;
+      font-weight: 700;
+    }
+
+    [data-slide-media]:not(:has(> [data-slide-media-item])) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 8rem;
+      padding: 0;
+    }
+
+    /* A picture is shown whole, and the frame takes its shape. */
+
+    [data-slide-media-figure] {
+      --muted-foreground: var(--slide-accent-ink);
+
+      position: relative;
+      gap: 2rem;
+    }
+
+    [data-slide-media-figure]::before {
+      position: absolute;
+      inset-block: calc(var(--slide-bleed-start) * -1)
+        calc(var(--slide-bleed-gap) * -1);
+      inset-inline: -4rem calc(var(--slide-padding-inline) * -1);
+      z-index: -1;
+      content: "";
+      background-color: var(--slide-accent-fill);
+    }
+
+    &[data-slide-layout="default"]:has([data-slide-media-figure])
+      [data-slide-header-meta] {
+      color: var(--slide-accent-ink);
+    }
+
+    /* Code and prose. */
+
+    [data-slide-split] {
+      --slide-code-size: 2.25rem;
+      --slide-split-edge: 72rem;
+      grid-template-columns:
+        calc(var(--slide-split-edge) - var(--slide-padding-inline) - 3rem)
+        minmax(0, 1fr);
+      gap: 7rem;
+
+      padding: 0;
+    }
+
+    /* Code stands on the dark field and its notes on the accent. Both run off the
+     * canvas, and both hang from the same rule. */
+
+    [data-slide-code-surface] {
+      background-color: var(--muted);
+      border: 0;
+    }
+
+    [data-slide-split-main],
+    [data-slide-split-aside] {
+      position: relative;
+      align-self: stretch;
+      padding-block: 1.5rem 3rem;
+    }
+
+    [data-slide-split-main] {
+      display: grid;
+      align-content: start;
+    }
+
+    [data-slide-split-main] [data-slide-code] {
+      padding-block-start: 1.75rem;
+      color: oklch(0.965 0.004 240);
+      color-scheme: dark;
+      border-block-start: var(--slide-poster-rule) solid;
+    }
+    [data-slide-split-main] [data-slide-code-surface] {
+      background: none;
+    }
+
+    [data-slide-split-main] [data-slide-code] pre {
+      padding: 0;
+    }
+
+    [data-slide-split-main]::before,
+    [data-slide-split-aside]::before {
+      position: absolute;
+      inset-block: calc(var(--slide-bleed-start) * -1)
+        calc(var(--slide-bleed-gap) * -1);
+      inset-inline: calc(var(--slide-padding-inline) * -1) -3rem;
+      z-index: -1;
+      content: "";
+      background-color: var(--slide-code-field);
+    }
+
+    [data-slide-split-aside]::before {
+      inset-inline: -4rem calc(var(--slide-padding-inline) * -1);
+      background-color: var(--slide-accent-fill);
+    }
+
+    [data-slide-split-aside] {
+      grid-auto-rows: minmax(0, 1fr);
+      gap: 2rem;
+      align-content: stretch;
+    }
+
+    [data-slide-note] {
+      padding-block-start: 1.75rem;
+      border-color: var(--slide-accent-ink);
+      border-block-start-width: var(--slide-poster-rule);
+    }
+
+    [data-slide-note-text] {
+      font-size: 3.25rem;
+      font-weight: 800;
+      font-stretch: 78%;
+      line-height: 1.12;
+      color: var(--slide-accent-ink);
+      word-spacing: 0.1em;
+    }
+
+    [data-slide-split-aside]:has(> :nth-child(4)) [data-slide-note-text] {
+      font-size: 2.25rem;
+    }
+
+    &:has([data-slide-split])
+      :is([data-slide-header-brand], [data-slide-header-title]) {
+      color: oklch(0.965 0.004 240);
+    }
+
+    &:has([data-slide-split]) [data-slide-header-meta] {
+      color: var(--slide-accent-ink);
+    }
+
+    /* Words over a picture stand on a panel of the accent in the corner. */
+
+    [data-slide-media-overlay] {
+      padding: 0;
+      background: none;
+    }
+
+    [data-slide-media-overlay] > div {
+      --foreground: var(--slide-accent-ink);
+      --muted-foreground: var(--slide-accent-ink);
+      --slide-media-foreground: var(--slide-accent-ink);
+
+      width: fit-content;
+      max-width: 84rem;
+      padding: 3rem 4rem calc(var(--slide-bleed-end) + 3.5rem)
+        var(--slide-padding-inline);
+      color: var(--foreground);
+      background-color: var(--slide-accent-fill);
+    }
+
+    [data-slide-prose] {
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    [data-slide-prose-columns] {
+      flex: 1;
+    }
+
+    [data-slide-prose-paragraph] {
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1.32;
+    }
+
+    [data-slide-prose] [data-slide-rail] {
+      padding: 3rem;
+      margin-block-end: calc(var(--slide-bleed-gap) * -1);
+      margin-inline: -3rem calc(var(--slide-padding-inline) * -1);
+      background-color: var(--slide-accent-fill);
+      border: 0;
+    }
+
+    [data-slide-prose] [data-slide-rail] [data-slide-rail-detail] {
+      font-size: 2.125rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--slide-accent-ink);
+    }
+  }
 }

@@ -10,7 +10,7 @@
     "deck:contact-sheet": "deckard contact-sheet",
     "deck:doctor": "deckard doctor",
     "deck:screenshots": "deckard screenshots",
-    "deck:validate": "deckard validate --registry=../../registry.json",
+    "deck:validate": "deckard validate",
     "dev": "next dev --turbopack",
     "docs:icons": "node scripts/compose-icons.ts",
     "docs:previews": "node scripts/capture-doc-previews.ts && node scripts/compose-hero-city.ts && node scripts/compose-social-card.ts",
@@ -29,9 +29,7 @@
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "server-only": "^0.0.1",
-    "shadcn": "^4.24.1",
-    "tw-animate-css": "^1.5.0"
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

@@ -3,7 +3,7 @@
 import { useSlideTitle } from "@thebuilder/deckard-core/components"
 import type { RefObject } from "react"
 import { useEffect, useRef } from "react"
-import { HiddenSlideTitle, SlideHeading } from "@/app/slides/blocks/typography"
+import { HiddenSlideTitle } from "@/app/slides/blocks/typography"
 
 interface SlideIntroProps {
   description?: React.ReactNode
@@ -19,8 +19,9 @@ function SlideIntro({ description, title }: SlideIntroProps) {
   const resolvedTitle = useResolvedSlideTitle(title)
 
   return (
-    <div className="space-y-4" data-slide-intro="">
-      <SlideHeading description={description} title={resolvedTitle} />
+    <div data-slide-intro="">
+      {resolvedTitle ? <h1 data-slide-title="">{resolvedTitle}</h1> : null}
+      {description ? <p data-slide-lead="">{description}</p> : null}
     </div>
   )
 }
@@ -71,17 +72,10 @@ export function ContentSlideCard({
   useNestedSurfaceWarning(panel)
 
   return (
-    <div
-      className="flex h-full flex-col justify-center gap-[var(--slide-content-gap)]"
-      data-slide-content=""
-    >
+    <div data-slide-content="panel">
       <SlideIntro description={description} title={title} />
 
-      <div
-        className="grid gap-[var(--slide-item-gap)] rounded-[var(--slide-radius-lg)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface)] p-11 leading-[1.45] text-[length:var(--slide-body-size)] shadow-[var(--slide-surface-shadow)]"
-        data-slide-panel=""
-        ref={panel}
-      >
+      <div data-slide-panel="" ref={panel}>
         {children}
       </div>
     </div>
@@ -94,14 +88,9 @@ export function OpenContentSlide({
   children,
 }: SlideIntroProps & { children: React.ReactNode }) {
   return (
-    <div
-      className="flex h-full flex-col gap-[var(--slide-content-gap)] py-[var(--slide-item-gap)]"
-      data-slide-content=""
-    >
+    <div data-slide-content="">
       <SlideIntro description={description} title={title} />
-      <div className="min-h-0 flex-1" data-slide-content-body="">
-        {children}
-      </div>
+      <div data-slide-content-body="">{children}</div>
     </div>
   )
 }
@@ -116,21 +105,10 @@ export function FocusSlide({
   children: React.ReactNode
 }) {
   return (
-    <section className="flex h-full w-full flex-col py-[var(--slide-item-gap)]">
+    <section data-slide-focus="">
       <HiddenSlideTitle />
-      {/* flex-1 rather than a centred auto height: an auto row hands the
-          caption's margin back to the content, which then paints over it. */}
-      <div className="grid min-h-0 w-full flex-1 grid-cols-[minmax(0,1fr)] items-center overflow-hidden [&_:is(img,video)]:h-auto [&_:is(img,video)]:max-h-full [&_:is(img,video)]:w-auto [&_:is(img,video)]:object-contain">
-        {children}
-      </div>
-      {caption ? (
-        <p
-          className="text-muted-foreground mt-10 shrink-0 text-[length:var(--slide-support-size)]"
-          data-slide-caption=""
-        >
-          {caption}
-        </p>
-      ) : null}
+      <div data-slide-focus-body="">{children}</div>
+      {caption ? <p data-slide-caption="">{caption}</p> : null}
     </section>
   )
 }
@@ -145,34 +123,14 @@ export function HeroSlide({
   const resolvedTitle = useResolvedSlideTitle(title)
 
   return (
-    <div
-      className="flex h-full flex-col py-[var(--slide-item-gap)]"
-      data-slide-hero=""
-    >
-      <div className="mt-auto space-y-8" data-slide-hero-copy="">
-        {resolvedTitle ? (
-          <h1
-            className="max-w-[1500px] leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"
-            data-slide-title=""
-          >
-            {resolvedTitle}
-          </h1>
-        ) : null}
-        {description ? (
-          <p
-            className="text-muted-foreground max-w-[1100px] leading-[1.35] text-pretty text-[length:var(--slide-lead-size)]"
-            data-slide-lead=""
-          >
-            {description}
-          </p>
-        ) : null}
+    <div data-slide-hero="">
+      <div data-slide-hero-copy="">
+        {resolvedTitle ? <h1 data-slide-title="">{resolvedTitle}</h1> : null}
+        {description ? <p data-slide-lead="">{description}</p> : null}
       </div>
 
       {meta && meta.length > 0 ? (
-        <div
-          className="text-muted-foreground mt-[var(--slide-content-gap)] flex gap-14 text-[length:var(--slide-support-size)]"
-          data-slide-hero-meta=""
-        >
+        <div data-slide-hero-meta="">
           {meta.map((entry) => (
             <span key={entry}>{entry}</span>
           ))}
@@ -197,52 +155,17 @@ export function HeroSplitSlide({
   const resolvedTitle = useResolvedSlideTitle(title)
 
   return (
-    <div
-      className="grid h-full grid-cols-[minmax(0,1fr)_var(--slide-rail-size)] gap-[var(--slide-content-gap)] py-[var(--slide-item-gap)]"
-      data-slide-hero=""
-    >
-      <div className="flex min-w-0 flex-col">
-        <div className="mt-auto space-y-8" data-slide-hero-copy="">
-          {resolvedTitle ? (
-            <h1
-              className="leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"
-              data-slide-title=""
-            >
-              {resolvedTitle}
-            </h1>
-          ) : null}
-          {description ? (
-            <p
-              className="text-muted-foreground leading-[1.35] text-pretty text-[length:var(--slide-lead-size)]"
-              data-slide-lead=""
-            >
-              {description}
-            </p>
-          ) : null}
-        </div>
+    <div data-slide-hero="split">
+      <div data-slide-hero-copy="">
+        {resolvedTitle ? <h1 data-slide-title="">{resolvedTitle}</h1> : null}
+        {description ? <p data-slide-lead="">{description}</p> : null}
       </div>
 
-      <dl
-        className="mt-auto grid min-w-0 content-end gap-7 border-t-2 border-[var(--slide-surface-border)] pt-9"
-        data-slide-rail=""
-      >
-        {/* min-w-0 because a grid item's automatic minimum is its longest
-            unbroken word, and a rail carries URLs and install commands. Without
-            it the row keeps its intrinsic width and runs past the frame. */}
+      <dl data-slide-rail="">
         {rail.map((entry) => (
-          <div className="min-w-0" key={entry.term}>
-            <dt
-              className="text-muted-foreground text-[length:var(--slide-support-size)]"
-              data-slide-rail-term=""
-            >
-              {entry.term}
-            </dt>
-            <dd
-              className="text-foreground mt-2 break-words text-[length:var(--slide-support-size)]"
-              data-slide-rail-detail=""
-            >
-              {entry.detail}
-            </dd>
+          <div data-slide-rail-row="" key={entry.term}>
+            <dt data-slide-rail-term="">{entry.term}</dt>
+            <dd data-slide-rail-detail="">{entry.detail}</dd>
           </div>
         ))}
       </dl>
@@ -263,31 +186,11 @@ export function HeroCenteredSlide({
   const resolvedTitle = useResolvedSlideTitle(title)
 
   return (
-    <div
-      className="flex h-full flex-col items-center justify-center gap-9 text-center"
-      data-slide-hero=""
-    >
-      {resolvedTitle ? (
-        <h1
-          className="max-w-[1500px] leading-[1.02] font-bold tracking-[-0.025em] text-balance text-[length:var(--slide-title-size)]"
-          data-slide-title=""
-        >
-          {resolvedTitle}
-        </h1>
-      ) : null}
-      {description ? (
-        <p
-          className="text-muted-foreground max-w-[1100px] leading-[1.35] text-pretty text-[length:var(--slide-lead-size)]"
-          data-slide-lead=""
-        >
-          {description}
-        </p>
-      ) : null}
+    <div data-slide-hero="centered">
+      {resolvedTitle ? <h1 data-slide-title="">{resolvedTitle}</h1> : null}
+      {description ? <p data-slide-lead="">{description}</p> : null}
       {meta && meta.length > 0 ? (
-        <div
-          className="text-muted-foreground mt-4 flex gap-14 text-[length:var(--slide-support-size)]"
-          data-slide-hero-meta=""
-        >
+        <div data-slide-hero-meta="">
           {meta.map((entry) => (
             <span key={entry}>{entry}</span>
           ))}
@@ -302,47 +205,9 @@ export function BreakerSlide({ title, description }: SlideIntroProps) {
   const resolvedTitle = useResolvedSlideTitle(title)
 
   return (
-    <section
-      className="flex h-full flex-col justify-center gap-8"
-      data-slide-breaker=""
-    >
-      {resolvedTitle ? (
-        <h1
-          className="max-w-[1500px] leading-[1.02] font-semibold tracking-tight text-balance text-[length:var(--slide-title-size)]"
-          data-slide-title=""
-        >
-          {resolvedTitle}
-        </h1>
-      ) : null}
-      {description ? (
-        <p
-          className="text-muted-foreground max-w-[1100px] leading-[1.35] text-[length:var(--slide-lead-size)]"
-          data-slide-lead=""
-        >
-          {description}
-        </p>
-      ) : null}
-    </section>
-  )
-}
-
-/* A centered section title. Use BreakerSlide when the section needs a lead. */
-export function MinimalBreakerSlide({ title }: { title?: React.ReactNode }) {
-  const resolvedTitle = useResolvedSlideTitle(title)
-
-  return (
-    <section
-      className="flex h-full flex-col items-center justify-center text-center"
-      data-slide-breaker=""
-    >
-      {resolvedTitle ? (
-        <h1
-          className="max-w-[1400px] leading-[1.02] font-semibold tracking-tight text-balance text-[length:var(--slide-title-size)]"
-          data-slide-title=""
-        >
-          {resolvedTitle}
-        </h1>
-      ) : null}
+    <section data-slide-breaker="">
+      {resolvedTitle ? <h1 data-slide-title="">{resolvedTitle}</h1> : null}
+      {description ? <p data-slide-lead="">{description}</p> : null}
     </section>
   )
 }
@@ -358,25 +223,10 @@ export function StatementSlide({
   statement: React.ReactNode
 }) {
   return (
-    <section
-      className="flex h-full flex-col justify-center gap-10"
-      data-slide-statement=""
-    >
+    <section data-slide-statement="">
       <HiddenSlideTitle />
-      <p
-        className="max-w-[1560px] leading-[1.06] font-semibold tracking-[-0.02em] text-balance text-[length:var(--slide-title-size)]"
-        data-slide-statement-text=""
-      >
-        {statement}
-      </p>
-      {source ? (
-        <p
-          className="text-muted-foreground text-[length:var(--slide-support-size)]"
-          data-slide-statement-source=""
-        >
-          {source}
-        </p>
-      ) : null}
+      <p data-slide-statement-text="">{statement}</p>
+      {source ? <p data-slide-statement-source="">{source}</p> : null}
     </section>
   )
 }
@@ -391,34 +241,21 @@ export function CodeSplitSlide({
   notes: readonly React.ReactNode[]
 }) {
   return (
-    <section
-      className="flex h-full flex-col py-[var(--slide-item-gap)]"
-      data-slide-split=""
-    >
+    <section data-slide-split="">
       <HiddenSlideTitle />
-      <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] gap-[var(--slide-content-gap)] overflow-hidden">
-        <div className="min-w-0 self-center" data-slide-split-main="">
-          {children}
-        </div>
+      <div data-slide-split-main="">{children}</div>
 
-        <ul className="grid content-center gap-6" data-slide-split-aside="">
-          {notes.map((note, index) => (
-            <li
-              className="border-t border-[var(--slide-surface-border)] pt-6"
-              data-slide-note=""
-              // biome-ignore lint/suspicious/noArrayIndexKey: authored note nodes have no stable identity and the rail never reorders
-              key={index}
-            >
-              <p
-                className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
-                data-slide-note-text=""
-              >
-                {note}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <ul data-slide-split-aside="">
+        {notes.map((note, index) => (
+          <li
+            data-slide-note=""
+            // biome-ignore lint/suspicious/noArrayIndexKey: authored note nodes have no stable identity and the rail never reorders
+            key={index}
+          >
+            <p data-slide-note-text="">{note}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

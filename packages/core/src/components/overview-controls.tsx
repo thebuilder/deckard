@@ -1,11 +1,12 @@
 "use client"
 
+import { useShortcut } from "@ui-sdk/react/shortcuts"
 import { LayoutGrid } from "lucide-react"
 import { useRouter } from "next/navigation"
-import { useCallback, useEffect } from "react"
-import { isKeyOwner, isTypingTarget } from "../lib/event-target"
+import { useCallback } from "react"
+import { isKeyOwner } from "../lib/event-target"
 import { overviewUrl } from "../lib/overview-url"
-import { Button } from "../ui/button"
+import { ControlButton } from "./control-button"
 import { useSlideStepper } from "./slide-stepper"
 
 interface OverviewLinkProps {
@@ -25,29 +26,8 @@ function useOpenOverview({ href, slideId }: OverviewLinkProps) {
 export function OverviewShortcut(props: OverviewLinkProps) {
   const open = useOpenOverview(props)
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (
-        event.defaultPrevented ||
-        event.repeat ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey ||
-        event.shiftKey ||
-        event.key.toLowerCase() !== "o" ||
-        isTypingTarget(event.target) ||
-        isKeyOwner(event.target)
-      ) {
-        return
-      }
-
-      event.preventDefault()
-      open()
-    }
-
-    window.addEventListener("keydown", onKeyDown)
-    return () => window.removeEventListener("keydown", onKeyDown)
-  }, [open])
+  // UI SDK knows its own dialogs, and a slide may hold one of another kind.
+  useShortcut("o", open, { when: () => !isKeyOwner(document.activeElement) })
 
   return null
 }
@@ -56,16 +36,8 @@ export function OverviewButton(props: OverviewLinkProps) {
   const open = useOpenOverview(props)
 
   return (
-    <Button
-      aria-label="Show all slides"
-      className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground hover:bg-accent/70 dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
-      onClick={open}
-      size="icon-sm"
-      title="Show all slides (O)"
-      type="button"
-      variant="outline"
-    >
+    <ControlButton label="Show all slides" onClick={open} shortcut="o">
       <LayoutGrid />
-    </Button>
+    </ControlButton>
   )
 }

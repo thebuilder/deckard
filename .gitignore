@@ -21,9 +21,6 @@ node_modules/
 **/.next/
 **/out/
 
-# built shadcn registry
-apps/docs/public/r/
-
 # generated deckard init template
 packages/cli/template/
 

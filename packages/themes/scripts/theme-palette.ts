@@ -14,54 +14,101 @@ export type Palette<Token extends string> = Partial<Record<Token, string>>
 
 const tokenReference = /^var\(\s*--([a-z0-9-]+)\s*\)$/u
 
-/*
- * The rule bodies of a stylesheet, paired with their selector, by brace
- * matching. A theme sets the same token in several rules, the dark block and
- * the accent variant included, so a reader has to take the one rule it means
- * rather than the last match in the file.
- */
-function readRules(css: string): CssRule[] {
-  const rules: CssRule[] = []
+const comment = /\/\*[\s\S]*?\*\//gu
+
+/** Where the block that opens at `open` closes, quotes skipped. */
+function closingBrace(css: string, open: number): number {
   let depth = 0
-  let start = 0
-  let selectorStart = 0
+  let quote = ""
 
-  for (let i = 0; i < css.length; i += 1) {
-    if (css[i] === "{") {
-      depth += 1
+  for (let i = open; i < css.length; i += 1) {
+    const character = css[i]
 
-      if (depth === 1) {
-        start = i + 1
+    if (quote) {
+      if (character === quote) {
+        quote = ""
       }
+    } else if (character === '"' || character === "'") {
+      quote = character
+    } else if (character === "{") {
+      depth += 1
+    } else if (character === "}") {
+      depth -= 1
 
-      continue
-    }
-
-    if (css[i] !== "}") {
-      continue
-    }
-
-    depth -= 1
-
-    if (depth === 0) {
-      rules.push({
-        body: css.slice(start, i),
-        selector: css.slice(selectorStart, start - 1).trim(),
-      })
-      selectorStart = i + 1
+      if (depth === 0) {
+        return i
+      }
     }
   }
 
-  return rules
+  return css.length
 }
 
-function selectorParts(selector: string) {
-  return selector.split(",").map((part) => part.trim())
+/*
+ * The rules of a stylesheet with the declarations each one makes itself. A
+ * grouping rule such as @layer is looked through, and a rule nested in another
+ * is listed under its own selector with `&` replaced by its parent's.
+ */
+function readRules(css: string, parent = ""): CssRule[] {
+  const rules: CssRule[] = []
+  let declarations = ""
+  let cursor = 0
+
+  while (true) {
+    const open = css.indexOf("{", cursor)
+
+    if (open === -1) {
+      break
+    }
+
+    const before = css.slice(cursor, open)
+    const start = before.lastIndexOf(";") + 1
+    const selector = before.slice(start).trim()
+    const close = closingBrace(css, open)
+
+    declarations += before.slice(0, start)
+    rules.push(
+      ...readRules(
+        css.slice(open + 1, close),
+        selector.startsWith("@") ? parent : selector.replaceAll("&", parent)
+      )
+    )
+    cursor = close + 1
+  }
+
+  return [
+    { body: declarations + css.slice(cursor), selector: parent },
+    ...rules,
+  ]
 }
+
+// The selectors of a list, split outside brackets, because the dark block holds
+// a comma inside :where().
+function selectorParts(selector: string): string[] {
+  const parts = [""]
+  let depth = 0
+
+  for (const character of selector) {
+    if ("([".includes(character)) {
+      depth += 1
+    } else if (")]".includes(character)) {
+      depth -= 1
+    }
+
+    if (character === "," && depth === 0) {
+      parts.push("")
+    } else {
+      parts[parts.length - 1] += character
+    }
+  }
+
+  return parts.map((part) => part.trim())
+}
+
+const darkMode = /^:where\((?:\.dark\b|\[data-slide-color-mode="dark"\])/u
 
 // The palette rules: the theme class on its own, and the same class qualified
-// only by a color mode. Anything with a descendant, a background variant, or a
-// part attribute is styling, not the palette.
+// only by a color mode. Anything else is styling, not the palette.
 function isPaletteSelector(
   selector: string,
   themeClass: string,
@@ -74,13 +121,7 @@ function isPaletteSelector(
 
     const rest = part.slice(themeClass.length)
 
-    if (rest.includes(" ") || rest.includes("[data-slide-background")) {
-      return false
-    }
-
-    const isDark = rest.includes(".dark") || rest.includes('color-mode="dark"')
-
-    return dark ? isDark : rest === ""
+    return dark ? darkMode.test(rest) && !rest.includes(") ") : rest === ""
   })
 }
 
@@ -158,7 +199,7 @@ export function readThemePalettes<Token extends string>(
   theme: string,
   tokens: readonly Token[]
 ): { dark: Palette<Token>; light: Palette<Token> } {
-  const rules = readRules(css)
+  const rules = readRules(css.replaceAll(comment, ""))
   const themeClass = `.${theme}-theme`
   const rawLight = readPalette(rules, themeClass, false, tokens)
   const rawDark = {

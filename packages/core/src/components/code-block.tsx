@@ -24,12 +24,6 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;")
 }
 
-const highlightedClassName =
-  "text-[length:var(--slide-code-size)] leading-[1.5] [&_.line]:inline-block [&_.line]:min-h-[1.5em] [&_code]:grid [&_code]:gap-[0.15em] [&_code]:font-[family-name:var(--slide-font-mono)] [&_pre]:overflow-x-auto [&_pre]:px-[1.1em] [&_pre]:py-[0.9em]"
-
-const surfaceClassName =
-  "border border-[var(--slide-surface-border)] bg-[var(--slide-surface)] shadow-[var(--slide-surface-shadow)] backdrop-blur-sm rounded-[var(--slide-radius)]"
-
 function highlightOptions(language: string) {
   return {
     defaultColor: "light-dark()",
@@ -121,51 +115,38 @@ export async function CodeBlock({
 
   const highlighted =
     id && lines ? (
-      <div className={highlightedClassName}>
-        {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a line that overflows scrolls, and the keyboard has to reach it */}
-        <pre className="shiki" tabIndex={0}>
-          <code>
-            <MovingCodeLines id={id} lines={lines} />
-          </code>
-        </pre>
-      </div>
+      // biome-ignore lint/a11y/noNoninteractiveTabindex: a line that overflows scrolls, and the keyboard has to reach it
+      <pre className="shiki" tabIndex={0}>
+        <code>
+          <MovingCodeLines id={id} lines={lines} />
+        </code>
+      </pre>
     ) : (
       <div
-        className={highlightedClassName}
         // biome-ignore lint/security/noDangerouslySetInnerHtml: shiki renders highlighted markup from deck-authored source on the server
         dangerouslySetInnerHTML={{ __html: await highlight(code, language) }}
       />
     )
 
-  if (!id) {
-    return (
-      <div
-        className={`overflow-hidden ${surfaceClassName}`}
-        data-slide-surface=""
-      >
-        <CodeScrollArea maxHeight={maxHeight}>{highlighted}</CodeScrollArea>
-      </div>
-    )
-  }
+  const surface = <div aria-hidden data-slide-code-surface="" />
+  const text = (
+    <div data-slide-code-text="">
+      <CodeScrollArea maxHeight={maxHeight}>{highlighted}</CodeScrollArea>
+    </div>
+  )
 
   return (
-    <div
-      className="relative rounded-[var(--slide-radius)]"
-      data-slide-surface=""
-    >
-      <MovingCode
-        id={id}
-        surface={
-          <div
-            aria-hidden
-            className={`pointer-events-none absolute inset-0 ${surfaceClassName}`}
-          />
-        }
-      >
-        <div className="relative overflow-hidden rounded-[var(--slide-radius)] border border-transparent">
-          <CodeScrollArea maxHeight={maxHeight}>{highlighted}</CodeScrollArea>
-        </div>
-      </MovingCode>
+    <div data-slide-code="" data-slide-surface="">
+      {id ? (
+        <MovingCode id={id} surface={surface}>
+          {text}
+        </MovingCode>
+      ) : (
+        <>
+          {surface}
+          {text}
+        </>
+      )}
     </div>
   )
 }

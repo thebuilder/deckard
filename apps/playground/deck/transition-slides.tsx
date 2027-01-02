@@ -27,7 +27,7 @@ function Example({
       <div aria-hidden className="relative h-56">
         {children}
       </div>
-      <h3 className="mt-10 font-semibold text-[length:var(--slide-subheading-size)]">
+      <h3 className="mt-10 text-[length:var(--slide-subheading-size)]">
         {title}
       </h3>
       <p className="text-muted-foreground mt-3 leading-[1.45] text-[length:var(--slide-support-size)]">

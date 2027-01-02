@@ -1,1273 +1,982 @@
 /* Nexus theme. Every rule is scoped to .nexus-theme, the class on the slide canvas. */
 
-/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
- * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
- * resolve from node_modules and from deck/theme after an eject. */
-
-@font-face {
-  font-family: "Saira";
-  font-style: normal;
-  font-weight: 200 600;
-  font-display: block;
-  src: url("../fonts/saira-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "Saira";
-  font-style: normal;
-  font-weight: 200 600;
-  font-display: block;
-  src: url("../fonts/saira-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: block;
-  src: url("../fonts/ibm-plex-sans-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "IBM Plex Sans";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: block;
-  src: url("../fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("../fonts/ibm-plex-mono-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("../fonts/ibm-plex-mono-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: block;
-  src: url("../fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 500;
-  font-display: block;
-  src: url("../fonts/ibm-plex-mono-500-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-.nexus-theme {
-  --background: oklch(0.962 0.003 250);
-  --foreground: oklch(0.2 0.012 255);
-  --card: oklch(0.928 0.005 250);
-  --card-foreground: oklch(0.2 0.012 255);
-  --popover: oklch(0.928 0.005 250);
-  --popover-foreground: oklch(0.2 0.012 255);
-  --primary: oklch(0.545 0.195 36);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.89 0.007 250);
-  --secondary-foreground: oklch(0.2 0.012 255);
-  --muted: oklch(0.928 0.005 250);
-  --muted-foreground: oklch(0.44 0.012 255);
-  --accent: oklch(0.89 0.007 250);
-  --accent-foreground: oklch(0.38 0.13 36);
-  --destructive: oklch(0.53 0.2 27);
-  --border: oklch(0.81 0.008 250);
-  --input: oklch(0.81 0.008 250);
-  --ring: oklch(0.545 0.195 36);
-  --radius: 0rem;
-
-  --slide-font-heading:
-    Saira, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
-    sans-serif;
-  --slide-font-body:
-    "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto,
-    "Helvetica Neue", sans-serif;
-  --slide-font-mono:
-    "IBM Plex Mono", var(--font-mono, ui-monospace), ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
-
-  --slide-padding-inline: 7rem;
-  --slide-padding-block: 6rem;
-  --slide-content-gap: 3rem;
-  --slide-item-gap: 1.625rem;
-  --slide-rail-size: 24rem;
-
-  --slide-title-size: 9.25rem;
-  --slide-heading-size: 5.25rem;
-  --slide-subheading-size: 2.75rem;
-  --slide-lead-size: 2.375rem;
-  --slide-body-size: 2rem;
-  --slide-code-size: 1.75rem;
-  --slide-support-size: 1.625rem;
-  --slide-label-size: 1.5rem;
-
-  --slide-figure-size: 12rem;
-  --slide-figure-unit-size: 3.5rem;
-  --slide-meter-size: 2.25rem;
-
-  --slide-radius: 0rem;
-  --slide-radius-lg: 0rem;
-  --slide-surface: oklch(0.928 0.005 250);
-  --slide-surface-muted: oklch(0.89 0.007 250);
-  --slide-surface-border: oklch(0.78 0.008 250);
-  --slide-surface-shadow: none;
-  --slide-grid-color: oklch(0.2 0.012 255 / 8%);
-  --slide-grid-size: 4.5rem;
-  --slide-hatch: repeating-linear-gradient(
-    to right,
-    var(--slide-grid-color) 0 2px,
-    transparent 2px 16px
-  );
-  --slide-rule: oklch(0.78 0.008 250);
-
-  /* The ink of the dial, and the sheen on its face. */
-  --nexus-tick: oklch(0.2 0.012 255 / 62%);
-  --nexus-hand-ink: var(--primary);
-  --nexus-sheen: oklch(1 0 0 / 85%);
-  --nexus-shade: oklch(0.2 0.02 255 / 7%);
-
-  --slide-chrome-foreground: var(--muted-foreground);
-  --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: transparent;
-  --slide-header-space: 7.5rem;
-  --slide-footer-space: 6.5rem;
-  --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0;
-  --slide-chrome-gap: 2rem;
-  --slide-progress-track: transparent;
-  --slide-progress-fill: var(--slide-accent-fill);
-  color-scheme: light;
-}
-
-.nexus-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
-.nexus-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.165 0.012 255);
-  --foreground: oklch(0.965 0.004 250);
-  --card: oklch(0.205 0.014 255);
-  --card-foreground: oklch(0.965 0.004 250);
-  --popover: oklch(0.205 0.014 255);
-  --popover-foreground: oklch(0.965 0.004 250);
-  --primary: oklch(0.715 0.19 45);
-  --primary-foreground: oklch(0.16 0.02 45);
-  --secondary: oklch(0.26 0.016 255);
-  --secondary-foreground: oklch(0.965 0.004 250);
-  --muted: oklch(0.205 0.014 255);
-  --muted-foreground: oklch(0.74 0.01 250);
-  --accent: oklch(0.26 0.016 255);
-  --accent-foreground: oklch(0.82 0.13 50);
-  --destructive: oklch(0.7 0.19 22);
-  --border: oklch(0.35 0.016 255);
-  --input: oklch(0.35 0.016 255);
-  --ring: oklch(0.715 0.19 45);
-
-  --slide-surface: oklch(0.205 0.014 255);
-  --slide-surface-muted: oklch(0.26 0.016 255);
-  --slide-surface-border: oklch(0.37 0.016 255);
-  --slide-surface-shadow: none;
-  --slide-grid-color: oklch(0.965 0.004 250 / 7%);
-  --slide-rule: oklch(0.37 0.016 255);
-  --nexus-tick: oklch(0.965 0.004 250 / 60%);
-  /* An accent with no hue of its own goes light here, or the ticks would outshine
-   * the hand. */
-  --nexus-hand-ink: oklch(
-    from var(--primary) calc(l + max(0, 1 - c / 0.06) * (0.96 - l)) c h
-  );
-  --nexus-sheen: oklch(0.8 0.03 250 / 9%);
-  --nexus-shade: oklch(0 0 0 / 34%);
-  color-scheme: dark;
-}
-
-.nexus-theme {
-  font-family: var(--slide-font-body);
-}
-
-.nexus-theme
-  :is(
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
-    [data-stat-value],
-    [data-slide-statement-text],
-    [data-slide-quote-text]
-  ) {
-  font-family: var(--slide-font-heading);
-  font-weight: 300;
-  font-stretch: 87.5%;
-  letter-spacing: -0.01em;
-}
-
-.nexus-theme :is(h3, h4, h5, h6) {
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-.nexus-theme [data-stat-value] {
-  font-weight: 200;
-  letter-spacing: -0.02em;
-}
-
-.nexus-theme [data-slide-lead] {
-  line-height: 1.4;
-}
-
-.nexus-theme :is(code, kbd, pre, samp) {
-  font-family: var(--slide-font-mono);
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-/*
- * The dial. One image of concentric tick rings, used as a mask, so the ticks
- * take their color from the theme. Each layout sets where the center is and how
- * large the dial is, in canvas pixels, and the canvas shows the arc that
- * crosses it.
- */
-
-.nexus-theme {
-  --nexus-rings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' fill='none' stroke='%23000'%3E%3Cg transform='rotate(-90 1000 1000)'%3E%3Ccircle cx='1000' cy='1000' r='994' stroke-width='.9'/%3E%3Ccircle cx='1000' cy='1000' r='979' stroke-width='14' pathLength='1440' stroke-dasharray='.2 .8' stroke-dashoffset='.1' stroke-opacity='.75'/%3E%3Ccircle cx='1000' cy='1000' r='971' stroke-width='30' pathLength='288' stroke-dasharray='.06 .94' stroke-dashoffset='.03'/%3E%3Ccircle cx='1000' cy='1000' r='960' stroke-width='52' pathLength='72' stroke-dasharray='.028 .972' stroke-dashoffset='.014'/%3E%3C/g%3E%3C/svg%3E");
-  --nexus-face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' fill='none' stroke='%23000'%3E%3Cg transform='rotate(-90 1000 1000)'%3E%3Ccircle cx='1000' cy='1000' r='920' stroke-width='.7' stroke-opacity='.6'/%3E%3Ccircle cx='1000' cy='1000' r='874' stroke-width='62' pathLength='48' stroke-dasharray='.05 .95' stroke-dashoffset='.025' stroke-opacity='.8'/%3E%3Ccircle cx='1000' cy='1000' r='828' stroke-width='.7' stroke-opacity='.6'/%3E%3Ccircle cx='1000' cy='1000' r='816' stroke-width='10' pathLength='720' stroke-dasharray='.14 .86' stroke-dashoffset='.07' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
-
-  /* The center and the radius of the outer ring. On a content slide the dial
-   * stands to the left of the canvas and the copy starts past its edge. */
-  --nexus-x: -1530px;
-  --nexus-y: 540px;
-  --nexus-r: 1700px;
-  --nexus-inset: 16.5rem;
-
-  /* The hand in degrees clockwise from twelve, where its travel starts and ends,
-   * and how far in from the rim it reaches. */
-  --nexus-from: 74;
-  --nexus-to: 106;
-  --nexus-reach: 400px;
-
-  /* Where the ticks fade to leave room for copy on the face. */
-  --nexus-clear: linear-gradient(black, black);
-
-  --nexus-size: calc(var(--nexus-r) * 2);
-  --nexus-corner: calc(var(--nexus-x) - var(--nexus-r))
-    calc(var(--nexus-y) - var(--nexus-r));
-}
-
-/* The face: a sheen turned on a lathe, and the shadow the rim drops outside. */
-
-.nexus-theme .slide-background {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: var(--background);
-}
-
-.nexus-theme .slide-background[data-slide-background="spotlight"] {
-  background-color: var(--card);
-}
-
-.nexus-theme:not([data-slide-art="off"])
-  .slide-background:not([data-slide-background="grid"]) {
-  background-image:
-    radial-gradient(
-      circle at var(--nexus-x) var(--nexus-y),
-      transparent calc(var(--nexus-r) - 1px),
-      color-mix(in oklab, var(--nexus-shade), var(--nexus-ground) 40%)
-        var(--nexus-r),
-      var(--nexus-ground) calc(var(--nexus-r) + 90px)
-    ),
-    conic-gradient(
-      from 20deg at var(--nexus-x) var(--nexus-y),
-      var(--nexus-sheen),
-      transparent 9%,
-      var(--nexus-sheen) 19%,
-      transparent 28%,
-      var(--nexus-sheen) 46%,
-      transparent 58%,
-      var(--nexus-sheen) 71%,
-      transparent 88%,
-      var(--nexus-sheen)
-    );
-}
-
-.nexus-theme {
-  --nexus-ground: var(--background);
-}
-
-.nexus-theme[data-slide-background="spotlight"] {
-  --nexus-ground: var(--card);
-}
-
-.nexus-theme .slide-background[data-slide-background="grid"] {
-  background-image: linear-gradient(
-    to right,
-    var(--slide-grid-color) var(--slide-hairline, 1px),
-    transparent 0
-  );
-  background-size: var(--slide-grid-size) 100%;
-}
-
-.nexus-theme .slide-background::before {
-  position: absolute;
-  inset: 0;
-  content: "";
-  background-color: var(--nexus-tick);
-  mask:
-    var(--nexus-clear),
-    var(--nexus-rings) var(--nexus-corner) / var(--nexus-size) var(--nexus-size)
-    no-repeat,
-    var(--nexus-face) var(--nexus-corner) / var(--nexus-size) var(--nexus-size)
-    no-repeat;
-  mask-composite: intersect, add, add;
-}
-
-/* The hand and the ticks it has passed. The progress element draws them, so the
- * hand moves on with every slide. ::after on the background draws them where
- * the layout sets the hand itself, or the deck shows no progress. */
-
-.nexus-theme .slide-background::after,
-.nexus-theme [data-slide-progress] {
-  --nexus-hand: calc(
-    var(--nexus-from) +
-    (var(--nexus-to) - var(--nexus-from)) *
-    var(--slide-progress, 0.5)
-  );
-
-  position: absolute;
-  inset: auto 0 0;
-  block-size: var(--canvas-height);
-  pointer-events: none;
-  background-color: var(--nexus-hand-ink);
-  mask-image:
-    radial-gradient(
-      circle at var(--nexus-x) var(--nexus-y),
-      transparent calc(var(--nexus-r) - var(--nexus-reach)),
-      black calc(var(--nexus-r) - var(--nexus-reach) + 1px)
-        calc(var(--nexus-r) + 1px),
-      transparent calc(var(--nexus-r) + 2px)
-    ),
-    conic-gradient(
-      from calc(var(--nexus-hand) * 1deg - 0.16deg) at var(--nexus-x)
-        var(--nexus-y),
-      transparent,
-      black 0.05deg 0.27deg,
-      transparent 0.32deg
-    ),
-    var(--nexus-rings),
-    conic-gradient(
-      from calc(var(--nexus-from) * 1deg - 0.1deg) at var(--nexus-x)
-        var(--nexus-y),
-      black calc((var(--nexus-hand) - var(--nexus-from)) * 1deg + 0.1deg),
-      transparent 0
-    );
-  mask-repeat: no-repeat;
-  mask-position:
-    0 0,
-    0 0,
-    var(--nexus-corner),
-    0 0;
-  mask-size:
-    100% 100%,
-    100% 100%,
-    var(--nexus-size) var(--nexus-size),
-    100% 100%;
-  mask-composite: intersect, add, intersect;
-}
-
-.nexus-theme .slide-background::after {
-  content: "";
-}
-
-.nexus-theme [data-slide-progress]::after {
-  display: none;
-}
-
-/* An opener: a dome of the dial over the whole canvas, with the title on its
- * face. */
-
-.nexus-theme:is(
-  [data-slide-role="hero"],
-  :not([data-slide-role]):has([data-slide-hero])
-) {
-  --nexus-x: 600px;
-  --nexus-y: 1610px;
-  --nexus-r: 1530px;
-  --nexus-from: 8;
-  --nexus-to: 76;
-  --nexus-reach: 270px;
-  --nexus-clear: radial-gradient(
-    1500px 700px at 380px 800px,
-    oklch(0 0 0 / 8%) 64%,
-    black
-  );
-}
-
-/* A section break: the dial stands to the right and its hand points at the
- * title. */
-
-.nexus-theme[data-slide-role="breaker"] {
-  --nexus-x: 2280px;
-  --nexus-y: 540px;
-  --nexus-r: 1100px;
-  --nexus-from: 246;
-  --nexus-to: 294;
-  --nexus-reach: 1100px;
-}
-
-/* A statement: the lower edge of a dial over the top right corner. */
-
-.nexus-theme:is(
-  [data-slide-role="statement"],
-  [data-slide-background="accent"],
-  :has([data-slide-quote])
-) {
-  --nexus-x: 2190px;
-  --nexus-y: -390px;
-  --nexus-r: 930px;
-  --nexus-from: 262;
-  --nexus-to: 148;
-  --nexus-reach: 950px;
-}
-
-/* The close: the whole dial, every tick lit. */
-
-.nexus-theme[data-slide-role="closing"] {
-  --nexus-x: 1560px;
-  --nexus-y: 570px;
-  --nexus-r: 480px;
-  --nexus-from: 0;
-  --nexus-to: 720;
-  --nexus-reach: 480px;
-}
-
-.nexus-theme[data-slide-role="closing"]
-  [data-slide-breaker]
-  :is([data-slide-title], [data-slide-lead]) {
-  max-inline-size: 860px;
-}
-
-/* With a rail along the foot, the dial stays above it. */
-
-.nexus-theme:has([data-slide-hero] [data-slide-rail]) {
-  --nexus-x: 1660px;
-  --nexus-y: 170px;
-  --nexus-r: 520px;
-  --nexus-from: 262;
-  --nexus-to: 206;
-  --nexus-reach: 520px;
-  --nexus-clear: linear-gradient(black, black);
-}
-
-/* Figures and milestones: a shallow dome across the slide, title above it. Its
- * ticks fade toward the sides, where the outer columns hang. */
-
-.nexus-theme:has([data-stat-grid], [data-slide-timeline]) {
-  --nexus-x: 1010px;
-  --nexus-y: 2588px;
-  --nexus-r: 2160px;
-  --nexus-from: -18;
-  --nexus-to: 18;
-  --nexus-reach: 170px;
-  --nexus-face: none;
-  --nexus-clear: linear-gradient(black 610px, transparent 690px);
-}
-
-.nexus-theme:has([data-stat-grid], [data-slide-timeline]) [data-slide-title] {
-  max-inline-size: 1690px;
-}
-
-/* Layout. */
-
-.nexus-theme :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  padding-inline-start: var(--nexus-inset);
-}
-
-.nexus-theme:is(
-  [data-slide-role],
-  :has([data-slide-hero]),
-  [data-slide-background="accent"],
-  [data-slide-background="none"],
-  [data-slide-background="grid"],
-  [data-slide-layout="fullscreen"],
-  :has([data-slide-quote], [data-stat-grid], [data-slide-timeline])
-) {
-  --nexus-inset: var(--slide-padding-inline);
-}
-
-.nexus-theme[data-slide-layout="fullscreen"] [data-slide-frame] {
-  padding-inline-start: 0;
-}
-
-/* Which of the two draws the hand. */
-
-.nexus-theme:is(
-    [data-slide-role],
-    :has([data-slide-hero]),
-    [data-slide-background="accent"],
-    [data-slide-background="none"],
-    [data-slide-background="grid"],
-    :has([data-slide-quote])
-  )
-  [data-slide-progress] {
-  inset: auto 0 0;
-  inline-size: calc(var(--slide-progress, 0) * 100%);
-  block-size: 4px;
-  background-color: var(--slide-progress-fill);
-  mask: none;
-}
-
-.nexus-theme:not(
-    [data-slide-role],
-    :has([data-slide-hero]),
-    [data-slide-background="accent"],
-    :has([data-slide-quote])
-  ):has([data-slide-progress])
-  .slide-background::after {
-  display: none;
-}
-
-.nexus-theme .slide-background[data-slide-background="grid"]::before,
-.nexus-theme .slide-background[data-slide-background="grid"]::after {
-  display: none;
-}
-
-.nexus-theme
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
-  align-items: flex-start;
-  text-align: start;
-}
-
-.nexus-theme [data-slide-hero] {
-  justify-content: flex-end;
-  padding-block: 0;
-}
-
-.nexus-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-title] {
-  max-inline-size: 1260px;
-  margin-inline-start: -0.04em;
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-}
-
-.nexus-theme [data-slide-hero] [data-slide-lead] {
-  max-inline-size: 1000px;
-}
-
-.nexus-theme [data-slide-breaker] :is([data-slide-title], [data-slide-lead]) {
-  max-inline-size: 940px;
-}
-
-.nexus-theme [data-slide-statement] {
-  justify-content: flex-end;
-}
-
-.nexus-theme [data-slide-statement-text] {
-  max-inline-size: 1420px;
-  font-size: calc(var(--slide-title-size) * 0.9);
-  line-height: 1.02;
-  letter-spacing: -0.02em;
-}
-
-.nexus-theme [data-slide-quote] {
-  justify-content: flex-end;
-}
-
-.nexus-theme [data-slide-quote-text] {
-  max-inline-size: 1500px;
-  font-size: calc(var(--slide-heading-size) * 1.15);
-  line-height: 1.1;
-}
-
-.nexus-theme:not([data-slide-art="full"]) [data-slide-quote-text] {
-  max-inline-size: 1700px;
-  font-size: calc(var(--slide-heading-size) * 1.28);
-}
-
-.nexus-theme [data-slide-quote-attribution] {
-  padding-block-start: 0;
-  border-block-start-width: 0;
-}
-
-.nexus-theme [data-slide-rail] {
-  border-block-start-width: 1px;
-}
-
-/* A hero with a rail sets the rail in one row along the foot, so the art keeps
- * the upper right. */
-
-.nexus-theme [data-slide-hero]:has([data-slide-rail]) {
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-  justify-content: stretch;
-}
-
-.nexus-theme [data-slide-hero]:has([data-slide-rail]) [data-slide-hero-copy] {
-  max-inline-size: 1060px;
-}
-
-.nexus-theme [data-slide-hero] [data-slide-rail] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 4rem;
-  justify-content: space-between;
-  padding-block-start: 1.75rem;
-}
-
-.nexus-theme [data-slide-hero] [data-slide-rail-detail] {
-  font-size: var(--slide-body-size);
-}
-
-/* A tick scale along an edge: a long tick every fifth. */
-
-.nexus-theme {
-  --nexus-scale:
-    repeating-linear-gradient(
-      to right,
-      currentcolor 0 2px,
-      transparent 2px 80px
-    )
-    top / 100% 100% no-repeat,
-    repeating-linear-gradient(
-      to right,
-      currentcolor 0 2px,
-      transparent 2px 16px
-    )
-    top / 100% 50% no-repeat;
-}
-
-/* Figures. The outer columns hang lower, as the dome does. */
-
-.nexus-theme :is([data-stat-grid], [data-slide-timeline]) {
-  align-content: end;
-  align-items: start;
-}
-
-.nexus-theme [data-stat-grid] {
-  display: flex;
-  align-items: flex-start;
-  block-size: auto;
-}
-
-.nexus-theme
-  [data-slide-content-body]:has(
-    > :is([data-stat-grid], [data-slide-timeline])
-  ) {
-  display: grid;
-  align-content: end;
-}
-
-.nexus-theme [data-slide-timeline] {
-  block-size: auto;
-}
-
-.nexus-theme
-  :is([data-stat-item], [data-slide-timeline-item]):is(
-    :first-child,
-    :last-child
-  ) {
-  margin-block-start: 4.5rem;
-}
-
-.nexus-theme [data-stat-grid]:not(:has(> :nth-child(3))) > [data-stat-item] {
-  margin-block-start: 0;
-}
-
-/* A meter takes height, so the figures give some up. */
-
-.nexus-theme [data-stat-grid]:has([data-stat-meter]) {
-  --slide-figure-size: 9.5rem;
-  --slide-figure-unit-size: 2.5rem;
-}
-
-.nexus-theme [data-stat-grid]:has([data-stat-meter]) > [data-stat-item] {
-  margin-block-start: 0;
-}
-
-.nexus-theme
-  [data-slide-timeline]:has(> :nth-child(5))
-  > :is(:nth-child(2), :nth-last-child(2)) {
-  margin-block-start: 2rem;
-}
-
-.nexus-theme [data-stat-item] {
-  flex: 1 1 0;
-  padding-block-start: 0;
-  border-block-start-width: 0;
-}
-
-.nexus-theme [data-stat-grid]:not(:has(> :nth-child(3))) {
-  --slide-figure-size: 16.5rem;
-}
-
-.nexus-theme [data-stat-grid]:has(> :nth-child(4)) {
-  --slide-figure-size: 9rem;
-  --slide-figure-unit-size: 2.5rem;
-}
-
-.nexus-theme [data-stat-unit] {
-  font-family: var(--slide-font-mono);
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-/* A meter is a length of the scale, lit as far as its value. */
-
-.nexus-theme [data-stat-meter] {
-  position: relative;
-  color: var(--nexus-tick);
-  background: var(--nexus-scale);
-  border-width: 0;
-}
-
-.nexus-theme [data-stat-meter] > span {
-  color: var(--nexus-hand-ink);
-  background: var(--nexus-scale);
-}
-
-.nexus-theme [data-slide-timeline-item] {
-  gap: 0.75rem;
-}
-
-.nexus-theme [data-slide-timeline-marker] {
-  inline-size: 8px;
-  block-size: 3rem;
-  margin-block-end: 0.75rem;
-  background-color: var(--nexus-tick);
-}
-
-.nexus-theme [data-slide-timeline-marker][data-slide-timeline-done] {
-  background-color: var(--nexus-hand-ink);
-}
-
-.nexus-theme [data-slide-timeline-label] {
-  font-size: calc(var(--slide-subheading-size) * 1.2);
-}
-
-/* Cards are plates with a scale along the top edge and the copy under it. */
-
-.nexus-theme [data-slide-content-body] > [data-slide-grid] {
-  block-size: 100%;
-}
-
-.nexus-theme [data-slide-grid]:has(> :nth-child(5)) {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.nexus-theme [data-slide-grid]:has(> :nth-child(5)) > * {
-  flex: 1 1 30%;
-}
-
-.nexus-theme [data-slide-card] {
-  position: relative;
-  padding: 4.5rem 2.25rem 2.25rem;
-  background-color: var(--slide-surface);
-  border-width: 0;
-}
-
-.nexus-theme [data-slide-card]::before {
-  position: absolute;
-  inset: 0 0 auto;
-  block-size: 2rem;
-  color: var(--nexus-tick);
-  content: "";
-  background: var(--nexus-scale);
-}
-
-.nexus-theme
-  :is(
+@layer theme, base, components, utilities;
+
+@import "../fonts/saira.css";
+@import "../fonts/ibm-plex-sans.css";
+@import "../fonts/ibm-plex-mono.css";
+
+@layer components {
+  .nexus-theme {
+    --background: oklch(0.962 0.003 250);
+    --foreground: oklch(0.2 0.012 255);
+    --card: oklch(0.928 0.005 250);
+    --primary: oklch(0.545 0.195 36);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.89 0.007 250);
+    --muted: oklch(0.928 0.005 250);
+    --muted-foreground: oklch(0.44 0.012 255);
+    --accent: oklch(0.89 0.007 250);
+    --destructive: oklch(0.53 0.2 27);
+    --border: oklch(0.81 0.008 250);
+    --ring: oklch(0.545 0.195 36);
+    --radius: 0rem;
+
+    --slide-font-heading:
+      Saira, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+      sans-serif;
+    --slide-font-body:
+      "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Roboto,
+      "Helvetica Neue", sans-serif;
+    --slide-font-mono:
+      "IBM Plex Mono", var(--font-mono, ui-monospace), ui-monospace,
+      SFMono-Regular, Menlo, Consolas, monospace;
+    --slide-content-gap: 3rem;
+
+    --slide-title-size: 9.25rem;
+    --slide-heading-size: 5.25rem;
+    --slide-subheading-size: 2.75rem;
+    --slide-lead-size: 2.375rem;
+    --slide-support-size: 1.625rem;
+
+    --slide-figure-size: 12rem;
+    --slide-meter-size: 2.25rem;
+
+    --slide-radius: 0rem;
+    --slide-radius-lg: 0rem;
+    --slide-surface-muted: oklch(0.89 0.007 250);
+    --slide-surface-border: oklch(0.78 0.008 250);
+    --slide-grid-color: oklch(0.2 0.012 255 / 8%);
+    --slide-grid-size: 4.5rem;
+
+    /* The ink of the dial, and the sheen on its face. */
+    --nexus-tick: oklch(0.2 0.012 255 / 62%);
+    --nexus-hand-ink: var(--primary);
+    --nexus-sheen: oklch(1 0 0 / 85%);
+    --nexus-shade: oklch(0.2 0.02 255 / 7%);
+
+    --slide-header-space: 7.5rem;
+    --slide-footer-space: 6.5rem;
+    --slide-chrome-gap: 2rem;
+
+    /*
+     * The dial. One image of concentric tick rings, used as a mask, so the ticks
+     * take their color from the theme. Each layout sets where the center is and how
+     * large the dial is, in canvas pixels, and the canvas shows the arc that
+     * crosses it.
+     */
+    --nexus-rings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' fill='none' stroke='%23000'%3E%3Cg transform='rotate(-90 1000 1000)'%3E%3Ccircle cx='1000' cy='1000' r='994' stroke-width='.9'/%3E%3Ccircle cx='1000' cy='1000' r='979' stroke-width='14' pathLength='1440' stroke-dasharray='.2 .8' stroke-dashoffset='.1' stroke-opacity='.75'/%3E%3Ccircle cx='1000' cy='1000' r='971' stroke-width='30' pathLength='288' stroke-dasharray='.06 .94' stroke-dashoffset='.03'/%3E%3Ccircle cx='1000' cy='1000' r='960' stroke-width='52' pathLength='72' stroke-dasharray='.028 .972' stroke-dashoffset='.014'/%3E%3C/g%3E%3C/svg%3E");
+    --nexus-face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2000 2000' fill='none' stroke='%23000'%3E%3Cg transform='rotate(-90 1000 1000)'%3E%3Ccircle cx='1000' cy='1000' r='920' stroke-width='.7' stroke-opacity='.6'/%3E%3Ccircle cx='1000' cy='1000' r='874' stroke-width='62' pathLength='48' stroke-dasharray='.05 .95' stroke-dashoffset='.025' stroke-opacity='.8'/%3E%3Ccircle cx='1000' cy='1000' r='828' stroke-width='.7' stroke-opacity='.6'/%3E%3Ccircle cx='1000' cy='1000' r='816' stroke-width='10' pathLength='720' stroke-dasharray='.14 .86' stroke-dashoffset='.07' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+
+    /* The center and the radius of the outer ring. On a content slide the dial
+     * stands to the left of the canvas and the copy starts past its edge. */
+    --nexus-x: -1530px;
+    --nexus-y: 540px;
+    --nexus-r: 1700px;
+    --nexus-inset: 16.5rem;
+
+    /* The hand in degrees clockwise from twelve, where its travel starts and ends,
+     * and how far in from the rim it reaches. */
+    --nexus-from: 74;
+    --nexus-to: 106;
+    --nexus-reach: 400px;
+
+    /* Where the ticks fade to leave room for copy on the face. */
+    --nexus-clear: linear-gradient(black, black);
+
+    --nexus-size: calc(var(--nexus-r) * 2);
+    --nexus-corner: calc(var(--nexus-x) - var(--nexus-r))
+      calc(var(--nexus-y) - var(--nexus-r));
+    --nexus-ground: var(--background);
+
+    /* A tick scale along an edge: a long tick every fifth. */
+    --nexus-scale:
+      repeating-linear-gradient(
+        to right,
+        currentcolor 0 2px,
+        transparent 2px 80px
+      )
+      top / 100% 100% no-repeat,
+      repeating-linear-gradient(
+        to right,
+        currentcolor 0 2px,
+        transparent 2px 16px
+      )
+      top / 100% 50% no-repeat;
+
+    &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
+    &:where([data-slide-color-mode="dark"]) {
+      --background: oklch(0.165 0.012 255);
+      --foreground: oklch(0.965 0.004 250);
+      --card: oklch(0.205 0.014 255);
+      --primary: oklch(0.715 0.19 45);
+      --primary-foreground: oklch(0.16 0.02 45);
+      --secondary: oklch(0.26 0.016 255);
+      --muted: oklch(0.205 0.014 255);
+      --muted-foreground: oklch(0.74 0.01 250);
+      --accent: oklch(0.26 0.016 255);
+      --destructive: oklch(0.7 0.19 22);
+      --border: oklch(0.35 0.016 255);
+      --ring: oklch(0.715 0.19 45);
+
+      --slide-surface-muted: oklch(0.26 0.016 255);
+      --slide-surface-border: oklch(0.37 0.016 255);
+      --slide-grid-color: oklch(0.965 0.004 250 / 7%);
+      --nexus-tick: oklch(0.965 0.004 250 / 60%);
+      /* An accent with no hue of its own goes light here, or the ticks would outshine
+       * the hand. */
+      --nexus-hand-ink: oklch(
+        from var(--primary) calc(l + max(0, 1 - c / 0.06) * (0.96 - l)) c h
+      );
+      --nexus-sheen: oklch(0.8 0.03 250 / 9%);
+      --nexus-shade: oklch(0 0 0 / 34%);
+    }
+
+    :is(
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6,
+      [data-stat-value],
+      [data-slide-statement-text],
+      [data-slide-quote-text]
+    ) {
+      font-family: var(--slide-font-heading);
+      font-weight: 300;
+      font-stretch: 87.5%;
+      letter-spacing: -0.01em;
+    }
+
+    [data-stat-value] {
+      font-weight: 200;
+      letter-spacing: -0.02em;
+    }
+
+    [data-slide-lead] {
+      line-height: 1.4;
+    }
+
+    /* The face: a sheen turned on a lathe, and the shadow the rim drops outside. */
+
+    .slide-background {
+      background-color: var(--background);
+    }
+
+    .slide-background[data-slide-background="spotlight"] {
+      background-color: var(--card);
+    }
+
+    &:not([data-slide-art="off"])
+      .slide-background:not([data-slide-background="grid"]) {
+      background-image:
+        radial-gradient(
+          circle at var(--nexus-x) var(--nexus-y),
+          transparent calc(var(--nexus-r) - 1px),
+          color-mix(in oklab, var(--nexus-shade), var(--nexus-ground) 40%)
+            var(--nexus-r),
+          var(--nexus-ground) calc(var(--nexus-r) + 90px)
+        ),
+        conic-gradient(
+          from 20deg at var(--nexus-x) var(--nexus-y),
+          var(--nexus-sheen),
+          transparent 9%,
+          var(--nexus-sheen) 19%,
+          transparent 28%,
+          var(--nexus-sheen) 46%,
+          transparent 58%,
+          var(--nexus-sheen) 71%,
+          transparent 88%,
+          var(--nexus-sheen)
+        );
+    }
+
+    &[data-slide-background="spotlight"] {
+      --nexus-ground: var(--card);
+    }
+
+    .slide-background[data-slide-background="grid"] {
+      background-image: linear-gradient(
+        to right,
+        var(--slide-grid-color) var(--slide-hairline, 1px),
+        transparent 0
+      );
+      background-size: var(--slide-grid-size) 100%;
+    }
+
+    .slide-background::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background-color: var(--nexus-tick);
+      mask:
+        var(--nexus-clear),
+        var(--nexus-rings) var(--nexus-corner) / var(--nexus-size)
+        var(--nexus-size) no-repeat,
+        var(--nexus-face) var(--nexus-corner) / var(--nexus-size)
+        var(--nexus-size) no-repeat;
+      mask-composite: intersect, add, add;
+    }
+
+    /* The hand and the ticks it has passed. The progress element draws them, so the
+     * hand moves on with every slide. ::after on the background draws them where
+     * the layout sets the hand itself, or the deck shows no progress. */
+
+    .slide-background::after,
+    [data-slide-progress] {
+      --nexus-hand: calc(
+        var(--nexus-from) +
+        (var(--nexus-to) - var(--nexus-from)) *
+        var(--slide-progress, 0.5)
+      );
+
+      position: absolute;
+      inset: auto 0 0;
+      block-size: var(--canvas-height);
+      pointer-events: none;
+      background-color: var(--nexus-hand-ink);
+      mask-image:
+        radial-gradient(
+          circle at var(--nexus-x) var(--nexus-y),
+          transparent calc(var(--nexus-r) - var(--nexus-reach)),
+          black calc(var(--nexus-r) - var(--nexus-reach) + 1px)
+            calc(var(--nexus-r) + 1px),
+          transparent calc(var(--nexus-r) + 2px)
+        ),
+        conic-gradient(
+          from calc(var(--nexus-hand) * 1deg - 0.16deg) at var(--nexus-x)
+            var(--nexus-y),
+          transparent,
+          black 0.05deg 0.27deg,
+          transparent 0.32deg
+        ),
+        var(--nexus-rings),
+        conic-gradient(
+          from calc(var(--nexus-from) * 1deg - 0.1deg) at var(--nexus-x)
+            var(--nexus-y),
+          black calc((var(--nexus-hand) - var(--nexus-from)) * 1deg + 0.1deg),
+          transparent 0
+        );
+      mask-repeat: no-repeat;
+      mask-position:
+        0 0,
+        0 0,
+        var(--nexus-corner),
+        0 0;
+      mask-size:
+        100% 100%,
+        100% 100%,
+        var(--nexus-size) var(--nexus-size),
+        100% 100%;
+      mask-composite: intersect, add, intersect;
+    }
+
+    .slide-background::after {
+      content: "";
+    }
+
+    [data-slide-progress]::after {
+      display: none;
+    }
+
+    /* An opener: a dome of the dial over the whole canvas, with the title on its
+     * face. */
+
+    &:is(
+      [data-slide-role="hero"],
+      :not([data-slide-role]):has([data-slide-hero])
+    ) {
+      --nexus-x: 600px;
+      --nexus-y: 1610px;
+      --nexus-r: 1530px;
+      --nexus-from: 8;
+      --nexus-to: 76;
+      --nexus-reach: 270px;
+      --nexus-clear: radial-gradient(
+        1500px 700px at 380px 800px,
+        oklch(0 0 0 / 8%) 64%,
+        black
+      );
+    }
+
+    /* A section break: the dial stands to the right and its hand points at the
+     * title. */
+
+    &[data-slide-role="breaker"] {
+      --nexus-x: 2280px;
+      --nexus-r: 1100px;
+      --nexus-from: 246;
+      --nexus-to: 294;
+      --nexus-reach: 1100px;
+    }
+
+    /* A statement: the lower edge of a dial over the top right corner. */
+
+    &:is(
+      [data-slide-role="statement"],
+      [data-slide-background="accent"],
+      :has([data-slide-quote])
+    ) {
+      --nexus-x: 2190px;
+      --nexus-y: -390px;
+      --nexus-r: 930px;
+      --nexus-from: 262;
+      --nexus-to: 148;
+      --nexus-reach: 950px;
+    }
+
+    /* The close: the whole dial, every tick lit. */
+
+    &[data-slide-role="closing"] {
+      --nexus-x: 1560px;
+      --nexus-y: 570px;
+      --nexus-r: 480px;
+      --nexus-from: 0;
+      --nexus-to: 720;
+      --nexus-reach: 480px;
+    }
+
+    &[data-slide-role="closing"]
+      [data-slide-breaker]
+      :is([data-slide-title], [data-slide-lead]) {
+      max-inline-size: 860px;
+    }
+
+    /* With a rail along the foot, the dial stays above it. */
+
+    &:has([data-slide-hero] [data-slide-rail]) {
+      --nexus-x: 1660px;
+      --nexus-y: 170px;
+      --nexus-r: 520px;
+      --nexus-from: 262;
+      --nexus-to: 206;
+      --nexus-reach: 520px;
+      --nexus-clear: linear-gradient(black, black);
+    }
+
+    /* Figures and milestones: a shallow dome across the slide, title above it. Its
+     * ticks fade toward the sides, where the outer columns hang. */
+
+    &:has([data-stat-grid], [data-slide-timeline]) {
+      --nexus-x: 1010px;
+      --nexus-y: 2588px;
+      --nexus-r: 2160px;
+      --nexus-from: -18;
+      --nexus-to: 18;
+      --nexus-reach: 170px;
+      --nexus-face: none;
+      --nexus-clear: linear-gradient(black 610px, transparent 690px);
+    }
+
+    &:has([data-stat-grid], [data-slide-timeline]) [data-slide-title] {
+      max-inline-size: 1690px;
+    }
+
+    /* Layout. */
+
+    [data-slide-frame],
+    [data-slide-header],
+    [data-slide-footer] {
+      padding-inline-start: var(--nexus-inset);
+    }
+
+    &:is(
+      [data-slide-role],
+      :has([data-slide-hero]),
+      [data-slide-background="accent"],
+      [data-slide-background="none"],
+      [data-slide-background="grid"],
+      [data-slide-layout="fullscreen"],
+      :has([data-slide-quote], [data-stat-grid], [data-slide-timeline])
+    ) {
+      --nexus-inset: var(--slide-padding-inline);
+    }
+
+    &[data-slide-layout="fullscreen"] [data-slide-frame] {
+      padding-inline-start: 0;
+    }
+
+    /* Which of the two draws the hand. */
+
+    &:is(
+        [data-slide-role],
+        :has([data-slide-hero]),
+        [data-slide-background="accent"],
+        [data-slide-background="none"],
+        [data-slide-background="grid"],
+        :has([data-slide-quote])
+      )
+      [data-slide-progress] {
+      inline-size: calc(var(--slide-progress, 0) * 100%);
+      block-size: 4px;
+      background-color: var(--slide-progress-fill);
+      mask: none;
+    }
+
+    &:not(
+        [data-slide-role],
+        :has([data-slide-hero]),
+        [data-slide-background="accent"],
+        :has([data-slide-quote])
+      ):has([data-slide-progress])
+      .slide-background::after {
+      display: none;
+    }
+
+    .slide-background[data-slide-background="grid"]::before,
+    .slide-background[data-slide-background="grid"]::after {
+      display: none;
+    }
+
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement] {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    [data-slide-hero] {
+      justify-content: flex-end;
+      padding-block: 0;
+    }
+
+    [data-slide-hero] [data-slide-title],
+    [data-slide-breaker] [data-slide-title] {
+      max-inline-size: 1260px;
+      margin-inline-start: -0.04em;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    [data-slide-hero] [data-slide-lead] {
+      max-inline-size: 1000px;
+    }
+
+    [data-slide-breaker] :is([data-slide-title], [data-slide-lead]) {
+      max-inline-size: 940px;
+    }
+
+    [data-slide-statement] {
+      justify-content: flex-end;
+    }
+
+    [data-slide-statement-text] {
+      max-inline-size: 1420px;
+      font-size: calc(var(--slide-title-size) * 0.9);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+
+    [data-slide-quote-text] {
+      max-inline-size: 1500px;
+      font-size: calc(var(--slide-heading-size) * 1.15);
+      line-height: 1.1;
+    }
+
+    &:not([data-slide-art="full"]) [data-slide-quote-text] {
+      max-inline-size: 1700px;
+      font-size: calc(var(--slide-heading-size) * 1.28);
+    }
+
+    [data-slide-quote-attribution] {
+      padding-block-start: 0;
+      border-block-start-width: 0;
+    }
+
+    [data-slide-rail] {
+      border-block-start-width: 1px;
+    }
+
+    /* A hero with a rail sets the rail in one row along the foot, so the art keeps
+     * the upper right. */
+
+    [data-slide-hero]:has([data-slide-rail]) {
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    [data-slide-hero]:has([data-slide-rail]) [data-slide-hero-copy] {
+      max-inline-size: 1060px;
+    }
+
+    [data-slide-hero] [data-slide-rail] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 4rem;
+      justify-content: space-between;
+      padding-block-start: 1.75rem;
+    }
+
+    [data-slide-hero] [data-slide-rail-detail] {
+      font-size: var(--slide-body-size);
+    }
+
+    /* Figures. The outer columns hang lower, as the dome does. */
+
+    [data-stat-grid],
+    [data-slide-timeline] {
+      align-content: end;
+      align-items: start;
+    }
+
+    [data-stat-grid] {
+      display: flex;
+      align-items: flex-start;
+      block-size: auto;
+    }
+
+    [data-slide-content-body]:has(
+      > :is([data-stat-grid], [data-slide-timeline])
+    ) {
+      display: grid;
+      align-content: end;
+    }
+
+    [data-slide-timeline] {
+      block-size: auto;
+    }
+
+    [data-stat-item]:is(:first-child, :last-child),
+    [data-slide-timeline-item]:is(:first-child, :last-child) {
+      margin-block-start: 4.5rem;
+    }
+
+    /* A meter takes height, so the figures give some up. */
+
+    [data-stat-grid]:has([data-stat-meter]) {
+      --slide-figure-size: 9.5rem;
+      --slide-figure-unit-size: 2.5rem;
+    }
+
+    [data-stat-grid]:has([data-stat-meter]) > [data-stat-item] {
+      margin-block-start: 0;
+    }
+
+    [data-slide-timeline]:has(> :nth-child(5))
+      > :is(:nth-child(2), :nth-last-child(2)) {
+      margin-block-start: 2rem;
+    }
+
+    [data-stat-item] {
+      flex: 1 1 0;
+      padding-block-start: 0;
+      border-block-start-width: 0;
+    }
+
+    [data-stat-grid]:not(:has(> :nth-child(3))) {
+      --slide-figure-size: 16.5rem;
+    }
+
+    [data-stat-grid]:has(> :nth-child(4)) {
+      --slide-figure-size: 9rem;
+    }
+
+    [data-stat-unit] {
+      font-family: var(--slide-font-mono);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    /* A meter is a length of the scale, lit as far as its value. */
+
+    [data-stat-meter] {
+      position: relative;
+      color: var(--nexus-tick);
+      background: var(--nexus-scale);
+      border-width: 0;
+    }
+
+    [data-stat-meter] > span {
+      color: var(--nexus-hand-ink);
+      background: var(--nexus-scale);
+    }
+
+    [data-slide-timeline-item] {
+      gap: 0.75rem;
+    }
+
+    [data-slide-timeline-marker] {
+      inline-size: 8px;
+      block-size: 3rem;
+      margin-block-end: 0.75rem;
+      background-color: var(--nexus-tick);
+    }
+
+    [data-slide-timeline-marker][data-slide-timeline-done] {
+      background-color: var(--nexus-hand-ink);
+    }
+
+    [data-slide-timeline-label] {
+      font-size: calc(var(--slide-subheading-size) * 1.2);
+    }
+
+    /* Cards are plates with a scale along the top edge and the copy under it. */
+
+    [data-slide-content-body] > [data-slide-grid] {
+      block-size: 100%;
+    }
+
+    [data-slide-grid]:has(> :nth-child(5)) {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    [data-slide-grid]:has(> :nth-child(5)) > * {
+      flex: 1 1 30%;
+    }
+
+    [data-slide-card] {
+      position: relative;
+      padding: 4.5rem 2.25rem 2.25rem;
+      background-color: var(--slide-surface);
+      border-width: 0;
+    }
+
+    [data-slide-card]::before {
+      position: absolute;
+      inset: 0 0 auto;
+      block-size: 2rem;
+      color: var(--nexus-tick);
+      content: "";
+      background: var(--nexus-scale);
+    }
+
     [data-slide-card-accent],
     [data-slide-reveal-item-accent],
-    [data-slide-table-highlight]
-  ) {
-  --foreground: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-  --nexus-tick: var(--slide-accent-ink);
-
-  color: var(--slide-accent-ink);
-  background-color: var(--slide-accent-fill);
-}
-
-/* The row is painted as one piece from its first cell, because a browser paints its background cell
- * by cell and leaves seams between them. */
-
-.nexus-theme [data-slide-table-highlight] {
-  position: relative;
-  z-index: 0;
-  background-color: transparent;
-}
-
-.nexus-theme [data-slide-table-highlight] > :first-child::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  background-color: var(--slide-accent-fill);
-}
-
-.nexus-theme [data-slide-card-title] {
-  font-size: calc(var(--slide-subheading-size) * 1.2);
-}
-
-.nexus-theme [data-slide-grid]:not(:has(> :nth-child(4))) [data-slide-card] {
-  gap: 2rem;
-  padding-block-start: 6rem;
-}
-
-.nexus-theme
-  [data-slide-grid]:not(:has(> :nth-child(4)))
-  [data-slide-card-title] {
-  font-size: calc(var(--slide-subheading-size) * 1.9);
-}
-
-.nexus-theme
-  [data-slide-grid]:not(:has(> :nth-child(4)))
-  [data-slide-card-body] {
-  font-size: calc(var(--slide-body-size) * 1.25);
-}
-
-/* Code beside notes. The code takes the height of the slide and steps down as
- * it gets longer. */
-
-.nexus-theme [data-slide-split] {
-  padding-block: 0;
-}
-
-.nexus-theme [data-slide-split] > div {
-  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
-  align-content: center;
-  overflow: visible;
-}
-
-.nexus-theme [data-slide-split-main]:has(.shiki) {
-  --slide-code-size: 2.125rem;
-
-  align-self: stretch;
-}
-
-.nexus-theme [data-slide-split-main]:has(.line:nth-child(13)) {
-  --slide-code-size: 1.75rem;
-}
-
-.nexus-theme [data-slide-split-main]:has(.line:nth-child(18)) {
-  --slide-code-size: 1.375rem;
-}
-
-.nexus-theme [data-slide-split-main] > [data-slide-surface] {
-  display: grid;
-  block-size: 100%;
-}
-
-.nexus-theme [data-slide-split-main] .shiki {
-  white-space: pre-wrap;
-}
-
-.nexus-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  .shiki
-  code {
-  gap: 0;
-  line-height: 1.7;
-}
-
-.nexus-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  .shiki
-  .line {
-  min-block-size: 1.7em;
-}
-
-.nexus-theme [data-slide-note-text] {
-  font-size: var(--slide-body-size);
-  color: var(--foreground);
-}
-
-/* The panel carries the scale down its edge, one long tick to a line, beside notes
- * and on a slide of its own. */
-
-.nexus-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]:has(.shiki) {
-  border-width: 0;
-}
-
-.nexus-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  > div:has(> .shiki) {
-  position: relative;
-  display: grid;
-  block-size: 100%;
-}
-
-.nexus-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  .shiki {
-  padding-block: 1.7em;
-  padding-inline: 2.6em 0.5em;
-}
-
-.nexus-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  > div:has(> .shiki)::before {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: 0;
-  inline-size: 1.5em;
-  color: var(--nexus-tick);
-  content: "";
-  background-image:
-    linear-gradient(
-      transparent calc(50% - 1px),
-      currentcolor calc(50% - 1px) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    ),
-    linear-gradient(
-      transparent calc(50% - 1px),
-      currentcolor calc(50% - 1px) calc(50% + 1px),
-      transparent calc(50% + 1px)
-    );
-  background-repeat: repeat-y;
-  background-size:
-    100% 1.7em,
-    50% 0.34em;
-}
-
-.nexus-theme section > div > [data-slide-surface]:has(.shiki) {
-  --slide-code-size: 1.875rem;
-}
-
-.nexus-theme section > div > [data-slide-surface]:has(.line:nth-child(13)) {
-  --slide-code-size: 1.375rem;
-}
-
-.nexus-theme section > div > [data-slide-surface]:has(.line:nth-child(18)) {
-  --slide-code-size: 1.125rem;
-}
-
-.nexus-theme [data-slide-split-aside] {
-  align-content: start;
-}
-
-.nexus-theme [data-slide-panel] {
-  border-width: 0;
-}
-
-/* Rows are labels on the dial, each with a line leading to the rim. */
-
-.nexus-theme :is([data-slide-contents], [data-slide-log], [data-slide-column]) {
-  border-block-start-width: 0;
-}
-
-.nexus-theme [data-slide-content-body] > [data-slide-contents] {
-  align-content: stretch;
-  block-size: 100%;
-}
-
-.nexus-theme [data-slide-contents-item] {
-  position: relative;
-  grid-template-columns: 5rem minmax(0, 1fr);
-  gap: 2rem;
-  align-content: center;
-  padding-block: 0;
-  border-block-end-width: 0;
-}
-
-.nexus-theme [data-slide-contents-item]::before {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: -5rem;
-  inline-size: 4rem;
-  block-size: 2px;
-  content: "";
-  background-color: var(--nexus-tick);
-}
-
-.nexus-theme [data-slide-contents-title] {
-  order: 1;
-  font-family: var(--slide-font-heading);
-  font-size: 3.5rem;
-  font-weight: 300;
-  font-stretch: 87.5%;
-}
-
-.nexus-theme [data-slide-contents-folio] {
-  font-size: 2.25rem;
-  color: var(--primary);
-  text-align: start;
-}
-
-.nexus-theme [data-slide-list-item] {
-  border-block-end-width: 0;
-}
-
-.nexus-theme [data-slide-content-body] > [data-slide-list] {
-  display: grid;
-  align-content: space-evenly;
-  block-size: 100%;
-}
-
-.nexus-theme
-  [data-slide-list]:not([data-slide-list-ordered])
-  [data-slide-list-marker]::before {
-  inline-size: 6px;
-  block-size: 1.1em;
-  margin-block-start: 0.15em;
-  border-radius: 0;
-}
-
-.nexus-theme [data-slide-list-text] {
-  font-size: 2.25rem;
-}
-
-.nexus-theme [data-slide-columns] {
-  align-content: stretch;
-  align-items: stretch;
-}
-
-.nexus-theme [data-slide-column] {
-  gap: 1.5rem;
-  padding-block-start: 0;
-  padding-inline-start: 1.75rem;
-  border-inline-start: 2px solid var(--nexus-tick);
-}
-
-.nexus-theme [data-slide-column-title] {
-  font-size: calc(var(--slide-subheading-size) * 1.2);
-}
-
-.nexus-theme [data-slide-column-text] {
-  font-size: calc(var(--slide-body-size) * 1.1);
-}
-
-.nexus-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
-  color: var(--foreground);
-}
-
-/* Images are shown whole. Beside text the frame takes the proportions of its
- * image, which next/image positions inline. */
-
-.nexus-theme [data-slide-media-frame] {
-  background-color: transparent;
-  border-width: 0;
-}
-
-.nexus-theme [data-slide-media-frame] > img {
-  object-fit: contain;
-}
-
-.nexus-theme figure:not([data-slide-media-item]) {
-  justify-content: center;
-}
-
-.nexus-theme figure:not([data-slide-media-item]) > [data-slide-media-frame] {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-}
-
-.nexus-theme
-  figure:not([data-slide-media-item])
-  > [data-slide-media-frame]
-  > img {
-  position: static !important;
-  flex: 0 1 auto;
-  block-size: auto !important;
-  min-block-size: 0;
-}
-
-.nexus-theme [data-slide-media]:not(:has([data-slide-media-item])) {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
-  gap: 4.5rem;
-}
-
-/* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
-
-.nexus-theme[data-slide-background="accent"] {
-  --background: var(--slide-accent-fill);
-  --foreground: var(--slide-accent-ink);
-  --nexus-tick: color-mix(in oklab, var(--slide-accent-ink) 62%, transparent);
-  --nexus-sheen: color-mix(in oklab, white 7%, transparent);
-  --nexus-shade: oklch(0 0 0 / 22%);
-  --nexus-hand-ink: var(--slide-accent-ink);
-  --slide-progress-fill: var(--slide-accent-ink);
-  --slide-halo: none;
-  --slide-scanline: none;
-  --slide-hatch: none;
-}
-
-.nexus-theme[data-slide-background="accent"]
-  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --primary: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-  --slide-surface: transparent;
-  --slide-surface-muted: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 12%,
-    transparent
-  );
-  --slide-surface-border: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 38%,
-    transparent
-  );
-  --slide-chrome-foreground: var(--slide-accent-ink);
-  --slide-chrome-emphasis: var(--slide-accent-ink);
-  --slide-progress-fill: var(--slide-accent-ink);
-}
-
-/* On the accent the ink is the fill, so what is filled takes the field as its
- * ink. */
-
-.nexus-theme[data-slide-background="accent"]
-  :is(
-    [data-slide-card-accent],
-    [data-slide-reveal-item-accent],
-    [data-slide-table-highlight]
-  ) {
-  --slide-accent-ink: var(--background);
-}
-
-/* The amount of artwork. Quiet keeps a small dial in the corner of a role slide
- * and takes it off the content. Off removes the ticks and sets the type larger.
- */
-
-.nexus-theme[data-slide-art="quiet"][data-slide-canvas] {
-  --nexus-x: 2010px;
-  --nexus-y: 1150px;
-  --nexus-r: 620px;
-  --nexus-from: 274;
-  --nexus-to: 356;
-  --nexus-reach: 240px;
-  --nexus-clear: linear-gradient(black, black);
-}
-
-.nexus-theme[data-slide-art="quiet"][data-slide-canvas]:is(
-  [data-slide-role="statement"],
-  [data-slide-background="accent"]:not([data-slide-role]),
-  :has([data-slide-rail])
-) {
-  --nexus-y: -70px;
-  --nexus-from: 266;
-  --nexus-to: 184;
-}
-
-.nexus-theme:is([data-slide-art="quiet"], [data-slide-art="off"]) {
-  --nexus-inset: var(--slide-padding-inline);
-}
-
-.nexus-theme[data-slide-art="off"] .slide-background,
-.nexus-theme[data-slide-art="quiet"]:not(
-    [data-slide-role],
-    :has([data-slide-hero]),
-    [data-slide-background="accent"]
-  )
-  .slide-background {
-  background-image: none;
-}
-
-.nexus-theme[data-slide-art="off"] .slide-background::before,
-.nexus-theme[data-slide-art="off"] .slide-background::after,
-.nexus-theme[data-slide-art="quiet"]:not(
-    [data-slide-role],
-    :has([data-slide-hero]),
-    [data-slide-background="accent"]
-  )
-  .slide-background::before,
-.nexus-theme[data-slide-art="quiet"]:not(
-    [data-slide-role],
-    :has([data-slide-hero]),
-    [data-slide-background="accent"]
-  )
-  .slide-background::after {
-  display: none;
-}
-
-.nexus-theme[data-slide-art="off"]
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title] {
-  max-inline-size: 1700px;
-}
-
-.nexus-theme[data-slide-art="off"] {
-  --slide-title-size: 11.5rem;
-
-  --nexus-scale:
-    linear-gradient(currentcolor, currentcolor) top / 100% 2px no-repeat;
-}
-
-.nexus-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  [data-slide-progress] {
-  inset: auto 0 0;
-  inline-size: calc(var(--slide-progress, 0) * 100%);
-  block-size: 4px;
-  background-color: var(--slide-progress-fill);
-  mask: none;
-}
-
-/* Deck chrome. */
-
-.nexus-theme [data-slide-header] {
-  padding-block: 1.75rem;
-  border-block-end-width: 0;
-}
-
-.nexus-theme [data-slide-footer] {
-  padding-block: 1.75rem;
-  border-block-start-width: 0;
-}
-
-.nexus-theme [data-slide-counter] {
-  font-family: var(--slide-font-mono);
+    [data-slide-table-highlight] {
+      --nexus-tick: var(--slide-accent-ink);
+      background-color: var(--slide-accent-fill);
+    }
+
+    [data-slide-card-title] {
+      font-size: calc(var(--slide-subheading-size) * 1.2);
+    }
+
+    [data-slide-grid]:not(:has(> :nth-child(4))) [data-slide-card] {
+      gap: 2rem;
+      padding-block-start: 6rem;
+    }
+
+    [data-slide-grid]:not(:has(> :nth-child(4))) [data-slide-card-title] {
+      font-size: calc(var(--slide-subheading-size) * 1.9);
+    }
+
+    [data-slide-grid]:not(:has(> :nth-child(4))) [data-slide-card-body] {
+      font-size: calc(var(--slide-body-size) * 1.25);
+    }
+
+    /* Code beside notes. The code takes the height of the slide and steps down as
+     * it gets longer. */
+
+    [data-slide-split] {
+      grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+      align-content: center;
+      padding-block: 0;
+    }
+
+    [data-slide-split-main]:has(.shiki) {
+      --slide-code-size: 2.125rem;
+
+      align-self: stretch;
+    }
+
+    [data-slide-split-main]:has(.line:nth-child(13)) {
+      --slide-code-size: 1.75rem;
+    }
+
+    [data-slide-split-main]:has(.line:nth-child(18)) {
+      --slide-code-size: 1.375rem;
+    }
+
+    [data-slide-split-main] > [data-slide-surface] {
+      display: grid;
+      block-size: 100%;
+    }
+
+    [data-slide-split-main] .shiki {
+      white-space: pre-wrap;
+    }
+
+    [data-slide-code] .shiki code {
+      gap: 0;
+      line-height: 1.7;
+    }
+
+    [data-slide-code] .shiki .line {
+      min-block-size: 1.7em;
+    }
+
+    [data-slide-note-text] {
+      font-size: var(--slide-body-size);
+    }
+
+    /* The panel carries the scale down its edge, one long tick to a line, beside notes
+     * and on a slide of its own. */
+
+    [data-slide-code-surface] {
+      border-width: 0;
+    }
+
+    [data-slide-code-text] {
+      display: grid;
+      block-size: 100%;
+    }
+
+    [data-slide-code] .shiki {
+      padding-block: 1.7em;
+      padding-inline: 2.6em 0.5em;
+    }
+
+    [data-slide-code-text]::before {
+      position: absolute;
+      inset-block: 0;
+      inline-size: 1.5em;
+      color: var(--nexus-tick);
+      content: "";
+      background-image:
+        linear-gradient(
+          transparent calc(50% - 1px),
+          currentcolor calc(50% - 1px) calc(50% + 1px),
+          transparent calc(50% + 1px)
+        ),
+        linear-gradient(
+          transparent calc(50% - 1px),
+          currentcolor calc(50% - 1px) calc(50% + 1px),
+          transparent calc(50% + 1px)
+        );
+      background-repeat: repeat-y;
+      background-size:
+        100% 1.7em,
+        50% 0.34em;
+    }
+
+    [data-slide-focus-body] > [data-slide-code] {
+      --slide-code-size: 1.875rem;
+    }
+
+    [data-slide-focus-body] > [data-slide-surface]:has(.line:nth-child(13)) {
+      --slide-code-size: 1.375rem;
+    }
+
+    [data-slide-focus-body] > [data-slide-surface]:has(.line:nth-child(18)) {
+      --slide-code-size: 1.125rem;
+    }
+
+    [data-slide-split-aside] {
+      align-content: start;
+    }
+
+    [data-slide-panel] {
+      border-width: 0;
+    }
+
+    /* Rows are labels on the dial, each with a line leading to the rim. */
+
+    [data-slide-contents],
+    [data-slide-log],
+    [data-slide-column] {
+      border-block-start-width: 0;
+    }
+
+    [data-slide-content-body] > [data-slide-contents] {
+      align-content: stretch;
+      block-size: 100%;
+    }
+
+    [data-slide-contents-item] {
+      position: relative;
+      grid-template-columns: 5rem minmax(0, 1fr);
+      align-content: center;
+      padding-block: 0;
+      border-block-end-width: 0;
+    }
+
+    [data-slide-contents-item]::before {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: -5rem;
+      inline-size: 4rem;
+      block-size: 2px;
+      content: "";
+      background-color: var(--nexus-tick);
+    }
+
+    [data-slide-contents-title] {
+      order: 1;
+      font-family: var(--slide-font-heading);
+      font-size: 3.5rem;
+      font-weight: 300;
+      font-stretch: 87.5%;
+    }
+
+    [data-slide-contents-folio] {
+      font-size: 2.25rem;
+      text-align: start;
+    }
+
+    [data-slide-list-item] {
+      border-block-end-width: 0;
+    }
+
+    [data-slide-content-body] > [data-slide-list] {
+      display: grid;
+      align-content: space-evenly;
+      block-size: 100%;
+    }
+
+    [data-slide-list="unordered"] [data-slide-list-marker]::before {
+      inline-size: 6px;
+      block-size: 1.1em;
+      margin-block-start: 0.15em;
+      border-radius: 0;
+    }
+
+    [data-slide-list-text] {
+      font-size: 2.25rem;
+    }
+
+    [data-slide-columns] {
+      align-content: stretch;
+      align-items: stretch;
+    }
+
+    [data-slide-column] {
+      gap: 1.5rem;
+      padding-block-start: 0;
+      padding-inline-start: 1.75rem;
+      border-inline-start: 2px solid var(--nexus-tick);
+    }
+
+    [data-slide-column-title] {
+      font-size: calc(var(--slide-subheading-size) * 1.2);
+    }
+
+    [data-slide-column-text] {
+      font-size: calc(var(--slide-body-size) * 1.1);
+    }
+
+    [data-slide-log-tone="ok"] [data-slide-log-status] {
+      color: var(--foreground);
+    }
+
+    /* Images are shown whole. Beside text the frame takes the proportions of its
+     * image, which next/image positions inline. */
+
+    [data-slide-media-frame] {
+      background-color: transparent;
+      border-width: 0;
+    }
+
+    [data-slide-media]:not(:has([data-slide-media-item])) {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr);
+      gap: 4.5rem;
+    }
+
+    /* The accent variant. The field is read on the canvas and the ink is remapped
+     * one level down, because remapping --primary on the element that reads it for
+     * the field would paint the field in its own ink. */
+
+    &[data-slide-background="accent"] {
+      --nexus-tick: color-mix(
+        in oklab,
+        var(--slide-accent-ink) 62%,
+        transparent
+      );
+      --nexus-sheen: color-mix(in oklab, white 7%, transparent);
+      --nexus-shade: oklch(0 0 0 / 22%);
+      --nexus-hand-ink: var(--slide-accent-ink);
+      --slide-progress-fill: var(--slide-accent-ink);
+    }
+
+    /* The amount of artwork. Quiet keeps a small dial in the corner of a role slide
+     * and takes it off the content. Off removes the ticks and sets the type larger.
+     */
+
+    &[data-slide-art="quiet"][data-slide-canvas] {
+      --nexus-x: 2010px;
+      --nexus-y: 1150px;
+      --nexus-r: 620px;
+      --nexus-from: 274;
+      --nexus-to: 356;
+      --nexus-reach: 240px;
+      --nexus-clear: linear-gradient(black, black);
+    }
+
+    &[data-slide-art="quiet"][data-slide-canvas]:is(
+      [data-slide-role="statement"],
+      [data-slide-background="accent"]:not([data-slide-role]),
+      :has([data-slide-rail])
+    ) {
+      --nexus-y: -70px;
+      --nexus-from: 266;
+      --nexus-to: 184;
+    }
+
+    &:is([data-slide-art="quiet"], [data-slide-art="off"]) {
+      --nexus-inset: var(--slide-padding-inline);
+    }
+
+    &[data-slide-art="off"] .slide-background,
+    &[data-slide-art="quiet"]:not(
+        [data-slide-role],
+        :has([data-slide-hero]),
+        [data-slide-background="accent"]
+      )
+      .slide-background {
+      background-image: none;
+    }
+
+    &[data-slide-art="off"] .slide-background::before,
+    &[data-slide-art="off"] .slide-background::after,
+    &[data-slide-art="quiet"]:not(
+        [data-slide-role],
+        :has([data-slide-hero]),
+        [data-slide-background="accent"]
+      )
+      .slide-background::before,
+    &[data-slide-art="quiet"]:not(
+        [data-slide-role],
+        :has([data-slide-hero]),
+        [data-slide-background="accent"]
+      )
+      .slide-background::after {
+      display: none;
+    }
+
+    &[data-slide-art="off"]
+      :is([data-slide-hero], [data-slide-breaker])
+      [data-slide-title] {
+      max-inline-size: 1700px;
+    }
+
+    &[data-slide-art="off"] {
+      --slide-title-size: 11.5rem;
+
+      --nexus-scale:
+        linear-gradient(currentcolor, currentcolor) top / 100% 2px no-repeat;
+    }
+
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      [data-slide-progress] {
+      inline-size: calc(var(--slide-progress, 0) * 100%);
+      block-size: 4px;
+      mask: none;
+    }
+
+    /* Deck chrome. */
+
+    [data-slide-header] {
+      padding-block: 1.75rem;
+    }
+
+    [data-slide-footer] {
+      padding-block: 1.75rem;
+    }
+
+    [data-slide-counter] {
+      font-family: var(--slide-font-mono);
+    }
+  }
 }

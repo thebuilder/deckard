@@ -72,7 +72,6 @@ jobs:
           restore-keys: ${{ runner.os }}-turbo-build-
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm registry:build
 
   decks:
     name: Deck gates
@@ -92,7 +91,7 @@ jobs:
       - run: pnpm deck:check-themes
 
   smokes:
-    name: Package and registry smokes
+    name: Package and block smokes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -102,7 +101,7 @@ jobs:
           cache: pnpm
           node-version: 24
       - run: pnpm install --frozen-lockfile
-      - run: pnpm smoke
+      - run: pnpm smoke:package
 
   # release:pack is the CLI smoke plus a clean build, a pack, and a look inside
   # each tarball, which costs seconds against the smoke's minute. So the release

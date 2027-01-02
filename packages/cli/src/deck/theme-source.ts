@@ -3,7 +3,7 @@ import path from "node:path"
 
 import type { BuiltInThemeId } from "@thebuilder/deckard-themes/ids"
 
-import { projectPath, resolveFromProject } from "../project.ts"
+import { inSource, projectPath, resolveFromProject } from "../project.ts"
 import { defaultThemeId, themeIds } from "./built-in-themes.ts"
 import type { ThemeImportKind } from "./deck-source.ts"
 import { deckSourcePath, findThemeImport } from "./deck-source.ts"
@@ -18,7 +18,7 @@ export type BuiltInTheme = BuiltInThemeId
 
 export const defaultTheme: BuiltInTheme = defaultThemeId
 
-export const localThemeDirectory = "deck/theme"
+export const localThemeDirectory = inSource("deck/theme")
 
 export interface ThemeStylesheet {
   css: string | null
@@ -69,7 +69,7 @@ export function builtInThemePath(name: string, ...segments: string[]): string {
   return path.join(path.dirname(manifest), "dist", name, ...segments)
 }
 
-function readIfPresent(file: string): string | null {
+export function readIfPresent(file: string): string | null {
   return fs.existsSync(file) ? fs.readFileSync(file, "utf8") : null
 }
 
@@ -102,21 +102,48 @@ export function readThemeStylesheet(themeId: string): ThemeStylesheet {
   }
 }
 
-const sourceDirectories = ["app", "components", "deck", "lib", "src"]
+const sourceDirectories = [
+  "app",
+  "components",
+  "deck",
+  "hooks",
+  "lib",
+  "src",
+  "styles",
+]
+const stylesheetImport = /^@import "(\.\/[^"]+)";/gmu
 const sourceFile = /\.(?:css|jsx?|mdx|tsx?)$/u
+const testFile = /\.(?:spec|test)\.[jt]sx?$/u
 
-/** The token contract of the runtime the deck installed. */
+/**
+ * The tokens and parts of the runtime the deck installed: its stylesheet, and
+ * the ones beside it that it imports.
+ */
 export function readThemeContract(): string | null {
   const file = resolveFromProject("@thebuilder/deckard-core/styles.css")
+  const css = file ? readIfPresent(file) : null
 
-  return file ? readIfPresent(file) : null
+  if (!(file && css)) {
+    return css
+  }
+
+  const imported = [...css.matchAll(stylesheetImport)].map(
+    ([, name]) => readIfPresent(path.join(path.dirname(file), name)) ?? ""
+  )
+
+  return [css, ...imported].join("\n")
+}
+
+export interface SourceFile {
+  path: string
+  source: string
 }
 
 /**
  * Everything the deck writes itself, its theme aside: a block of its own may
  * render parts and read tokens the runtime knows nothing of.
  */
-export function readDeckSources(): string {
+export function readDeckSources(): SourceFile[] {
   const theme = projectPath(localThemeDirectory)
 
   return sourceDirectories
@@ -130,9 +157,12 @@ export function readDeckSources(): string {
     .filter(
       (file) =>
         sourceFile.test(file) &&
+        !testFile.test(file) &&
         !file.startsWith(`${theme}${path.sep}`) &&
         !file.includes(`${path.sep}node_modules${path.sep}`)
     )
-    .map((file) => fs.readFileSync(file, "utf8"))
-    .join("\n")
+    .map((file) => ({
+      path: path.relative(projectPath(), file),
+      source: fs.readFileSync(file, "utf8"),
+    }))
 }

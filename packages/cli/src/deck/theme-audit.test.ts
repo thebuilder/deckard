@@ -8,13 +8,16 @@ import { describe, expect, it } from "vitest"
 import { contrast, over, parseColor } from "./css-color.ts"
 import { readCssRules } from "./css-rules.ts"
 import type { ThemeAuditInput } from "./theme-audit.ts"
-import { auditTheme } from "./theme-audit.ts"
+import { auditSources, auditTheme } from "./theme-audit.ts"
 
 const packages = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../.."
 )
-const contract = fs.readFileSync(path.join(packages, "core/styles.css"), "utf8")
+const runtimeSheets = ["styles.css", "blocks.css", "colors.css", "popups.css"]
+const contract = runtimeSheets
+  .map((file) => fs.readFileSync(path.join(packages, "core", file), "utf8"))
+  .join("\n")
 
 const theme: SlideTheme = {
   className: "test-theme",
@@ -76,8 +79,13 @@ describe("auditTheme", () => {
       problems(
         ".test-theme [data-slide-map] { width: var(--map-size); --slide-map-ink: red }",
         {
-          deckSource:
-            '<div data-slide-map="" style={{ "--map-size": 1, color: "var(--slide-map-ink)" }} />',
+          deckSources: [
+            {
+              path: "app/map.tsx",
+              source:
+                '<div data-slide-map="" style={{ "--map-size": 1, color: "var(--slide-map-ink)" }} />',
+            },
+          ],
         }
       )
     ).toEqual([])
@@ -91,6 +99,35 @@ describe("auditTheme", () => {
       problems(".test-theme h1 { color: var(--foregruond) }")[0]
     ).toContain("Did you mean --foreground?")
     expect(problems(".test-theme h1 { color: var(--mine, red) }")).toEqual([])
+  })
+
+  it("names a property CSS does not have on a value that reads a token", () => {
+    expect(
+      problems(".test-theme h1 { colour: var(--foreground) }")[0]
+    ).toContain("there is no property colour")
+  })
+
+  it.each([
+    "clip-path: circle(50%)",
+    "color: oklch(from red l c h / 50%)",
+    "padding: env(safe-area-inset-bottom)",
+    "padding: --spacing(4)",
+    "width: calc-size(auto, size)",
+    "appearance: base-select",
+    "-webkit-app-region: drag",
+  ])("takes %s", (declaration) => {
+    expect(problems(`.test-theme h1 { ${declaration} }`)).toEqual([])
+  })
+
+  it("names a property or a value CSS does not have", () => {
+    expect(
+      problems(
+        ".test-theme h1 { display: gird; widht: 3px; margin: 0 auto !important; color: var(--card) }"
+      )
+    ).toEqual([
+      'theme.css sets "display: gird" on .test-theme h1, and display does not take that value, so the declaration is dropped.',
+      'theme.css sets "widht: 3px" on .test-theme h1, and there is no property widht, so the declaration is dropped.',
+    ])
   })
 
   it("only notes a leftover token that resembles nothing", () => {
@@ -118,6 +155,20 @@ describe("auditTheme", () => {
       "./fonts/a.woff2"
     )
     expect(problems(css, { hasFile: () => true })).toEqual([])
+  })
+
+  it("follows an imported typeface to its files", () => {
+    const css = '@import "../fonts/a.css";'
+    const readImport = () => 'src: url("./a-latin.woff2");'
+
+    expect(problems(css, { hasFile: () => false })[0]).toContain(
+      "../fonts/a.css"
+    )
+    expect(
+      problems(css, { hasFile: (file) => file.endsWith(".css"), readImport })
+    ).toEqual([
+      "theme.css loads ../fonts/a-latin.woff2, which is not a file. The text falls back to another face and measures differently.",
+    ])
   })
 
   it("measures muted text in each mode", () => {
@@ -193,6 +244,8 @@ describe("auditTheme", () => {
         contract,
         css: fs.readFileSync(path.join(directory, "theme.css"), "utf8"),
         hasFile: (file) => fs.existsSync(path.join(directory, file)),
+        readImport: (file) =>
+          fs.readFileSync(path.join(directory, file), "utf8"),
         theme: module[id],
         themeCssPath: id,
       })
@@ -200,18 +253,93 @@ describe("auditTheme", () => {
   })
 })
 
+describe("the runtime's own stylesheets", () => {
+  it.each(runtimeSheets)("finds nothing wrong with %s", (file) => {
+    const source = fs.readFileSync(path.join(packages, "core", file), "utf8")
+
+    expect(
+      auditSources({
+        contract,
+        css: "",
+        deckSources: [{ path: file, source }],
+      })
+    ).toMatchObject({ notes: [], problems: [] })
+  })
+})
+
+describe("auditSources", () => {
+  function sources(source: string) {
+    return auditSources({
+      contract,
+      css: palette,
+      deckSources: [{ path: "deck/slides.tsx", source }],
+    })
+  }
+
+  it("passes the tokens and parts that exist", () => {
+    expect(
+      sources(
+        '<h1 data-slide-title="" className="text-(length:--slide-title-size)" style={{ "--tilt": 1, color: "var(--primary)", rotate: "var(--tilt)" }} />'
+      )
+    ).toEqual({ notes: [], problems: [], tokens: 3 })
+  })
+
+  it("names the line of a token nothing defines", () => {
+    expect(
+      sources('\n<p className="text-(length:--slide-titel-size)" />').problems
+    ).toEqual([
+      "deck/slides.tsx:2 reads --slide-titel-size, which nothing defines, so the declaration is dropped. Did you mean --slide-title-size?",
+    ])
+    expect(sources('"var(--slide-zebra)"')).toMatchObject({
+      notes: [expect.stringContaining("deck/slides.tsx:1 reads --slide-zebra")],
+      problems: [],
+    })
+  })
+
+  it.each([
+    'style={{ ["--slide-tilt" as string]: "3deg", rotate: "var(--slide-tilt)" }}',
+    'el.style.setProperty("--slide-tilt", "3deg"); "var(--slide-tilt)"',
+    '{ [`--slide-tilt`]: 1, rotate: "var(--slide-tilt)" }',
+    "// was: var(--slide-tilt)",
+    "/* rotate: var(--slide-titel-size) */",
+  ])("takes the token in %s as set, or as a comment", (source) => {
+    expect(sources(source)).toMatchObject({ notes: [], problems: [] })
+  })
+
+  it("leaves a property a library sets, and one with a fallback", () => {
+    expect(
+      sources('"var(--radix-popper-height) var(--slide-zebra, 1px)"').problems
+    ).toEqual([])
+  })
+
+  it("notes a part that is a near miss for one a theme styles", () => {
+    expect(sources('<h1 data-slide-tilte="" />').notes[0]).toContain(
+      "Did you mean data-slide-title?"
+    )
+    expect(sources('<div data-slide-seismograph="" />').notes).toEqual([])
+  })
+})
+
 describe("readCssRules", () => {
   it("takes grouping and nesting apart", () => {
     const rules = readCssRules(
-      '@layer base { .a { color: red; & .b { color: blue } } } .c::before { content: "}" }'
+      '@layer base { .a { color: red; & .b, i { color: blue } } } .c::before { content: "}" }'
     )
 
     expect(rules.map((rule) => rule.selector)).toEqual([
       ".a",
-      ":is(.a) .b",
+      ".a .b, .a i",
       ".c::before",
     ])
     expect(rules[2].body).toContain('"}"')
+  })
+
+  it("keeps a list of parents together", () => {
+    expect(
+      readCssRules(".a, .b { & .c { color: red } }").map(
+        (rule) => rule.selector
+      )
+    ).toEqual([".a, .b", ":is(.a, .b) .c"])
   })
 })
 

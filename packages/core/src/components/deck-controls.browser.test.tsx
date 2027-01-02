@@ -2,7 +2,7 @@ import { act } from "react"
 import type { Root } from "react-dom/client"
 import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { page } from "vitest/browser"
+import { page, userEvent } from "vitest/browser"
 import type { SlideSummary } from "../deck/types"
 import { pushed } from "./__fixtures__/next-navigation"
 import { DeckControls, resetDeckControlsMemory } from "./deck-controls"
@@ -46,6 +46,7 @@ function deckControls(presenterHref: string | undefined) {
       currentNumber={2}
       deckTitle="Test deck"
       next={slides[2]}
+      overviewHref="/overview"
       presenterHref={presenterHref}
       previous={slides[0]}
       showColorModeToggle={true}
@@ -67,6 +68,10 @@ function mountControls(
       </>
     )
   })
+}
+
+function nextTooltip() {
+  return page.getByRole("tooltip", { name: "Next slide" })
 }
 
 // A slide navigation unmounts the cluster and mounts a new one.
@@ -407,9 +412,7 @@ describe("DeckControls", () => {
 
     expect(isRevealed()).toBe(false)
 
-    window.dispatchEvent(
-      new KeyboardEvent("keydown", { bubbles: true, key: "k", metaKey: true })
-    )
+    await userEvent.keyboard("{Control>}k{/Control}")
 
     await vi.waitUntil(isRevealed)
   })
@@ -482,6 +485,136 @@ describe("DeckControls", () => {
     expect(cluster().firstElementChild?.getAttribute("aria-label")).toBe(
       "Deck theme"
     )
+  })
+
+  it("hands keyboard focus on Next to the next slide's controls", async () => {
+    mountControls()
+    button("Previous slide").focus()
+    await userEvent.tab()
+    remountControls()
+
+    expect(document.activeElement).toBe(button("Next slide"))
+  })
+
+  it("lets go of a button that was clicked", async () => {
+    mountControls()
+    movePointerOntoControls()
+    await vi.waitUntil(isRevealed)
+    await userEvent.click(button("Next slide"))
+    remountControls()
+
+    expect(document.activeElement).toBe(document.body)
+  })
+
+  it.each(["select", "input", "dialog"])(
+    "leaves the letters to a %s on the slide",
+    async (kind) => {
+      const open = vi.spyOn(window, "open").mockReturnValue(null)
+      const mode = document.documentElement.className
+      mountControls()
+      const field = document.createElement(kind === "dialog" ? "div" : kind)
+      if (kind === "dialog") {
+        field.role = "dialog"
+        field.tabIndex = 0
+      }
+      container.append(field)
+      field.focus()
+      await userEvent.keyboard(kind === "dialog" ? "o" : "opd")
+
+      expect(pushed).toEqual([])
+      expect(open).not.toHaveBeenCalled()
+      expect(document.documentElement.className).toBe(mode)
+      open.mockRestore()
+    }
+  )
+
+  it("shows a tooltip with the key that does the same", async () => {
+    mountControls()
+    movePointerOntoControls()
+    await vi.waitUntil(isRevealed)
+    await vi.waitUntil(() => button("Show all slides").ariaKeyShortcuts)
+    await userEvent.hover(button("Show all slides"))
+
+    await expect
+      .element(page.getByRole("tooltip"))
+      .toHaveTextContent("Show all slides\u2066O\u2069")
+  })
+
+  it("names a button once, with its tooltip closed or open", async () => {
+    mountControls()
+    await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
+    const next = page.getByRole("button", { exact: true, name: "Next slide" })
+
+    await expect.element(next).toHaveAccessibleDescription("")
+    button("Next slide").focus()
+    await expect.element(page.getByRole("tooltip")).toBeInTheDocument()
+    await expect.element(next).toHaveAccessibleDescription("")
+  })
+
+  it("keeps the tooltip closed on the slide a press moved to", async () => {
+    mountControls()
+    await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
+    button("Previous slide").focus()
+    await userEvent.tab()
+    await userEvent.keyboard("{Enter}")
+    remountControls()
+    expect(document.activeElement).toBe(button("Next slide"))
+    await wait(700)
+
+    expect(nextTooltip().query()).toBeNull()
+    button("Previous slide").focus()
+    await wait(50)
+    button("Next slide").focus()
+    await expect.element(nextTooltip()).toBeInTheDocument()
+  })
+
+  it("opens the tooltip again once the pointer comes back", async () => {
+    mountControls()
+    await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
+    await userEvent.click(button("Next slide"))
+    remountControls()
+    await wait(700)
+
+    expect(nextTooltip().query()).toBeNull()
+    await userEvent.hover(document.body)
+    await userEvent.hover(button("Next slide"))
+    await expect.element(nextTooltip()).toBeInTheDocument()
+  })
+
+  describe("a button whose tooltip is still loading", () => {
+    // A copy of the module that has not loaded the tooltip yet.
+    async function mountFreshButton(copy: string) {
+      const fresh: typeof import("./control-button") = await import(
+        /* @vite-ignore */ `./control-button.tsx?${copy}`
+      )
+
+      actNow(() => root.render(<fresh.ControlButton label="Fresh" />))
+
+      const node = container.querySelector("button")
+      node?.focus()
+
+      // The button asked first, so it hears first, and React has yet to render.
+      await import("./control-tooltip")
+
+      return node
+    }
+
+    it("keeps the focus", async () => {
+      const node = await mountFreshButton("kept")
+
+      expect(document.activeElement).toBe(node)
+      await vi.waitUntil(() => container.querySelector("button") !== node)
+      expect(document.activeElement).toBe(container.querySelector("button"))
+    })
+
+    it("does not take back a focus that moved on", async () => {
+      const node = await mountFreshButton("moved")
+
+      expect(document.activeElement).toBe(node)
+      node?.blur()
+      await vi.waitUntil(() => container.querySelector("button") !== node)
+      expect(document.activeElement).toBe(document.body)
+    })
   })
 
   it("navigates from the revealed buttons", async () => {

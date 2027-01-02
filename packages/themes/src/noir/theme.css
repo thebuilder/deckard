@@ -1,1303 +1,1067 @@
 /* Noir theme. Every rule is scoped to .noir-theme, the class on the slide canvas. */
 
-/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
- * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
- * resolve from node_modules and from deck/theme after an eject. */
+@layer theme, base, components, utilities;
 
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 300 500;
-  font-display: block;
-  src: url("../fonts/cormorant-garamond-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+@import "../fonts/cormorant-garamond.css";
+@import "../fonts/jost.css";
 
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: normal;
-  font-weight: 300 500;
-  font-display: block;
-  src: url("../fonts/cormorant-garamond-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+@layer components {
+  .noir-theme {
+    --background: oklch(0.958 0.004 85);
+    --foreground: oklch(0.185 0.008 60);
+    --card: oklch(0.925 0.006 82);
+    --primary: oklch(0.34 0.052 72);
+    --primary-foreground: oklch(0.975 0.006 80);
+    --secondary: oklch(0.885 0.008 80);
+    --muted: oklch(0.925 0.006 82);
+    --muted-foreground: oklch(0.415 0.01 70);
+    --accent: oklch(0.885 0.008 80);
+    --destructive: oklch(0.455 0.16 27);
+    --border: oklch(0.82 0.008 78);
+    --ring: oklch(0.34 0.052 72);
+    --radius: 0rem;
 
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: italic;
-  font-weight: 300 400;
-  font-display: block;
-  src: url("../fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+    --slide-font-heading:
+      "Cormorant Garamond", ui-serif, Georgia, "Iowan Old Style",
+      "Times New Roman", serif;
+    --slide-font-body:
+      "Jost", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+      sans-serif;
 
-@font-face {
-  font-family: "Cormorant Garamond";
-  font-style: italic;
-  font-weight: 300 400;
-  font-display: block;
-  src: url("../fonts/cormorant-garamond-italic-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    /* The body sans, because every part the blocks set in mono is metadata here.
+     * Code names its own monospaced stack below. */
+    --slide-font-mono:
+      "Jost", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+      sans-serif;
+    --slide-content-gap: 3rem;
 
-@font-face {
-  font-family: "Jost";
-  font-style: normal;
-  font-weight: 200 500;
-  font-display: block;
-  src: url("../fonts/jost-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+    --slide-title-size: 11.25rem;
+    --slide-heading-size: 7rem;
+    --slide-subheading-size: 3.25rem;
+    --slide-code-size: 1.625rem;
 
-@font-face {
-  font-family: "Jost";
-  font-style: normal;
-  font-weight: 200 500;
-  font-display: block;
-  src: url("../fonts/jost-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    --slide-figure-size: 13rem;
+    --slide-figure-unit-size: 4rem;
+    --slide-meter-size: 0.75rem;
 
-.noir-theme {
-  --background: oklch(0.958 0.004 85);
-  --foreground: oklch(0.185 0.008 60);
-  --card: oklch(0.925 0.006 82);
-  --card-foreground: oklch(0.185 0.008 60);
-  --popover: oklch(0.925 0.006 82);
-  --popover-foreground: oklch(0.185 0.008 60);
-  --primary: oklch(0.34 0.052 72);
-  --primary-foreground: oklch(0.975 0.006 80);
-  --secondary: oklch(0.885 0.008 80);
-  --secondary-foreground: oklch(0.185 0.008 60);
-  --muted: oklch(0.925 0.006 82);
-  --muted-foreground: oklch(0.415 0.01 70);
-  --accent: oklch(0.885 0.008 80);
-  --accent-foreground: oklch(0.415 0.065 68);
-  --destructive: oklch(0.455 0.16 27);
-  --border: oklch(0.82 0.008 78);
-  --input: oklch(0.82 0.008 78);
-  --ring: oklch(0.34 0.052 72);
-  --radius: 0rem;
+    --slide-radius: 0rem;
+    --slide-radius-lg: 0rem;
+    --slide-surface-muted: oklch(0.885 0.008 80);
+    --slide-surface-border: oklch(0.79 0.01 78);
 
-  --slide-font-heading:
-    "Cormorant Garamond", ui-serif, Georgia, "Iowan Old Style",
-    "Times New Roman", serif;
-  --slide-font-body:
-    "Jost", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
-    sans-serif;
+    --slide-grid-color: oklch(0.185 0.008 60 / 5%);
+    --slide-grid-size: 4.5rem;
 
-  /* The body sans, because every part the blocks set in mono is metadata here.
-   * Code names its own monospaced stack below. */
-  --slide-font-mono:
-    "Jost", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
-    sans-serif;
+    --slide-header-space: 7.5rem;
+    --slide-footer-space: 6.5rem;
+    --slide-chrome-gap: 1.5rem;
 
-  --slide-padding-inline: 7rem;
-  --slide-padding-block: 6rem;
-  --slide-content-gap: 3rem;
-  --slide-item-gap: 1.625rem;
-  --slide-rail-size: 24rem;
-
-  --slide-title-size: 11.25rem;
-  --slide-heading-size: 7rem;
-  --slide-subheading-size: 3.25rem;
-  --slide-lead-size: 2.625rem;
-  --slide-body-size: 2rem;
-  --slide-code-size: 1.625rem;
-  --slide-support-size: 1.75rem;
-  --slide-label-size: 1.5rem;
-
-  --slide-figure-size: 13rem;
-  --slide-figure-unit-size: 4rem;
-  --slide-meter-size: 0.75rem;
-
-  --slide-radius: 0rem;
-  --slide-radius-lg: 0rem;
-  --slide-surface: oklch(0.925 0.006 82);
-  --slide-surface-muted: oklch(0.885 0.008 80);
-  --slide-surface-border: oklch(0.79 0.01 78);
-  --slide-surface-shadow: none;
-  --slide-accent-soft: color-mix(in oklab, var(--primary) 16%, transparent);
-
-  --slide-grid-color: oklch(0.185 0.008 60 / 5%);
-  --slide-grid-size: 4.5rem;
-  --slide-rule: oklch(0.79 0.01 78);
-  --slide-hatch: repeating-linear-gradient(
-    to bottom,
-    var(--slide-grid-color) 0 24px,
-    transparent 24px 48px
-  );
-
-  --slide-chrome-foreground: var(--muted-foreground);
-  --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: transparent;
-  --slide-header-space: 7.5rem;
-  --slide-footer-space: 6.5rem;
-  --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0;
-  --slide-chrome-gap: 1.5rem;
-  --slide-progress-track: transparent;
-  --slide-progress-fill: var(--slide-accent-fill);
-
-  /* What the blind casts: shadow on the bright wall, light on the dark one. */
-  --noir-core: color-mix(
-    in oklab,
-    var(--slide-accent-fill) 45%,
-    var(--foreground)
-  );
-  --noir-edge: color-mix(
-    in oklab,
-    var(--slide-accent-fill) 75%,
-    var(--foreground)
-  );
-  --noir-strength: 0.42;
-  --noir-wall: color-mix(in oklab, var(--slide-accent-fill) 16%, transparent);
-  color-scheme: light;
-}
-
-.noir-theme:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
-.noir-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.138 0.006 60);
-  --foreground: oklch(0.96 0.008 85);
-  --card: oklch(0.19 0.008 60);
-  --card-foreground: oklch(0.96 0.008 85);
-  --popover: oklch(0.19 0.008 60);
-  --popover-foreground: oklch(0.96 0.008 85);
-  --primary: oklch(0.835 0.09 80);
-  --primary-foreground: oklch(0.155 0.006 60);
-  --secondary: oklch(0.25 0.01 60);
-  --secondary-foreground: oklch(0.96 0.008 85);
-  --muted: oklch(0.19 0.008 60);
-  --muted-foreground: oklch(0.755 0.012 82);
-  --accent: oklch(0.25 0.01 60);
-  --accent-foreground: oklch(0.865 0.065 82);
-  --destructive: oklch(0.775 0.16 27);
-  --border: oklch(0.335 0.01 70);
-  --input: oklch(0.335 0.01 70);
-  --ring: oklch(0.835 0.09 80);
-
-  --slide-surface: oklch(0.19 0.008 60);
-  --slide-surface-muted: oklch(0.25 0.01 60);
-  --slide-surface-border: oklch(0.345 0.01 70);
-  --slide-surface-shadow: none;
-  --slide-grid-color: oklch(0.96 0.008 85 / 4%);
-  --slide-rule: oklch(0.345 0.01 70);
-
-  --noir-core: color-mix(in oklab, var(--slide-accent-fill) 62%, white);
-  --noir-edge: var(--slide-accent-fill);
-  --noir-strength: 1;
-  --noir-wall: color-mix(in oklab, var(--slide-accent-fill) 13%, transparent);
-  color-scheme: dark;
-}
-
-.noir-theme {
-  font-family: var(--slide-font-body);
-  font-weight: 400;
-  font-variant-numeric: lining-nums;
-  line-height: 1.5;
-}
-
-.noir-theme :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--slide-font-heading);
-  font-weight: 300;
-  line-height: 1;
-  letter-spacing: -0.015em;
-}
-
-.noir-theme :is(h3, h4, h5, h6) {
-  font-weight: 400;
-  line-height: 1.1;
-}
-
-.noir-theme :is([data-slide-statement-text], [data-slide-quote-text]) {
-  font-family: var(--slide-font-heading);
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.02;
-  letter-spacing: -0.015em;
-}
-
-.noir-theme [data-stat-value] {
-  font-family: var(--slide-font-heading);
-  font-weight: 300;
-  letter-spacing: -0.03em;
-}
-
-.noir-theme [data-stat-unit] {
-  letter-spacing: 0;
-}
-
-.noir-theme :is([data-slide-lead], [data-slide-prose-paragraph]) {
-  font-weight: 300;
-  line-height: 1.4;
-}
-
-.noir-theme :is(code, kbd, pre, samp) {
-  font-family:
-    var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo,
-    Consolas, monospace;
-  font-weight: 400;
-  text-transform: none;
-  letter-spacing: 0;
-}
-
-/* Background variants. */
-
-.noir-theme .slide-background {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: var(--background);
-}
-
-.noir-theme .slide-background[data-slide-background="grid"] {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    var(--slide-grid-color) 0 calc(var(--slide-grid-size) / 2),
-    transparent 0 var(--slide-grid-size)
-  );
-}
-
-.noir-theme .slide-background[data-slide-background="spotlight"] {
-  background-color: var(--card);
-}
-
-/*
- * The light. One window with a venetian blind, cast on the wall: a plane of
- * slats, cut into panes, turned in perspective. ::before holds the near end of
- * the cast, where the edges are sharp, and ::after the far end, where they have
- * gone soft. Each slide role turns the plane another way.
- */
-
-.noir-theme {
-  /* The plane: where it hangs, how big it is, and how it turns. On a content
-   * slide it is a slice down the right edge, in a margin of its own. */
-  --noir-margin: 12.5rem;
-  --noir-x: 2000px;
-  --noir-y: 190px;
-  --noir-width: 330px;
-  --noir-height: 1400px;
-  --noir-cast: rotateY(20deg) skewY(-32deg);
-  --noir-origin: 100% 0%;
-  --noir-slat: 62px;
-  --noir-opacity: 0.8;
-
-  /* The near end of the cast, and how far the light runs before it is gone. */
-  --noir-near: 42%;
-  --noir-far: 68%;
-
-  /* The sashes of the window, with the cords of the blind across them. */
-  --noir-panes: linear-gradient(
-    to right,
-    transparent 0.5%,
-    black 1.3% 15%,
-    rgb(0 0 0 / 30%) 15.4% 15.6%,
-    black 16% 32%,
-    rgb(0 0 0 / 30%) 32.4% 32.6%,
-    black 33% 47%,
-    transparent 48% 52%,
-    black 53% 67%,
-    rgb(0 0 0 / 30%) 67.4% 67.6%,
-    black 68% 84%,
-    rgb(0 0 0 / 30%) 84.4% 84.6%,
-    black 85% 98.7%,
-    transparent 99.5%
-  );
-  --noir-panes-soft: linear-gradient(
-    to right,
-    transparent,
-    black 5% 43%,
-    transparent 49% 51%,
-    black 57% 95%,
-    transparent
-  );
-
-  /* Film grain, which also keeps the wide gradients from banding. */
-  --noir-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .45 .34 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-
-  /* The pool the light leaves on the wall around it. */
-  --noir-pool: radial-gradient(
-    70% 90% at 100% 20%,
-    var(--noir-wall),
-    transparent
-  );
-}
-
-.noir-theme .slide-background::before,
-.noir-theme .slide-background::after {
-  position: absolute;
-  inset-block-start: var(--noir-y);
-  inset-inline-start: calc(var(--noir-x) - var(--noir-width));
-  inline-size: var(--noir-width);
-  block-size: var(--noir-height);
-  content: "";
-  mask-composite: intersect;
-  transform: perspective(1500px) var(--noir-cast);
-  transform-origin: var(--noir-origin);
-}
-
-.noir-theme .slide-background::before {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    var(--noir-core) calc(var(--noir-slat) * 0.06),
-    var(--noir-core) calc(var(--noir-slat) * 0.3),
-    var(--noir-edge) calc(var(--noir-slat) * 0.5),
-    transparent calc(var(--noir-slat) * 0.58),
-    transparent var(--noir-slat)
-  );
-  opacity: calc(var(--noir-strength) * var(--noir-opacity));
-  mask-image:
-    var(--noir-panes),
-    linear-gradient(
-      to left,
-      black var(--noir-near),
-      transparent var(--noir-far)
+    /* What the blind casts: shadow on the bright wall, light on the dark one. */
+    --noir-core: color-mix(
+      in oklab,
+      var(--slide-accent-fill) 45%,
+      var(--foreground)
     );
-}
-
-.noir-theme .slide-background::after {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    var(--noir-edge) calc(var(--noir-slat) * 0.24),
-    var(--noir-edge) calc(var(--noir-slat) * 0.38),
-    transparent calc(var(--noir-slat) * 0.74),
-    transparent var(--noir-slat)
-  );
-  opacity: calc(var(--noir-strength) * var(--noir-opacity) * 0.6);
-  mask-image:
-    var(--noir-panes-soft),
-    linear-gradient(
-      to left,
-      transparent var(--noir-near),
-      black calc(var(--noir-near) * 0.5 + var(--noir-far) * 0.5),
-      transparent 100%
+    --noir-edge: color-mix(
+      in oklab,
+      var(--slide-accent-fill) 75%,
+      var(--foreground)
     );
-}
+    --noir-strength: 0.42;
+    --noir-wall: color-mix(in oklab, var(--slide-accent-fill) 16%, transparent);
 
-/* The wall between the light and the copy: the pool of light on it, and the
- * dark the copy is set in. The canvas paints it over the background layer. */
+    /* The plane: where it hangs, how big it is, and how it turns. On a content
+     * slide it is a slice down the right edge, in a margin of its own. */
+    --noir-margin: 12.5rem;
+    --noir-x: 2000px;
+    --noir-y: 190px;
+    --noir-width: 330px;
+    --noir-height: 1400px;
+    --noir-cast: rotateY(20deg) skewY(-32deg);
+    --noir-origin: 100% 0%;
+    --noir-slat: 62px;
+    --noir-opacity: 0.8;
 
-.noir-theme::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  content: "";
-  background-image:
-    var(--noir-grain), var(--noir-shade, none), var(--noir-pool);
-}
+    /* The near end of the cast, and how far the light runs before it is gone. */
+    --noir-near: 42%;
+    --noir-far: 68%;
 
-/* The cast moves as slowly as the sun. */
+    /* The sashes of the window, with the cords of the blind across them. */
+    --noir-panes: linear-gradient(
+      to right,
+      transparent 0.5%,
+      black 1.3% 15%,
+      rgb(0 0 0 / 30%) 15.4% 15.6%,
+      black 16% 32%,
+      rgb(0 0 0 / 30%) 32.4% 32.6%,
+      black 33% 47%,
+      transparent 48% 52%,
+      black 53% 67%,
+      rgb(0 0 0 / 30%) 67.4% 67.6%,
+      black 68% 84%,
+      rgb(0 0 0 / 30%) 84.4% 84.6%,
+      black 85% 98.7%,
+      transparent 99.5%
+    );
+    --noir-panes-soft: linear-gradient(
+      to right,
+      transparent,
+      black 5% 43%,
+      transparent 49% 51%,
+      black 57% 95%,
+      transparent
+    );
 
-@media (prefers-reduced-motion: no-preference) {
-  .noir-theme .slide-background::before,
-  .noir-theme .slide-background::after {
-    animation: noir-drift 40s ease-in-out infinite alternate;
-  }
-}
+    /* Film grain, which also keeps the wide gradients from banding. */
+    --noir-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .48 0 0 0 0 .45 .34 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
 
-@keyframes noir-drift {
-  from {
-    translate: 0 -12px;
-  }
+    /* The pool the light leaves on the wall around it. */
+    --noir-pool: radial-gradient(
+      70% 90% at 100% 20%,
+      var(--noir-wall),
+      transparent
+    );
+    font-variant-numeric: lining-nums;
 
-  to {
-    translate: 0 26px;
-  }
-}
+    &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
+    &:where([data-slide-color-mode="dark"]) {
+      --background: oklch(0.138 0.006 60);
+      --foreground: oklch(0.96 0.008 85);
+      --card: oklch(0.19 0.008 60);
+      --primary: oklch(0.835 0.09 80);
+      --primary-foreground: oklch(0.155 0.006 60);
+      --secondary: oklch(0.25 0.01 60);
+      --muted: oklch(0.19 0.008 60);
+      --muted-foreground: oklch(0.755 0.012 82);
+      --accent: oklch(0.25 0.01 60);
+      --destructive: oklch(0.775 0.16 27);
+      --border: oklch(0.335 0.01 70);
+      --ring: oklch(0.835 0.09 80);
 
-/* An opener: the whole window, raked down across the wall from the right. */
+      --slide-surface-muted: oklch(0.25 0.01 60);
+      --slide-surface-border: oklch(0.345 0.01 70);
+      --slide-grid-color: oklch(0.96 0.008 85 / 4%);
 
-.noir-theme:is(
-  [data-slide-role="hero"],
-  :not([data-slide-role]):has([data-slide-hero])
-) {
-  --noir-x: 2090px;
-  --noir-y: 10px;
-  --noir-width: 1560px;
-  --noir-height: 1400px;
-  --noir-cast: rotateX(-8deg) rotateY(38deg) skewY(-14deg);
-  --noir-slat: 88px;
-  --noir-opacity: 1;
-  --noir-near: 8%;
-  --noir-far: 62%;
-  --noir-shade: radial-gradient(
-    64% 74% at 6% 88%,
-    var(--background) 34%,
-    transparent
-  );
-}
+      --noir-core: color-mix(in oklab, var(--slide-accent-fill) 62%, white);
+      --noir-edge: var(--slide-accent-fill);
+      --noir-strength: 1;
+      --noir-wall: color-mix(
+        in oklab,
+        var(--slide-accent-fill) 13%,
+        transparent
+      );
+    }
 
-/* A section break: the same blind close up, the slats opening toward the room. */
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.015em;
+    }
 
-.noir-theme[data-slide-role="breaker"] {
-  --noir-x: 2060px;
-  --noir-y: 250px;
-  --noir-width: 1900px;
-  --noir-height: 1500px;
-  --noir-cast: rotateX(6deg) rotateY(-32deg) skewY(-15deg);
-  --noir-slat: 200px;
-  --noir-opacity: 1;
-  --noir-near: 20%;
-  --noir-far: 72%;
-  --noir-pool: radial-gradient(
-    80% 90% at 100% 80%,
-    var(--noir-wall),
-    transparent
-  );
-}
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 400;
+      line-height: 1.1;
+    }
 
-/* A statement or a quotation: a tall narrow window, its light falling steeply
- * down the right side. */
+    [data-slide-statement-text],
+    [data-slide-quote-text] {
+      font-family: var(--slide-font-heading);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.02;
+      letter-spacing: -0.015em;
+    }
 
-.noir-theme:is(
-  [data-slide-role="statement"],
-  [data-slide-background="accent"],
-  :has([data-slide-quote])
-) {
-  --noir-x: 1960px;
-  --noir-y: 210px;
-  --noir-width: 520px;
-  --noir-height: 1400px;
-  --noir-cast: rotateY(20deg) skewY(-32deg);
-  --noir-slat: 64px;
-  --noir-opacity: 1;
-  --noir-near: 40%;
-  --noir-far: 100%;
-}
+    [data-stat-value] {
+      margin-inline-start: -0.03em;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+    }
 
-/* The accent field is a dark color in light mode and a light one in dark mode,
- * so the blind casts light on the first and shadow on the second. */
+    [data-stat-unit] {
+      letter-spacing: 0;
+    }
 
-.noir-theme[data-slide-background="accent"] {
-  --noir-core: oklch(from var(--slide-accent-fill) 0.88 min(c, 0.075) h);
-  --noir-edge: oklch(from var(--slide-accent-fill) 0.76 min(c, 0.09) h);
-  --noir-wall: color-mix(in oklab, white 14%, transparent);
-  --noir-strength: 0.9;
-  --noir-shade:
-    linear-gradient(
-      to bottom,
-      oklch(from var(--slide-accent-ink) calc(1 - l) 0 h / 18%),
-      transparent 12rem
+    [data-slide-lead],
+    [data-slide-prose-paragraph] {
+      font-weight: 300;
+      line-height: 1.4;
+    }
+
+    code,
+    kbd,
+    pre,
+    samp {
+      font-family:
+        var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular, Menlo,
+        Consolas, monospace;
+    }
+
+    /* Background variants. */
+
+    .slide-background {
+      background-color: var(--background);
+    }
+
+    .slide-background[data-slide-background="grid"] {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--slide-grid-color) 0 calc(var(--slide-grid-size) / 2),
+        transparent 0 var(--slide-grid-size)
+      );
+    }
+
+    .slide-background[data-slide-background="spotlight"] {
+      background-color: var(--card);
+    }
+
+    /*
+     * The light. One window with a venetian blind, cast on the wall: a plane of
+     * slats, cut into panes, turned in perspective. ::before holds the near end of
+     * the cast, where the edges are sharp, and ::after the far end, where they have
+     * gone soft. Each slide role turns the plane another way.
+     */
+    .slide-background::before,
+    .slide-background::after {
+      position: absolute;
+      inset-block-start: var(--noir-y);
+      inset-inline-start: calc(var(--noir-x) - var(--noir-width));
+      inline-size: var(--noir-width);
+      block-size: var(--noir-height);
+      content: "";
+      mask-composite: intersect;
+      transform: perspective(1500px) var(--noir-cast);
+      transform-origin: var(--noir-origin);
+    }
+
+    .slide-background::before {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        var(--noir-core) calc(var(--noir-slat) * 0.06),
+        var(--noir-core) calc(var(--noir-slat) * 0.3),
+        var(--noir-edge) calc(var(--noir-slat) * 0.5),
+        transparent calc(var(--noir-slat) * 0.58),
+        transparent var(--noir-slat)
+      );
+      opacity: calc(var(--noir-strength) * var(--noir-opacity));
+      mask-image:
+        var(--noir-panes),
+        linear-gradient(
+          to left,
+          black var(--noir-near),
+          transparent var(--noir-far)
+        );
+    }
+
+    .slide-background::after {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        var(--noir-edge) calc(var(--noir-slat) * 0.24),
+        var(--noir-edge) calc(var(--noir-slat) * 0.38),
+        transparent calc(var(--noir-slat) * 0.74),
+        transparent var(--noir-slat)
+      );
+      opacity: calc(var(--noir-strength) * var(--noir-opacity) * 0.6);
+      mask-image:
+        var(--noir-panes-soft),
+        linear-gradient(
+          to left,
+          transparent var(--noir-near),
+          black calc(var(--noir-near) * 0.5 + var(--noir-far) * 0.5),
+          transparent 100%
+        );
+    }
+
+    /* The wall between the light and the copy: the pool of light on it, and the
+     * dark the copy is set in. The canvas paints it over the background layer. */
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background-image:
+        var(--noir-grain), var(--noir-shade, none), var(--noir-pool);
+    }
+
+    /* The cast moves as slowly as the sun. */
+
+    @media (prefers-reduced-motion: no-preference) {
+      .slide-background::before,
+      .slide-background::after {
+        animation: noir-drift 40s ease-in-out infinite alternate;
+      }
+    }
+
+    /* An opener: the whole window, raked down across the wall from the right. */
+
+    &:is(
+      [data-slide-role="hero"],
+      :not([data-slide-role]):has([data-slide-hero])
+    ) {
+      --noir-x: 2090px;
+      --noir-y: 10px;
+      --noir-width: 1560px;
+      --noir-cast: rotateX(-8deg) rotateY(38deg) skewY(-14deg);
+      --noir-slat: 88px;
+      --noir-opacity: 1;
+      --noir-near: 8%;
+      --noir-far: 62%;
+      --noir-shade: radial-gradient(
+        64% 74% at 6% 88%,
+        var(--background) 34%,
+        transparent
+      );
+    }
+
+    /* A section break: the same blind close up, the slats opening toward the room. */
+
+    &[data-slide-role="breaker"] {
+      --noir-x: 2060px;
+      --noir-y: 250px;
+      --noir-width: 1900px;
+      --noir-height: 1500px;
+      --noir-cast: rotateX(6deg) rotateY(-32deg) skewY(-15deg);
+      --noir-slat: 200px;
+      --noir-opacity: 1;
+      --noir-near: 20%;
+      --noir-far: 72%;
+      --noir-pool: radial-gradient(
+        80% 90% at 100% 80%,
+        var(--noir-wall),
+        transparent
+      );
+    }
+
+    /* A statement or a quotation: a tall narrow window, its light falling steeply
+     * down the right side. */
+
+    &:is(
+      [data-slide-role="statement"],
+      [data-slide-background="accent"],
+      :has([data-slide-quote])
+    ) {
+      --noir-x: 1960px;
+      --noir-y: 210px;
+      --noir-width: 520px;
+      --noir-slat: 64px;
+      --noir-opacity: 1;
+      --noir-near: 40%;
+      --noir-far: 100%;
+    }
+
+    /* The accent field is a dark color in light mode and a light one in dark mode,
+     * so the blind casts light on the first and shadow on the second. */
+
+    &[data-slide-background="accent"] {
+      --noir-core: oklch(from var(--slide-accent-fill) 0.88 min(c, 0.075) h);
+      --noir-edge: oklch(from var(--slide-accent-fill) 0.76 min(c, 0.09) h);
+      --noir-wall: color-mix(in oklab, white 14%, transparent);
+      --noir-strength: 0.9;
+      --noir-shade:
+        linear-gradient(
+          to bottom,
+          oklch(from var(--slide-accent-ink) calc(1 - l) 0 h / 18%),
+          transparent 12rem
+        ),
+        radial-gradient(70% 80% at 6% 88%, var(--background) 40%, transparent);
+    }
+
+    &[data-slide-background="accent"]:where(.dark, .dark *):where(
+      :not([data-slide-color-mode="light"])
     ),
-    radial-gradient(70% 80% at 6% 88%, var(--background) 40%, transparent);
-}
-
-.noir-theme[data-slide-background="accent"]:where(.dark, .dark *):where(
-  :not([data-slide-color-mode="light"])
-),
-.noir-theme[data-slide-background="accent"]:where(
-  [data-slide-color-mode="dark"]
-) {
-  --noir-core: oklch(from var(--slide-accent-fill) calc(l * 0.62) c h);
-  --noir-edge: oklch(from var(--slide-accent-fill) calc(l * 0.72) c h);
-  --noir-wall: color-mix(in oklab, white 28%, transparent);
-  --noir-strength: 0.8;
-}
-
-/* The ink on a custom accent can sit closer to the field, so the light is
- * softer and the glow moves away from the ink. */
-
-.noir-theme[data-slide-background="accent"][data-slide-accent="custom"] {
-  --noir-strength: 0.5;
-  --noir-wall: color-mix(
-    in oklab,
-    oklch(from var(--slide-accent-ink) calc(1 - l) 0 h) 12%,
-    transparent
-  );
-}
-
-.noir-theme[data-slide-role="closing"] {
-  --noir-x: 2000px;
-  --noir-y: 200px;
-  --noir-width: 1500px;
-  --noir-height: 1500px;
-  --noir-cast: rotateX(-8deg) rotateY(30deg) skewY(16deg);
-  --noir-slat: 104px;
-  --noir-opacity: 1;
-  --noir-near: 14%;
-  --noir-far: 74%;
-}
-
-/* The amount of artwork. Quiet keeps a small patch of the cast in the corner of
- * a role slide. */
-
-.noir-theme[data-slide-art="quiet"][data-slide-canvas] {
-  --noir-x: 1960px;
-  --noir-y: 150px;
-  --noir-width: 560px;
-  --noir-height: 430px;
-  --noir-cast: rotateX(-8deg) rotateY(38deg) skewY(-14deg);
-  --noir-slat: 54px;
-  --noir-margin: var(--slide-padding-inline);
-  --noir-opacity: 0.7;
-  --noir-near: 20%;
-  --noir-far: 90%;
-  --noir-shade: none;
-}
-
-/* With a rail along the foot, the light stays above it. */
-
-.noir-theme[data-slide-canvas]:has([data-slide-hero] [data-slide-rail]) {
-  --noir-x: 2000px;
-  --noir-y: -60px;
-  --noir-width: 900px;
-  --noir-height: 430px;
-  --noir-cast: rotateX(-8deg) rotateY(38deg) skewY(-14deg);
-  --noir-slat: 66px;
-  --noir-near: 14%;
-  --noir-far: 74%;
-}
-
-.noir-theme[data-slide-art="off"][data-slide-canvas] {
-  --noir-margin: var(--slide-padding-inline);
-}
-
-.noir-theme[data-slide-art="off"] .slide-background::before,
-.noir-theme[data-slide-art="off"] .slide-background::after,
-.noir-theme[data-slide-art="off"]::after,
-.noir-theme[data-slide-art="quiet"]:not(
-    [data-slide-role],
-    :has([data-slide-hero]),
-    [data-slide-background="accent"]
-  )
-  .slide-background::before,
-.noir-theme[data-slide-art="quiet"]:not(
-    [data-slide-role],
-    :has([data-slide-hero]),
-    [data-slide-background="accent"]
-  )
-  .slide-background::after,
-.noir-theme[data-slide-art="quiet"]:not(
-  [data-slide-role],
-  :has([data-slide-hero]),
-  [data-slide-background="accent"]
-)::after {
-  display: none;
-}
-
-/* Layout. Copy hangs on the left margin and the light keeps the right. Rows that
- * end in a column of their own stop short of the soft edge. */
-
-.noir-theme[data-slide-art="full"]:has(
-  [data-slide-log],
-  [data-slide-table],
-  [data-slide-columns]
-) {
-  --noir-margin: 17rem;
-}
-
-.noir-theme[data-slide-art="full"]:not(
-    [data-slide-role],
-    :has([data-slide-hero]),
-    [data-slide-background="accent"],
-    [data-slide-background="none"],
-    [data-slide-layout="fullscreen"]
-  )
-  [data-slide-frame] {
-  padding-inline-end: var(--noir-margin);
-}
-
-.noir-theme :is([data-slide-hero], [data-slide-breaker]) {
-  align-items: flex-start;
-  text-align: start;
-}
-
-.noir-theme
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
-  justify-content: flex-end;
-}
-
-.noir-theme[data-slide-art="full"]:not([data-slide-role="closing"])
-  [data-slide-breaker] {
-  justify-content: flex-start;
-}
-
-.noir-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-title] {
-  max-inline-size: 1220px;
-  margin-inline-start: -0.04em;
-  line-height: 0.9;
-  letter-spacing: -0.025em;
-}
-
-.noir-theme [data-slide-hero] {
-  padding-block: 0;
-}
-
-.noir-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-title] {
-  padding-block-end: 0.12em;
-}
-
-/* With no light to leave room for, the title takes the width. */
-
-.noir-theme[data-slide-art="off"]
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title] {
-  max-inline-size: 1700px;
-  font-size: calc(var(--slide-title-size) * 1.16);
-}
-
-.noir-theme [data-slide-statement-text] {
-  max-inline-size: 1420px;
-  font-size: calc(var(--slide-title-size) * 0.92);
-}
-
-.noir-theme [data-slide-quote-text] {
-  max-inline-size: 1440px;
-}
-
-.noir-theme:not([data-slide-art="full"]) [data-slide-quote-text] {
-  max-inline-size: 1700px;
-  font-size: calc(var(--slide-heading-size) * 1.08);
-}
-
-.noir-theme [data-slide-rail] {
-  border-block-start-width: 1px;
-}
-
-/* A hero with a rail sets the rail in one row along the foot, so the art keeps
- * the upper right. */
-
-.noir-theme [data-slide-hero]:has([data-slide-rail]) {
-  grid-template-rows: minmax(0, 1fr) auto;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: stretch;
-  justify-content: stretch;
-}
-
-.noir-theme [data-slide-hero]:has([data-slide-rail]) [data-slide-hero-copy] {
-  max-inline-size: 1180px;
-}
-
-.noir-theme [data-slide-hero] [data-slide-rail] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem 4rem;
-  justify-content: space-between;
-  padding-block-start: 1.75rem;
-}
-
-.noir-theme [data-slide-hero] [data-slide-rail-detail] {
-  font-size: var(--slide-body-size);
-}
-
-.noir-theme [data-slide-quote-attribution] {
-  padding-block-start: 0;
-  border-block-start-width: 0;
-}
-
-.noir-theme :is([data-slide-column], [data-slide-contents], [data-slide-log]) {
-  border-block-start-width: 0;
-}
-
-.noir-theme [data-slide-table-heading] {
-  border-block-end: 1px solid var(--slide-surface-border);
-}
-
-/* Figures and milestones climb to the right, along the rake of the light. The
- * body is a container, so the climb takes the height the title leaves. */
-
-.noir-theme
-  [data-slide-content-body]:has(
-    > :is([data-stat-grid], [data-slide-timeline])
-  ) {
-  container-type: size;
-}
-
-.noir-theme :is([data-stat-grid], [data-slide-timeline]) {
-  --noir-steps: 2;
-  --noir-step: clamp(
-    0px,
-    (100cqb - var(--noir-item)) /
-    var(--noir-steps),
-    var(--noir-climb)
-  );
-
-  align-content: end;
-  align-items: start;
-}
-
-.noir-theme :is([data-stat-grid], [data-slide-timeline]):has(> :nth-child(4)) {
-  --noir-steps: 3;
-}
-
-.noir-theme [data-slide-timeline]:has(> :nth-child(5)) {
-  --noir-steps: 4;
-}
-
-.noir-theme [data-slide-timeline]:has(> :nth-child(6)) {
-  --noir-steps: 5;
-}
-
-.noir-theme
-  :is([data-stat-item], [data-slide-timeline-item]):nth-last-child(2) {
-  margin-block-start: var(--noir-step);
-}
-
-.noir-theme
-  :is([data-stat-item], [data-slide-timeline-item]):nth-last-child(3) {
-  margin-block-start: calc(var(--noir-step) * 2);
-}
-
-.noir-theme
-  :is([data-stat-item], [data-slide-timeline-item]):nth-last-child(4) {
-  margin-block-start: calc(var(--noir-step) * 3);
-}
-
-.noir-theme [data-slide-timeline-item]:nth-last-child(5) {
-  margin-block-start: calc(var(--noir-step) * 4);
-}
-
-.noir-theme [data-slide-timeline-item]:nth-last-child(6) {
-  margin-block-start: calc(var(--noir-step) * 5);
-}
-
-/* Flex, so a long figure takes its width from the columns beside it. */
-
-.noir-theme [data-stat-grid] {
-  --noir-item: 23rem;
-  --noir-climb: 7rem;
-
-  display: flex;
-  block-size: auto;
-}
-
-.noir-theme
-  [data-slide-content-body]:has(
-    > :is([data-stat-grid], [data-slide-timeline])
-  ) {
-  display: grid;
-  align-content: end;
-}
-
-.noir-theme [data-stat-item] {
-  flex: 1 1 0;
-}
-
-.noir-theme [data-stat-grid]:not(:has(> :nth-child(3))) {
-  --noir-steps: 1;
-  --noir-climb: 11rem;
-  --slide-figure-size: 21rem;
-}
-
-.noir-theme [data-stat-grid]:has(> :nth-child(4)) {
-  --noir-climb: 5rem;
-  --slide-figure-size: 9rem;
-  --slide-figure-unit-size: 3rem;
-}
-
-.noir-theme [data-stat-item] {
-  padding-block-start: 0;
-  border-block-start-width: 0;
-}
-
-.noir-theme [data-stat-value] {
-  margin-inline-start: -0.03em;
-}
-
-.noir-theme [data-stat-meter] {
-  background-color: var(--slide-surface-muted);
-  border-width: 0;
-}
-
-.noir-theme [data-slide-timeline] {
-  --noir-item: 21rem;
-  --noir-climb: 7rem;
-
-  column-gap: 1.5rem;
-}
-
-.noir-theme [data-slide-timeline-item] {
-  gap: 0.75rem;
-}
-
-.noir-theme [data-slide-timeline-item] > :not([data-slide-timeline-marker]) {
-  padding-inline-end: 0.5rem;
-}
-
-.noir-theme [data-slide-timeline-marker] {
-  block-size: 1rem;
-  margin-block-end: 1.5rem;
-  background-color: var(--slide-surface-border);
-}
-
-.noir-theme [data-slide-timeline-marker][data-slide-timeline-done] {
-  background-color: var(--slide-accent-fill);
-}
-
-/* Cards are slats. Each one runs in from the left edge of the canvas, and the
- * accent card is the one the light falls on. */
-
-.noir-theme [data-slide-grid] {
-  display: flex;
-  flex-direction: column;
-  gap: 0.875rem;
-  justify-content: flex-end;
-  block-size: 100%;
-}
-
-.noir-theme [data-slide-card] {
-  position: relative;
-  display: grid;
-  flex: 1 1 0;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  column-gap: 4rem;
-  align-items: center;
-  max-block-size: 11.5rem;
-  padding: 0.5rem 0;
-  background-color: transparent;
-  border-width: 0;
-  isolation: isolate;
-}
-
-.noir-theme [data-slide-card]::before {
-  position: absolute;
-  inset-block: 0;
-  inset-inline: calc(var(--slide-padding-inline) * -1)
-    calc(var(--noir-margin) * -1);
-  z-index: -1;
-  content: "";
-  background-image: linear-gradient(
-    to right,
-    var(--slide-surface-muted),
-    var(--slide-surface) 45%,
-    transparent 96%
-  );
-}
-
-.noir-theme [data-slide-card-accent]::before {
-  background-image: linear-gradient(
-    to right,
-    var(--slide-accent-fill) 92%,
-    color-mix(in oklab, var(--slide-accent-fill) 40%, transparent)
-  );
-}
-
-.noir-theme [data-slide-card-title] {
-  font-size: calc(var(--slide-subheading-size) * 1.2);
-}
-
-.noir-theme [data-slide-grid]:has(> :nth-child(5)) {
-  gap: 0.5rem;
-}
-
-.noir-theme [data-slide-grid]:has(> :nth-child(5)) [data-slide-card] {
-  padding-block: 0;
-}
-
-.noir-theme [data-slide-grid]:has(> :nth-child(5)) [data-slide-card-title] {
-  font-size: calc(var(--slide-subheading-size) * 0.9);
-}
-
-.noir-theme [data-slide-grid]:has(> :nth-child(5)) [data-slide-card-body] {
-  font-size: calc(var(--slide-support-size) * 0.9);
-  line-height: 1.25;
-}
-
-.noir-theme
-  :is(
-    [data-slide-card-accent],
-    [data-slide-reveal-item-accent],
-    [data-slide-table-highlight]
-  ) {
-  --foreground: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-
-  color: var(--slide-accent-ink);
-}
-
-.noir-theme [data-slide-reveal-item-accent] {
-  background-color: var(--slide-accent-fill);
-}
-
-/* The row is painted as one piece from its first cell, because a browser paints its background cell
- * by cell and leaves seams between them. */
-
-.noir-theme [data-slide-table-highlight] {
-  position: relative;
-  z-index: 0;
-  background-color: transparent;
-}
-
-.noir-theme [data-slide-table-highlight] > :first-child::before {
-  position: absolute;
-  inset: 0;
-  inset-inline-start: calc(var(--slide-padding-inline) * -1);
-  z-index: -1;
-  content: "";
-  background-color: var(--slide-accent-fill);
-}
-
-.noir-theme [data-slide-panel] {
-  padding-inline: 0;
-  background-color: var(--slide-surface-muted);
-  border-width: 0;
-  box-shadow: calc(var(--slide-padding-inline) * -1) 0 0
-    var(--slide-surface-muted);
-}
-
-/* Code beside notes. The code takes the height of the slide and steps down as
- * it gets longer. */
-
-.noir-theme [data-slide-split] {
-  padding-block: 0;
-}
-
-.noir-theme [data-slide-split] > div {
-  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
-  overflow: visible;
-}
-
-.noir-theme [data-slide-split-main]:has(.shiki) {
-  --slide-code-size: 2.25rem;
-
-  align-self: stretch;
-}
-
-.noir-theme [data-slide-split-main]:has(.line:nth-child(13)) {
-  --slide-code-size: 1.75rem;
-}
-
-.noir-theme [data-slide-split-main]:has(.line:nth-child(18)) {
-  --slide-code-size: 1.375rem;
-}
-
-.noir-theme [data-slide-split-main] > [data-slide-surface] {
-  display: grid;
-  block-size: 100%;
-}
-
-.noir-theme [data-slide-split-main] .shiki {
-  white-space: pre-wrap;
-}
-
-.noir-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  .shiki
-  code {
-  gap: 0;
-  line-height: 1.7;
-}
-
-.noir-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  .shiki
-  .line {
-  min-block-size: 1.7em;
-}
-
-.noir-theme [data-slide-note-text] {
-  font-size: var(--slide-body-size);
-  color: var(--foreground);
-}
-
-/* The wall behind the code is the blind itself, one slat to a line, beside notes
- * and on a slide of its own. */
-
-.noir-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]:has(.shiki) {
-  align-content: center;
-  overflow: visible;
-  background-color: transparent;
-  border-color: transparent;
-  backdrop-filter: none;
-}
-
-.noir-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  .shiki {
-  position: relative;
-  padding-inline: 0;
-  overflow: visible;
-}
-
-.noir-theme
-  :is([data-slide-split-main], section > div)
-  > [data-slide-surface]
-  .shiki::before {
-  position: absolute;
-  inset-block: calc(0.9em - 1.7em * 3) calc(0.9em - 1.7em * 2);
-  inset-inline: calc(var(--slide-padding-inline) * -1) 0;
-  z-index: -1;
-  content: "";
-  background-image: repeating-linear-gradient(
-    to bottom,
-    color-mix(in oklab, var(--foreground) 12%, transparent) 0 1.5em,
-    transparent 1.5em 1.7em
-  );
-  mask:
-    linear-gradient(to right, black 50%, transparent),
-    linear-gradient(to bottom, transparent, black 30%, black 80%, transparent);
-  mask-composite: intersect, add;
-}
-
-.noir-theme section > div:has(> [data-slide-surface] .shiki) {
-  overflow: visible;
-}
-
-.noir-theme section > div > [data-slide-surface]:has(.shiki) {
-  --slide-code-size: 2rem;
-}
-
-.noir-theme section > div > [data-slide-surface]:has(.line:nth-child(13)) {
-  --slide-code-size: 1.5rem;
-}
-
-.noir-theme section > div > [data-slide-surface]:has(.line:nth-child(18)) {
-  --slide-code-size: 1.25rem;
-}
-
-.noir-theme [data-slide-split-aside] {
-  padding-inline-end: 3rem;
-}
-
-.noir-theme [data-slide-note] {
-  padding-block-start: 0;
-  border-block-start-width: 0;
-}
-
-.noir-theme [data-slide-note-text] {
-  font-family: var(--slide-font-heading);
-  font-size: calc(var(--slide-subheading-size) * 1.05);
-  font-style: italic;
-  line-height: 1.15;
-}
-
-.noir-theme [data-slide-log-tone="ok"] [data-slide-log-status] {
-  color: color-mix(in oklab, var(--primary) 50%, var(--foreground));
-}
-
-/* A contents list is a credit roll: numbers on one side of an axis and titles
- * on the other. */
-
-.noir-theme [data-slide-content-body] > [data-slide-contents] {
-  align-content: end;
-  block-size: 100%;
-}
-
-.noir-theme [data-slide-contents-item] {
-  grid-template-columns: 26rem minmax(0, 1fr);
-  gap: 3rem;
-  padding-block: 0.625rem;
-  border-block-end-width: 0;
-}
-
-.noir-theme [data-slide-contents-title] {
-  order: 1;
-  font-family: var(--slide-font-heading);
-  font-size: 4rem;
-  font-weight: 300;
-  line-height: 1.1;
-}
-
-.noir-theme
-  [data-slide-contents]:not(:has(> :nth-child(6)))
-  [data-slide-contents-title] {
-  font-size: 5rem;
-}
-
-.noir-theme [data-slide-contents-folio] {
-  font-family: var(--slide-font-heading);
-  font-size: 3rem;
-  color: var(--primary);
-}
-
-/* Lists hang on the same axis. */
-
-.noir-theme [data-slide-content-body] > [data-slide-list] {
-  display: grid;
-  align-content: end;
-  block-size: 100%;
-  margin-inline-start: 22rem;
-}
-
-.noir-theme [data-slide-list-text] {
-  font-size: 2.25rem;
-}
-
-.noir-theme [data-slide-list-item] {
-  padding-block: 1.25rem;
-  border-block-end-width: 0;
-}
-
-.noir-theme
-  [data-slide-list]:not([data-slide-list-ordered])
-  [data-slide-list-marker]::before {
-  display: block;
-  inline-size: 4rem;
-  block-size: 0.5rem;
-  margin-block-start: 0.55em;
-  content: "";
-  background-color: var(--slide-accent-fill);
-  border-radius: 0;
-}
-
-/* Columns turn into rows that share the height of the slide, as cards do, with a
- * line between them in place of a slat. */
-
-.noir-theme [data-slide-columns] {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  align-items: stretch;
-}
-
-.noir-theme [data-slide-column] {
-  display: grid;
-  flex: 1 1 0;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  column-gap: 4rem;
-  align-items: center;
-  padding-block: 0;
-}
-
-.noir-theme [data-slide-column] + [data-slide-column] {
-  border-block-start: 1px solid var(--slide-surface-border);
-}
-
-.noir-theme [data-slide-column-title] {
-  font-size: calc(var(--slide-subheading-size) * 1.35);
-}
-
-.noir-theme [data-slide-column-text] {
-  font-size: var(--slide-body-size);
-}
-
-/* A picture runs off the right edge of the canvas. */
-
-.noir-theme [data-slide-media]:not(:has([data-slide-media-item])) {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.noir-theme [data-slide-media]:not(:has([data-slide-media-item])) figure {
-  margin-inline-end: calc(var(--noir-margin) * -1);
-}
-
-/* Images are shown whole. Beside text the frame takes the proportions of its
- * image, which next/image positions inline. */
-
-.noir-theme [data-slide-media-frame] {
-  background-color: transparent;
-  border-width: 0;
-}
-
-.noir-theme [data-slide-media-frame] > img {
-  object-fit: contain;
-}
-
-.noir-theme figure:not([data-slide-media-item]) {
-  justify-content: center;
-}
-
-.noir-theme figure:not([data-slide-media-item]) > [data-slide-media-frame] {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-}
-
-.noir-theme
-  figure:not([data-slide-media-item])
-  > [data-slide-media-frame]
-  > img {
-  position: static !important;
-  flex: 0 1 auto;
-  block-size: auto !important;
-  min-block-size: 0;
-}
-
-/* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
-
-.noir-theme[data-slide-background="accent"] {
-  --background: var(--slide-accent-fill);
-  --foreground: var(--slide-accent-ink);
-  --slide-scanline: none;
-  --slide-hatch: none;
-}
-
-.noir-theme[data-slide-background="accent"]
-  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --primary: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-  --slide-surface: transparent;
-  --slide-surface-muted: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 10%,
-    transparent
-  );
-  --slide-surface-border: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 34%,
-    transparent
-  );
-  --slide-chrome-foreground: var(--slide-accent-ink);
-  --slide-chrome-emphasis: var(--slide-accent-ink);
-  --slide-chrome-border: transparent;
-  --slide-progress-fill: var(--slide-accent-ink);
-}
-
-/* On the accent the ink is the fill, so what is filled takes the field as its
- * ink. */
-
-.noir-theme[data-slide-background="accent"]
-  :is(
-    [data-slide-card-accent],
-    [data-slide-reveal-item-accent],
-    [data-slide-table-highlight]
-  ) {
-  --slide-accent-ink: var(--background);
-}
-
-/* Deck chrome. */
-
-.noir-theme [data-slide-header] {
-  padding-block: 1.75rem;
-}
-
-.noir-theme [data-slide-header-brand] {
-  font-weight: 400;
-}
-
-.noir-theme [data-slide-header-title] {
-  font-family: var(--slide-font-heading);
-  font-size: 1.875rem;
-  font-style: italic;
-}
-
-.noir-theme [data-slide-footer] {
-  padding-block: 1.75rem;
-}
-
-.noir-theme [data-slide-counter] {
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.noir-theme [data-slide-progress] {
-  inset-block: auto 0;
-  height: 6px;
+    &[data-slide-background="accent"]:where([data-slide-color-mode="dark"]) {
+      --noir-core: oklch(from var(--slide-accent-fill) calc(l * 0.62) c h);
+      --noir-edge: oklch(from var(--slide-accent-fill) calc(l * 0.72) c h);
+      --noir-wall: color-mix(in oklab, white 28%, transparent);
+      --noir-strength: 0.8;
+    }
+
+    /* The ink on a custom accent can sit closer to the field, so the light is
+     * softer and the glow moves away from the ink. */
+
+    &[data-slide-background="accent"][data-slide-accent="custom"] {
+      --noir-strength: 0.5;
+      --noir-wall: color-mix(
+        in oklab,
+        oklch(from var(--slide-accent-ink) calc(1 - l) 0 h) 12%,
+        transparent
+      );
+    }
+
+    &[data-slide-role="closing"] {
+      --noir-x: 2000px;
+      --noir-y: 200px;
+      --noir-width: 1500px;
+      --noir-height: 1500px;
+      --noir-cast: rotateX(-8deg) rotateY(30deg) skewY(16deg);
+      --noir-slat: 104px;
+      --noir-near: 14%;
+      --noir-far: 74%;
+    }
+
+    /* The amount of artwork. Quiet keeps a small patch of the cast in the corner of
+     * a role slide. */
+
+    &[data-slide-art="quiet"][data-slide-canvas] {
+      --noir-x: 1960px;
+      --noir-y: 150px;
+      --noir-width: 560px;
+      --noir-height: 430px;
+      --noir-cast: rotateX(-8deg) rotateY(38deg) skewY(-14deg);
+      --noir-slat: 54px;
+      --noir-margin: var(--slide-padding-inline);
+      --noir-opacity: 0.7;
+      --noir-near: 20%;
+      --noir-far: 90%;
+      --noir-shade: none;
+    }
+
+    /* With a rail along the foot, the light stays above it. */
+
+    &[data-slide-canvas]:has([data-slide-hero] [data-slide-rail]) {
+      --noir-x: 2000px;
+      --noir-y: -60px;
+      --noir-width: 900px;
+      --noir-height: 430px;
+      --noir-cast: rotateX(-8deg) rotateY(38deg) skewY(-14deg);
+      --noir-slat: 66px;
+      --noir-near: 14%;
+      --noir-far: 74%;
+    }
+
+    &[data-slide-art="off"][data-slide-canvas] {
+      --noir-margin: var(--slide-padding-inline);
+    }
+
+    &[data-slide-art="off"] .slide-background::before,
+    &[data-slide-art="off"] .slide-background::after,
+    &[data-slide-art="off"]::after,
+    &[data-slide-art="quiet"]:not(
+        [data-slide-role],
+        :has([data-slide-hero]),
+        [data-slide-background="accent"]
+      )
+      .slide-background::before,
+    &[data-slide-art="quiet"]:not(
+        [data-slide-role],
+        :has([data-slide-hero]),
+        [data-slide-background="accent"]
+      )
+      .slide-background::after,
+    &[data-slide-art="quiet"]:not(
+      [data-slide-role],
+      :has([data-slide-hero]),
+      [data-slide-background="accent"]
+    )::after {
+      display: none;
+    }
+
+    /* Layout. Copy hangs on the left margin and the light keeps the right. Rows that
+     * end in a column of their own stop short of the soft edge. */
+
+    &[data-slide-art="full"]:has(
+      [data-slide-log],
+      [data-slide-table],
+      [data-slide-columns]
+    ) {
+      --noir-margin: 17rem;
+    }
+
+    &[data-slide-art="full"]:not(
+        [data-slide-role],
+        :has([data-slide-hero]),
+        [data-slide-background="accent"],
+        [data-slide-background="none"],
+        [data-slide-layout="fullscreen"]
+      )
+      [data-slide-frame] {
+      padding-inline-end: var(--noir-margin);
+    }
+
+    [data-slide-hero],
+    [data-slide-breaker] {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement] {
+      justify-content: flex-end;
+    }
+
+    &[data-slide-art="full"]:not([data-slide-role="closing"])
+      [data-slide-breaker] {
+      justify-content: flex-start;
+    }
+
+    [data-slide-hero] [data-slide-title],
+    [data-slide-breaker] [data-slide-title] {
+      max-inline-size: 1220px;
+      padding-block-end: 0.12em;
+      margin-inline-start: -0.04em;
+      line-height: 0.9;
+      letter-spacing: -0.025em;
+    }
+
+    [data-slide-hero] {
+      padding-block: 0;
+    }
+
+    /* With no light to leave room for, the title takes the width. */
+
+    &[data-slide-art="off"]
+      :is([data-slide-hero], [data-slide-breaker])
+      [data-slide-title] {
+      max-inline-size: 1700px;
+      font-size: calc(var(--slide-title-size) * 1.16);
+    }
+
+    [data-slide-statement-text] {
+      max-inline-size: 1420px;
+      font-size: calc(var(--slide-title-size) * 0.92);
+    }
+
+    [data-slide-quote-text] {
+      max-inline-size: 1440px;
+    }
+
+    &:not([data-slide-art="full"]) [data-slide-quote-text] {
+      max-inline-size: 1700px;
+      font-size: calc(var(--slide-heading-size) * 1.08);
+    }
+
+    [data-slide-rail] {
+      border-block-start-width: 1px;
+    }
+
+    /* A hero with a rail sets the rail in one row along the foot, so the art keeps
+     * the upper right. */
+
+    [data-slide-hero]:has([data-slide-rail]) {
+      grid-template-rows: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: stretch;
+    }
+
+    [data-slide-hero]:has([data-slide-rail]) [data-slide-hero-copy] {
+      max-inline-size: 1180px;
+    }
+
+    [data-slide-hero] [data-slide-rail] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 4rem;
+      justify-content: space-between;
+      padding-block-start: 1.75rem;
+    }
+
+    [data-slide-hero] [data-slide-rail-detail] {
+      font-size: var(--slide-body-size);
+    }
+
+    [data-slide-quote-attribution] {
+      padding-block-start: 0;
+      border-block-start-width: 0;
+    }
+
+    [data-slide-column],
+    [data-slide-contents],
+    [data-slide-log] {
+      border-block-start-width: 0;
+    }
+
+    [data-slide-table-heading] {
+      border-block-end: 1px solid var(--slide-surface-border);
+    }
+
+    /* Figures and milestones climb to the right, along the rake of the light. The
+     * body is a container, so the climb takes the height the title leaves. */
+
+    [data-slide-content-body]:has(
+      > :is([data-stat-grid], [data-slide-timeline])
+    ) {
+      display: grid;
+      align-content: end;
+      container-type: size;
+    }
+
+    [data-stat-grid],
+    [data-slide-timeline] {
+      --noir-steps: 2;
+      --noir-step: clamp(
+        0px,
+        (100cqb - var(--noir-item)) /
+        var(--noir-steps),
+        var(--noir-climb)
+      );
+
+      align-content: end;
+      align-items: start;
+    }
+
+    [data-stat-grid]:has(> :nth-child(4)),
+    [data-slide-timeline]:has(> :nth-child(4)) {
+      --noir-steps: 3;
+    }
+
+    [data-slide-timeline]:has(> :nth-child(5)) {
+      --noir-steps: 4;
+    }
+
+    [data-slide-timeline]:has(> :nth-child(6)) {
+      --noir-steps: 5;
+    }
+
+    [data-stat-item]:nth-last-child(2),
+    [data-slide-timeline-item]:nth-last-child(2) {
+      margin-block-start: var(--noir-step);
+    }
+
+    [data-stat-item]:nth-last-child(3),
+    [data-slide-timeline-item]:nth-last-child(3) {
+      margin-block-start: calc(var(--noir-step) * 2);
+    }
+
+    [data-stat-item]:nth-last-child(4),
+    [data-slide-timeline-item]:nth-last-child(4) {
+      margin-block-start: calc(var(--noir-step) * 3);
+    }
+
+    [data-slide-timeline-item]:nth-last-child(5) {
+      margin-block-start: calc(var(--noir-step) * 4);
+    }
+
+    [data-slide-timeline-item]:nth-last-child(6) {
+      margin-block-start: calc(var(--noir-step) * 5);
+    }
+
+    /* Flex, so a long figure takes its width from the columns beside it. */
+
+    [data-stat-grid] {
+      --noir-item: 23rem;
+      --noir-climb: 7rem;
+
+      display: flex;
+      block-size: auto;
+    }
+
+    [data-stat-item] {
+      flex: 1 1 0;
+      padding-block-start: 0;
+      border-block-start-width: 0;
+    }
+
+    [data-stat-grid]:not(:has(> :nth-child(3))) {
+      --noir-steps: 1;
+      --noir-climb: 11rem;
+      --slide-figure-size: 21rem;
+    }
+
+    [data-stat-grid]:has(> :nth-child(4)) {
+      --noir-climb: 5rem;
+      --slide-figure-size: 9rem;
+      --slide-figure-unit-size: 3rem;
+    }
+
+    [data-stat-meter] {
+      background-color: var(--slide-surface-muted);
+      border-width: 0;
+    }
+
+    [data-slide-timeline] {
+      --noir-item: 21rem;
+      --noir-climb: 7rem;
+
+      column-gap: 1.5rem;
+    }
+
+    [data-slide-timeline-item] {
+      gap: 0.75rem;
+    }
+
+    [data-slide-timeline-item] > :not([data-slide-timeline-marker]) {
+      padding-inline-end: 0.5rem;
+    }
+
+    [data-slide-timeline-marker] {
+      block-size: 1rem;
+      margin-block-end: 1.5rem;
+    }
+
+    [data-slide-timeline-marker][data-slide-timeline-done] {
+      background-color: var(--slide-accent-fill);
+    }
+
+    /* Cards are slats. Each one runs in from the left edge of the canvas, and the
+     * accent card is the one the light falls on. */
+
+    [data-slide-grid] {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+      justify-content: flex-end;
+      block-size: 100%;
+    }
+
+    [data-slide-card] {
+      position: relative;
+      display: grid;
+      flex: 1 1 0;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 4rem;
+      align-items: center;
+      max-block-size: 11.5rem;
+      padding: 0.5rem 0;
+      background-color: transparent;
+      border-width: 0;
+      isolation: isolate;
+    }
+
+    [data-slide-card]::before {
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc(var(--slide-padding-inline) * -1)
+        calc(var(--noir-margin) * -1);
+      z-index: -1;
+      content: "";
+      background-image: linear-gradient(
+        to right,
+        var(--slide-surface-muted),
+        var(--slide-surface) 45%,
+        transparent 96%
+      );
+    }
+
+    [data-slide-card-accent]::before {
+      background-image: linear-gradient(
+        to right,
+        var(--slide-accent-fill) 92%,
+        color-mix(in oklab, var(--slide-accent-fill) 40%, transparent)
+      );
+    }
+
+    [data-slide-card-title] {
+      font-size: calc(var(--slide-subheading-size) * 1.2);
+    }
+
+    [data-slide-grid]:has(> :nth-child(5)) {
+      gap: 0.5rem;
+    }
+
+    [data-slide-grid]:has(> :nth-child(5)) [data-slide-card] {
+      padding-block: 0;
+    }
+
+    [data-slide-grid]:has(> :nth-child(5)) [data-slide-card-title] {
+      font-size: calc(var(--slide-subheading-size) * 0.9);
+    }
+
+    [data-slide-grid]:has(> :nth-child(5)) [data-slide-card-body] {
+      font-size: calc(var(--slide-support-size) * 0.9);
+      line-height: 1.25;
+    }
+
+    /* The highlighted row runs in from the edge of the canvas. */
+
+    [data-slide-table-highlight] > :first-child::before {
+      inset-inline-start: calc(var(--slide-padding-inline) * -1);
+    }
+
+    [data-slide-panel] {
+      padding-inline: 0;
+      background-color: var(--slide-surface-muted);
+      border-width: 0;
+      box-shadow: calc(var(--slide-padding-inline) * -1) 0 0
+        var(--slide-surface-muted);
+    }
+
+    /* Code beside notes. The code takes the height of the slide and steps down as
+     * it gets longer. */
+
+    [data-slide-split] {
+      grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+      padding-block: 0;
+    }
+
+    [data-slide-split-main]:has(.shiki) {
+      --slide-code-size: 2.25rem;
+
+      align-self: stretch;
+    }
+
+    [data-slide-split-main]:has(.line:nth-child(13)) {
+      --slide-code-size: 1.75rem;
+    }
+
+    [data-slide-split-main]:has(.line:nth-child(18)) {
+      --slide-code-size: 1.375rem;
+    }
+
+    [data-slide-split-main] > [data-slide-surface] {
+      display: grid;
+      block-size: 100%;
+    }
+
+    [data-slide-split-main] .shiki {
+      white-space: pre-wrap;
+    }
+
+    [data-slide-code] .shiki code {
+      gap: 0;
+      line-height: 1.7;
+    }
+
+    [data-slide-code] .shiki .line {
+      min-block-size: 1.7em;
+    }
+
+    /* The wall behind the code is the blind itself, one slat to a line, beside notes
+     * and on a slide of its own. */
+
+    :is([data-slide-split-main], [data-slide-focus-body]) > [data-slide-code] {
+      align-content: center;
+    }
+
+    :is([data-slide-split-main], [data-slide-focus-body])
+      > [data-slide-code]
+      [data-slide-code-surface] {
+      background: none;
+      border: 0;
+    }
+
+    :is([data-slide-split-main], [data-slide-focus-body])
+      > [data-slide-code]
+      [data-slide-code-text] {
+      overflow: visible;
+    }
+
+    :is([data-slide-split-main], [data-slide-focus-body])
+      > [data-slide-code]
+      .shiki {
+      position: relative;
+      padding-inline: 0;
+      overflow: visible;
+    }
+
+    :is([data-slide-split-main], [data-slide-focus-body])
+      > [data-slide-code]
+      .shiki::before {
+      position: absolute;
+      inset-block: calc(0.9em - 1.7em * 3) calc(0.9em - 1.7em * 2);
+      inset-inline: calc(var(--slide-padding-inline) * -1) 0;
+      z-index: -1;
+      content: "";
+      background-image: repeating-linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 12%, transparent) 0 1.5em,
+        transparent 1.5em 1.7em
+      );
+      mask:
+        linear-gradient(to right, black 50%, transparent),
+        linear-gradient(
+          to bottom,
+          transparent,
+          black 30%,
+          black 80%,
+          transparent
+        );
+      mask-composite: intersect, add;
+    }
+
+    [data-slide-focus-body]:has([data-slide-code]) {
+      overflow: visible;
+    }
+
+    [data-slide-focus-body] > [data-slide-code] {
+      --slide-code-size: 2rem;
+    }
+
+    [data-slide-focus-body] > [data-slide-surface]:has(.line:nth-child(13)) {
+      --slide-code-size: 1.5rem;
+    }
+
+    [data-slide-focus-body] > [data-slide-surface]:has(.line:nth-child(18)) {
+      --slide-code-size: 1.25rem;
+    }
+
+    [data-slide-split-aside] {
+      padding-inline-end: 3rem;
+    }
+
+    [data-slide-note] {
+      padding-block-start: 0;
+      border-block-start-width: 0;
+    }
+
+    [data-slide-note-text] {
+      font-family: var(--slide-font-heading);
+      font-size: calc(var(--slide-subheading-size) * 1.05);
+      font-style: italic;
+      line-height: 1.15;
+    }
+
+    [data-slide-log-tone="ok"] [data-slide-log-status] {
+      color: color-mix(in oklab, var(--primary) 50%, var(--foreground));
+    }
+
+    /* A contents list is a credit roll: numbers on one side of an axis and titles
+     * on the other. */
+
+    [data-slide-content-body] > [data-slide-contents] {
+      align-content: end;
+      block-size: 100%;
+    }
+
+    [data-slide-contents-item] {
+      grid-template-columns: 26rem minmax(0, 1fr);
+      gap: 3rem;
+      padding-block: 0.625rem;
+      border-block-end-width: 0;
+    }
+
+    [data-slide-contents-title] {
+      order: 1;
+      font-family: var(--slide-font-heading);
+      font-size: 4rem;
+      font-weight: 300;
+      line-height: 1.1;
+    }
+
+    [data-slide-contents]:not(:has(> :nth-child(6)))
+      [data-slide-contents-title] {
+      font-size: 5rem;
+    }
+
+    [data-slide-contents-folio] {
+      font-family: var(--slide-font-heading);
+      font-size: 3rem;
+    }
+
+    /* Lists hang on the same axis. */
+
+    [data-slide-content-body] > [data-slide-list] {
+      display: grid;
+      align-content: end;
+      block-size: 100%;
+      margin-inline-start: 22rem;
+    }
+
+    [data-slide-list-text] {
+      font-size: 2.25rem;
+    }
+
+    [data-slide-list-item] {
+      padding-block: 1.25rem;
+      border-block-end-width: 0;
+    }
+
+    [data-slide-list="unordered"] [data-slide-list-marker]::before {
+      display: block;
+      inline-size: 4rem;
+      block-size: 0.5rem;
+      margin-block-start: 0.55em;
+      content: "";
+      background-color: var(--slide-accent-fill);
+      border-radius: 0;
+    }
+
+    /* Columns turn into rows that share the height of the slide, as cards do, with a
+     * line between them in place of a slat. */
+
+    [data-slide-columns] {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    [data-slide-column] {
+      display: grid;
+      flex: 1 1 0;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      column-gap: 4rem;
+      align-items: center;
+      padding-block: 0;
+    }
+
+    [data-slide-column] + [data-slide-column] {
+      border-block-start: 1px solid var(--slide-surface-border);
+    }
+
+    [data-slide-column-title] {
+      font-size: calc(var(--slide-subheading-size) * 1.35);
+    }
+
+    [data-slide-column-text] {
+      font-size: var(--slide-body-size);
+    }
+
+    /* A picture runs off the right edge of the canvas. */
+
+    [data-slide-media]:not(:has([data-slide-media-item])) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    [data-slide-media]:not(:has([data-slide-media-item])) figure {
+      margin-inline-end: calc(var(--noir-margin) * -1);
+    }
+
+    /* Images are shown whole. Beside text the frame takes the proportions of its
+     * image, which next/image positions inline. */
+
+    [data-slide-media-frame] {
+      background-color: transparent;
+      border-width: 0;
+    }
+
+    /* Deck chrome. */
+
+    [data-slide-header] {
+      padding-block: 1.75rem;
+    }
+
+    [data-slide-header-brand] {
+      font-weight: 400;
+    }
+
+    [data-slide-header-title] {
+      font-family: var(--slide-font-heading);
+      font-size: 1.875rem;
+      font-style: italic;
+    }
+
+    [data-slide-footer] {
+      padding-block: 1.75rem;
+    }
+
+    [data-slide-counter] {
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    [data-slide-progress] {
+      height: 6px;
+    }
+  }
+
+  @keyframes noir-drift {
+    from {
+      translate: 0 -12px;
+    }
+
+    to {
+      translate: 0 26px;
+    }
+  }
 }

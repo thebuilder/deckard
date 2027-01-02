@@ -1,11 +1,11 @@
 "use client"
 
+import { useShortcut } from "@ui-sdk/react/shortcuts"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 import type { ReactNode } from "react"
-import { useEffect } from "react"
+import { useCallback } from "react"
 
 import type { SlideColorMode, SlideTheme } from "../deck/types"
-import { isTypingTarget } from "../lib/event-target"
 
 // Light/dark only. The deck theme is static config and never switches at runtime.
 // forcedColorMode pins the mode for a render that has to be one of them, the PDF
@@ -39,33 +39,11 @@ function ColorModeProvider({
 function ColorModeHotkey() {
   const { resolvedTheme, setTheme } = useTheme()
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.repeat) {
-        return
-      }
-
-      if (event.metaKey || event.ctrlKey || event.altKey) {
-        return
-      }
-
-      if (event.key.toLowerCase() !== "d") {
-        return
-      }
-
-      if (isTypingTarget(event.target)) {
-        return
-      }
-
-      setTheme(resolvedTheme === "dark" ? "light" : "dark")
-    }
-
-    window.addEventListener("keydown", onKeyDown)
-
-    return () => {
-      window.removeEventListener("keydown", onKeyDown)
-    }
+  const toggle = useCallback(() => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark")
   }, [resolvedTheme, setTheme])
+
+  useShortcut("d", toggle)
 
   return null
 }

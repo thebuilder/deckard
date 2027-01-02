@@ -17,7 +17,6 @@ import {
   runScript,
 } from "../package-manager.ts"
 
-const defaultRegistryUrl = "https://deckard.thebuilder.dk/r/{name}.json"
 const namePattern = /[^a-z0-9-]+/g
 
 function toPackageName(directory: string): string {
@@ -178,7 +177,6 @@ export function runInit(args: ParsedArgs, cliVersion: string): void {
     ),
     description: `${title}, a deck built with Deckard.`,
     name,
-    registryUrl: stringFlag(args, "registry") ?? defaultRegistryUrl,
     sample,
     target,
     theme,

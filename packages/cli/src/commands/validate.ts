@@ -1,15 +1,9 @@
 import fs from "node:fs"
 import path from "node:path"
 import process from "node:process"
-import type { ParsedArgs } from "../args.ts"
-import { stringFlag } from "../args.ts"
-import type {
-  RegistryItem,
-  Section,
-  ThemeContext,
-} from "../deck/deck-checks.ts"
+import type { Section, ThemeContext } from "../deck/deck-checks.ts"
 import {
-  checkRegistry,
+  checkDeckStyles,
   checkSlides,
   checkTheme,
   themeBackgrounds,
@@ -18,39 +12,15 @@ import { loadDeck } from "../deck/deck-module.ts"
 import type { ThemeStylesheet } from "../deck/theme-source.ts"
 import {
   readDeckSources,
+  readIfPresent,
   readThemeContract,
   readThemeStylesheet,
 } from "../deck/theme-source.ts"
 import { write } from "../output.ts"
-import { projectPath, projectRoot } from "../project.ts"
+import { inSource, projectPath } from "../project.ts"
 
 function hasSlideModule(sourcePath: string) {
-  return fs.existsSync(projectPath("deck", sourcePath))
-}
-
-function registryReader(registryPath: string) {
-  return (relativePath: string) => {
-    try {
-      return fs.readFileSync(
-        path.join(path.dirname(registryPath), relativePath),
-        "utf8"
-      )
-    } catch {
-      return null
-    }
-  }
-}
-
-function readRegistryItems(registryPath: string): RegistryItem[] {
-  if (!fs.existsSync(registryPath)) {
-    throw new Error(`No registry file at ${registryPath}.`)
-  }
-
-  const registry = JSON.parse(fs.readFileSync(registryPath, "utf8")) as {
-    items?: RegistryItem[]
-  }
-
-  return registry.items ?? []
+  return fs.existsSync(projectPath(inSource("deck"), sourcePath))
 }
 
 function themeContext({
@@ -62,9 +32,12 @@ function themeContext({
     ? undefined
     : {
         contract,
-        deckSource: readDeckSources(),
+        deckSources: readDeckSources(),
         hasFile: directory
           ? (file) => fs.existsSync(path.join(directory, file))
+          : undefined,
+        readImport: directory
+          ? (file) => readIfPresent(path.join(directory, file))
           : undefined,
       }
 }
@@ -73,6 +46,7 @@ async function deckSections(): Promise<Section[]> {
   try {
     const deck = await loadDeck()
     const stylesheet = readThemeStylesheet(deck.theme.id)
+    const context = themeContext(stylesheet)
 
     return [
       checkSlides(
@@ -80,7 +54,8 @@ async function deckSections(): Promise<Section[]> {
         hasSlideModule,
         themeBackgrounds(deck.theme, stylesheet)
       ),
-      checkTheme(deck.theme, stylesheet, themeContext(stylesheet)),
+      checkTheme(deck.theme, stylesheet, context),
+      ...(context ? [checkDeckStyles(context, stylesheet)] : []),
     ]
   } catch (error) {
     return [
@@ -88,7 +63,7 @@ async function deckSections(): Promise<Section[]> {
         name: "deck",
         problems: [error instanceof Error ? error.message : String(error)],
         summary: [
-          "Raised while loading deck/deck.ts, which resolves deck/slides.tsx and every deck/slides/*.slide.tsx module.",
+          `Raised while loading ${inSource("deck/deck.ts")}, and every slide it imports.`,
         ],
       },
     ]
@@ -112,25 +87,8 @@ function printSections(sections: Section[]) {
   }
 }
 
-// A deck validates its own slides and theme. Only the repository that publishes
-// a shadcn registry passes --registry, and its paths are relative to that file.
-export async function runValidate(args: ParsedArgs): Promise<void> {
-  const registryFlag = stringFlag(args, "registry")
-  const registryPath = registryFlag
-    ? path.resolve(projectRoot, registryFlag)
-    : null
-
-  const sections = [
-    ...(await deckSections()),
-    ...(registryPath
-      ? [
-          checkRegistry(
-            readRegistryItems(registryPath),
-            registryReader(registryPath)
-          ),
-        ]
-      : []),
-  ]
+export async function runValidate(): Promise<void> {
+  const sections = await deckSections()
 
   printSections(sections)
 

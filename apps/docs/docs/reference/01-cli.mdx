@@ -35,8 +35,12 @@ Every command except `init` takes the current working directory as the deck. The
 | [`deckard contact-sheet`](#deckard-contact-sheet) | Every screenshot in one labelled grid. |
 | [`deckard export pdf`](#deckard-export-pdf) | One PDF page per slide. |
 | [`deckard add theme <name>`](#deckard-add-theme) | Point `deck/deck.ts` at another built-in theme. |
-| [`deckard add block <name>`](#deckard-add-block) | Install a registry block into `app/slides/blocks`. |
+| [`deckard add blocks`](#deckard-add-blocks) | Copy the slide blocks into `app/slides/blocks`. |
 | [`deckard eject theme`](#deckard-eject-theme) | Copy the built-in the deck uses into `deck/theme`. |
+
+## Where files are
+
+Run every command next to `package.json`. Paths such as `app/` and `deck/deck.ts` are read from there, or from `src/` in an app with `src/app` and no `app/` beside it. `init` writes a deck without `src/`.
 
 ## How flags parse
 
@@ -63,7 +67,6 @@ Takes exactly one positional, the target directory, and refuses one that already
 | `--package-manager <name>` | `bun`, `npm`, `pnpm`, `yarn` | detected |
 | `--no-install` | boolean | install runs |
 | `--no-git` | boolean | git runs |
-| `--registry <url>` | a URL with a `{name}` placeholder | `https://deckard.thebuilder.dk/r/{name}.json` |
 | `--core-tarball <path>` | a local `.tgz` | `^<cli version>` from npm |
 | `--themes-tarball <path>` | a local `.tgz` | `^<cli version>` from npm |
 | `--cli-tarball <path>` | a local `.tgz` | `^<cli version>` from npm |
@@ -82,26 +85,22 @@ Package manager precedence for `init`: the `--package-manager` flag, then `npm_c
 
 ```bash
 deckard validate
-deckard validate --registry ../../registry.json
 ```
 
-| Flag | Value | Default |
-| --- | --- | --- |
-| `--registry <path>` | path to a shadcn `registry.json` | none |
-
-Loads `deck/deck.ts`, without building the app, and reports on:
+Takes no flags. Loads `deck/deck.ts`, without building the app, and reports on:
 
 - **deck**: the deck resolves, every slide has a body, every `sourcePath` is a file under `deck/`, and every slide's `background` is a name the runtime or the theme paints. A duplicate slug, an unsafe slug, or a module with no default export is one line naming the slide or the file.
 - **theme**: the theme class is a real selector in the stylesheet the deck renders, the dark block defines nothing the light block does not, and `colorModes` matches the blocks that stylesheet carries. It reads `deck/theme/theme.css` for an ejected theme and the copy inside the installed package for an imported one, and names which it read. It then reports what a browser drops without a word:
   - a pair of colors that is hard to read, such as `--muted-foreground` on `--card`, in each mode and on the `"accent"` background
   - a `data-slide-*` or `data-stat-*` part that neither the runtime nor a block in the deck renders
   - a `var()` that nothing defines, and a `--slide-*` token that looks like a misspelling
+  - a property CSS does not have, or a value the property does not take
   - a rule outside the theme's class
   - a `[data-slide-background]` rule for a role the theme does not animate, which never matches
   - a font or an image that is not at the path in `url()`
-- **registry**, only with `--registry`: every `items[].files[].path` exists, resolved against that file's own directory.
+- **styles**: the deck's own files in `app/`, `components/`, `deck/`, `hooks/`, `lib/`, `src/`, and `styles/`. It reports a near miss for a token that exists, and a `--slide-*` token nothing defines, with the file and the line. Outside a `.css` file the second is a `note:`. In a `.css` file it also reports a declaration a browser drops, with the selector. A value it cannot judge, such as one built from `var()`, `env()`, or a Tailwind function, passes.
 
-Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read. A line that starts with `note:` does not fail the run: a share card color that no longer matches the stylesheet, or a token nothing reads.
+Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read. A line that starts with `note:` does not fail the run: a share card color that no longer matches the stylesheet, a token nothing reads, a `--slide-*` token that code reads and nothing defines, or a part name in the deck that is a near miss for one a theme styles.
 
 The contrast check needs 4.5:1 for text and 3:1 for the accent where it colors a list number. It reads `oklch()`, `oklab()`, `rgb()`, hex, and `color-mix()` in `oklab`, and skips a pair written any other way.
 
@@ -112,12 +111,10 @@ deckard validate
 
 deck  FAILED
       Slides 4 and 5 both use the slug "keyboard". Slide ids must be unique.
-      Raised while loading deck/deck.ts, which resolves deck/slides.tsx and every deck/slides/*.slide.tsx module.
+      Raised while loading deck/deck.ts, and every slide it imports.
 
 deckard validate found 1 problem
 ```
-
-Only a repository that publishes its own blocks needs `--registry`.
 
 ## deckard doctor
 
@@ -140,7 +137,7 @@ Each failure prints what to do about it, and the run keeps going, so one run sho
 
 ```text
 FAIL styles  app/globals.css never imports @import "@thebuilder/deckard-core/styles.css"
-             Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens and registers the runtime's own Tailwind source.
+             Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens, the look of the blocks, and the colors around the slide.
 ```
 
 Run `doctor` when a deck that used to work stops, and `validate` when the slides changed.
@@ -254,31 +251,27 @@ deckard add theme ledger
 
 A pure source edit, with no install. Rewrites the `@thebuilder/deckard-themes` import and the `theme` property in `defineDeck`, keeping import order (package imports, then `@/` imports, alphabetical within each). It does nothing when the deck is already on that theme, and warns when a `deck/theme` directory is left on disk. A name that is not a built-in is an error listing the ones that are.
 
-`--registry` and `--yes` are accepted on this path and do nothing.
-
-## deckard add block
+## deckard add blocks
 
 ```bash
-deckard add block metrics
-deckard add block metrics --registry https://example.com/r/{name}.json --yes
+deckard add blocks
+deckard add block metrics --overwrite
 ```
 
 | Flag | Value | Default |
 | --- | --- | --- |
-| `--registry <url>` | a URL carrying a `{name}` placeholder | `components.json` -> `registries["@deckard"]` |
-| `--yes` | boolean | off |
+| `--overwrite` | boolean | off |
 
-Installs the registry item `block-<name>` with the `shadcn` version that ships with the CLI. `init` already wrote every block, so this replaces the copy you have, and your edits to it. shadcn asks before it overwrites a file; `--yes` skips the question.
+`add blocks` copies every [block file](/guides/blocks#the-files) and `index.ts` into `app/slides/blocks/`. `add block <name>` copies one, named without its extension, plus a block file it imports when the deck has none. It does not write `index.ts`. The files come out of the CLI package, so they match its version and nothing is downloaded.
 
-A registry that does not answer is an error naming the URL it tried. Check the block name and the `@deckard` entry in `components.json`, or pass another host with `--registry`.
+Each file is listed as written, already up to date, or kept. A file that differs from the shipped one is kept, and `--overwrite` replaces it along with your edits. With a name, `--overwrite` replaces that file alone.
 
-With no `--registry` and no `registries["@deckard"]` in `components.json`, it errors naming the shape it expects:
+A name that is not a block file is an error listing the ones that are:
 
 ```bash ~/my-talk
-deckard add block metrics
+deckard add block charts
 
-No @deckard registry in components.json and no --registry flag.
-Add one: { "registries": { "@deckard": "https://deckard.thebuilder.dk/r/{name}.json" } }
+"charts" is not a Deckard block file. They are collections, media, metrics, prose, tables, templates, typography.
 ```
 
 ## deckard eject theme
@@ -337,7 +330,7 @@ It refuses when `deck/theme/` already exists, when the deck already imports from
   <Step title="Build, unless it is fresh">
     A stamp at `.next/deckard-build.json` is compared against the newest file
     under `app/`, `assets/`, `components/`, `deck/`, `hooks/`, `lib/`,
-    `public/`, plus `components.json`, `next.config.*`, `package.json`,
+    `public/`, and `src/`, plus `next.config.*`, `package.json`,
     `postcss.config.*`, `tsconfig.json`, and the installed
     `@thebuilder/deckard-core` and `@thebuilder/deckard-themes`.
     `--skip-build` skips the comparison.

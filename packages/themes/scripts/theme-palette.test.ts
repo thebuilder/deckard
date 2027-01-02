@@ -83,6 +83,36 @@ describe("readThemePalettes", () => {
     expect(dark).toEqual({ background: "#000000", primary: "#112233" })
   })
 
+  it("reads a theme nested in a layer", () => {
+    const nested = `
+      @layer theme, base, components, utilities;
+      @import "../fonts/demo.css";
+      @layer components {
+        /* Ink on paper { and a brace. } */
+        .demo-theme {
+          --background: #ffffff;
+          --primary: #112233;
+
+          &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
+          &:where([data-slide-color-mode="dark"]) {
+            --background: #000000;
+          }
+
+          &[data-slide-background="accent"] { --background: #ff0000; }
+
+          [data-slide-title] { --primary: #ff0000; content: "}"; }
+        }
+      }
+    `
+
+    expect(
+      readThemePalettes(nested, "demo", ["background", "primary"])
+    ).toEqual({
+      dark: { background: "#000000", primary: "#112233" },
+      light: { background: "#ffffff", primary: "#112233" },
+    })
+  })
+
   it("resolves a reference to another token it reads", () => {
     expect(readThemePalettes(css, "demo", ["primary", "ring"]).light.ring).toBe(
       "#112233"

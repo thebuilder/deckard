@@ -53,11 +53,9 @@ sidebar:
   - deck/
     - deck.ts (the defineDeck config)
     - slides.tsx (the slide array)
-  - lib/utils.ts
   - public/
   - AGENTS.md (what a coding agent needs to know about the deck)
   - CLAUDE.md (points Claude Code at AGENTS.md)
-  - components.json
   - next.config.ts
   - package.json
   - postcss.config.ts
@@ -85,7 +83,7 @@ npm run deck:validate
 
 ## The blocks
 
-`init` copies the slide blocks into `app/slides/blocks/`, where they are source you edit. `deckard add block` fetches one again from the registry. See [Blocks and the registry](/guides/blocks-and-the-registry).
+`init` copies the slide blocks into `app/slides/blocks/`, where they are source you edit. `deckard add block <name>` writes one again. See [Slide blocks](/guides/blocks).
 
 ## Get it ready to show
 
@@ -139,13 +137,16 @@ npm run deck:validate
     pnpm add -D @thebuilder/deckard-cli playwright pdf-lib
     ```
 
-    `check-overflow`, `screenshots`, `contact-sheet`, and `export pdf` load `playwright` and `pdf-lib` from the deck. Leave them out if you will not run those.
+    `check-overflow`, `screenshots`, `contact-sheet`, and `export pdf` load `playwright` and `pdf-lib` from the deck. You can leave them out if you will not run those. `deckard doctor` then reports `tooling` as failed.
 
   </Step>
   <Step title="Import the stylesheet">
     ```css app/globals.css
     @import "tailwindcss";
     @import "@thebuilder/deckard-core/styles.css";
+
+    /* Makes dark: follow the deck's own light and dark switch. */
+    @custom-variant dark (&:is(.dark *));
 
     html[data-pdf-export="true"] *,
     html[data-pdf-export="true"] *::before,
@@ -155,25 +156,15 @@ npm run deck:validate
     }
     ```
 
-    The second import carries the `--slide-*` tokens and registers the runtime's classes with Tailwind. The rule holds the deck still while the PDF export captures it.
+    The second import brings the `--slide-*` tokens, the block styles, and the colors around the slide. Keep the rest of your stylesheet: colors your app sets on `:root` stay on its own pages, and [change the deck's](/guides/themes#around-the-slide) separately. The last rule stops animations during a PDF export.
 
   </Step>
-  <Step title="Install the slide blocks">
-    Add the registry to `components.json`. An app without that file gets one from `pnpm dlx shadcn@latest init`, which also sets up the color tokens the blocks use.
-
-    ```json components.json
-    {
-      "registries": {
-        "@deckard": "https://deckard.thebuilder.dk/r/{name}.json"
-      }
-    }
-    ```
-
+  <Step title="Add the slide blocks">
     ```bash
-    pnpm dlx shadcn@latest add @deckard/preset-blocks
+    pnpm deckard add blocks
     ```
 
-    This writes the block source and its barrel to `app/slides/blocks/`.
+    This writes the block source to `app/slides/blocks/`. If your app keeps its code in `src/`, the blocks go to `src/app/slides/blocks/`, and the files below go under `src/` too. The blocks import each other through `@/`, the alias `create-next-app` sets up.
 
   </Step>
   <Step title="Write the deck">

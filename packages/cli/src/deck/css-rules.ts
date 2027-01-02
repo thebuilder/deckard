@@ -12,9 +12,14 @@ function nestedSelector(parent: string, own: string): string {
     return own
   }
 
-  return own.includes("&")
-    ? own.replaceAll("&", `:is(${parent})`)
-    : `:is(${parent}) ${own}`
+  const scope =
+    splitTopLevel(parent, ",").length > 1 ? `:is(${parent})` : parent
+
+  return splitTopLevel(own, ",")
+    .map((part) =>
+      part.includes("&") ? part.replaceAll("&", scope) : `${scope} ${part}`
+    )
+    .join(", ")
 }
 
 /** Where a block that opens at `open` closes, quotes skipped. */

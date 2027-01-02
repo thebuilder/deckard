@@ -1,3 +1,7 @@
+@import "./colors.css";
+@import "./blocks.css";
+@import "./popups.css";
+
 /*
  * Registered here rather than in the app: the path is relative to this file, so
  * it resolves inside the package wherever the package manager put it.
@@ -6,18 +10,23 @@
 
 /*
  * The token contract. A deck theme redefines these on the canvas and wins,
- * because it ships unlayered CSS and everything here sits in the base layer. A
- * deck without a theme renders with these neutral values and the app's surfaces.
+ * because it sits in the components layer and everything here in base. A class
+ * on a slide beats both. A deck without a theme renders with these neutral
+ * values and the app's surfaces.
  *
  * Sizes are set against the 1920x1080 canvas at a 16px root, so 1rem is 16
  * canvas pixels.
  *
  * Tokens are one half of what a theme may depend on. The other half is the data
  * attributes listed under "Block part contract" below. A block can change its
- * class names and markup as long as those attributes stay.
+ * markup as long as those attributes stay.
  */
 @layer base {
-  :root {
+  /* On the canvas as well as the page, because a custom property resolves var()
+   * on the element that declares it: a token that follows another one has to
+   * follow the theme's. */
+  :root,
+  [data-slide-canvas] {
     --slide-font-heading: var(--font-sans);
     --slide-font-body: var(--font-sans);
     --slide-font-mono: var(--font-mono);
@@ -56,8 +65,8 @@
     --slide-surface-border: var(--border);
     --slide-surface-shadow: none;
 
-    /* The tint that marks one item in a set: the recommended card in a grid,
-     * the total row in a table. Restated on the canvas below. */
+    /* A pale tint of the accent, for a theme to paint with. The blocks mark one
+     * item in a set with --slide-accent-fill. */
     --slide-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
 
     /* The accent as an area, and the text on it. --primary is the accent as
@@ -87,12 +96,9 @@
       transparent
     );
 
-    /* Background decoration: grid lines, scanlines, a hatch, and a text halo. */
+    /* Background decoration: grid lines, and a text halo. */
     --slide-grid-color: transparent;
     --slide-grid-size: 44px;
-    --slide-rule: var(--border);
-    --slide-scanline: none;
-    --slide-hatch: none;
     --slide-halo: none;
 
     /* The shader field behind a variant a theme names in its `motion` map. The
@@ -106,17 +112,18 @@
     --slide-motion-color-5: initial;
     --slide-motion-speed: 1;
 
-    /* A line drawn in a gradient. See the canvas rule below. */
-    --slide-hairline: 1px;
+    /* A line drawn in a gradient. A 1px stop falls between two screen pixels when
+     * the canvas is scaled down, and the line goes missing. This is one screen
+     * pixel at any scale under 1, and one canvas pixel above it. */
+    --slide-hairline: calc(1px / clamp(0.05, var(--deckard-scale, 1), 1));
 
     --slide-chrome-foreground: var(--muted-foreground);
     --slide-chrome-emphasis: var(--foreground);
-    --slide-chrome-border: var(--border);
     --slide-chrome-size: var(--slide-label-size);
-    --slide-chrome-tracking: 0.08em;
+    --slide-chrome-tracking: 0;
     --slide-chrome-gap: 1rem;
     --slide-progress-track: transparent;
-    --slide-progress-fill: var(--slide-chrome-border);
+    --slide-progress-fill: var(--slide-accent-fill);
 
     /* The space the frame reserves for the header and the footer. A theme that
      * changes the height of either one sets the matching token. */
@@ -124,17 +131,87 @@
     --slide-footer-space: 6rem;
   }
 
-  /* A custom property resolves var() on the element that declares it, and on
-   * :root --primary is the app's color. Declared here it takes the theme's. */
   [data-slide-canvas] {
-    --slide-accent-soft: color-mix(in oklab, var(--primary) 10%, transparent);
-    --slide-accent-fill: var(--primary);
-    --slide-accent-ink: var(--primary-foreground);
+    /* The rest of the Tailwind color names, from the ones a theme sets. */
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --secondary-foreground: var(--foreground);
+    --accent-foreground: var(--foreground);
+    --input: var(--border);
 
-    /* A 1px stop in a gradient falls between two screen pixels when the canvas
-     * is scaled down, and the line goes missing. This is one screen pixel at any
-     * scale under 1, and one canvas pixel above it. */
-    --slide-hairline: calc(1px / clamp(0.05, var(--deckard-scale, 1), 1));
+    position: relative;
+    overflow: hidden;
+    font-family: var(--slide-font-body);
+    color: var(--foreground);
+    color-scheme: light;
+    background-color: var(--background);
+  }
+
+  /* The canvas follows the page, unless its theme has one mode. */
+  [data-slide-canvas]:where(.dark, .dark *):not(
+    [data-slide-color-mode="light"]
+  ),
+  [data-slide-canvas][data-slide-color-mode="dark"] {
+    color-scheme: dark;
+  }
+
+  [data-slide-canvas] :is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--slide-font-heading);
+  }
+
+  [data-slide-canvas] :is(code, kbd, pre, samp) {
+    font-family: var(--slide-font-mono);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* The box a slide's body renders in: the canvas inside its margins, less the
+   * header and the footer the slide shows. */
+  [data-slide-frame] {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: stretch;
+    padding-block: var(--slide-frame-start, var(--slide-padding-block))
+      var(--slide-frame-end, var(--slide-padding-block));
+    padding-inline: var(--slide-padding-inline);
+  }
+
+  [data-slide-canvas]:has(> [data-slide-header]) {
+    --slide-frame-start: var(--slide-header-space);
+  }
+
+  [data-slide-canvas]:has(> [data-slide-footer]) {
+    --slide-frame-end: var(--slide-footer-space);
+  }
+
+  [data-slide-canvas][data-slide-layout="fullscreen"] > [data-slide-frame] {
+    padding: 0;
+  }
+
+  /* What a background variant paints, under the slide. */
+  .slide-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .slide-background[data-slide-background="grid"] {
+    background-image:
+      linear-gradient(
+        to right,
+        var(--slide-grid-color) var(--slide-hairline),
+        transparent 0
+      ),
+      linear-gradient(
+        to bottom,
+        var(--slide-grid-color) var(--slide-hairline),
+        transparent 0
+      );
+    background-size: var(--slide-grid-size) var(--slide-grid-size);
   }
 
   /*
@@ -143,6 +220,9 @@
    * elements and the attributes below, and a theme decides what they look like.
    */
   [data-slide-canvas] :is([data-slide-header], [data-slide-footer]) {
+    position: absolute;
+    inset-inline: 0;
+    z-index: 40;
     display: flex;
     column-gap: var(--slide-chrome-gap);
     align-items: center;
@@ -155,11 +235,13 @@
   }
 
   [data-slide-canvas] [data-slide-header] {
-    border-block-end: 1px solid var(--slide-chrome-border);
+    inset-block-start: 0;
+    min-height: 4rem;
   }
 
   [data-slide-canvas] [data-slide-footer] {
-    border-block-start: 1px solid var(--slide-chrome-border);
+    inset-block-end: 0;
+    min-height: 3.5rem;
   }
 
   /* The brand, the slide title, and the deck meta share one row, so each part
@@ -193,30 +275,20 @@
     letter-spacing: var(--slide-chrome-tracking);
   }
 
-  /*
-   * The accent variant. It redefines tokens, because the canvas carries
-   * bg-background and a utility beats this layer.
-   *
-   * The field color is read on the canvas and the ink is remapped one level
-   * down. Remapping --primary on the element that reads it for the field would
-   * paint the field in its own ink.
-   */
-  [data-slide-canvas][data-slide-background="accent"] {
-    --background: var(--slide-accent-fill);
-    --foreground: var(--slide-accent-ink);
-    --slide-halo: none;
-    --slide-scanline: none;
-    --slide-hatch: none;
-  }
-
+  /* On the accent background the ink is remapped one level under the field,
+   * because a --primary remapped on the canvas would paint the field in its own
+   * ink. */
   [data-slide-canvas][data-slide-background="accent"]
     :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
     --primary: var(--slide-accent-ink);
-    --primary-foreground: var(--slide-accent-ink);
+    --primary-foreground: var(--background);
+    --muted: color-mix(in oklab, var(--slide-accent-ink) 14%, transparent);
+    --muted-foreground: var(--slide-accent-ink);
+    --destructive: var(--slide-accent-ink);
     --slide-accent-fill: var(--slide-accent-ink);
-    --muted-foreground: color-mix(
+    --slide-accent-soft: color-mix(
       in oklab,
-      var(--slide-accent-ink) 90%,
+      var(--slide-accent-ink) 14%,
       transparent
     );
     --slide-surface: transparent;
@@ -227,25 +299,11 @@
     );
     --slide-surface-border: color-mix(
       in oklab,
-      var(--slide-accent-ink) 35%,
+      var(--slide-accent-ink) 32%,
       transparent
     );
-    --slide-chrome-foreground: color-mix(
-      in oklab,
-      var(--slide-accent-ink) 90%,
-      transparent
-    );
+    --slide-chrome-foreground: var(--slide-accent-ink);
     --slide-chrome-emphasis: var(--slide-accent-ink);
-    --slide-chrome-border: color-mix(
-      in oklab,
-      var(--slide-accent-ink) 30%,
-      transparent
-    );
-    --slide-accent-soft: color-mix(
-      in oklab,
-      var(--slide-accent-ink) 14%,
-      transparent
-    );
     --slide-progress-fill: var(--slide-accent-ink);
   }
 
@@ -260,7 +318,6 @@
     --muted-foreground: var(--slide-media-foreground-muted);
     --slide-chrome-foreground: var(--slide-media-foreground-muted);
     --slide-chrome-emphasis: var(--slide-media-foreground);
-    --slide-chrome-border: transparent;
   }
 
   /*
@@ -285,7 +342,7 @@
   /* --slide-progress is the position in the deck as a fraction, set by the runtime. */
   [data-slide-canvas] [data-slide-progress] {
     position: absolute;
-    inset-block-start: 0;
+    inset-block: auto 0;
     inset-inline: 0;
     height: 2px;
     background-color: var(--slide-progress-track);
@@ -302,11 +359,23 @@
 }
 
 /*
+ * The accent background. Above a theme's tokens, which are in this layer under
+ * one class, and below a rule the theme writes for the variant itself.
+ */
+@layer components {
+  div:where([data-slide-canvas])[data-slide-background="accent"] {
+    --background: var(--slide-accent-fill);
+    --foreground: var(--slide-accent-ink);
+    --slide-halo: none;
+  }
+}
+
+/*
  * Block part contract.
  *
- * The parts a block names so a theme can reach them. Nothing below is styled
- * here. A theme may add ::before and ::after to them: ledger draws a rule for
- * its list marker, and atelier draws a square.
+ * The parts a block names so a theme can reach them. blocks.css gives each one
+ * a plain look, and a theme restyles the ones it cares about, ::before and
+ * ::after included.
  *
  * Painted by the runtime, so every deck has them:
  *
@@ -349,25 +418,32 @@
  *   [data-slide-progress]          the progress bar, with the fraction on
  *                                  --slide-progress
  *
- * Painted by the blocks in the registry. A deck that installs its own blocks
+ * Painted by the slide blocks. A deck that installs its own blocks
  * keeps these names to keep the themes:
  *
  *   [data-slide-surface]           anything that paints its own frame, which is
  *                                  what makes a panel around it warn
  *   [data-slide-panel]             the ContentSlideCard panel
  *   [data-slide-intro]             the heading and lead above a body
- *   [data-slide-content]           the layout with an intro above a body
+ *   [data-slide-heading]           a SlideHeading, which a slide places itself
+ *   [data-slide-content]           the layout with an intro above a body, valued
+ *                                  "panel" when the body is a ContentSlideCard
  *   [data-slide-content-body]      the body of an OpenContentSlide
+ *   [data-slide-focus]             the FocusSlide layout, one block and no intro
+ *   [data-slide-focus-body]        that block's box
+ *   [data-slide-hidden-title]      a title read out and not shown
  *   [data-slide-title]             a slide's own headline, which is an h1 on
  *                                  most layouts and never a document title
  *   [data-slide-lead]              the sentence under a headline
  *   [data-slide-caption]           the line under a FocusSlide body
- *   [data-slide-hero]              the opener layout
+ *   [data-slide-hero]              the opener layout, valued "split" beside a
+ *                                  rail and "centered" when it is
  *   [data-slide-hero-copy]         its headline and lead
  *   [data-slide-hero-meta]         the credit row along the bottom of an opener
  *   [data-slide-rail]              the fixed side column on a split layout,
  *                                  which is an opener's facts or a prose
  *                                  slide's label
+ *   [data-slide-rail-row]          one row of it
  *   [data-slide-rail-term]         the label on one rail row
  *   [data-slide-rail-detail]       the value under it
  *   [data-slide-breaker]           the section divider layout
@@ -382,6 +458,7 @@
  *   [data-slide-note]              one note in it
  *   [data-slide-note-text]         the note's copy
  *   [data-slide-prose]             the side label plus running copy layout
+ *   [data-slide-prose-columns]     its two columns
  *   [data-slide-prose-body]        the copy column
  *   [data-slide-prose-paragraph]   one paragraph of it
  *   [data-slide-quote]             a pull quote layout
@@ -391,9 +468,9 @@
  *   [data-slide-quote-portrait]    the optional portrait in it
  *   [data-slide-quote-name]        who said it
  *   [data-slide-quote-source]      where they said it
- *   [data-slide-list]              a BulletList
+ *   [data-slide-list]              a BulletList, valued "ordered" when its
+ *                                  markers are numbers and "unordered" if not
  *   [data-slide-list-item]         one row of it
- *   [data-slide-list-ordered]      on a list whose markers are numbers
  *   [data-slide-list-marker]       the dot or the number that opens a row. A
  *                                  theme that draws its own marker leaves an
  *                                  ordered list alone
@@ -411,15 +488,23 @@
  *   [data-slide-column]            one ruled column of it
  *   [data-slide-column-title]      the heading
  *   [data-slide-column-text]       the paragraph under it
- *   [data-slide-grid]              a FeatureGrid or a CardGrid
+ *   [data-slide-grid]              a FeatureGrid or a CardGrid, valued "row"
+ *                                  for one row of cards and "rows" for more
+ *   [data-slide-grid-columns]      how many columns it has, as a number
  *   [data-slide-card]              one card in it
  *   [data-slide-card-accent]       the one card in a set that carries the tint
  *   [data-slide-card-title]        the card's heading
  *   [data-slide-card-body]         the card's copy
- *   [data-slide-media]             a media layout
+ *   [data-slide-media]             a media layout, valued "grid" or "showcase"
+ *   [data-slide-media-full]        one that fills the slide, valued "framed"
+ *                                  inside the margins or "background" behind it
+ *   [data-slide-media-copy]        the heading and lead beside or over it
+ *   [data-slide-media-figure]      the figure beside the copy in a showcase
+ *   [data-slide-media-fit]         "contain" or "cover", when the slide says
  *   [data-slide-media-item]        one captioned figure in a pair or a gallery
  *   [data-slide-media-frame]       the framed box the image fills
- *   [data-slide-media-overlay]     the scrim under copy on media
+ *   [data-slide-media-overlay]     the scrim under copy on media, valued with
+ *                                  its strength
  *   [data-slide-media-caption]     the caption under or beside it
  *   [data-slide-media-credit]      the credit line
  *   [data-slide-table]             a DataTable
@@ -428,6 +513,7 @@
  *   [data-slide-table-row]         one body row
  *   [data-slide-table-highlight]   the row a deck singled out, on that row
  *   [data-slide-table-cell]        one cell
+ *   [data-slide-table-numeric]     a heading or a cell in a column of numbers
  *   [data-slide-timeline]          a Timeline
  *   [data-slide-timeline-item]     one milestone column
  *   [data-slide-timeline-marker]   the bar on the rule above it
@@ -441,6 +527,9 @@
  *   [data-slide-log-time]          the timestamp
  *   [data-slide-log-message]       the line
  *   [data-slide-log-status]        the status on the right of it
+ *   [data-slide-code]              a CodeBlock with its caption
+ *   [data-slide-code-surface]      the box the code is in
+ *   [data-slide-code-text]         the code
  *   [data-stat-grid]               a StatGrid
  *   [data-stat-item]               one column of it
  *   [data-stat-value]              the figure, which is display type without

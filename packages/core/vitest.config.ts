@@ -25,6 +25,17 @@ export default defineConfig({
         },
       },
       {
+        // Named up front: one that Vite finds during a run reloads the page with
+        // a second copy of React.
+        optimizeDeps: {
+          include: [
+            "@ui-sdk/react/command",
+            "@ui-sdk/react/dialog",
+            "@ui-sdk/react/resizable",
+            "@ui-sdk/react/shortcuts",
+            "@ui-sdk/react/tooltip",
+          ],
+        },
         resolve: {
           alias: nextClientStubs,
         },

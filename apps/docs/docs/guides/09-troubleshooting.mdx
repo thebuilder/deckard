@@ -257,28 +257,6 @@ The deck has no slides. Add one to deck/slides.tsx.
 
 The capture commands read the slide list from `deck/deck.ts`. Check that the array it passes to `defineDeck` has an entry.
 
-## The registry cannot be reached
-
-**Symptom.**
-
-```text
-The registry at https://deckard.thebuilder.dk/r/block-metrics.json did not answer (HTTP 404).
-Check the block name and the "@deckard" entry in components.json, or pass another host with --registry <url>. The URL carries a {name} placeholder.
-```
-
-**Cause.** The message names the URL it tried. An HTTP status means the host answered without that item, usually a misspelled block name. No status means the host is unreachable.
-
-**Fix.** Check the name against the [registry items](/guides/blocks-and-the-registry#the-items), then the `@deckard` URL in `components.json`, then the network.
-
-**A different message, no registry configured at all:**
-
-```text
-No @deckard registry in components.json and no --registry flag.
-Add one: { "registries": { "@deckard": "https://deckard.thebuilder.dk/r/{name}.json" } }
-```
-
-A deck from `deckard init` already has every block as source, so you need the registry only to fetch one again.
-
 ## Styles are missing
 
 **Symptom.** The deck renders as unstyled text, or the layout is right and every colour is wrong.
@@ -287,7 +265,7 @@ A deck from `deckard init` already has every block as source, so you need the re
 
 ```text
 FAIL styles  app/globals.css never imports @import "@thebuilder/deckard-core/styles.css"
-             Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens and registers the runtime's own Tailwind source.
+             Add @import "@thebuilder/deckard-core/styles.css"; to app/globals.css. It carries the --slide-* tokens, the look of the blocks, and the colors around the slide.
 ```
 
 The import has to read exactly `@import "@thebuilder/deckard-core/styles.css"`, double quotes included.

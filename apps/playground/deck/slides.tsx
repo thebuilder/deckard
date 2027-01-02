@@ -26,7 +26,6 @@ import {
   HeroCenteredSlide,
   HeroSlide,
   HeroSplitSlide,
-  MinimalBreakerSlide,
   OpenContentSlide,
   StatementSlide,
 } from "@/app/slides/blocks/templates"
@@ -218,7 +217,7 @@ With a single screen, describe it instead.`,
   {
     slug: "blocks",
     title: "Blocks",
-    body: <MinimalBreakerSlide title="Blocks" />,
+    body: <BreakerSlide title="Blocks" />,
     background: "breaker",
   },
   {
@@ -496,9 +495,7 @@ On the last one, say why the advice is to cut: smaller type is unreadable from t
           priority: true,
         }}
       >
-        <h1 className="font-semibold tracking-tight text-balance text-[length:var(--slide-heading-size)] text-[var(--slide-media-foreground)]">
-          An image can fill the whole canvas
-        </h1>
+        <SlideHeading title="An image can fill the whole canvas" />
       </FullscreenMediaSlide>
     ),
     layout: "fullscreen",
@@ -641,7 +638,7 @@ Point at the last line. The spread adds every file in deck/slides, which the nex
   {
     slug: "shipping",
     title: "Shipping",
-    body: <MinimalBreakerSlide title="Checking a deck before you present it" />,
+    body: <BreakerSlide title="Checking a deck before you present it" />,
     background: "breaker",
   },
   {

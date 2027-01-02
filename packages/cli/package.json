@@ -35,12 +35,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "shadcn": "^4.24.1",
+    "css-tree": "^3.2.1",
     "vite": "^8.4.6"
   },
   "devDependencies": {
     "@thebuilder/deckard-core": "workspace:*",
     "@thebuilder/deckard-themes": "workspace:*",
+    "@types/css-tree": "^3.2.0",
     "@types/node": "^26.6.12",
     "pdf-lib": "^1.17.1",
     "playwright": "^1.66.1",

@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useCallback, useSyncExternalStore } from "react"
 
-import { Button } from "../ui/button"
+import { ControlButton } from "./control-button"
 
 const noop = () => undefined
 const emptySubscribe = () => noop
@@ -35,16 +35,13 @@ export function SlideshowColorModeToggle() {
   }, [isDark, setTheme])
 
   return (
-    <Button
-      aria-label={getColorModeLabel(hasHydrated, isDark)}
-      className="border-border/70 bg-background/80 dark:bg-background/80 backdrop-blur-sm"
+    <ControlButton
+      label={getColorModeLabel(hasHydrated, isDark)}
       onClick={toggleColorMode}
-      size="icon-sm"
-      type="button"
-      variant="outline"
+      shortcut="d"
     >
-      <Sun className="hidden dark:block" />
-      <Moon className="dark:hidden" />
-    </Button>
+      <Sun className="deck-dark:block hidden" />
+      <Moon className="deck-dark:hidden" />
+    </ControlButton>
   )
 }

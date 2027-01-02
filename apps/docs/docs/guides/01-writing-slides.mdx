@@ -7,7 +7,7 @@ sidebar:
 
 A slide is an object with a `body` and some optional metadata. The array in `deck/slides.tsx` is the deck, in order.
 
-If you know the job but not the component name, start with the [slide patterns gallery](/slide-patterns). The [props each block needs](/guides/blocks-and-the-registry#what-each-block-needs) are in the blocks guide.
+If you know the job but not the component name, start with the [slide patterns gallery](/slide-patterns). The [props each block needs](/guides/blocks#what-each-block-needs) are in the blocks guide.
 
 ```tsx deck/slides.tsx
 export const slides: SlideDefinition[] = [
@@ -26,7 +26,6 @@ The blocks install into `app/slides/blocks/` as source you own. Compose from the
 | `HeroSplitSlide` | `templates.tsx` | The opener with its facts in a side rail. |
 | `HeroCenteredSlide` | `templates.tsx` | The centered opener. |
 | `BreakerSlide` | `templates.tsx` | A section divider, left aligned. |
-| `MinimalBreakerSlide` | `templates.tsx` | A centered title. |
 | `StatementSlide` | `templates.tsx` | One sentence at display size. |
 | `CodeSplitSlide` | `templates.tsx` | A block one side, notes the other. |
 | `ContentSlideCard` | `templates.tsx` | Intro copy above a bordered panel. |
@@ -37,7 +36,7 @@ The blocks install into `app/slides/blocks/` as source you own. Compose from the
 | `ContentsList` | `collections.tsx` | An agenda: each section and the slide it starts on. |
 | `ColumnGrid` | `collections.tsx` | Parallel points as ruled columns. |
 | `FeatureGrid` | `collections.tsx` | Three parallel cards. |
-| `CardGrid` | `collections.tsx` | Cards on two or three columns, one of them tinted. |
+| `CardGrid` | `collections.tsx` | Cards on two or three columns, one of them in the accent color. |
 | `StatGrid` | `metrics.tsx` | Two to four figures with their comparisons. |
 | `QuoteSlide` | `prose.tsx` | Someone else's sentence, attributed on a rule. |
 | `ProseSlide` | `prose.tsx` | Running copy, with short notes beside it. |
@@ -50,7 +49,7 @@ The blocks install into `app/slides/blocks/` as source you own. Compose from the
 | `FullscreenMediaSlide` | `media.tsx` | Image or video bleeding to every canvas edge. |
 | `SlideHeading` | `typography.tsx` | Your own layout, with the deck's type rhythm. |
 
-Blocks are left aligned and fill the padded frame. `HeroCenteredSlide` and `MinimalBreakerSlide` are centered.
+Blocks are left aligned and fill the padded frame. `HeroCenteredSlide` is centered.
 
 `StatGrid` takes two to four items and `MediaPair` takes two. The other collections take any number.
 
@@ -120,7 +119,7 @@ const discovered = discoverSlides(
 export const slides: SlideDefinition[] = [
   { slug: "intro", title: "Deckard", body: <HeroSlide /> },
   ...discovered,
-  { title: "Questions", body: <MinimalBreakerSlide /> },
+  { title: "Questions", body: <BreakerSlide /> },
 ]
 ```
 

@@ -40,15 +40,11 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   },
   "slide-accent-soft": {
     group: "surfaces",
-    note: "The tint on a `CardGrid` accent card and a highlighted `DataTable` row",
+    note: "A pale tint of the accent, for a theme to paint with. The blocks use `--slide-accent-fill`",
   },
   "slide-body-size": {
     group: "type",
     note: "Bullet copy, the main text of a slide",
-  },
-  "slide-chrome-border": {
-    group: "chrome",
-    note: "The rules above the footer and below the header",
   },
   "slide-chrome-emphasis": { group: "chrome", note: "The brand" },
   "slide-chrome-foreground": {
@@ -90,10 +86,6 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   "slide-halo": {
     group: "backgrounds",
     note: "The `text-shadow` a theme puts behind display type",
-  },
-  "slide-hatch": {
-    group: "backgrounds",
-    note: "A diagonal fill, which the `spotlight` variant uses",
   },
   "slide-header-space": {
     group: "chrome",
@@ -172,14 +164,6 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   "slide-rail-size": {
     group: "spacing",
     note: "The fixed side column on `HeroSplitSlide` and `ProseSlide`",
-  },
-  "slide-rule": {
-    group: "backgrounds",
-    note: "Hairlines a theme draws on the sheet, such as corner brackets",
-  },
-  "slide-scanline": {
-    group: "backgrounds",
-    note: "A repeating line mask over the canvas",
   },
   "slide-subheading-size": { group: "type", note: "An `h3` inside a block" },
   "slide-support-size": {

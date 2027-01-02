@@ -17,35 +17,40 @@ const themesSource = path.resolve(
   "../../../themes/src"
 )
 
+function readFont(file: string): string {
+  return fs.readFileSync(path.join(themesSource, "fonts", file), "utf8")
+}
+
 describe("planFonts", () => {
   it("leaves a theme that self-hosts nothing alone", () => {
     const css = ".my-theme { --slide-font-body: var(--font-sans); }"
 
-    expect(planFonts(css)).toEqual({ css, files: [] })
+    expect(planFonts(css, readFont)).toEqual({ css, files: [] })
   })
 
   it("repoints the shared directory at the ejected copy", () => {
-    const plan = planFonts(
-      'src: url("../fonts/saira-latin.woff2") format("woff2");'
+    expect(planFonts('@import "../fonts/saira.css";', readFont).css).toBe(
+      '@import "./fonts/saira.css";'
     )
-
-    expect(plan.css).toContain('url("./fonts/saira-latin.woff2")')
-    expect(plan.css).not.toContain("../fonts/")
   })
 
-  it("names one licence per family beside the faces", () => {
-    const plan = planFonts(`
-      src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
-      src: url("../fonts/source-serif-4-italic-latin.woff2") format("woff2");
-      src: url("../fonts/ibm-plex-mono-500-latin-ext.woff2") format("woff2");
-    `)
+  it("names the stylesheet, the licence, and the faces of each family", () => {
+    const plan = planFonts(
+      '@import "../fonts/demo-sans.css";\n@import "../fonts/demo-mono.css";',
+      (file) =>
+        file === "demo-sans.css"
+          ? 'src: url("./demo-sans-latin.woff2"); src: url("./demo-sans-900-latin.woff2");'
+          : 'src: url("./demo-mono-latin.woff2");'
+    )
 
     expect(plan.files).toEqual([
-      "ibm-plex-mono-500-latin-ext.woff2",
-      "ibm-plex-mono.OFL.txt",
-      "source-serif-4-italic-latin.woff2",
-      "source-serif-4-latin.woff2",
-      "source-serif-4.OFL.txt",
+      "demo-mono-latin.woff2",
+      "demo-mono.OFL.txt",
+      "demo-mono.css",
+      "demo-sans-900-latin.woff2",
+      "demo-sans-latin.woff2",
+      "demo-sans.OFL.txt",
+      "demo-sans.css",
     ])
   })
 
@@ -55,7 +60,8 @@ describe("planFonts", () => {
       .filter((entry) => entry.isDirectory() && entry.name !== "fonts")
       .map((entry) => entry.name)) {
       const plan = planFonts(
-        fs.readFileSync(path.join(themesSource, theme, "theme.css"), "utf8")
+        fs.readFileSync(path.join(themesSource, theme, "theme.css"), "utf8"),
+        readFont
       )
 
       for (const file of plan.files) {

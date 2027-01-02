@@ -10,7 +10,8 @@ The runtime gives every slide landmarks, names every control, and keeps the deck
 ## What the runtime already does
 
 - The shell renders `<header>`, `<main>`, `<footer>`, and a `<nav aria-label="Deck controls">`. Your slide body lands inside `<main>`.
-- Every control in the cluster has an `aria-label`: the slide list, the overview, the presenter popout, the colour mode toggle, and previous and next.
+- Every control in the cluster has an `aria-label`: the slide list, the overview, the presenter popout, the colour mode toggle, and previous and next. A tooltip shows the same name with the key for it on hover and on keyboard focus, and `aria-keyshortcuts` carries the key.
+- The lines that resize the presenter window take focus as separators. The arrow keys move one, in larger steps with `Shift`.
 - The controls cluster is invisible at rest but stays in the accessibility tree and in tab order. Tabbing into it reveals it. On a phone or a tablet it stays visible in a row under the slide.
 - Unrevealed step content carries `aria-hidden` and `inert`, so a screen reader and the tab order both skip it until it appears.
 - The slide title becomes the document title, through `generateMetadata`.
@@ -22,14 +23,13 @@ The runtime gives every slide landmarks, names every control, and keeps the deck
 No command checks these.
 
 - **No live region.** Moving to the next slide or revealing a step announces nothing beyond what the browser reports for a route change.
-- **No focus management on navigation.** Nothing calls `focus()` when the slide changes. The overview does focus the slide it was opened from.
+- **Focus does not move to the new slide.** A keyboard press on Previous or Next keeps the focus on that button. The overview does focus the slide it was opened from.
 - **No skip link.**
 - **No accessible name on `<main>` or on the canvas.** The deck is named only by the brand text in the header.
-- **No contrast checking.** `deckard validate` checks which tokens a theme defines, not their values.
 
 ## Keyboard
 
-Every binding is on `window`, so the deck responds wherever focus sits.
+Every binding is on the page, so the deck responds wherever focus sits.
 
 | Keys | What happens |
 | --- | --- |
@@ -100,23 +100,19 @@ It has no `<track>` support. A video carrying speech needs either a caption trac
 
 ## Colour and contrast
 
-Check contrast yourself after you eject a theme and edit `theme.css`. Body copy has to clear 4.5:1 against `--background` and against `--slide-surface`.
+`deckard validate` checks text against the theme's surfaces in each color mode, and fails below 4.5:1. It does not see text over an image or artwork, or a color set in a slide, so check those on the rendered slide.
 
 `--slide-surface` is translucent in some built-ins, so text on it sits over the background variant underneath. Sample the rendered pixels rather than the token.
-
-Check both colour modes. A dark override that changes `--foreground` and leaves `--slide-surface` alone passes validation and fails a reader.
 
 The token pairs to check when you change a colour:
 
 | Background | Foreground |
 | --- | --- |
-| `--background` | `--foreground` |
-| `--card` | `--card-foreground` |
-| `--popover` | `--popover-foreground` |
+| `--background` | `--foreground`, `--muted-foreground` |
+| `--card` | `--foreground`, `--muted-foreground` |
+| `--slide-surface`, `--slide-surface-muted` | `--foreground`, `--muted-foreground` |
+| `--secondary`, `--accent` | `--foreground` |
 | `--primary` | `--primary-foreground` |
-| `--secondary` | `--secondary-foreground` |
-| `--muted` | `--muted-foreground` |
-| `--accent` | `--accent-foreground` |
 
 `--slide-chrome-foreground` sits on the canvas background and defaults to `--muted-foreground`, which is the token most likely to be too quiet once you darken a background.
 
@@ -129,9 +125,9 @@ Under `prefers-reduced-motion`:
 - A theme's animated background holds one still frame.
 - The deck cuts from one slide to the next, and `MagicMove` moves nothing.
 - `SlideStep` fades, whatever its effect.
-- The controls cluster stops sliding as it reveals.
+- The controls cluster stops sliding as it reveals, and the slide list opens without a transition.
 
-The presenter preview crossfade and the command dialog have no reduced-motion guard.
+The presenter preview crossfade has no reduced-motion guard.
 
 Any animation you add is yours to guard:
 

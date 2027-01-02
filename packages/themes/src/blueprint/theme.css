@@ -1,1398 +1,1134 @@
 /* Blueprint theme. Every rule is scoped to .blueprint-theme, the class on the slide canvas. */
 
-/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
- * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
- * resolve from node_modules and from deck/theme after an eject. */
+@layer theme, base, components, utilities;
 
-@font-face {
-  font-family: "Barlow Semi Condensed";
-  font-style: normal;
-  font-weight: 500;
-  font-display: block;
-  src: url("../fonts/barlow-semi-condensed-500-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+@import "../fonts/barlow-semi-condensed.css";
+@import "../fonts/barlow.css";
+@import "../fonts/azeret-mono.css";
 
-@font-face {
-  font-family: "Barlow Semi Condensed";
-  font-style: normal;
-  font-weight: 500;
-  font-display: block;
-  src: url("../fonts/barlow-semi-condensed-500-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+@layer components {
+  .blueprint-theme {
+    --background: oklch(0.975 0.008 240);
+    --foreground: oklch(0.25 0.075 262);
+    --card: oklch(0.935 0.02 245);
+    --primary: oklch(0.47 0.21 262);
+    --primary-foreground: oklch(0.985 0.006 240);
+    --secondary: oklch(0.915 0.025 245);
+    --muted: oklch(0.935 0.02 245);
+    --muted-foreground: oklch(0.44 0.06 260);
+    --accent: oklch(0.915 0.025 245);
+    --destructive: oklch(0.54 0.2 27);
+    --border: oklch(0.79 0.04 250);
+    --ring: oklch(0.47 0.21 262);
+    --radius: 0;
 
-@font-face {
-  font-family: Barlow;
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("../fonts/barlow-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+    --slide-font-heading:
+      "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow",
+      ui-sans-serif, system-ui, sans-serif;
+    --slide-font-body:
+      Barlow, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
+      sans-serif;
+    --slide-font-mono:
+      "Azeret Mono", var(--font-mono, ui-monospace), ui-monospace,
+      SFMono-Regular, Menlo, Consolas, monospace;
 
-@font-face {
-  font-family: Barlow;
-  font-style: normal;
-  font-weight: 400;
-  font-display: block;
-  src: url("../fonts/barlow-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    --slide-padding-inline: 6rem;
+    --slide-padding-block: 4.5rem;
+    --slide-header-space: 6.5rem;
+    --slide-footer-space: 7rem;
+    --slide-content-gap: 3.5rem;
+    --slide-item-gap: 1.5rem;
+    --slide-rail-size: 29rem;
 
-@font-face {
-  font-family: Barlow;
-  font-style: normal;
-  font-weight: 600;
-  font-display: block;
-  src: url("../fonts/barlow-600-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+    --slide-title-size: 8.75rem;
+    --slide-heading-size: 6.75rem;
+    --slide-subheading-size: 3.75rem;
+    --slide-lead-size: 2.875rem;
+    --slide-body-size: 2.375rem;
+    --slide-code-size: 1.875rem;
+    --slide-support-size: 2.125rem;
 
-@font-face {
-  font-family: Barlow;
-  font-style: normal;
-  font-weight: 600;
-  font-display: block;
-  src: url("../fonts/barlow-600-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    --slide-figure-size: 14rem;
+    --slide-figure-unit-size: 4.5rem;
+    --slide-meter-size: 1rem;
 
-@font-face {
-  font-family: "Azeret Mono";
-  font-style: normal;
-  font-weight: 400 500;
-  font-display: block;
-  src: url("../fonts/azeret-mono-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+    --slide-radius: 0;
+    --slide-radius-lg: 0;
+    --slide-surface: var(--background);
+    --slide-grid-color: color-mix(in oklab, var(--foreground) 10%, transparent);
+    --slide-grid-size: 3.75rem;
 
-@font-face {
-  font-family: "Azeret Mono";
-  font-style: normal;
-  font-weight: 400 500;
-  font-display: block;
-  src: url("../fonts/azeret-mono-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    /* The sheet under the drawing, the object line, and the line that measures
+     * it. A drawing has two pens. */
+    --blueprint-sheet: var(--background);
+    --blueprint-ink: color-mix(
+      in oklab,
+      var(--foreground) 86%,
+      var(--blueprint-sheet)
+    );
+    --blueprint-line: var(--primary);
+    --blueprint-heavy: 5px;
+    --blueprint-thin: 2px;
 
-.blueprint-theme {
-  --background: oklch(0.975 0.008 240);
-  --foreground: oklch(0.25 0.075 262);
-  --card: oklch(0.935 0.02 245);
-  --card-foreground: oklch(0.25 0.075 262);
-  --popover: oklch(0.975 0.008 240);
-  --popover-foreground: oklch(0.25 0.075 262);
-  --primary: oklch(0.47 0.21 262);
-  --primary-foreground: oklch(0.985 0.006 240);
-  --secondary: oklch(0.915 0.025 245);
-  --secondary-foreground: oklch(0.25 0.075 262);
-  --muted: oklch(0.935 0.02 245);
-  --muted-foreground: oklch(0.44 0.06 260);
-  --accent: oklch(0.915 0.025 245);
-  --accent-foreground: oklch(0.25 0.075 262);
-  --destructive: oklch(0.54 0.2 27);
-  --border: oklch(0.79 0.04 250);
-  --input: oklch(0.79 0.04 250);
-  --ring: oklch(0.47 0.21 262);
-  --radius: 0;
+    /* Dark mode is the blueprint: a prussian sheet drawn in near-white. */
 
-  --slide-font-heading:
-    "Barlow Semi Condensed", "Roboto Condensed", "Arial Narrow", ui-sans-serif,
-    system-ui, sans-serif;
-  --slide-font-body:
-    Barlow, ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue",
-    sans-serif;
-  --slide-font-mono:
-    "Azeret Mono", var(--font-mono, ui-monospace), ui-monospace, SFMono-Regular,
-    Menlo, Consolas, monospace;
+    &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
+    &:where([data-slide-color-mode="dark"]) {
+      --background: oklch(0.325 0.115 258);
+      --foreground: oklch(0.975 0.012 225);
+      --card: oklch(0.375 0.118 257);
+      --primary: oklch(0.87 0.105 208);
+      --primary-foreground: oklch(0.27 0.1 259);
+      --secondary: oklch(0.42 0.115 256);
+      --muted: oklch(0.375 0.118 257);
+      --muted-foreground: oklch(0.87 0.04 230);
+      --accent: oklch(0.42 0.115 256);
+      --destructive: oklch(0.8 0.115 35);
+      --border: oklch(0.56 0.095 250);
+      --ring: oklch(0.87 0.105 208);
+    }
 
-  --slide-padding-inline: 6rem;
-  --slide-padding-block: 4.5rem;
-  --slide-header-space: 6.5rem;
-  --slide-footer-space: 7rem;
-  --slide-content-gap: 3.5rem;
-  --slide-item-gap: 1.5rem;
-  --slide-rail-size: 29rem;
+    /* Type. */
 
-  --slide-title-size: 8.75rem;
-  --slide-heading-size: 6.75rem;
-  --slide-subheading-size: 3.75rem;
-  --slide-lead-size: 2.875rem;
-  --slide-body-size: 2.375rem;
-  --slide-code-size: 1.875rem;
-  --slide-support-size: 2.125rem;
-  --slide-label-size: 1.5rem;
-
-  --slide-figure-size: 14rem;
-  --slide-figure-unit-size: 4.5rem;
-  --slide-meter-size: 1rem;
-
-  --slide-radius: 0;
-  --slide-radius-lg: 0;
-  --slide-surface: var(--background);
-  --slide-surface-muted: oklch(0.935 0.02 245);
-  --slide-surface-border: oklch(0.79 0.04 250);
-  --slide-surface-shadow: none;
-  --slide-accent-soft: color-mix(in oklab, var(--primary) 12%, transparent);
-  --slide-grid-color: color-mix(in oklab, var(--foreground) 10%, transparent);
-  --slide-grid-size: 3.75rem;
-  --slide-rule: oklch(0.79 0.04 250);
-
-  /* The sheet under the drawing, the object line, and the line that measures
-   * it. A drawing has two pens. */
-  --blueprint-sheet: var(--background);
-  --blueprint-ink: color-mix(
-    in oklab,
-    var(--foreground) 86%,
-    var(--blueprint-sheet)
-  );
-  --blueprint-line: var(--primary);
-  --blueprint-heavy: 5px;
-  --blueprint-thin: 2px;
-
-  --slide-chrome-foreground: var(--muted-foreground);
-  --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: transparent;
-  --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0;
-  --slide-progress-fill: var(--slide-accent-fill);
-  color-scheme: light;
-}
-
-/* Dark mode is the blueprint: a prussian sheet drawn in near-white. */
-
-.blueprint-theme:where(.dark, .dark *):where(
-  :not([data-slide-color-mode="light"])
-),
-.blueprint-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.325 0.115 258);
-  --foreground: oklch(0.975 0.012 225);
-  --card: oklch(0.375 0.118 257);
-  --card-foreground: oklch(0.975 0.012 225);
-  --popover: oklch(0.375 0.118 257);
-  --popover-foreground: oklch(0.975 0.012 225);
-  --primary: oklch(0.87 0.105 208);
-  --primary-foreground: oklch(0.27 0.1 259);
-  --secondary: oklch(0.42 0.115 256);
-  --secondary-foreground: oklch(0.975 0.012 225);
-  --muted: oklch(0.375 0.118 257);
-  --muted-foreground: oklch(0.87 0.04 230);
-  --accent: oklch(0.42 0.115 256);
-  --accent-foreground: oklch(0.975 0.012 225);
-  --destructive: oklch(0.8 0.115 35);
-  --border: oklch(0.56 0.095 250);
-  --input: oklch(0.56 0.095 250);
-  --ring: oklch(0.87 0.105 208);
-
-  --slide-surface-muted: oklch(0.375 0.118 257);
-  --slide-surface-border: oklch(0.56 0.095 250);
-  --slide-rule: oklch(0.56 0.095 250);
-  color-scheme: dark;
-}
-
-/* Type. */
-
-.blueprint-theme {
-  font-family: var(--slide-font-body);
-  font-weight: 400;
-}
-
-.blueprint-theme :is(h1, h2, h3, h4, h5, h6),
-.blueprint-theme
-  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
     [data-slide-statement-text],
     [data-slide-quote-text],
     [data-slide-contents-title],
-    [data-stat-value]
-  ) {
-  font-family: var(--slide-font-heading);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.blueprint-theme :is([data-slide-title], [data-slide-statement-text]) {
-  line-height: 0.98;
-}
-
-.blueprint-theme :is(code, kbd, pre, samp) {
-  font-family: var(--slide-font-mono);
-  font-weight: 400;
-  letter-spacing: 0;
-}
-
-/* The drawing. One planetary gear set in plan, and its shaft in section. Each
- * is two masks: the object line in ink, and the center lines, pitch circles,
- * and dimensions in the accent. Role slides place them at different scales, and
- * the line weights hold because the strokes do not scale. */
-
-.blueprint-theme .slide-background {
-  --blueprint-gear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-760 -760 1520 1520'%3E%3Cstyle%3E*%7Bvector-effect:non-scaling-stroke%7D%3C/style%3E%3Cdefs%3E%3Cpattern id='h' width='17' height='17' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath d='M0 0V17' stroke='%23000' stroke-width='3.4'/%3E%3C/pattern%3E%3Cpattern id='k' width='13' height='13' patternUnits='userSpaceOnUse' patternTransform='rotate(-45)'%3E%3Cpath d='M0 0V13' stroke='%23000' stroke-width='3'/%3E%3C/pattern%3E%3CclipPath id='c'%3E%3Cpath clip-rule='evenodd' d='M-744 0a744 744 0 1 0 1488 0a744 744 0 1 0 -1488 0zM583 6l11 3 10 4 11 5 11 5-1 20-12 4-11 3-11 3-11 2-1 11 10 5 11 5 10 6 10 6-3 20-12 3-11 2-12 2-11 1-2 11 10 5 9 6 10 7 9 8-5 18-12 2-11 1-12 1-11 0-3 10 9 7 9 7 8 8 9 8-7 18-12 1-12 0-11-1-11-1-5 10 9 8 8 8 8 8 7 9-9 18-12-1-11-1-12-2-11-2-5 9 8 8 7 9 7 10 6 10-10 16-12-2-12-2-11-3-10-4-7 9 7 9 6 10 6 10 6 10-13 16-11-4-11-3-11-4-10-5-8 8 6 10 5 10 5 11 5 11-14 14-11-5-11-5-10-5-10-6-8 8 5 10 4 11 3 11 4 11-16 13-10-6-10-6-10-6-9-7-9 7 4 10 3 11 2 12 2 12-16 10-10-6-10-7-9-7-8-8-9 5 2 11 2 12 1 11 1 12-18 9-9-7-8-8-8-8-8-9-10 5 1 11 1 11 0 12-1 12-18 7-8-9-8-8-7-9-7-9-10 3 0 11-1 12-1 11-2 12-18 5-8-9-7-10-6-9-5-10-11 2-1 11-2 12-2 11-3 12-20 3-6-10-6-10-5-11-5-10-11 1-2 11-3 11-3 11-4 12-20 1-5-11-5-11-4-10-3-11-12 0-3 11-4 10-5 11-5 11-20-1-4-12-3-11-3-11-2-11-11-1-5 10-5 11-6 10-6 10-20-3-3-12-2-11-2-12-1-11-11-2-5 10-6 9-7 10-8 9-18-5-2-12-1-11-1-12 0-11-10-3-7 9-7 9-8 8-8 9-18-7-1-12 0-12 1-11 1-11-10-5-8 9-8 8-8 8-9 7-18-9 1-12 1-11 2-12 2-11-9-5-8 8-9 7-10 7-10 6-16-10 2-12 2-12 3-11 4-10-9-7-9 7-10 6-10 6-10 6-16-13 4-11 3-11 4-11 5-10-8-8-10 6-10 5-11 5-11 5-14-14 5-11 5-11 5-10 6-10-8-8-10 5-11 4-11 3-11 4-13-16 6-10 6-10 6-10 7-9-7-9-10 4-11 3-12 2-12 2-10-16 6-10 7-10 7-9 8-8-5-9-11 2-12 2-11 1-12 1-9-18 7-9 8-8 8-8 9-8-5-10-11 1-11 1-12 0-12-1-7-18 9-8 8-8 9-7 9-7-3-10-11 0-12-1-11-1-12-2-5-18 9-8 10-7 9-6 10-5-2-11-11-1-12-2-11-2-12-3-3-20 10-6 10-6 11-5 10-5-1-11-11-2-11-3-11-3-12-4-1-20 11-5 11-5 10-4 11-3 0-12-11-3-10-4-11-5-11-5 1-20 12-4 11-3 11-3 11-2 1-11-10-5-11-5-10-6-10-6 3-20 12-3 11-2 12-2 11-1 2-11-10-5-9-6-10-7-9-8 5-18 12-2 11-1 12-1 11 0 3-10-9-7-9-7-8-8-9-8 7-18 12-1 12 0 11 1 11 1 5-10-9-8-8-8-8-8-7-9 9-18 12 1 11 1 12 2 11 2 5-9-8-8-7-9-7-10-6-10 10-16 12 2 12 2 11 3 10 4 7-9-7-9-6-10-6-10-6-10 13-16 11 4 11 3 11 4 10 5 8-8-6-10-5-10-5-11-5-11 14-14 11 5 11 5 10 5 10 6 8-8-5-10-4-11-3-11-4-11 16-13 10 6 10 6 10 6 9 7 9-7-4-10-3-11-2-12-2-12 16-10 10 6 10 7 9 7 8 8 9-5-2-11-2-12-1-11-1-12 18-9 9 7 8 8 8 8 8 9 10-5-1-11-1-11 0-12 1-12 18-7 8 9 8 8 7 9 7 9 10-3 0-11 1-12 1-11 2-12 18-5 8 9 7 10 6 9 5 10 11-2 1-11 2-12 2-11 3-12 20-3 6 10 6 10 5 11 5 10 11-1 2-11 3-11 3-11 4-12 20-1 5 11 5 11 4 10 3 11 12 0 3-11 4-10 5-11 5-11 20 1 4 12 3 11 3 11 2 11 11 1 5-10 5-11 6-10 6-10 20 3 3 12 2 11 2 12 1 11 11 2 5-10 6-9 7-10 8-9 18 5 2 12 1 11 1 12 0 11 10 3 7-9 7-9 8-8 8-9 18 7 1 12 0 12-1 11-1 11 10 5 8-9 8-8 8-8 9-7 18 9-1 12-1 11-2 12-2 11 9 5 8-8 9-7 10-7 10-6 16 10-2 12-2 12-3 11-4 10 9 7 9-7 10-6 10-6 10-6 16 13-4 11-3 11-4 11-5 10 8 8 10-6 10-5 11-5 11-5 14 14-5 11-5 11-5 10-6 10 8 8 10-5 11-4 11-3 11-4 13 16-6 10-6 10-6 10-7 9 7 9 10-4 11-3 12-2 12-2 10 16-6 10-7 10-7 9-8 8 5 9 11-2 12-2 11-1 12-1 9 18-7 9-8 8-8 8-9 8 5 10 11-1 11-1 12 0 12 1 7 18-9 8-8 8-9 7-9 7 3 10 11 0 12 1 11 1 12 2 5 18-9 8-10 7-9 6-10 5 2 11 11 1 12 2 11 2 12 3 3 20-10 6-10 6-11 5-10 5 1 11 11 2 11 3 11 3 12 4 1 20-11 5-11 5-10 4-11 3zM673 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM581 345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM328 598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-17 690a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-362 598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-615 345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-707 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-615 -345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-362 -598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-17 -690a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM328 -598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM581 -345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0z'/%3E%3C/clipPath%3E%3Cg id='p'%3E%3Cg transform='translate(420)'%3E%3Cpath d='M154 10l21 8 7 4 6 4 7 5-1 7-8 2-8 2-7 1-23 0-7 19 17 15 5 6 5 6 5 7-4 6-8-1-8-1-7-2-22-7-13 16 11 20 3 7 3 7 1 8-5 4-7-3-7-3-6-5-18-14-18 10 4 23 0 7 0 8-1 8-7 2-6-5-5-6-4-6-12-20-21 4-4 23-2 7-3 7-3 7-8 0-3-7-3-7-2-7-4-23-21-4-12 20-4 6-5 6-6 5-7-2-1-8 0-8 0-7 4-23-18-10-18 14-6 5-7 3-7 3-5-4 1-8 3-7 3-7 11-20-13-16-22 7-7 2-8 1-8 1-4-6 5-7 5-6 5-6 17-15-7-19-23 0-7-1-8-2-8-2-1-7 7-5 6-4 7-4 21-8 0-20-21-8-7-4-6-4-7-5 1-7 8-2 8-2 7-1 23 0 7-19-17-15-5-6-5-6-5-7 4-6 8 1 8 1 7 2 22 7 13-16-11-20-3-7-3-7-1-8 5-4 7 3 7 3 6 5 18 14 18-10-4-23 0-7 0-8 1-8 7-2 6 5 5 6 4 6 12 20 21-4 4-23 2-7 3-7 3-7 8 0 3 7 3 7 2 7 4 23 21 4 12-20 4-6 5-6 6-5 7 2 1 8 0 8 0 7-4 23 18 10 18-14 6-5 7-3 7-3 5 4-1 8-3 7-3 7-11 20 13 16 22-7 7-2 8-1 8-1 4 6-5 7-5 6-5 6-17 15 7 19 23 0 7 1 8 2 8 2 1 7-7 5-6 4-7 4-21 8zM71 54a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-23 109a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-117 54a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-117 -55a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-23 -109a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM71 -55a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-52 0a52 52 0 1 0 104 0a52 52 0 1 0 -104 0z' fill-rule='evenodd' fill-opacity='.1' stroke-width='5'/%3E%3Cpath d='M-146 0a146 146 0 1 0 292 0a146 146 0 1 0 -292 0zM-72 0a72 72 0 1 0 144 0a72 72 0 1 0 -144 0z' fill='none' stroke-width='2'/%3E%3Cpath d='M-52 0a52 52 0 1 0 104 0a52 52 0 1 0 -104 0zM-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z' fill-rule='evenodd' fill='url(%23k)' stroke-width='3'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cg stroke='%23000'%3E%3Cpath d='M-744 0a744 744 0 1 0 1488 0a744 744 0 1 0 -1488 0zM583 6l11 3 10 4 11 5 11 5-1 20-12 4-11 3-11 3-11 2-1 11 10 5 11 5 10 6 10 6-3 20-12 3-11 2-12 2-11 1-2 11 10 5 9 6 10 7 9 8-5 18-12 2-11 1-12 1-11 0-3 10 9 7 9 7 8 8 9 8-7 18-12 1-12 0-11-1-11-1-5 10 9 8 8 8 8 8 7 9-9 18-12-1-11-1-12-2-11-2-5 9 8 8 7 9 7 10 6 10-10 16-12-2-12-2-11-3-10-4-7 9 7 9 6 10 6 10 6 10-13 16-11-4-11-3-11-4-10-5-8 8 6 10 5 10 5 11 5 11-14 14-11-5-11-5-10-5-10-6-8 8 5 10 4 11 3 11 4 11-16 13-10-6-10-6-10-6-9-7-9 7 4 10 3 11 2 12 2 12-16 10-10-6-10-7-9-7-8-8-9 5 2 11 2 12 1 11 1 12-18 9-9-7-8-8-8-8-8-9-10 5 1 11 1 11 0 12-1 12-18 7-8-9-8-8-7-9-7-9-10 3 0 11-1 12-1 11-2 12-18 5-8-9-7-10-6-9-5-10-11 2-1 11-2 12-2 11-3 12-20 3-6-10-6-10-5-11-5-10-11 1-2 11-3 11-3 11-4 12-20 1-5-11-5-11-4-10-3-11-12 0-3 11-4 10-5 11-5 11-20-1-4-12-3-11-3-11-2-11-11-1-5 10-5 11-6 10-6 10-20-3-3-12-2-11-2-12-1-11-11-2-5 10-6 9-7 10-8 9-18-5-2-12-1-11-1-12 0-11-10-3-7 9-7 9-8 8-8 9-18-7-1-12 0-12 1-11 1-11-10-5-8 9-8 8-8 8-9 7-18-9 1-12 1-11 2-12 2-11-9-5-8 8-9 7-10 7-10 6-16-10 2-12 2-12 3-11 4-10-9-7-9 7-10 6-10 6-10 6-16-13 4-11 3-11 4-11 5-10-8-8-10 6-10 5-11 5-11 5-14-14 5-11 5-11 5-10 6-10-8-8-10 5-11 4-11 3-11 4-13-16 6-10 6-10 6-10 7-9-7-9-10 4-11 3-12 2-12 2-10-16 6-10 7-10 7-9 8-8-5-9-11 2-12 2-11 1-12 1-9-18 7-9 8-8 8-8 9-8-5-10-11 1-11 1-12 0-12-1-7-18 9-8 8-8 9-7 9-7-3-10-11 0-12-1-11-1-12-2-5-18 9-8 10-7 9-6 10-5-2-11-11-1-12-2-11-2-12-3-3-20 10-6 10-6 11-5 10-5-1-11-11-2-11-3-11-3-12-4-1-20 11-5 11-5 10-4 11-3 0-12-11-3-10-4-11-5-11-5 1-20 12-4 11-3 11-3 11-2 1-11-10-5-11-5-10-6-10-6 3-20 12-3 11-2 12-2 11-1 2-11-10-5-9-6-10-7-9-8 5-18 12-2 11-1 12-1 11 0 3-10-9-7-9-7-8-8-9-8 7-18 12-1 12 0 11 1 11 1 5-10-9-8-8-8-8-8-7-9 9-18 12 1 11 1 12 2 11 2 5-9-8-8-7-9-7-10-6-10 10-16 12 2 12 2 11 3 10 4 7-9-7-9-6-10-6-10-6-10 13-16 11 4 11 3 11 4 10 5 8-8-6-10-5-10-5-11-5-11 14-14 11 5 11 5 10 5 10 6 8-8-5-10-4-11-3-11-4-11 16-13 10 6 10 6 10 6 9 7 9-7-4-10-3-11-2-12-2-12 16-10 10 6 10 7 9 7 8 8 9-5-2-11-2-12-1-11-1-12 18-9 9 7 8 8 8 8 8 9 10-5-1-11-1-11 0-12 1-12 18-7 8 9 8 8 7 9 7 9 10-3 0-11 1-12 1-11 2-12 18-5 8 9 7 10 6 9 5 10 11-2 1-11 2-12 2-11 3-12 20-3 6 10 6 10 5 11 5 10 11-1 2-11 3-11 3-11 4-12 20-1 5 11 5 11 4 10 3 11 12 0 3-11 4-10 5-11 5-11 20 1 4 12 3 11 3 11 2 11 11 1 5-10 5-11 6-10 6-10 20 3 3 12 2 11 2 12 1 11 11 2 5-10 6-9 7-10 8-9 18 5 2 12 1 11 1 12 0 11 10 3 7-9 7-9 8-8 8-9 18 7 1 12 0 12-1 11-1 11 10 5 8-9 8-8 8-8 9-7 18 9-1 12-1 11-2 12-2 11 9 5 8-8 9-7 10-7 10-6 16 10-2 12-2 12-3 11-4 10 9 7 9-7 10-6 10-6 10-6 16 13-4 11-3 11-4 11-5 10 8 8 10-6 10-5 11-5 11-5 14 14-5 11-5 11-5 10-6 10 8 8 10-5 11-4 11-3 11-4 13 16-6 10-6 10-6 10-7 9 7 9 10-4 11-3 12-2 12-2 10 16-6 10-7 10-7 9-8 8 5 9 11-2 12-2 11-1 12-1 9 18-7 9-8 8-8 8-9 8 5 10 11-1 11-1 12 0 12 1 7 18-9 8-8 8-9 7-9 7 3 10 11 0 12 1 11 1 12 2 5 18-9 8-10 7-9 6-10 5 2 11 11 1 12 2 11 2 12 3 3 20-10 6-10 6-11 5-10 5 1 11 11 2 11 3 11 3 12 4 1 20-11 5-11 5-10 4-11 3zM673 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM581 345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM328 598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-17 690a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-362 598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-615 345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-707 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-615 -345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-362 -598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-17 -690a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM328 -598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM581 -345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0z' fill-rule='evenodd' fill-opacity='.1' stroke-width='5'/%3E%3Cpath d='M0 0L-636 636L-1300 0L-636 -636z' fill='url(%23h)' stroke='none' clip-path='url(%23c)'/%3E%3Cpath d='M-442 442L-526 526M-442 -442L-526 -526' stroke-width='5'/%3E%3Cpath d='M-718 0a718 718 0 1 0 1436 0a718 718 0 1 0 -1436 0zM-655 0a655 655 0 1 0 1310 0a655 655 0 1 0 -1310 0z' fill='none' stroke-width='2'/%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(180)'/%3E%3Cuse href='%23p' transform='rotate(300)'/%3E%3Cpath d='M213 -17l20 4 8 2 8 3 8 4 0 8-8 4-8 3-8 2-20 4-3 22 18 9 8 4 7 5 6 6-2 7-8 2-9 1-8 0-20-2-9 21 15 13 6 6 6 7 5 7-4 7-9-1-9-1-8-2-19-7-13 18 11 17 4 7 4 8 3 8-6 6-8-3-8-4-7-4-17-11-18 13 7 19 2 8 1 9 1 9-7 4-7-5-7-6-6-6-13-15-21 9 2 20 0 8-1 9-2 8-7 2-6-6-5-7-4-8-9-18-22 3-4 20-2 8-3 8-4 8-8 0-4-8-3-8-2-8-4-20-22-3-9 18-4 8-5 7-6 6-7-2-2-8-1-9 0-8 2-20-21-9-13 15-6 6-7 6-7 5-7-4 1-9 1-9 2-8 7-19-18-13-17 11-7 4-8 4-8 3-6-6 3-8 4-8 4-7 11-17-13-18-19 7-8 2-9 1-9 1-4-7 5-7 6-7 6-6 15-13-9-21-20 2-8 0-9-1-8-2-2-7 6-6 7-5 8-4 18-9-3-22-20-4-8-2-8-3-8-4 0-8 8-4 8-3 8-2 20-4 3-22-18-9-8-4-7-5-6-6 2-7 8-2 9-1 8 0 20 2 9-21-15-13-6-6-6-7-5-7 4-7 9 1 9 1 8 2 19 7 13-18-11-17-4-7-4-8-3-8 6-6 8 3 8 4 7 4 17 11 18-13-7-19-2-8-1-9-1-9 7-4 7 5 7 6 6 6 13 15 21-9-2-20 0-8 1-9 2-8 7-2 6 6 5 7 4 8 9 18 22-3 4-20 2-8 3-8 4-8 8 0 4 8 3 8 2 8 4 20 22 3 9-18 4-8 5-7 6-6 7 2 2 8 1 9 0 8-2 20 21 9 13-15 6-6 7-6 7-5 7 4-1 9-1 9-2 8-7 19 18 13 17-11 7-4 8-4 8-3 6 6-3 8-4 8-4 7-11 17 13 18 19-7 8-2 9-1 9-1 4 7-5 7-6 7-6 6-15 13 9 21 20-2 8 0 9 1 8 2 2 7-6 6-7 5-8 4-18 9zM122 61a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM35 148a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-87 148a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-174 61a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-174 -61a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-87 -148a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM35 -148a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM122 -61a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-62 0a62 62 0 1 0 124 0a62 62 0 1 0 -124 0z' fill-rule='evenodd' fill-opacity='.1' stroke-width='5'/%3E%3Cpath d='M-206 0a206 206 0 1 0 412 0a206 206 0 1 0 -412 0zM-114 0a114 114 0 1 0 228 0a114 114 0 1 0 -228 0z' fill='none' stroke-width='2'/%3E%3Cpath d='M-62 -14H-82V14H-62' fill='none' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E");
-  --blueprint-gear-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1500 -1500 3000 3000'%3E%3Cstyle%3E*%7Bvector-effect:non-scaling-stroke%7D%3C/style%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath stroke-dasharray='46 9 9 9' d='M-830 0H1500M0 -1500V1500M0 0L750 1299M0 0L750 -1299'/%3E%3Cpath stroke-dasharray='30 8 6 8' d='M-600 0a600 600 0 1 0 1200 0a600 600 0 1 0 -1200 0zM-240 0a240 240 0 1 0 480 0a240 240 0 1 0 -480 0zM-420 0a420 420 0 1 0 840 0a420 420 0 1 0 -840 0zM-690 0a690 690 0 1 0 1380 0a690 690 0 1 0 -1380 0zM-600 0a180 180 0 1 0 360 0a180 180 0 1 0 -360 0zM30 364a180 180 0 1 0 360 0a180 180 0 1 0 -360 0zM30 -364a180 180 0 1 0 360 0a180 180 0 1 0 -360 0z'/%3E%3Cpath d='M-380 -658L-415 -719'/%3E%3Cpath d='M-800 0A800 800 0 0 1 -400 -693'/%3E%3C/g%3E%3Cpath d='M-800 0L-796 -20L-803 -20zM-400 -693L-419 -685L-415 -680z'/%3E%3C/svg%3E");
-  --blueprint-shaft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -440 1980 880'%3E%3Cdefs%3E%3Cpattern id='h' width='17' height='17' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath d='M0 0V17' stroke='%23000' stroke-width='3.4'/%3E%3C/pattern%3E%3Cpattern id='k' width='13' height='13' patternUnits='userSpaceOnUse' patternTransform='rotate(-45)'%3E%3Cpath d='M0 0V13' stroke='%23000' stroke-width='3'/%3E%3C/pattern%3E%3C/defs%3E%3Cg stroke='%23000' stroke-linejoin='round'%3E%3Cpath d='M-40 74V-74V-74H250V-96H560V-128H960V-150H1250V-110H1560V-80H2000V80V80H1560V110H1250V150H960V128H560V96H250V74H-40z' fill-opacity='.1' stroke-width='5'/%3E%3Cpath d='M250 -96V96M560 -128V128M960 -150V150M1250 -110V110M1560 -80V80M1000 -150V150M1210 -150V150' stroke-width='3'/%3E%3Cpath d='M1006 -150l17 300M1023 -150l17 300M1040 -150l17 300M1057 -150l17 300M1074 -150l17 300M1091 -150l17 300M1108 -150l17 300M1125 -150l17 300M1142 -150l17 300M1159 -150l17 300M1176 -150l17 300M1193 -150l17 300' stroke-width='1.6'/%3E%3Cpath d='M620 -128V-196H700V-300H630V-352H830V-300H760V-196H840V-128zM1640 -80V-286H1712V-150H1880V-80z' fill='url(%23h)' stroke-width='5'/%3E%3Cpath d='M290 -96v-34h120v34z M290 -184v-34h120v34zM1300 -110v-34h120v34z M1300 -198v-34h120v34z' fill='url(%23h)' stroke-width='4'/%3E%3Cpath d='M226 -130H290V-218H410V-262H470V-330H200V-176H226zM1236 -232H1420V-144H1480V-330H1236z' fill='url(%23k)' stroke-width='5'/%3E%3Cpath d='M320 -157a30 30 0 1 0 60 0a30 30 0 1 0 -60 0zM1330 -171a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z' fill-opacity='.1' stroke-width='4'/%3E%3Cpath d='M640 -128v-26h180v26M1640 -230h-24v-34h24M1712 -230h40v-34h-40' fill-opacity='.1' stroke-width='3'/%3E%3Cg transform='scale(1 -1)'%3E%3Cpath d='M620 -128V-196H700V-300H630V-352H830V-300H760V-196H840V-128zM1640 -80V-286H1712V-150H1880V-80z' fill='url(%23h)' stroke-width='5'/%3E%3Cpath d='M290 -96v-34h120v34z M290 -184v-34h120v34zM1300 -110v-34h120v34z M1300 -198v-34h120v34z' fill='url(%23h)' stroke-width='4'/%3E%3Cpath d='M226 -130H290V-218H410V-262H470V-330H200V-176H226zM1236 -232H1420V-144H1480V-330H1236z' fill='url(%23k)' stroke-width='5'/%3E%3Cpath d='M320 -157a30 30 0 1 0 60 0a30 30 0 1 0 -60 0zM1330 -171a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z' fill-opacity='.1' stroke-width='4'/%3E%3Cpath d='M640 -128v-26h180v26M1640 -230h-24v-34h24M1712 -230h40v-34h-40' fill-opacity='.1' stroke-width='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-  --blueprint-shaft-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -440 1980 880'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath stroke-dasharray='46 9 9 9' d='M-60 0H1920M350 -130V-230M1360 -130V-240M1600 -247H1780'/%3E%3Cpath d='M200 -404H470M470 -404H620M620 -404H840M840 -404H1236M1236 -404H1480M200 -424V-342M470 -424V-342M620 -424V-210M840 -424V-210M1236 -424V-342M1480 -424V-342'/%3E%3C/g%3E%3Cpath d='M200 -404L222 -400L222 -408zM470 -404L448 -408L448 -400zM470 -404L492 -400L492 -408zM620 -404L598 -408L598 -400zM620 -404L642 -400L642 -408zM840 -404L818 -408L818 -400zM840 -404L862 -400L862 -408zM1236 -404L1214 -408L1214 -400zM1236 -404L1258 -400L1258 -408zM1480 -404L1458 -408L1458 -400z'/%3E%3C/svg%3E");
-
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: var(--blueprint-sheet);
-}
-
-.blueprint-theme .slide-background[data-slide-background="grid"] {
-  background-image:
-    linear-gradient(
-      to right,
-      var(--slide-grid-color) var(--slide-hairline, 1px),
-      transparent 0
-    ),
-    linear-gradient(
-      to bottom,
-      var(--slide-grid-color) var(--slide-hairline, 1px),
-      transparent 0
-    );
-  background-size: var(--slide-grid-size) var(--slide-grid-size);
-}
-
-.blueprint-theme[data-slide-background="spotlight"] {
-  --blueprint-sheet: var(--card);
-}
-
-/* --blueprint-at-x and --blueprint-at-y are the center of the gear set on the
- * canvas, and --blueprint-zoom is its scale. */
-
-.blueprint-theme:is(
-    [data-slide-role="hero"],
-    :not([data-slide-role]):has([data-slide-hero]),
-    [data-slide-role="breaker"],
-    [data-slide-role="closing"],
-    [data-slide-art="full"]:has([data-slide-quote])
-  ):not([data-slide-art="off"])
-  .slide-background::before,
-.blueprint-theme:is(
-    [data-slide-role="hero"],
-    :not([data-slide-role]):has([data-slide-hero]),
-    [data-slide-role="breaker"],
-    [data-slide-role="closing"],
-    [data-slide-art="full"]:has([data-slide-quote])
-  ):not([data-slide-art="off"])
-  .slide-background::after {
-  position: absolute;
-  inset-block-start: var(--blueprint-at-y);
-  inset-inline-start: var(--blueprint-at-x);
-  inline-size: calc(1520px * var(--blueprint-zoom));
-  block-size: calc(1520px * var(--blueprint-zoom));
-  content: "";
-  background-color: var(--blueprint-ink);
-  mask: var(--blueprint-gear) center / 100% 100% no-repeat;
-  transform: translate(-50%, -50%) rotate(var(--blueprint-turn, 0deg));
-}
-
-.blueprint-theme:is(
-    [data-slide-role="hero"],
-    :not([data-slide-role]):has([data-slide-hero]),
-    [data-slide-role="breaker"],
-    [data-slide-role="closing"],
-    [data-slide-art="full"]:has([data-slide-quote])
-  ):not([data-slide-art="off"])
-  .slide-background::after {
-  inline-size: calc(3000px * var(--blueprint-zoom));
-  block-size: calc(3000px * var(--blueprint-zoom));
-  background-color: var(--blueprint-line);
-  mask-image: var(--blueprint-gear-lines);
-}
-
-.blueprint-theme:is(
-  [data-slide-role="hero"],
-  :not([data-slide-role]):has([data-slide-hero])
-) {
-  --blueprint-at-x: 1850px;
-  --blueprint-at-y: 560px;
-  --blueprint-zoom: 1.15;
-  --blueprint-turn: 30deg;
-}
-
-.blueprint-theme[data-slide-role="breaker"] {
-  --blueprint-at-x: -350px;
-  --blueprint-at-y: 540px;
-  --blueprint-zoom: 1.5;
-  --blueprint-turn: 180deg;
-}
-
-.blueprint-theme:has([data-slide-quote]) {
-  --blueprint-at-x: 2230px;
-  --blueprint-at-y: 770px;
-  --blueprint-zoom: 1;
-}
-
-.blueprint-theme[data-slide-role="closing"] {
-  --blueprint-at-x: 1310px;
-  --blueprint-at-y: 1830px;
-  --blueprint-zoom: 1.6;
-  --blueprint-turn: 90deg;
-}
-
-.blueprint-theme:has([data-slide-statement]):not([data-slide-art="off"])
-  .slide-background::before,
-.blueprint-theme:has([data-slide-statement]):not([data-slide-art="off"])
-  .slide-background::after {
-  position: absolute;
-  inset-block-end: -29rem;
-  inset-inline-end: 0;
-  inline-size: 1980px;
-  block-size: 880px;
-  content: "";
-  background-color: var(--blueprint-ink);
-  mask: var(--blueprint-shaft) center / 100% 100% no-repeat;
-}
-
-.blueprint-theme:has([data-slide-statement]):not([data-slide-art="off"])
-  .slide-background::after {
-  background-color: var(--blueprint-line);
-  mask-image: var(--blueprint-shaft-lines);
-}
-
-/* With less art the drawing keeps to an edge and the title takes the sheet. */
-
-.blueprint-theme[data-slide-art="quiet"]:is(
-  [data-slide-role="hero"],
-  :not([data-slide-role]):has([data-slide-hero])
-) {
-  --blueprint-at-x: 2200px;
-  --blueprint-at-y: 770px;
-  --blueprint-zoom: 0.95;
-  --blueprint-turn: 0deg;
-}
-
-.blueprint-theme[data-slide-art="quiet"][data-slide-role="breaker"] {
-  --blueprint-at-x: -540px;
-  --blueprint-zoom: 1;
-}
-
-.blueprint-theme[data-slide-art="quiet"][data-slide-role="closing"] {
-  --blueprint-at-y: 2090px;
-}
-
-.blueprint-theme[data-slide-art="quiet"]:has([data-slide-statement])
-  .slide-background::before,
-.blueprint-theme[data-slide-art="quiet"]:has([data-slide-statement])
-  .slide-background::after {
-  inset-block-end: 3.5rem;
-  inline-size: 990px;
-  block-size: 440px;
-}
-
-/* Role layouts. The titles sit in the open part of the drawing. */
-
-.blueprint-theme [data-slide-hero] {
-  align-items: flex-start;
-  justify-content: flex-end;
-  text-align: start;
-}
-
-.blueprint-theme :is([data-slide-hero], [data-slide-breaker]) {
-  --slide-title-size: 10rem;
-}
-
-.blueprint-theme
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title] {
-  max-inline-size: none;
-  text-wrap: balance;
-}
-
-.blueprint-theme[data-slide-art="full"]
-  :is([data-slide-hero], [data-slide-breaker]) {
-  --slide-title-size: 8.75rem;
-}
-
-.blueprint-theme[data-slide-art="full"]:is(
-    [data-slide-role="hero"],
-    :not([data-slide-role]):has([data-slide-hero])
-  )
-  [data-slide-hero]
-  [data-slide-title] {
-  max-inline-size: 62rem;
-}
-
-.blueprint-theme[data-slide-art="full"]:is(
-    [data-slide-role="hero"],
-    :not([data-slide-role]):has([data-slide-hero])
-  )
-  [data-slide-hero]
-  [data-slide-lead] {
-  max-inline-size: 50rem;
-}
-
-.blueprint-theme[data-slide-art="quiet"] [data-slide-hero] [data-slide-title] {
-  max-inline-size: 80rem;
-  font-size: 9.5rem;
-}
-
-/* A halo in the color of the sheet, so type that meets a line breaks it. */
-
-.blueprint-theme[data-slide-role]:not([data-slide-art="off"])
-  :is([data-slide-title], [data-slide-lead], [data-slide-statement-text]) {
-  -webkit-text-stroke: 0.14em var(--blueprint-sheet);
-  paint-order: stroke fill;
-}
-
-.blueprint-theme [data-slide-hero-meta] {
-  gap: 0;
-  background-color: var(--blueprint-sheet);
-  border: var(--blueprint-thin) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-hero-copy] + [data-slide-hero-meta] {
-  align-self: flex-start;
-}
-
-.blueprint-theme [data-slide-hero-meta] > * {
-  padding: 1rem 1.75rem;
-}
-
-.blueprint-theme [data-slide-hero-meta] > * + * {
-  border-inline-start: var(--blueprint-thin) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-breaker] {
-  align-items: flex-start;
-  text-align: start;
-}
-
-.blueprint-theme[data-slide-art="quiet"][data-slide-role="breaker"]
-  [data-slide-breaker] {
-  padding-inline-start: 20rem;
-}
-
-.blueprint-theme[data-slide-art="full"][data-slide-role="breaker"]
-  [data-slide-breaker] {
-  padding-inline-start: 50rem;
-}
-
-.blueprint-theme[data-slide-role="closing"]:not([data-slide-art="off"])
-  [data-slide-breaker] {
-  justify-content: flex-start;
-  padding-block-start: 2rem;
-}
-
-.blueprint-theme[data-slide-role="closing"]:not([data-slide-art="off"])
-  [data-slide-lead] {
-  max-inline-size: 50rem;
-}
-
-.blueprint-theme [data-slide-statement-text] {
-  max-inline-size: none;
-  font-size: 10.5rem;
-}
-
-.blueprint-theme:not([data-slide-art="off"]) [data-slide-statement] {
-  justify-content: flex-start;
-  padding-block-start: 2rem;
-}
-
-.blueprint-theme:not([data-slide-art="off"]) [data-slide-statement-text] {
-  font-size: 8.75rem;
-}
-
-.blueprint-theme [data-slide-quote-text] {
-  max-inline-size: none;
-  font-size: 6.75rem;
-  line-height: 1.04;
-}
-
-.blueprint-theme[data-slide-art="full"] [data-slide-quote] > * {
-  max-inline-size: 78rem;
-}
-
-.blueprint-theme[data-slide-art="full"] [data-slide-quote-text] {
-  font-size: 5.75rem;
-}
-
-/* Content slides. */
-
-.blueprint-theme [data-slide-content-body] > * {
-  block-size: 100%;
-}
-
-.blueprint-theme
-  :is([data-slide-intro], [data-slide-prose])
-  [data-slide-title] {
-  max-inline-size: none;
-}
-
-/* A dimension line with an arrowhead at each end. */
-
-.blueprint-theme [data-stat-item]::after,
-.blueprint-theme [data-slide-column]::before,
-.blueprint-theme [data-slide-media-caption]::before,
-.blueprint-theme [data-slide-prose-body]::before,
-.blueprint-theme [data-slide-quote-attribution],
-.blueprint-theme[data-slide-art="off"]
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title]::before {
-  background:
-    conic-gradient(
-      from 78deg at 0 50%,
-      var(--blueprint-line) 24deg,
-      transparent 0
-    )
-    0 0 / 2rem 1.25rem no-repeat,
-    conic-gradient(
-      from 258deg at 100% 50%,
-      var(--blueprint-line) 24deg,
-      transparent 0
-    )
-    100% 0 / 2rem 1.25rem no-repeat,
-    linear-gradient(var(--blueprint-line), var(--blueprint-line)) 0
-    calc(0.625rem - var(--blueprint-thin) / 2) / 100% var(--blueprint-thin)
-    no-repeat;
-}
-
-.blueprint-theme [data-stat-item]::after,
-.blueprint-theme [data-slide-column]::before,
-.blueprint-theme [data-slide-media-caption]::before,
-.blueprint-theme [data-slide-prose-body]::before,
-.blueprint-theme[data-slide-art="off"]
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title]::before {
-  display: block;
-  flex: none;
-  block-size: 1.25rem;
-  content: "";
-}
-
-.blueprint-theme[data-slide-art="off"]
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title]::before {
-  margin-block-end: 3rem;
-}
-
-.blueprint-theme[data-slide-art="off"]
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title] {
-  inline-size: 100%;
-}
-
-.blueprint-theme [data-slide-quote-attribution] {
-  padding-block-start: 3rem;
-  border-block-start: 0;
-}
-
-/* The figures are the spans of a part: an extension line up each side, the
- * dimension between them, and the part itself underneath, cut and hatched. */
-
-.blueprint-theme [data-stat-grid] {
-  grid-template-rows: auto auto auto minmax(6.5rem, 1fr);
-  row-gap: 1.5rem;
-  column-gap: 0;
-  align-content: stretch;
-}
-
-.blueprint-theme [data-stat-grid]::after {
-  grid-row: 4;
-  grid-column: 1 / -1;
-  margin-block-start: -1.5rem;
-  content: "";
-  background-color: var(--slide-surface-muted);
-  border-block: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-.blueprint-theme[data-slide-art="full"] [data-stat-grid]::after {
-  background: repeating-linear-gradient(
-    135deg,
-    transparent 0,
-    var(--blueprint-ink) 1px 2px,
-    transparent 3px 1.375rem
-  );
-}
-
-/* The rows are shared, so the figures line up whatever their captions run to. */
-
-.blueprint-theme [data-stat-item] {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-row: span 3;
-  place-content: stretch;
-  padding: 0 0 2.5rem;
-  border-block-start: 0;
-  border-inline-start: var(--blueprint-thin) solid var(--blueprint-line);
-}
-
-.blueprint-theme [data-stat-item]:last-child {
-  border-inline-end: var(--blueprint-thin) solid var(--blueprint-line);
-}
-
-.blueprint-theme [data-stat-item] > * {
-  padding-inline: 1.5rem;
-  margin: 0;
-}
-
-.blueprint-theme [data-stat-item]::after {
-  grid-row: 1;
-  margin-block-start: 1.5rem;
-}
-
-.blueprint-theme [data-stat-value] {
-  grid-row: 2;
-}
-
-.blueprint-theme [data-stat-caption] {
-  grid-row: 3;
-  max-inline-size: none;
-  font-size: 2.5rem;
-  line-height: 1.2;
-}
-
-.blueprint-theme [data-stat-value] {
-  letter-spacing: -0.04em;
-}
-
-.blueprint-theme [data-stat-unit] {
-  letter-spacing: -0.01em;
-}
-
-/* A unit that does not fit beside its figure drops under it. */
-
-.blueprint-theme [data-stat-value] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.08em;
-  align-content: flex-start;
-  align-items: baseline;
-}
-
-.blueprint-theme [data-stat-unit] {
-  margin: 0;
-}
-
-.blueprint-theme [data-stat-meter] {
-  flex: 0 0 100%;
-}
-
-.blueprint-theme [data-stat-grid]:has(> :nth-child(2):last-child) {
-  --slide-figure-size: 21rem;
-  --slide-figure-unit-size: 6rem;
-}
-
-.blueprint-theme [data-stat-grid]:has(> :nth-child(4)) {
-  --slide-figure-size: 10rem;
-  --slide-figure-unit-size: 3rem;
-}
-
-/* Cards are one part cut through, each piece hatched against its neighbor. */
-
-.blueprint-theme [data-slide-grid] {
-  gap: 0;
-  padding: 0 var(--blueprint-heavy) var(--blueprint-heavy) 0;
-}
-
-.blueprint-theme [data-slide-card] {
-  gap: 1.25rem;
-  padding: 2.5rem 2.5rem 0;
-  margin: 0 calc(var(--blueprint-heavy) * -1) calc(var(--blueprint-heavy) * -1)
-    0;
-  color: var(--foreground);
-  background-color: transparent;
-  border: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-/* The cards of one row share their rows, so the cut faces line up under the
- * longest copy. */
-
-.blueprint-theme[data-slide-art="full"]
-  [data-slide-grid]:not(
-    :has(> :nth-child(4)),
-    [style*="repeat(2"]:has(> :nth-child(3))
-  ) {
-  grid-template-rows: auto auto minmax(1rem, 1fr) minmax(1.5rem, 1fr);
-
-  & > [data-slide-card] {
-    display: grid;
-    grid-template-rows: subgrid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-row: span 4;
-    row-gap: 0;
+    [data-stat-value] {
+      font-family: var(--slide-font-heading);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    [data-slide-title],
+    [data-slide-statement-text] {
+      line-height: 0.98;
+    }
+
+    /* The drawing. One planetary gear set in plan, and its shaft in section. Each
+     * is two masks: the object line in ink, and the center lines, pitch circles,
+     * and dimensions in the accent. Role slides place them at different scales, and
+     * the line weights hold because the strokes do not scale. */
+
+    .slide-background {
+      --blueprint-gear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-760 -760 1520 1520'%3E%3Cstyle%3E*%7Bvector-effect:non-scaling-stroke%7D%3C/style%3E%3Cdefs%3E%3Cpattern id='h' width='17' height='17' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath d='M0 0V17' stroke='%23000' stroke-width='3.4'/%3E%3C/pattern%3E%3Cpattern id='k' width='13' height='13' patternUnits='userSpaceOnUse' patternTransform='rotate(-45)'%3E%3Cpath d='M0 0V13' stroke='%23000' stroke-width='3'/%3E%3C/pattern%3E%3CclipPath id='c'%3E%3Cpath clip-rule='evenodd' d='M-744 0a744 744 0 1 0 1488 0a744 744 0 1 0 -1488 0zM583 6l11 3 10 4 11 5 11 5-1 20-12 4-11 3-11 3-11 2-1 11 10 5 11 5 10 6 10 6-3 20-12 3-11 2-12 2-11 1-2 11 10 5 9 6 10 7 9 8-5 18-12 2-11 1-12 1-11 0-3 10 9 7 9 7 8 8 9 8-7 18-12 1-12 0-11-1-11-1-5 10 9 8 8 8 8 8 7 9-9 18-12-1-11-1-12-2-11-2-5 9 8 8 7 9 7 10 6 10-10 16-12-2-12-2-11-3-10-4-7 9 7 9 6 10 6 10 6 10-13 16-11-4-11-3-11-4-10-5-8 8 6 10 5 10 5 11 5 11-14 14-11-5-11-5-10-5-10-6-8 8 5 10 4 11 3 11 4 11-16 13-10-6-10-6-10-6-9-7-9 7 4 10 3 11 2 12 2 12-16 10-10-6-10-7-9-7-8-8-9 5 2 11 2 12 1 11 1 12-18 9-9-7-8-8-8-8-8-9-10 5 1 11 1 11 0 12-1 12-18 7-8-9-8-8-7-9-7-9-10 3 0 11-1 12-1 11-2 12-18 5-8-9-7-10-6-9-5-10-11 2-1 11-2 12-2 11-3 12-20 3-6-10-6-10-5-11-5-10-11 1-2 11-3 11-3 11-4 12-20 1-5-11-5-11-4-10-3-11-12 0-3 11-4 10-5 11-5 11-20-1-4-12-3-11-3-11-2-11-11-1-5 10-5 11-6 10-6 10-20-3-3-12-2-11-2-12-1-11-11-2-5 10-6 9-7 10-8 9-18-5-2-12-1-11-1-12 0-11-10-3-7 9-7 9-8 8-8 9-18-7-1-12 0-12 1-11 1-11-10-5-8 9-8 8-8 8-9 7-18-9 1-12 1-11 2-12 2-11-9-5-8 8-9 7-10 7-10 6-16-10 2-12 2-12 3-11 4-10-9-7-9 7-10 6-10 6-10 6-16-13 4-11 3-11 4-11 5-10-8-8-10 6-10 5-11 5-11 5-14-14 5-11 5-11 5-10 6-10-8-8-10 5-11 4-11 3-11 4-13-16 6-10 6-10 6-10 7-9-7-9-10 4-11 3-12 2-12 2-10-16 6-10 7-10 7-9 8-8-5-9-11 2-12 2-11 1-12 1-9-18 7-9 8-8 8-8 9-8-5-10-11 1-11 1-12 0-12-1-7-18 9-8 8-8 9-7 9-7-3-10-11 0-12-1-11-1-12-2-5-18 9-8 10-7 9-6 10-5-2-11-11-1-12-2-11-2-12-3-3-20 10-6 10-6 11-5 10-5-1-11-11-2-11-3-11-3-12-4-1-20 11-5 11-5 10-4 11-3 0-12-11-3-10-4-11-5-11-5 1-20 12-4 11-3 11-3 11-2 1-11-10-5-11-5-10-6-10-6 3-20 12-3 11-2 12-2 11-1 2-11-10-5-9-6-10-7-9-8 5-18 12-2 11-1 12-1 11 0 3-10-9-7-9-7-8-8-9-8 7-18 12-1 12 0 11 1 11 1 5-10-9-8-8-8-8-8-7-9 9-18 12 1 11 1 12 2 11 2 5-9-8-8-7-9-7-10-6-10 10-16 12 2 12 2 11 3 10 4 7-9-7-9-6-10-6-10-6-10 13-16 11 4 11 3 11 4 10 5 8-8-6-10-5-10-5-11-5-11 14-14 11 5 11 5 10 5 10 6 8-8-5-10-4-11-3-11-4-11 16-13 10 6 10 6 10 6 9 7 9-7-4-10-3-11-2-12-2-12 16-10 10 6 10 7 9 7 8 8 9-5-2-11-2-12-1-11-1-12 18-9 9 7 8 8 8 8 8 9 10-5-1-11-1-11 0-12 1-12 18-7 8 9 8 8 7 9 7 9 10-3 0-11 1-12 1-11 2-12 18-5 8 9 7 10 6 9 5 10 11-2 1-11 2-12 2-11 3-12 20-3 6 10 6 10 5 11 5 10 11-1 2-11 3-11 3-11 4-12 20-1 5 11 5 11 4 10 3 11 12 0 3-11 4-10 5-11 5-11 20 1 4 12 3 11 3 11 2 11 11 1 5-10 5-11 6-10 6-10 20 3 3 12 2 11 2 12 1 11 11 2 5-10 6-9 7-10 8-9 18 5 2 12 1 11 1 12 0 11 10 3 7-9 7-9 8-8 8-9 18 7 1 12 0 12-1 11-1 11 10 5 8-9 8-8 8-8 9-7 18 9-1 12-1 11-2 12-2 11 9 5 8-8 9-7 10-7 10-6 16 10-2 12-2 12-3 11-4 10 9 7 9-7 10-6 10-6 10-6 16 13-4 11-3 11-4 11-5 10 8 8 10-6 10-5 11-5 11-5 14 14-5 11-5 11-5 10-6 10 8 8 10-5 11-4 11-3 11-4 13 16-6 10-6 10-6 10-7 9 7 9 10-4 11-3 12-2 12-2 10 16-6 10-7 10-7 9-8 8 5 9 11-2 12-2 11-1 12-1 9 18-7 9-8 8-8 8-9 8 5 10 11-1 11-1 12 0 12 1 7 18-9 8-8 8-9 7-9 7 3 10 11 0 12 1 11 1 12 2 5 18-9 8-10 7-9 6-10 5 2 11 11 1 12 2 11 2 12 3 3 20-10 6-10 6-11 5-10 5 1 11 11 2 11 3 11 3 12 4 1 20-11 5-11 5-10 4-11 3zM673 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM581 345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM328 598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-17 690a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-362 598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-615 345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-707 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-615 -345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-362 -598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-17 -690a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM328 -598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM581 -345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0z'/%3E%3C/clipPath%3E%3Cg id='p'%3E%3Cg transform='translate(420)'%3E%3Cpath d='M154 10l21 8 7 4 6 4 7 5-1 7-8 2-8 2-7 1-23 0-7 19 17 15 5 6 5 6 5 7-4 6-8-1-8-1-7-2-22-7-13 16 11 20 3 7 3 7 1 8-5 4-7-3-7-3-6-5-18-14-18 10 4 23 0 7 0 8-1 8-7 2-6-5-5-6-4-6-12-20-21 4-4 23-2 7-3 7-3 7-8 0-3-7-3-7-2-7-4-23-21-4-12 20-4 6-5 6-6 5-7-2-1-8 0-8 0-7 4-23-18-10-18 14-6 5-7 3-7 3-5-4 1-8 3-7 3-7 11-20-13-16-22 7-7 2-8 1-8 1-4-6 5-7 5-6 5-6 17-15-7-19-23 0-7-1-8-2-8-2-1-7 7-5 6-4 7-4 21-8 0-20-21-8-7-4-6-4-7-5 1-7 8-2 8-2 7-1 23 0 7-19-17-15-5-6-5-6-5-7 4-6 8 1 8 1 7 2 22 7 13-16-11-20-3-7-3-7-1-8 5-4 7 3 7 3 6 5 18 14 18-10-4-23 0-7 0-8 1-8 7-2 6 5 5 6 4 6 12 20 21-4 4-23 2-7 3-7 3-7 8 0 3 7 3 7 2 7 4 23 21 4 12-20 4-6 5-6 6-5 7 2 1 8 0 8 0 7-4 23 18 10 18-14 6-5 7-3 7-3 5 4-1 8-3 7-3 7-11 20 13 16 22-7 7-2 8-1 8-1 4 6-5 7-5 6-5 6-17 15 7 19 23 0 7 1 8 2 8 2 1 7-7 5-6 4-7 4-21 8zM71 54a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-23 109a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-117 54a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-117 -55a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-23 -109a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM71 -55a23 23 0 1 0 46 0a23 23 0 1 0 -46 0zM-52 0a52 52 0 1 0 104 0a52 52 0 1 0 -104 0z' fill-rule='evenodd' fill-opacity='.1' stroke-width='5'/%3E%3Cpath d='M-146 0a146 146 0 1 0 292 0a146 146 0 1 0 -292 0zM-72 0a72 72 0 1 0 144 0a72 72 0 1 0 -144 0z' fill='none' stroke-width='2'/%3E%3Cpath d='M-52 0a52 52 0 1 0 104 0a52 52 0 1 0 -104 0zM-30 0a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z' fill-rule='evenodd' fill='url(%23k)' stroke-width='3'/%3E%3C/g%3E%3C/g%3E%3C/defs%3E%3Cg stroke='%23000'%3E%3Cpath d='M-744 0a744 744 0 1 0 1488 0a744 744 0 1 0 -1488 0zM583 6l11 3 10 4 11 5 11 5-1 20-12 4-11 3-11 3-11 2-1 11 10 5 11 5 10 6 10 6-3 20-12 3-11 2-12 2-11 1-2 11 10 5 9 6 10 7 9 8-5 18-12 2-11 1-12 1-11 0-3 10 9 7 9 7 8 8 9 8-7 18-12 1-12 0-11-1-11-1-5 10 9 8 8 8 8 8 7 9-9 18-12-1-11-1-12-2-11-2-5 9 8 8 7 9 7 10 6 10-10 16-12-2-12-2-11-3-10-4-7 9 7 9 6 10 6 10 6 10-13 16-11-4-11-3-11-4-10-5-8 8 6 10 5 10 5 11 5 11-14 14-11-5-11-5-10-5-10-6-8 8 5 10 4 11 3 11 4 11-16 13-10-6-10-6-10-6-9-7-9 7 4 10 3 11 2 12 2 12-16 10-10-6-10-7-9-7-8-8-9 5 2 11 2 12 1 11 1 12-18 9-9-7-8-8-8-8-8-9-10 5 1 11 1 11 0 12-1 12-18 7-8-9-8-8-7-9-7-9-10 3 0 11-1 12-1 11-2 12-18 5-8-9-7-10-6-9-5-10-11 2-1 11-2 12-2 11-3 12-20 3-6-10-6-10-5-11-5-10-11 1-2 11-3 11-3 11-4 12-20 1-5-11-5-11-4-10-3-11-12 0-3 11-4 10-5 11-5 11-20-1-4-12-3-11-3-11-2-11-11-1-5 10-5 11-6 10-6 10-20-3-3-12-2-11-2-12-1-11-11-2-5 10-6 9-7 10-8 9-18-5-2-12-1-11-1-12 0-11-10-3-7 9-7 9-8 8-8 9-18-7-1-12 0-12 1-11 1-11-10-5-8 9-8 8-8 8-9 7-18-9 1-12 1-11 2-12 2-11-9-5-8 8-9 7-10 7-10 6-16-10 2-12 2-12 3-11 4-10-9-7-9 7-10 6-10 6-10 6-16-13 4-11 3-11 4-11 5-10-8-8-10 6-10 5-11 5-11 5-14-14 5-11 5-11 5-10 6-10-8-8-10 5-11 4-11 3-11 4-13-16 6-10 6-10 6-10 7-9-7-9-10 4-11 3-12 2-12 2-10-16 6-10 7-10 7-9 8-8-5-9-11 2-12 2-11 1-12 1-9-18 7-9 8-8 8-8 9-8-5-10-11 1-11 1-12 0-12-1-7-18 9-8 8-8 9-7 9-7-3-10-11 0-12-1-11-1-12-2-5-18 9-8 10-7 9-6 10-5-2-11-11-1-12-2-11-2-12-3-3-20 10-6 10-6 11-5 10-5-1-11-11-2-11-3-11-3-12-4-1-20 11-5 11-5 10-4 11-3 0-12-11-3-10-4-11-5-11-5 1-20 12-4 11-3 11-3 11-2 1-11-10-5-11-5-10-6-10-6 3-20 12-3 11-2 12-2 11-1 2-11-10-5-9-6-10-7-9-8 5-18 12-2 11-1 12-1 11 0 3-10-9-7-9-7-8-8-9-8 7-18 12-1 12 0 11 1 11 1 5-10-9-8-8-8-8-8-7-9 9-18 12 1 11 1 12 2 11 2 5-9-8-8-7-9-7-10-6-10 10-16 12 2 12 2 11 3 10 4 7-9-7-9-6-10-6-10-6-10 13-16 11 4 11 3 11 4 10 5 8-8-6-10-5-10-5-11-5-11 14-14 11 5 11 5 10 5 10 6 8-8-5-10-4-11-3-11-4-11 16-13 10 6 10 6 10 6 9 7 9-7-4-10-3-11-2-12-2-12 16-10 10 6 10 7 9 7 8 8 9-5-2-11-2-12-1-11-1-12 18-9 9 7 8 8 8 8 8 9 10-5-1-11-1-11 0-12 1-12 18-7 8 9 8 8 7 9 7 9 10-3 0-11 1-12 1-11 2-12 18-5 8 9 7 10 6 9 5 10 11-2 1-11 2-12 2-11 3-12 20-3 6 10 6 10 5 11 5 10 11-1 2-11 3-11 3-11 4-12 20-1 5 11 5 11 4 10 3 11 12 0 3-11 4-10 5-11 5-11 20 1 4 12 3 11 3 11 2 11 11 1 5-10 5-11 6-10 6-10 20 3 3 12 2 11 2 12 1 11 11 2 5-10 6-9 7-10 8-9 18 5 2 12 1 11 1 12 0 11 10 3 7-9 7-9 8-8 8-9 18 7 1 12 0 12-1 11-1 11 10 5 8-9 8-8 8-8 9-7 18 9-1 12-1 11-2 12-2 11 9 5 8-8 9-7 10-7 10-6 16 10-2 12-2 12-3 11-4 10 9 7 9-7 10-6 10-6 10-6 16 13-4 11-3 11-4 11-5 10 8 8 10-6 10-5 11-5 11-5 14 14-5 11-5 11-5 10-6 10 8 8 10-5 11-4 11-3 11-4 13 16-6 10-6 10-6 10-7 9 7 9 10-4 11-3 12-2 12-2 10 16-6 10-7 10-7 9-8 8 5 9 11-2 12-2 11-1 12-1 9 18-7 9-8 8-8 8-9 8 5 10 11-1 11-1 12 0 12 1 7 18-9 8-8 8-9 7-9 7 3 10 11 0 12 1 11 1 12 2 5 18-9 8-10 7-9 6-10 5 2 11 11 1 12 2 11 2 12 3 3 20-10 6-10 6-11 5-10 5 1 11 11 2 11 3 11 3 12 4 1 20-11 5-11 5-10 4-11 3zM673 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM581 345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM328 598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-17 690a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-362 598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-615 345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-707 0a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-615 -345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-362 -598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM-17 -690a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM328 -598a17 17 0 1 0 34 0a17 17 0 1 0 -34 0zM581 -345a17 17 0 1 0 34 0a17 17 0 1 0 -34 0z' fill-rule='evenodd' fill-opacity='.1' stroke-width='5'/%3E%3Cpath d='M0 0L-636 636L-1300 0L-636 -636z' fill='url(%23h)' stroke='none' clip-path='url(%23c)'/%3E%3Cpath d='M-442 442L-526 526M-442 -442L-526 -526' stroke-width='5'/%3E%3Cpath d='M-718 0a718 718 0 1 0 1436 0a718 718 0 1 0 -1436 0zM-655 0a655 655 0 1 0 1310 0a655 655 0 1 0 -1310 0z' fill='none' stroke-width='2'/%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(180)'/%3E%3Cuse href='%23p' transform='rotate(300)'/%3E%3Cpath d='M213 -17l20 4 8 2 8 3 8 4 0 8-8 4-8 3-8 2-20 4-3 22 18 9 8 4 7 5 6 6-2 7-8 2-9 1-8 0-20-2-9 21 15 13 6 6 6 7 5 7-4 7-9-1-9-1-8-2-19-7-13 18 11 17 4 7 4 8 3 8-6 6-8-3-8-4-7-4-17-11-18 13 7 19 2 8 1 9 1 9-7 4-7-5-7-6-6-6-13-15-21 9 2 20 0 8-1 9-2 8-7 2-6-6-5-7-4-8-9-18-22 3-4 20-2 8-3 8-4 8-8 0-4-8-3-8-2-8-4-20-22-3-9 18-4 8-5 7-6 6-7-2-2-8-1-9 0-8 2-20-21-9-13 15-6 6-7 6-7 5-7-4 1-9 1-9 2-8 7-19-18-13-17 11-7 4-8 4-8 3-6-6 3-8 4-8 4-7 11-17-13-18-19 7-8 2-9 1-9 1-4-7 5-7 6-7 6-6 15-13-9-21-20 2-8 0-9-1-8-2-2-7 6-6 7-5 8-4 18-9-3-22-20-4-8-2-8-3-8-4 0-8 8-4 8-3 8-2 20-4 3-22-18-9-8-4-7-5-6-6 2-7 8-2 9-1 8 0 20 2 9-21-15-13-6-6-6-7-5-7 4-7 9 1 9 1 8 2 19 7 13-18-11-17-4-7-4-8-3-8 6-6 8 3 8 4 7 4 17 11 18-13-7-19-2-8-1-9-1-9 7-4 7 5 7 6 6 6 13 15 21-9-2-20 0-8 1-9 2-8 7-2 6 6 5 7 4 8 9 18 22-3 4-20 2-8 3-8 4-8 8 0 4 8 3 8 2 8 4 20 22 3 9-18 4-8 5-7 6-6 7 2 2 8 1 9 0 8-2 20 21 9 13-15 6-6 7-6 7-5 7 4-1 9-1 9-2 8-7 19 18 13 17-11 7-4 8-4 8-3 6 6-3 8-4 8-4 7-11 17 13 18 19-7 8-2 9-1 9-1 4 7-5 7-6 7-6 6-15 13 9 21 20-2 8 0 9 1 8 2 2 7-6 6-7 5-8 4-18 9zM122 61a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM35 148a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-87 148a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-174 61a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-174 -61a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-87 -148a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM35 -148a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM122 -61a26 26 0 1 0 52 0a26 26 0 1 0 -52 0zM-62 0a62 62 0 1 0 124 0a62 62 0 1 0 -124 0z' fill-rule='evenodd' fill-opacity='.1' stroke-width='5'/%3E%3Cpath d='M-206 0a206 206 0 1 0 412 0a206 206 0 1 0 -412 0zM-114 0a114 114 0 1 0 228 0a114 114 0 1 0 -228 0z' fill='none' stroke-width='2'/%3E%3Cpath d='M-62 -14H-82V14H-62' fill='none' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E");
+      --blueprint-gear-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1500 -1500 3000 3000'%3E%3Cstyle%3E*%7Bvector-effect:non-scaling-stroke%7D%3C/style%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath stroke-dasharray='46 9 9 9' d='M-830 0H1500M0 -1500V1500M0 0L750 1299M0 0L750 -1299'/%3E%3Cpath stroke-dasharray='30 8 6 8' d='M-600 0a600 600 0 1 0 1200 0a600 600 0 1 0 -1200 0zM-240 0a240 240 0 1 0 480 0a240 240 0 1 0 -480 0zM-420 0a420 420 0 1 0 840 0a420 420 0 1 0 -840 0zM-690 0a690 690 0 1 0 1380 0a690 690 0 1 0 -1380 0zM-600 0a180 180 0 1 0 360 0a180 180 0 1 0 -360 0zM30 364a180 180 0 1 0 360 0a180 180 0 1 0 -360 0zM30 -364a180 180 0 1 0 360 0a180 180 0 1 0 -360 0z'/%3E%3Cpath d='M-380 -658L-415 -719'/%3E%3Cpath d='M-800 0A800 800 0 0 1 -400 -693'/%3E%3C/g%3E%3Cpath d='M-800 0L-796 -20L-803 -20zM-400 -693L-419 -685L-415 -680z'/%3E%3C/svg%3E");
+      --blueprint-shaft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -440 1980 880'%3E%3Cdefs%3E%3Cpattern id='h' width='17' height='17' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Cpath d='M0 0V17' stroke='%23000' stroke-width='3.4'/%3E%3C/pattern%3E%3Cpattern id='k' width='13' height='13' patternUnits='userSpaceOnUse' patternTransform='rotate(-45)'%3E%3Cpath d='M0 0V13' stroke='%23000' stroke-width='3'/%3E%3C/pattern%3E%3C/defs%3E%3Cg stroke='%23000' stroke-linejoin='round'%3E%3Cpath d='M-40 74V-74V-74H250V-96H560V-128H960V-150H1250V-110H1560V-80H2000V80V80H1560V110H1250V150H960V128H560V96H250V74H-40z' fill-opacity='.1' stroke-width='5'/%3E%3Cpath d='M250 -96V96M560 -128V128M960 -150V150M1250 -110V110M1560 -80V80M1000 -150V150M1210 -150V150' stroke-width='3'/%3E%3Cpath d='M1006 -150l17 300M1023 -150l17 300M1040 -150l17 300M1057 -150l17 300M1074 -150l17 300M1091 -150l17 300M1108 -150l17 300M1125 -150l17 300M1142 -150l17 300M1159 -150l17 300M1176 -150l17 300M1193 -150l17 300' stroke-width='1.6'/%3E%3Cpath d='M620 -128V-196H700V-300H630V-352H830V-300H760V-196H840V-128zM1640 -80V-286H1712V-150H1880V-80z' fill='url(%23h)' stroke-width='5'/%3E%3Cpath d='M290 -96v-34h120v34z M290 -184v-34h120v34zM1300 -110v-34h120v34z M1300 -198v-34h120v34z' fill='url(%23h)' stroke-width='4'/%3E%3Cpath d='M226 -130H290V-218H410V-262H470V-330H200V-176H226zM1236 -232H1420V-144H1480V-330H1236z' fill='url(%23k)' stroke-width='5'/%3E%3Cpath d='M320 -157a30 30 0 1 0 60 0a30 30 0 1 0 -60 0zM1330 -171a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z' fill-opacity='.1' stroke-width='4'/%3E%3Cpath d='M640 -128v-26h180v26M1640 -230h-24v-34h24M1712 -230h40v-34h-40' fill-opacity='.1' stroke-width='3'/%3E%3Cg transform='scale(1 -1)'%3E%3Cpath d='M620 -128V-196H700V-300H630V-352H830V-300H760V-196H840V-128zM1640 -80V-286H1712V-150H1880V-80z' fill='url(%23h)' stroke-width='5'/%3E%3Cpath d='M290 -96v-34h120v34z M290 -184v-34h120v34zM1300 -110v-34h120v34z M1300 -198v-34h120v34z' fill='url(%23h)' stroke-width='4'/%3E%3Cpath d='M226 -130H290V-218H410V-262H470V-330H200V-176H226zM1236 -232H1420V-144H1480V-330H1236z' fill='url(%23k)' stroke-width='5'/%3E%3Cpath d='M320 -157a30 30 0 1 0 60 0a30 30 0 1 0 -60 0zM1330 -171a30 30 0 1 0 60 0a30 30 0 1 0 -60 0z' fill-opacity='.1' stroke-width='4'/%3E%3Cpath d='M640 -128v-26h180v26M1640 -230h-24v-34h24M1712 -230h40v-34h-40' fill-opacity='.1' stroke-width='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      --blueprint-shaft-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-60 -440 1980 880'%3E%3Cg fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath stroke-dasharray='46 9 9 9' d='M-60 0H1920M350 -130V-230M1360 -130V-240M1600 -247H1780'/%3E%3Cpath d='M200 -404H470M470 -404H620M620 -404H840M840 -404H1236M1236 -404H1480M200 -424V-342M470 -424V-342M620 -424V-210M840 -424V-210M1236 -424V-342M1480 -424V-342'/%3E%3C/g%3E%3Cpath d='M200 -404L222 -400L222 -408zM470 -404L448 -408L448 -400zM470 -404L492 -400L492 -408zM620 -404L598 -408L598 -400zM620 -404L642 -400L642 -408zM840 -404L818 -408L818 -400zM840 -404L862 -400L862 -408zM1236 -404L1214 -408L1214 -400zM1236 -404L1258 -400L1258 -408zM1480 -404L1458 -408L1458 -400z'/%3E%3C/svg%3E");
+      background-color: var(--blueprint-sheet);
+    }
+
+    &[data-slide-background="spotlight"] {
+      --blueprint-sheet: var(--card);
+    }
+
+    /* --blueprint-at-x and --blueprint-at-y are the center of the gear set on the
+     * canvas, and --blueprint-zoom is its scale. */
+
+    &:is(
+        [data-slide-role="hero"],
+        :not([data-slide-role]):has([data-slide-hero]),
+        [data-slide-role="breaker"],
+        [data-slide-role="closing"],
+        [data-slide-art="full"]:has([data-slide-quote])
+      ):not([data-slide-art="off"])
+      .slide-background::before,
+    &:is(
+        [data-slide-role="hero"],
+        :not([data-slide-role]):has([data-slide-hero]),
+        [data-slide-role="breaker"],
+        [data-slide-role="closing"],
+        [data-slide-art="full"]:has([data-slide-quote])
+      ):not([data-slide-art="off"])
+      .slide-background::after {
+      position: absolute;
+      inset-block-start: var(--blueprint-at-y);
+      inset-inline-start: var(--blueprint-at-x);
+      inline-size: calc(1520px * var(--blueprint-zoom));
+      block-size: calc(1520px * var(--blueprint-zoom));
+      content: "";
+      background-color: var(--blueprint-ink);
+      mask: var(--blueprint-gear) center / 100% 100% no-repeat;
+      transform: translate(-50%, -50%) rotate(var(--blueprint-turn, 0deg));
+    }
+
+    &:is(
+        [data-slide-role="hero"],
+        :not([data-slide-role]):has([data-slide-hero]),
+        [data-slide-role="breaker"],
+        [data-slide-role="closing"],
+        [data-slide-art="full"]:has([data-slide-quote])
+      ):not([data-slide-art="off"])
+      .slide-background::after {
+      inline-size: calc(3000px * var(--blueprint-zoom));
+      block-size: calc(3000px * var(--blueprint-zoom));
+      background-color: var(--blueprint-line);
+      mask-image: var(--blueprint-gear-lines);
+    }
+
+    &:is(
+      [data-slide-role="hero"],
+      :not([data-slide-role]):has([data-slide-hero])
+    ) {
+      --blueprint-at-x: 1850px;
+      --blueprint-at-y: 560px;
+      --blueprint-zoom: 1.15;
+      --blueprint-turn: 30deg;
+    }
+
+    &[data-slide-role="breaker"] {
+      --blueprint-at-x: -350px;
+      --blueprint-at-y: 540px;
+      --blueprint-zoom: 1.5;
+      --blueprint-turn: 180deg;
+    }
+
+    &:has([data-slide-quote]) {
+      --blueprint-at-x: 2230px;
+      --blueprint-at-y: 770px;
+      --blueprint-zoom: 1;
+    }
+
+    &[data-slide-role="closing"] {
+      --blueprint-at-x: 1310px;
+      --blueprint-at-y: 1830px;
+      --blueprint-zoom: 1.6;
+      --blueprint-turn: 90deg;
+    }
+
+    &:has([data-slide-statement]):not([data-slide-art="off"])
+      .slide-background::before,
+    &:has([data-slide-statement]):not([data-slide-art="off"])
+      .slide-background::after {
+      position: absolute;
+      inset-block-end: -29rem;
+      inset-inline-end: 0;
+      inline-size: 1980px;
+      block-size: 880px;
+      content: "";
+      background-color: var(--blueprint-ink);
+      mask: var(--blueprint-shaft) center / 100% 100% no-repeat;
+    }
+
+    &:has([data-slide-statement]):not([data-slide-art="off"])
+      .slide-background::after {
+      background-color: var(--blueprint-line);
+      mask-image: var(--blueprint-shaft-lines);
+    }
+
+    /* With less art the drawing keeps to an edge and the title takes the sheet. */
+
+    &[data-slide-art="quiet"]:is(
+      [data-slide-role="hero"],
+      :not([data-slide-role]):has([data-slide-hero])
+    ) {
+      --blueprint-at-x: 2200px;
+      --blueprint-at-y: 770px;
+      --blueprint-zoom: 0.95;
+      --blueprint-turn: 0deg;
+    }
+
+    &[data-slide-art="quiet"][data-slide-role="breaker"] {
+      --blueprint-at-x: -540px;
+      --blueprint-zoom: 1;
+    }
+
+    &[data-slide-art="quiet"][data-slide-role="closing"] {
+      --blueprint-at-y: 2090px;
+    }
+
+    &[data-slide-art="quiet"]:has([data-slide-statement])
+      .slide-background::before,
+    &[data-slide-art="quiet"]:has([data-slide-statement])
+      .slide-background::after {
+      inset-block-end: 3.5rem;
+      inline-size: 990px;
+      block-size: 440px;
+    }
+
+    /* Role layouts. The titles sit in the open part of the drawing. */
+
+    [data-slide-hero] {
+      align-items: flex-start;
+      justify-content: flex-end;
+      text-align: start;
+    }
+
+    [data-slide-hero],
+    [data-slide-breaker] {
+      --slide-title-size: 10rem;
+    }
+
+    [data-slide-hero] [data-slide-title],
+    [data-slide-breaker] [data-slide-title] {
+      max-inline-size: none;
+    }
+
+    &[data-slide-art="full"] :is([data-slide-hero], [data-slide-breaker]) {
+      --slide-title-size: 8.75rem;
+    }
+
+    &[data-slide-art="full"]:is(
+        [data-slide-role="hero"],
+        :not([data-slide-role]):has([data-slide-hero])
+      )
+      [data-slide-hero]
+      [data-slide-title] {
+      max-inline-size: 62rem;
+    }
+
+    &[data-slide-art="full"]:is(
+        [data-slide-role="hero"],
+        :not([data-slide-role]):has([data-slide-hero])
+      )
+      [data-slide-hero]
+      [data-slide-lead] {
+      max-inline-size: 50rem;
+    }
+
+    &[data-slide-art="quiet"] [data-slide-hero] [data-slide-title] {
+      max-inline-size: 80rem;
+      font-size: 9.5rem;
+    }
+
+    /* A halo in the color of the sheet, so type that meets a line breaks it. */
+
+    &[data-slide-role]:not([data-slide-art="off"])
+      :is([data-slide-title], [data-slide-lead], [data-slide-statement-text]) {
+      -webkit-text-stroke: 0.14em var(--blueprint-sheet);
+      paint-order: stroke fill;
+    }
+
+    [data-slide-hero-meta] {
+      gap: 0;
+      background-color: var(--blueprint-sheet);
+      border: var(--blueprint-thin) solid var(--blueprint-ink);
+    }
+
+    [data-slide-hero-copy] + [data-slide-hero-meta] {
+      align-self: flex-start;
+    }
+
+    [data-slide-hero-meta] > * {
+      padding: 1rem 1.75rem;
+    }
+
+    [data-slide-hero-meta] > * + * {
+      border-inline-start: var(--blueprint-thin) solid var(--blueprint-ink);
+    }
+
+    [data-slide-breaker] {
+      align-items: flex-start;
+      text-align: start;
+    }
+
+    &[data-slide-art="quiet"][data-slide-role="breaker"] [data-slide-breaker] {
+      padding-inline-start: 20rem;
+    }
+
+    &[data-slide-art="full"][data-slide-role="breaker"] [data-slide-breaker] {
+      padding-inline-start: 50rem;
+    }
+
+    &[data-slide-role="closing"]:not([data-slide-art="off"])
+      [data-slide-breaker] {
+      justify-content: flex-start;
+      padding-block-start: 2rem;
+    }
+
+    &[data-slide-role="closing"]:not([data-slide-art="off"]) [data-slide-lead] {
+      max-inline-size: 50rem;
+    }
+
+    [data-slide-statement-text] {
+      max-inline-size: none;
+      font-size: 10.5rem;
+    }
+
+    &:not([data-slide-art="off"]) [data-slide-statement] {
+      justify-content: flex-start;
+      padding-block-start: 2rem;
+    }
+
+    &:not([data-slide-art="off"]) [data-slide-statement-text] {
+      font-size: 8.75rem;
+    }
+
+    [data-slide-quote-text] {
+      max-inline-size: none;
+      line-height: 1.04;
+    }
+
+    &[data-slide-art="full"] [data-slide-quote] > * {
+      max-inline-size: 78rem;
+    }
+
+    &[data-slide-art="full"] [data-slide-quote-text] {
+      font-size: 5.75rem;
+    }
+
+    /* Content slides. */
+
+    [data-slide-content-body] > * {
+      block-size: 100%;
+    }
+
+    [data-slide-intro] [data-slide-title],
+    [data-slide-prose] [data-slide-title] {
+      max-inline-size: none;
+    }
+
+    /* A dimension line with an arrowhead at each end. */
+
+    [data-stat-item]::after,
+    [data-slide-column]::before,
+    [data-slide-media-caption]::before,
+    [data-slide-prose-body]::before,
+    [data-slide-quote-attribution],
+    &[data-slide-art="off"]
+      :is([data-slide-hero], [data-slide-breaker])
+      [data-slide-title]::before {
+      background:
+        conic-gradient(
+          from 78deg at 0 50%,
+          var(--blueprint-line) 24deg,
+          transparent 0
+        )
+        0 0 / 2rem 1.25rem no-repeat,
+        conic-gradient(
+          from 258deg at 100% 50%,
+          var(--blueprint-line) 24deg,
+          transparent 0
+        )
+        100% 0 / 2rem 1.25rem no-repeat,
+        linear-gradient(var(--blueprint-line), var(--blueprint-line)) 0
+        calc(0.625rem - var(--blueprint-thin) / 2) / 100% var(--blueprint-thin)
+        no-repeat;
+    }
+
+    [data-stat-item]::after,
+    [data-slide-column]::before,
+    [data-slide-media-caption]::before,
+    [data-slide-prose-body]::before,
+    &[data-slide-art="off"]
+      :is([data-slide-hero], [data-slide-breaker])
+      [data-slide-title]::before {
+      display: block;
+      flex: none;
+      block-size: 1.25rem;
+      content: "";
+    }
+
+    &[data-slide-art="off"]
+      :is([data-slide-hero], [data-slide-breaker])
+      [data-slide-title]::before {
+      margin-block-end: 3rem;
+    }
+
+    &[data-slide-art="off"]
+      :is([data-slide-hero], [data-slide-breaker])
+      [data-slide-title] {
+      inline-size: 100%;
+    }
+
+    [data-slide-quote-attribution] {
+      padding-block-start: 3rem;
+      border-block-start: 0;
+    }
+
+    /* The figures are the spans of a part: an extension line up each side, the
+     * dimension between them, and the part itself underneath, cut and hatched. */
+
+    [data-stat-grid] {
+      grid-template-rows: auto auto auto minmax(6.5rem, 1fr);
+      row-gap: 1.5rem;
+      column-gap: 0;
+      align-content: stretch;
+    }
+
+    [data-stat-grid]::after {
+      grid-row: 4;
+      grid-column: 1 / -1;
+      margin-block-start: -1.5rem;
+      content: "";
+      background-color: var(--slide-surface-muted);
+      border-block: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    &[data-slide-art="full"] [data-stat-grid]::after {
+      background: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        var(--blueprint-ink) 1px 2px,
+        transparent 3px 1.375rem
+      );
+    }
+
+    /* The rows are shared, so the figures line up whatever their captions run to. */
+
+    [data-stat-item] {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-row: span 3;
+      place-content: stretch;
+      padding: 0 0 2.5rem;
+      border-block-start: 0;
+      border-inline-start: var(--blueprint-thin) solid var(--blueprint-line);
+    }
+
+    [data-stat-item]:last-child {
+      border-inline-end: var(--blueprint-thin) solid var(--blueprint-line);
+    }
+
+    [data-stat-item] > * {
+      padding-inline: 1.5rem;
+      margin: 0;
+    }
+
+    [data-stat-item]::after {
+      grid-row: 1;
+      margin-block-start: 1.5rem;
+    }
+
+    /* A unit that does not fit beside its figure drops under it. */
+
+    [data-stat-value] {
+      display: flex;
+      flex-wrap: wrap;
+      grid-row: 2;
+      gap: 0.08em;
+      align-content: flex-start;
+      align-items: baseline;
+      letter-spacing: -0.04em;
+    }
+
+    [data-stat-caption] {
+      grid-row: 3;
+      max-inline-size: none;
+      font-size: 2.5rem;
+      line-height: 1.2;
+    }
+
+    [data-stat-unit] {
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+
+    [data-stat-meter] {
+      flex: 0 0 100%;
+    }
+
+    [data-stat-grid]:has(> :nth-child(2):last-child) {
+      --slide-figure-size: 21rem;
+      --slide-figure-unit-size: 6rem;
+    }
+
+    [data-stat-grid]:has(> :nth-child(4)) {
+      --slide-figure-size: 10rem;
+      --slide-figure-unit-size: 3rem;
+    }
+
+    /* Cards are one part cut through, each piece hatched against its neighbor. */
+
+    [data-slide-grid] {
+      gap: 0;
+      padding: 0 var(--blueprint-heavy) var(--blueprint-heavy) 0;
+    }
+
+    [data-slide-card] {
+      gap: 1.25rem;
+      padding: 2.5rem 2.5rem 0;
+      margin: 0 calc(var(--blueprint-heavy) * -1)
+        calc(var(--blueprint-heavy) * -1) 0;
+      background-color: transparent;
+      border: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    /* The cards of one row share their rows, so the cut faces line up under the
+     * longest copy. */
+
+    &[data-slide-art="full"]
+      [data-slide-grid]:not(
+        :has(> :nth-child(4)),
+        [data-slide-grid-columns="2"]:has(> :nth-child(3))
+      ) {
+      grid-template-rows: auto auto minmax(1rem, 1fr) minmax(1.5rem, 1fr);
+
+      & > [data-slide-card] {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-row: span 4;
+        row-gap: 0;
+      }
+
+      & [data-slide-card-body] {
+        margin-block-start: 1.25rem;
+      }
+
+      & > [data-slide-card]::after {
+        grid-row: 4;
+      }
+    }
+
+    &[data-slide-art="full"] [data-slide-card]::after {
+      margin-inline: -2.5rem;
+      content: "";
+      background-image: repeating-linear-gradient(
+        var(--blueprint-hatch, 135deg),
+        transparent 0,
+        currentcolor 1px 2px,
+        transparent 3px 1.375rem
+      );
+      border-block-start: var(--blueprint-heavy) solid currentcolor;
+    }
+
+    /* With a second row the cut runs down the side, so the copy keeps its room. */
+
+    &[data-slide-art="full"]
+      [data-slide-grid]:is(
+        :has(> :nth-child(4)),
+        [data-slide-grid-columns="2"]:has(> :nth-child(3))
+      )
+      > [data-slide-card] {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      grid-template-columns: minmax(0, 1fr) 4.5rem;
+      column-gap: 2.5rem;
+      align-content: start;
+      padding: 2.25rem 0 2.25rem 2.5rem;
+    }
+
+    &[data-slide-art="full"]
+      [data-slide-grid]:is(
+        :has(> :nth-child(4)),
+        [data-slide-grid-columns="2"]:has(> :nth-child(3))
+      )
+      > [data-slide-card]::after {
+      grid-row: 1 / -1;
+      grid-column: 2;
+      margin: -2.25rem 0;
+      border-block-start: 0;
+      border-inline-start: var(--blueprint-heavy) solid currentcolor;
+    }
+
+    [data-slide-card-body] {
+      flex: 1 1 auto;
+    }
+
+    [data-slide-grid]:has(> :nth-child(4)) [data-slide-card-body] {
+      font-size: 2rem;
+      line-height: 1.3;
+    }
+
+    [data-slide-card]:nth-child(even) {
+      --blueprint-hatch: 45deg;
+    }
+
+    [data-slide-grid]:not(:has(> :nth-child(4))) {
+      --slide-body-size: 2.875rem;
+    }
+
+    [data-slide-card-title] {
+      font-size: 5.5rem;
+      line-height: 1.04;
+    }
+
+    &:not([data-slide-art="full"]) [data-slide-card] {
+      justify-content: space-between;
+      padding-block-end: 2.5rem;
+    }
+
+    &:not([data-slide-art="full"]) [data-slide-card-title] {
+      font-size: 6rem;
+    }
+
+    &:not([data-slide-art="full"]) [data-slide-card-body] {
+      flex: none;
+    }
+
+    &[data-slide-art]
+      [data-slide-grid]:has(> :nth-child(4))
+      [data-slide-card-title] {
+      font-size: var(--slide-subheading-size);
+    }
+
+    [data-slide-card-accent] {
+      background-color: var(--slide-accent-fill);
+    }
+
+    /* Milestones are bores on one center line. One that is still ahead is drawn in
+     * hidden line, and one that landed is cut and hatched. */
+
+    [data-slide-timeline] {
+      --blueprint-bore: 13rem;
+
+      column-gap: 2.5rem;
+    }
+
+    [data-slide-timeline]:has(> :nth-child(5)) {
+      --blueprint-bore: 8rem;
+      --slide-subheading-size: 2.625rem;
+    }
+
+    [data-slide-timeline-marker] {
+      position: relative;
+      block-size: var(--blueprint-bore);
+      margin-block-end: 1.5rem;
+      background:
+        repeating-linear-gradient(
+          to right,
+          var(--blueprint-line) 0 3rem,
+          transparent 3rem 3.75rem,
+          var(--blueprint-line) 3.75rem 4.5rem,
+          transparent 4.5rem 5.25rem
+        )
+        center / 100% var(--blueprint-thin) no-repeat;
+    }
+
+    [data-slide-timeline-marker]::before,
+    [data-slide-timeline-marker]::after {
+      position: absolute;
+      inline-size: var(--blueprint-bore);
+      block-size: 100%;
+      content: "";
+    }
+
+    [data-slide-timeline-marker]::before {
+      background-color: var(--blueprint-sheet);
+      border: var(--blueprint-thin) dashed var(--blueprint-ink);
+      border-radius: 999px;
+    }
+
+    [data-slide-timeline-marker][data-slide-timeline-done]::before {
+      background:
+        radial-gradient(
+          closest-side,
+          var(--blueprint-sheet) 44%,
+          var(--blueprint-ink) 45% 49%,
+          transparent 50%
+        ),
+        repeating-linear-gradient(
+          135deg,
+          transparent 0,
+          var(--blueprint-ink) 1px 2px,
+          transparent 3px 1rem
+        ),
+        var(--blueprint-sheet);
+      border: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    &[data-slide-art="off"]
+      [data-slide-timeline-marker][data-slide-timeline-done]::before {
+      background: radial-gradient(
+        closest-side,
+        var(--blueprint-sheet) 48%,
+        var(--blueprint-ink) 49%
+      );
+    }
+
+    /* The center mark. */
+
+    [data-slide-timeline-marker]::after {
+      inset-block-start: -1.25rem;
+      block-size: calc(100% + 2.5rem);
+      background:
+        linear-gradient(var(--blueprint-line), var(--blueprint-line)) center /
+        100% var(--blueprint-thin) no-repeat,
+        linear-gradient(var(--blueprint-line), var(--blueprint-line)) center /
+        var(--blueprint-thin) 100% no-repeat;
+    }
+
+    /* Lists. The mark on a row is an item balloon, as on a parts list. */
+
+    [data-slide-contents] {
+      grid-auto-rows: minmax(0, 10rem);
+      border-block-start: 0;
+    }
+
+    [data-slide-contents-item] {
+      grid-template-columns: auto minmax(2rem, 1fr) auto;
+      align-items: center;
+      padding-block: 0;
+      border-block-end: 0;
+    }
+
+    [data-slide-contents-item]::before {
+      order: 1;
+      block-size: var(--blueprint-thin);
+      content: "";
+      background-color: var(--blueprint-line);
+    }
+
+    [data-slide-contents-title] {
+      font-size: 3.75rem;
+      line-height: 1.05;
+    }
+
+    [data-slide-contents-folio],
+    [data-slide-list="ordered"] [data-slide-list-marker] {
+      display: grid;
+      place-items: center;
+      inline-size: 5.5rem;
+      block-size: 5.5rem;
+      font-family: var(--slide-font-heading);
+      font-size: 2.625rem;
+      font-weight: 500;
+      color: var(--foreground);
+      border: var(--blueprint-thin) solid var(--blueprint-line);
+      border-radius: 999px;
+    }
+
+    [data-slide-contents-folio] {
+      order: 2;
+      margin-inline-start: -2rem;
+    }
+
+    [data-slide-list] {
+      display: grid;
+      align-content: start;
+    }
+
+    [data-slide-content-body] > [data-slide-list] {
+      --slide-body-size: 2.5rem;
+
+      grid-auto-rows: minmax(min-content, 11rem);
+    }
+
+    [data-slide-list-item] {
+      gap: 2.5rem;
+      align-items: center;
+      border-block-start: var(--blueprint-thin) solid
+        var(--slide-surface-border);
+      border-block-end: 0;
+    }
+
+    [data-slide-list="unordered"] [data-slide-list-marker]::before {
+      inline-size: 2.5rem;
+      block-size: 2.5rem;
+      margin: 0;
+      background:
+        linear-gradient(var(--blueprint-line), var(--blueprint-line)) center /
+        100% var(--blueprint-thin) no-repeat,
+        linear-gradient(var(--blueprint-line), var(--blueprint-line)) center /
+        var(--blueprint-thin) 100% no-repeat,
+        radial-gradient(
+          closest-side,
+          transparent calc(62% - var(--blueprint-thin)),
+          var(--blueprint-ink) calc(62% - var(--blueprint-thin) + 1px) 62%,
+          transparent calc(62% + 1px)
+        );
+      border-radius: 0;
+    }
+
+    [data-slide-columns] {
+      --slide-subheading-size: 4.5rem;
+      --slide-support-size: 2.625rem;
+
+      gap: 0;
+      align-content: stretch;
+      align-items: stretch;
+    }
+
+    [data-slide-column] {
+      gap: 1.5rem;
+      padding: 1.5rem 0 0;
+      border-block-start: 0;
+      border-inline-start: var(--blueprint-thin) solid var(--blueprint-line);
+    }
+
+    [data-slide-column]:last-child {
+      border-inline-end: var(--blueprint-thin) solid var(--blueprint-line);
+    }
+
+    [data-slide-column] > * {
+      padding-inline: 2rem;
+    }
+
+    [data-slide-column-title] {
+      margin-block-start: 2rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* Code is a plate too. It takes the height it is given, and the notes beside it
+     * point back at it with leaders. */
+
+    [data-slide-code] {
+      display: grid;
+      align-content: center;
+      align-self: stretch;
+    }
+    [data-slide-code-surface] {
+      background: none;
+      border: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    [data-slide-code] pre {
+      padding-inline: 2.5rem;
+    }
+
+    [data-slide-split] {
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    }
+
+    [data-slide-split-main] {
+      display: grid;
+      align-self: stretch;
+    }
+
+    [data-slide-split-aside] {
+      gap: 4rem;
+    }
+
+    [data-slide-note] {
+      position: relative;
+      padding: 0 0 0 1.5rem;
+      border: 0;
+    }
+
+    [data-slide-note]::before {
+      position: absolute;
+      inset-block-start: 1.25rem;
+      inset-inline: calc(var(--slide-content-gap) * -1) calc(100% - 0.5rem);
+      block-size: 1.25rem;
+      content: "";
+      background:
+        conic-gradient(
+          from 78deg at 0 50%,
+          var(--blueprint-line) 24deg,
+          transparent 0
+        )
+        0 0 / 2rem 1.25rem no-repeat,
+        linear-gradient(var(--blueprint-line), var(--blueprint-line)) 0 50% /
+        100% var(--blueprint-thin) no-repeat;
+    }
+
+    [data-slide-note-text] {
+      font-size: 2.75rem;
+      line-height: 1.24;
+    }
+
+    [data-slide-content]:has(> [data-slide-panel]) {
+      padding-block: var(--slide-item-gap);
+    }
+
+    /* A panel is one plate, sectioned along its edge. */
+
+    [data-slide-panel] {
+      --slide-body-size: 3rem;
+
+      flex: 1;
+      align-content: center;
+      padding: 3.5rem;
+      background-color: transparent;
+      border: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    &[data-slide-art="full"] [data-slide-code] {
+      padding-inline-start: 4.5rem;
+    }
+
+    &[data-slide-art="full"] [data-slide-panel] {
+      padding-inline-start: 8rem;
+    }
+
+    &[data-slide-art="full"]
+      :is([data-slide-panel], [data-slide-code-surface]) {
+      background:
+        linear-gradient(var(--blueprint-ink), var(--blueprint-ink)) 4.5rem 0 /
+        var(--blueprint-heavy) 100% no-repeat,
+        repeating-linear-gradient(
+          135deg,
+          transparent 0,
+          var(--blueprint-ink) 1px 2px,
+          transparent 3px 1.375rem
+        )
+        0 0 / 4.5rem 100% no-repeat;
+    }
+
+    [data-slide-reveal-item] {
+      padding: 1.5rem 2rem;
+      background-color: transparent;
+      border: var(--blueprint-thin) solid var(--blueprint-ink);
+    }
+
+    [data-slide-reveal-item-accent] {
+      background-color: var(--slide-accent-fill);
+      border-color: var(--slide-accent-fill);
+    }
+
+    /* A table is a parts list: a heavy frame and a line between every cell. */
+
+    [data-slide-table] {
+      border: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    [data-slide-table-head] tr {
+      border-block-end: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    [data-slide-table-heading],
+    [data-slide-table-cell] {
+      padding-inline: 2rem;
+    }
+
+    [data-slide-table-heading]
+      + :is([data-slide-table-heading], [data-slide-table-cell]),
+    [data-slide-table-cell]
+      + :is([data-slide-table-heading], [data-slide-table-cell]) {
+      border-inline-start: var(--blueprint-thin) solid
+        var(--slide-surface-border);
+    }
+
+    [data-slide-log] {
+      --slide-support-size: 2.375rem;
+
+      grid-auto-rows: 1fr;
+      align-content: stretch;
+      align-self: stretch;
+      border-block-start: var(--blueprint-heavy) solid var(--blueprint-ink);
+      border-block-end: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    [data-slide-log-row] {
+      align-items: center;
+    }
+
+    /* A picture is shown whole. Beside copy the frame takes its shape, and in a row
+     * the frames match and the pictures fit inside them. */
+
+    [data-slide-media]:not(:has([data-slide-media-item])) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    /* A picture is measured like a part, with its caption under the dimension. */
+
+    [data-slide-media-frame] {
+      border: var(--blueprint-thin) solid var(--blueprint-ink);
+    }
+
+    [data-slide-media-caption]::before {
+      margin-block-end: 1rem;
+    }
+
+    /* Running copy stands between extension lines, with its notes in a block of
+     * their own. */
+
+    [data-slide-prose] {
+      --slide-body-size: 2.875rem;
+      --slide-support-size: 2.25rem;
+
+      justify-content: flex-start;
+    }
+
+    [data-slide-prose-columns] {
+      flex: 1;
+      gap: var(--slide-content-gap);
+    }
+
+    [data-slide-prose-body] {
+      padding: 1rem var(--slide-content-gap) 0;
+      border-inline: var(--blueprint-thin) solid var(--blueprint-line);
+    }
+
+    [data-slide-prose-paragraph] {
+      max-inline-size: none;
+    }
+
+    [data-slide-prose] [data-slide-rail] {
+      align-self: start;
+      border: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    [data-slide-prose] [data-slide-rail] > * {
+      padding: 1.5rem 1.75rem;
+      margin: 0;
+      color: var(--foreground);
+    }
+
+    [data-slide-prose] [data-slide-rail] > * + * {
+      border-block-start: var(--blueprint-thin) solid var(--blueprint-ink);
+    }
+
+    /* The facts beside an opener are its title block. */
+
+    [data-slide-hero] [data-slide-rail] {
+      gap: 0;
+      padding: 0;
+      background-color: var(--blueprint-sheet);
+      border: var(--blueprint-heavy) solid var(--blueprint-ink);
+    }
+
+    [data-slide-hero] [data-slide-rail] > * {
+      padding: 1.25rem 1.75rem;
+    }
+
+    [data-slide-hero] [data-slide-rail] > * + * {
+      border-block-start: var(--blueprint-thin) solid var(--blueprint-ink);
+    }
+
+    /* The accent variant. The field is read on the canvas and the ink is remapped
+     * one level down, because remapping --primary on the element that reads it for
+     * the field would paint the field in its own ink. */
+
+    &[data-slide-background="accent"] {
+      --blueprint-line: var(--slide-accent-ink);
+    }
+
+    /* Header and footer. The labels break the lines they sit on, as they do on a
+     * drawing, and progress is a rule along the bottom edge. */
+
+    [data-slide-header] {
+      inset-block-start: 1rem;
+      border: 0;
+    }
+
+    [data-slide-header] > *,
+    [data-slide-counter] {
+      padding: 0.25rem 0.75rem;
+      background-color: var(--blueprint-sheet);
+    }
+
+    [data-slide-header-brand],
+    [data-slide-counter] {
+      margin-inline-start: -0.75rem;
+    }
+
+    [data-slide-header-meta] {
+      margin-inline-end: -0.75rem;
+    }
+
+    [data-slide-footer] {
+      padding-block-end: 2.75rem;
+      border: 0;
+    }
+
+    [data-slide-progress] {
+      block-size: 1.75rem;
+      background:
+        repeating-linear-gradient(
+          to right,
+          var(--slide-chrome-foreground) 0 2px,
+          transparent 2px 10%
+        )
+        bottom / 100% 100% no-repeat,
+        repeating-linear-gradient(
+          to right,
+          var(--slide-chrome-foreground) 0 2px,
+          transparent 2px 1%
+        )
+        bottom / 100% 45% no-repeat;
+    }
+
+    [data-slide-progress]::after {
+      inset-block: auto 0;
+      block-size: 0.5rem;
+    }
   }
-
-  & [data-slide-card-body] {
-    margin-block-start: 1.25rem;
-  }
-
-  & > [data-slide-card]::after {
-    grid-row: 4;
-  }
-}
-
-.blueprint-theme[data-slide-art="full"] [data-slide-card]::after {
-  margin-inline: -2.5rem;
-  content: "";
-  background-image: repeating-linear-gradient(
-    var(--blueprint-hatch, 135deg),
-    transparent 0,
-    currentcolor 1px 2px,
-    transparent 3px 1.375rem
-  );
-  border-block-start: var(--blueprint-heavy) solid currentcolor;
-}
-
-/* With a second row the cut runs down the side, so the copy keeps its room. */
-
-.blueprint-theme[data-slide-art="full"]
-  [data-slide-grid]:is(
-    :has(> :nth-child(4)),
-    [style*="repeat(2"]:has(> :nth-child(3))
-  )
-  > [data-slide-card] {
-  display: grid;
-  grid-template-rows: auto 1fr;
-  grid-template-columns: minmax(0, 1fr) 4.5rem;
-  column-gap: 2.5rem;
-  align-content: start;
-  padding: 2.25rem 0 2.25rem 2.5rem;
-}
-
-.blueprint-theme[data-slide-art="full"]
-  [data-slide-grid]:is(
-    :has(> :nth-child(4)),
-    [style*="repeat(2"]:has(> :nth-child(3))
-  )
-  > [data-slide-card]::after {
-  grid-row: 1 / -1;
-  grid-column: 2;
-  margin: -2.25rem 0;
-  border-block-start: 0;
-  border-inline-start: var(--blueprint-heavy) solid currentcolor;
-}
-
-.blueprint-theme [data-slide-card-body] {
-  flex: 1 1 auto;
-}
-
-.blueprint-theme [data-slide-grid]:has(> :nth-child(4)) [data-slide-card-body] {
-  font-size: 2rem;
-  line-height: 1.3;
-}
-
-.blueprint-theme [data-slide-card]:nth-child(even) {
-  --blueprint-hatch: 45deg;
-}
-
-.blueprint-theme [data-slide-grid]:not(:has(> :nth-child(4))) {
-  --slide-body-size: 2.875rem;
-}
-
-.blueprint-theme [data-slide-card-title] {
-  font-size: 5.5rem;
-  line-height: 1.04;
-}
-
-.blueprint-theme:not([data-slide-art="full"]) [data-slide-card] {
-  justify-content: space-between;
-  padding-block-end: 2.5rem;
-}
-
-.blueprint-theme:not([data-slide-art="full"]) [data-slide-card-title] {
-  font-size: 6rem;
-}
-
-.blueprint-theme:not([data-slide-art="full"]) [data-slide-card-body] {
-  flex: none;
-}
-
-.blueprint-theme[data-slide-art]
-  [data-slide-grid]:has(> :nth-child(4))
-  [data-slide-card-title] {
-  font-size: var(--slide-subheading-size);
-}
-
-.blueprint-theme [data-slide-card-accent] {
-  color: var(--slide-accent-ink);
-  background-color: var(--slide-accent-fill);
-}
-
-.blueprint-theme [data-slide-card-accent] [data-slide-card-body] {
-  color: var(--slide-accent-ink);
-}
-
-/* Milestones are bores on one center line. One that is still ahead is drawn in
- * hidden line, and one that landed is cut and hatched. */
-
-.blueprint-theme [data-slide-timeline] {
-  --blueprint-bore: 13rem;
-
-  column-gap: 2.5rem;
-  align-content: center;
-}
-
-.blueprint-theme [data-slide-timeline]:has(> :nth-child(5)) {
-  --blueprint-bore: 8rem;
-  --slide-subheading-size: 2.625rem;
-}
-
-.blueprint-theme [data-slide-timeline-marker] {
-  position: relative;
-  block-size: var(--blueprint-bore);
-  margin-block-end: 1.5rem;
-  background:
-    repeating-linear-gradient(
-      to right,
-      var(--blueprint-line) 0 3rem,
-      transparent 3rem 3.75rem,
-      var(--blueprint-line) 3.75rem 4.5rem,
-      transparent 4.5rem 5.25rem
-    )
-    center / 100% var(--blueprint-thin) no-repeat;
-}
-
-.blueprint-theme [data-slide-timeline-marker]::before,
-.blueprint-theme [data-slide-timeline-marker]::after {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: var(--blueprint-bore);
-  block-size: 100%;
-  content: "";
-}
-
-.blueprint-theme [data-slide-timeline-marker]::before {
-  background-color: var(--blueprint-sheet);
-  border: var(--blueprint-thin) dashed var(--blueprint-ink);
-  border-radius: 999px;
-}
-
-.blueprint-theme
-  [data-slide-timeline-marker][data-slide-timeline-done]::before {
-  background:
-    radial-gradient(
-      closest-side,
-      var(--blueprint-sheet) 44%,
-      var(--blueprint-ink) 45% 49%,
-      transparent 50%
-    ),
-    repeating-linear-gradient(
-      135deg,
-      transparent 0,
-      var(--blueprint-ink) 1px 2px,
-      transparent 3px 1rem
-    ),
-    var(--blueprint-sheet);
-  border: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-.blueprint-theme[data-slide-art="off"]
-  [data-slide-timeline-marker][data-slide-timeline-done]::before {
-  background: radial-gradient(
-    closest-side,
-    var(--blueprint-sheet) 48%,
-    var(--blueprint-ink) 49%
-  );
-}
-
-/* The center mark. */
-
-.blueprint-theme [data-slide-timeline-marker]::after {
-  inset-block-start: -1.25rem;
-  block-size: calc(100% + 2.5rem);
-  background:
-    linear-gradient(var(--blueprint-line), var(--blueprint-line)) center / 100%
-    var(--blueprint-thin) no-repeat,
-    linear-gradient(var(--blueprint-line), var(--blueprint-line)) center /
-    var(--blueprint-thin) 100% no-repeat;
-}
-
-/* Lists. The mark on a row is an item balloon, as on a parts list. */
-
-.blueprint-theme [data-slide-contents] {
-  grid-auto-rows: minmax(0, 10rem);
-  border-block-start: 0;
-}
-
-.blueprint-theme [data-slide-contents-item] {
-  grid-template-columns: auto minmax(2rem, 1fr) auto;
-  gap: 2rem;
-  align-items: center;
-  padding-block: 0;
-  border-block-end: 0;
-}
-
-.blueprint-theme [data-slide-contents-item]::before {
-  order: 1;
-  block-size: var(--blueprint-thin);
-  content: "";
-  background-color: var(--blueprint-line);
-}
-
-.blueprint-theme [data-slide-contents-title] {
-  font-size: 3.75rem;
-  line-height: 1.05;
-}
-
-.blueprint-theme [data-slide-contents-folio],
-.blueprint-theme [data-slide-list-ordered] [data-slide-list-marker] {
-  display: grid;
-  place-items: center;
-  inline-size: 5.5rem;
-  block-size: 5.5rem;
-  font-family: var(--slide-font-heading);
-  font-size: 2.625rem;
-  font-weight: 500;
-  color: var(--foreground);
-  border: var(--blueprint-thin) solid var(--blueprint-line);
-  border-radius: 999px;
-}
-
-.blueprint-theme [data-slide-contents-folio] {
-  order: 2;
-  margin-inline-start: -2rem;
-}
-
-.blueprint-theme [data-slide-list] {
-  display: grid;
-  align-content: start;
-}
-
-.blueprint-theme [data-slide-content-body] > [data-slide-list] {
-  --slide-body-size: 2.5rem;
-
-  grid-auto-rows: minmax(min-content, 11rem);
-}
-
-.blueprint-theme [data-slide-list-item] {
-  gap: 2.5rem;
-  align-items: center;
-  border-block-start: var(--blueprint-thin) solid var(--slide-surface-border);
-  border-block-end: 0;
-}
-
-.blueprint-theme
-  [data-slide-list]:not([data-slide-list-ordered])
-  [data-slide-list-marker]::before {
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  margin: 0;
-  background:
-    linear-gradient(var(--blueprint-line), var(--blueprint-line)) center / 100%
-    var(--blueprint-thin) no-repeat,
-    linear-gradient(var(--blueprint-line), var(--blueprint-line)) center /
-    var(--blueprint-thin) 100% no-repeat,
-    radial-gradient(
-      closest-side,
-      transparent calc(62% - var(--blueprint-thin)),
-      var(--blueprint-ink) calc(62% - var(--blueprint-thin) + 1px) 62%,
-      transparent calc(62% + 1px)
-    );
-  border-radius: 0;
-}
-
-.blueprint-theme [data-slide-columns] {
-  --slide-subheading-size: 4.5rem;
-  --slide-support-size: 2.625rem;
-
-  gap: 0;
-  align-content: stretch;
-  align-items: stretch;
-}
-
-.blueprint-theme [data-slide-column] {
-  gap: 1.5rem;
-  padding: 1.5rem 0 0;
-  border-block-start: 0;
-  border-inline-start: var(--blueprint-thin) solid var(--blueprint-line);
-}
-
-.blueprint-theme [data-slide-column]:last-child {
-  border-inline-end: var(--blueprint-thin) solid var(--blueprint-line);
-}
-
-.blueprint-theme [data-slide-column] > * {
-  padding-inline: 2rem;
-}
-
-.blueprint-theme [data-slide-column-title] {
-  margin-block-start: 2rem;
-  overflow-wrap: anywhere;
-}
-
-/* Code is a plate too. It takes the height it is given, and the notes beside it
- * point back at it with leaders. */
-
-.blueprint-theme [data-slide-surface]:has(pre) {
-  display: grid;
-  align-content: center;
-  align-self: stretch;
-  background: none;
-  border: var(--blueprint-heavy) solid var(--blueprint-ink);
-  backdrop-filter: none;
-}
-
-.blueprint-theme [data-slide-surface]:has(pre) [aria-hidden] {
-  background: none;
-  border: 0;
-}
-
-.blueprint-theme [data-slide-surface] pre {
-  padding-inline: 2.5rem;
-}
-
-.blueprint-theme [data-slide-split] > div {
-  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-}
-
-.blueprint-theme [data-slide-split-main] {
-  display: grid;
-  align-self: stretch;
-}
-
-.blueprint-theme [data-slide-split-aside] {
-  gap: 4rem;
-}
-
-.blueprint-theme [data-slide-note] {
-  position: relative;
-  padding: 0 0 0 1.5rem;
-  border: 0;
-}
-
-.blueprint-theme [data-slide-note]::before {
-  position: absolute;
-  inset-block-start: 1.25rem;
-  inset-inline: calc(var(--slide-content-gap) * -1) calc(100% - 0.5rem);
-  block-size: 1.25rem;
-  content: "";
-  background:
-    conic-gradient(
-      from 78deg at 0 50%,
-      var(--blueprint-line) 24deg,
-      transparent 0
-    )
-    0 0 / 2rem 1.25rem no-repeat,
-    linear-gradient(var(--blueprint-line), var(--blueprint-line)) 0 50% / 100%
-    var(--blueprint-thin) no-repeat;
-}
-
-.blueprint-theme [data-slide-note-text] {
-  font-size: 2.75rem;
-  line-height: 1.24;
-  color: var(--foreground);
-}
-
-.blueprint-theme [data-slide-content]:has(> [data-slide-panel]) {
-  padding-block: var(--slide-item-gap);
-}
-
-/* A panel is one plate, sectioned along its edge. */
-
-.blueprint-theme [data-slide-panel] {
-  --slide-body-size: 3rem;
-
-  flex: 1;
-  align-content: center;
-  padding: 3.5rem;
-  background-color: transparent;
-  border: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-.blueprint-theme[data-slide-art="full"] [data-slide-surface]:has(pre) {
-  padding-inline-start: 4.5rem;
-}
-
-.blueprint-theme[data-slide-art="full"] [data-slide-panel] {
-  padding-inline-start: 8rem;
-}
-
-.blueprint-theme[data-slide-art="full"]
-  :is([data-slide-panel], [data-slide-surface]:has(pre)) {
-  background:
-    linear-gradient(var(--blueprint-ink), var(--blueprint-ink)) 4.5rem 0 /
-    var(--blueprint-heavy) 100% no-repeat,
-    repeating-linear-gradient(
-      135deg,
-      transparent 0,
-      var(--blueprint-ink) 1px 2px,
-      transparent 3px 1.375rem
-    )
-    0 0 / 4.5rem 100% no-repeat;
-}
-
-.blueprint-theme [data-slide-reveal-item] {
-  padding: 1.5rem 2rem;
-  background-color: transparent;
-  border: var(--blueprint-thin) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-reveal-item-accent] {
-  color: var(--slide-accent-ink);
-  background-color: var(--slide-accent-fill);
-  border-color: var(--slide-accent-fill);
-}
-
-.blueprint-theme
-  [data-slide-reveal-item-accent]
-  [data-slide-reveal-description] {
-  color: var(--slide-accent-ink);
-}
-
-/* A table is a parts list: a heavy frame and a line between every cell. */
-
-.blueprint-theme [data-slide-table] {
-  border: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-table-head] tr {
-  border-block-end: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-table-row] {
-  border-color: var(--slide-surface-border);
-}
-
-.blueprint-theme :is([data-slide-table-heading], [data-slide-table-cell]) {
-  padding-inline: 2rem;
-}
-
-.blueprint-theme
-  :is([data-slide-table-heading], [data-slide-table-cell])
-  + :is([data-slide-table-heading], [data-slide-table-cell]) {
-  border-inline-start: var(--blueprint-thin) solid var(--slide-surface-border);
-}
-
-.blueprint-theme [data-slide-table-highlight] {
-  color: var(--slide-accent-ink);
-  background-color: var(--slide-accent-fill);
-}
-
-.blueprint-theme [data-slide-log] {
-  --slide-support-size: 2.375rem;
-
-  grid-auto-rows: 1fr;
-  align-content: stretch;
-  align-self: stretch;
-  border-block-start: var(--blueprint-heavy) solid var(--blueprint-ink);
-  border-block-end: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-log-row] {
-  align-items: center;
-}
-
-/* A picture is shown whole. Beside copy the frame takes its shape, and in a row
- * the frames match and the pictures fit inside them. */
-
-.blueprint-theme [data-slide-media]:not(:has([data-slide-media-item])) {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-}
-
-.blueprint-theme [data-slide-media] > figure {
-  justify-content: center;
-  padding-block: 0;
-}
-
-.blueprint-theme [data-slide-media-frame] > img {
-  object-fit: contain;
-}
-
-.blueprint-theme
-  figure:not([data-slide-media-item])
-  > [data-slide-media-frame] {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-}
-
-.blueprint-theme
-  figure:not([data-slide-media-item])
-  > [data-slide-media-frame]
-  > img {
-  position: static !important;
-  flex: 0 1 auto;
-  block-size: auto !important;
-  min-block-size: 0;
-}
-
-/* A picture is measured like a part, with its caption under the dimension. */
-
-.blueprint-theme [data-slide-media-frame] {
-  background-color: var(--slide-surface-muted);
-  border: var(--blueprint-thin) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-media-caption]::before {
-  margin-block-end: 1rem;
-}
-
-/* Running copy stands between extension lines, with its notes in a block of
- * their own. */
-
-.blueprint-theme [data-slide-prose] {
-  --slide-body-size: 2.875rem;
-  --slide-support-size: 2.25rem;
-
-  justify-content: flex-start;
-}
-
-.blueprint-theme [data-slide-prose] > div {
-  flex: 1;
-  gap: var(--slide-content-gap);
-}
-
-.blueprint-theme [data-slide-prose-body] {
-  padding: 1rem var(--slide-content-gap) 0;
-  border-inline: var(--blueprint-thin) solid var(--blueprint-line);
-}
-
-.blueprint-theme [data-slide-prose-paragraph] {
-  max-inline-size: none;
-}
-
-.blueprint-theme [data-slide-prose] [data-slide-rail] {
-  align-self: start;
-  border: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-prose] [data-slide-rail] > * {
-  padding: 1.5rem 1.75rem;
-  margin: 0;
-  color: var(--foreground);
-}
-
-.blueprint-theme [data-slide-prose] [data-slide-rail] > * + * {
-  border-block-start: var(--blueprint-thin) solid var(--blueprint-ink);
-}
-
-/* The facts beside an opener are its title block. */
-
-.blueprint-theme [data-slide-hero] [data-slide-rail] {
-  gap: 0;
-  padding: 0;
-  background-color: var(--blueprint-sheet);
-  border: var(--blueprint-heavy) solid var(--blueprint-ink);
-}
-
-.blueprint-theme [data-slide-hero] [data-slide-rail] > * {
-  padding: 1.25rem 1.75rem;
-}
-
-.blueprint-theme [data-slide-hero] [data-slide-rail] > * + * {
-  border-block-start: var(--blueprint-thin) solid var(--blueprint-ink);
-}
-
-/* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
-
-.blueprint-theme[data-slide-background="accent"] {
-  --background: var(--slide-accent-fill);
-  --foreground: var(--slide-accent-ink);
-  --blueprint-line: var(--slide-accent-ink);
-}
-
-.blueprint-theme[data-slide-background="accent"]
-  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --primary: var(--slide-accent-ink);
-  --muted-foreground: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 92%,
-    transparent
-  );
-  --slide-surface: transparent;
-  --slide-surface-muted: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 12%,
-    transparent
-  );
-  --slide-surface-border: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 38%,
-    transparent
-  );
-  --slide-chrome-foreground: var(--slide-accent-ink);
-  --slide-chrome-emphasis: var(--slide-accent-ink);
-  --slide-progress-fill: var(--slide-accent-ink);
-}
-
-/* An accent block on the accent field is printed the other way round. */
-
-.blueprint-theme[data-slide-background="accent"]
-  :is(
-    [data-slide-card-accent],
-    [data-slide-reveal-item-accent],
-    [data-slide-table-highlight]
-  ) {
-  --slide-accent-ink: var(--background);
-}
-
-/* Header and footer. The labels break the lines they sit on, as they do on a
- * drawing, and progress is a rule along the bottom edge. */
-
-.blueprint-theme [data-slide-header] {
-  inset-block-start: 1rem;
-  border: 0;
-}
-
-.blueprint-theme [data-slide-header] > *,
-.blueprint-theme [data-slide-counter] {
-  padding: 0.25rem 0.75rem;
-  background-color: var(--blueprint-sheet);
-}
-
-.blueprint-theme :is([data-slide-header-brand], [data-slide-counter]) {
-  margin-inline-start: -0.75rem;
-}
-
-.blueprint-theme [data-slide-header-meta] {
-  margin-inline-end: -0.75rem;
-}
-
-.blueprint-theme [data-slide-footer] {
-  padding-block-end: 2.75rem;
-  border: 0;
-}
-
-.blueprint-theme [data-slide-progress] {
-  inset-block: auto 0;
-  block-size: 1.75rem;
-  background:
-    repeating-linear-gradient(
-      to right,
-      var(--slide-chrome-foreground) 0 2px,
-      transparent 2px 10%
-    )
-    bottom / 100% 100% no-repeat,
-    repeating-linear-gradient(
-      to right,
-      var(--slide-chrome-foreground) 0 2px,
-      transparent 2px 1%
-    )
-    bottom / 100% 45% no-repeat;
-}
-
-.blueprint-theme [data-slide-progress]::after {
-  inset-block: auto 0;
-  block-size: 0.5rem;
 }

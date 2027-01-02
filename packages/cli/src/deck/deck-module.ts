@@ -4,7 +4,7 @@ import type { Deck, SlideTheme } from "@thebuilder/deckard-core"
 import type { Plugin } from "vite"
 import { createServer } from "vite"
 
-import { projectPath, projectRoot } from "../project.ts"
+import { deckDirectory, projectPath, projectRoot } from "../project.ts"
 import { deckSourcePath } from "./deck-source.ts"
 
 const serverOnlyStubId = "\0deckard-server-only"
@@ -45,7 +45,12 @@ async function loadModule(id: string): Promise<Record<string, unknown>> {
     optimizeDeps: { noDiscovery: true },
     plugins: [stubServerOnly()],
     resolve: {
-      alias: [{ find: appAliasPattern, replacement: `${projectRoot}/` }],
+      alias: [
+        {
+          find: appAliasPattern,
+          replacement: `${projectPath(deckDirectory(projectRoot))}/`,
+        },
+      ],
     },
     root: projectRoot,
     server: { hmr: false, middlewareMode: true, watch: null },
@@ -77,7 +82,7 @@ export async function loadDeck(): Promise<Deck> {
 
   if (!deck) {
     throw new Error(
-      "deck/deck.ts has to export `deck` from defineDeck. Nothing named deck came back."
+      `${deckSourcePath} has to export \`deck\` from defineDeck. Nothing named deck came back.`
     )
   }
 

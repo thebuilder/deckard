@@ -56,7 +56,7 @@ export default createDeckSitemap(deck, { siteUrl: "https://talk.example.com" })
 
 The variable is `NEXT_PUBLIC_`, so Next inlines it at build time. Setting it after a deploy changes nothing until the next build.
 
-That sitemap is also how `deckard screenshots`, `check-overflow`, and `export pdf` find the slide list, so keep the route even if you do not care about search engines.
+`deckard doctor` fails without this route.
 
 ## A custom domain
 

@@ -378,6 +378,7 @@ export function DeckOverview({
     <main
       className="bg-background text-foreground min-h-svh px-4 pb-8 sm:px-6 lg:px-8"
       data-deck-overview=""
+      data-deck-page=""
     >
       <Suspense fallback={null}>
         <OriginReader onRead={setOrigin} slides={slides} />
