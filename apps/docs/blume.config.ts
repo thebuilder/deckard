@@ -13,7 +13,7 @@ export default defineConfig({
     site: "https://deckard.thebuilder.dk",
   },
   description:
-    "A slide framework for Next.js. Your components run on the slide, with themes, speaker notes, and PDF export.",
+    "A Next.js slide framework for you and your coding agent. Your components run on the slide, with themes, speaker notes, and PDF export.",
   github: {
     branch: "main",
     dir: "apps/docs",
@@ -59,6 +59,7 @@ export default defineConfig({
         label: "Writing slides",
       },
       { href: "/guides/the-canvas", icon: "frame", label: "The canvas" },
+      { href: "/guides/agents", icon: "bot", label: "Coding agents" },
       { href: "/reference/cli", icon: "terminal", label: "CLI reference" },
       { href: "/themes", icon: "palette", label: "Theme gallery" },
     ],

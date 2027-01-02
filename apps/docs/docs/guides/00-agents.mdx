@@ -1,0 +1,100 @@
+---
+title: Coding agents
+description: How to start a deck from a prompt, what deckard init writes for an agent, and the checks the agent runs on its own slides.
+sidebar:
+  icon: bot
+---
+
+A deck is source code, so Claude Code, Cursor, Codex, or another coding agent can write all of it. A new deck already has the instructions an agent needs.
+
+## Start from a prompt
+
+Open your agent in the directory that should hold the deck, and paste this:
+
+```text
+Run npx @thebuilder/deckard-cli init my-talk, read its AGENTS.md,
+then ask me about the talk.
+```
+
+`init` asks no questions, so an agent can run it on its own. Ask for a look by name if you have one in mind: `--theme <name>` takes any theme in the [gallery](/themes).
+
+Later, open the agent inside `my-talk`. It then finds the instructions by itself.
+
+## What the agent reads
+
+`init` writes two files at the root of the deck:
+
+- **`AGENTS.md`** says where the slides, the blocks, and the theme are, how to write a slide, and which checks to run after a change. Cursor and Codex read it.
+- **`CLAUDE.md`** points Claude Code at `AGENTS.md`.
+
+Both are yours to edit. Add what the agent should know about your talks: the audience, the tone, your brand color, the slides every deck ends with.
+
+## What to ask for
+
+Give the agent the content, and say what each part has to do. It picks the block.
+
+- "The talk is ten minutes for the whole engineering team. The point is that CI got twice as fast. Draft the outline first."
+- "Turn `notes/q1.md` into slides, with one point on each slide. Put the details in the speaker notes."
+- "Compare the three options on one slide and highlight the second."
+- "Run our real search component on slide 4."
+- "Use #0b5fff as the accent, and show less of the theme's artwork."
+
+[Slide patterns](/slide-patterns) has the layouts by name, if you want to ask for one.
+
+## How the agent checks its work
+
+An agent cannot tell from the code whether a slide looks right. These commands tell it, and `AGENTS.md` asks for them after each change.
+
+<Steps>
+  <Step title="Check the code">
+    ```bash
+    npx deckard validate
+    ```
+
+    Loads the deck and checks the slides and the theme. It reports text that is
+    hard to read, tokens that do not exist, and values a browser drops.
+
+  </Step>
+  <Step title="Find the slides that do not fit">
+    ```bash
+    npx deckard check-overflow --slide decision
+    ```
+
+    Opens the slides in a browser, in light and dark mode. `--slide` limits it
+    to the ones that changed. When something does not fit, it exits 1 and names
+    the slide, the part, and the distance:
+
+    ```text
+    /slides/decision  [data-slide-card] runs 70px into the footer  (light and dark)
+    ```
+
+  </Step>
+  <Step title="Look at the deck">
+    ```bash
+    npx deckard screenshots --sheet
+    ```
+
+    Writes one PNG for each slide, and all of them in
+    `out/contact-sheet.png`. An agent that can open images sees the whole deck
+    in one picture.
+
+  </Step>
+</Steps>
+
+The last two need Chromium, which you download once with `npx playwright install chromium`. An agent in a sandbox may need your permission for that download. The [CLI reference](/reference/cli) lists every flag and exit code.
+
+## An app you already have
+
+An app that did not start from `init` has no Deckard instructions. Install the skill from this site in the app's directory:
+
+```bash
+npx skills add https://deckard.thebuilder.dk
+```
+
+It sends the agent to these docs when a task involves Deckard. Then ask it to add a deck by following the [quickstart](/quickstart#adding-a-deck-to-an-app-you-already-have).
+
+## The docs as plain text
+
+- Add `.md` to a page's address for its Markdown, such as [`/guides/blocks.md`](/guides/blocks.md).
+- [`/llms.txt`](/llms.txt) lists every page with a one-line summary.
+- [`/llms-full.txt`](/llms-full.txt) is every page in one file.

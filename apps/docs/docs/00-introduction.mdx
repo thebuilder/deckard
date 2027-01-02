@@ -14,7 +14,9 @@ You give up responsive layout inside a slide. In return the deck looks the same 
 
 People who already write React. A slide that needs a live chart, a running demo, a table pulled from an API, or a highlighted code sample is a component, and it can await its own data before it renders.
 
-For a deck of bullet points and photos, Keynote takes less setup.
+You can also have a coding agent write the deck. The slides are source files, and the `deckard` commands tell the agent which slides do not fit and show it what the deck looks like. [Coding agents](/guides/agents) covers that.
+
+For a deck of bullet points and photos that you lay out by hand, Keynote takes less setup.
 
 ## What a deck looks like
 
@@ -86,6 +88,9 @@ Slide blocks are copied into your app as source, and you edit them there.
 <CardGroup cols={2}>
   <Card title="Quickstart" href="/quickstart" icon="rocket">
     Scaffold a deck, run it, change a slide.
+  </Card>
+  <Card title="Coding agents" href="/guides/agents" icon="bot">
+    Start a deck from a prompt, and the checks an agent runs on it.
   </Card>
   <Card title="Writing slides" href="/guides/writing-slides" icon="file-text">
     Blocks, inline slides, file-per-slide modules, discovery.

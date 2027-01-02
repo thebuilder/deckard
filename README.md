@@ -1,7 +1,7 @@
 # Deckard
 
-A slide framework for Next.js. Your components run on the slide, so you can demo
-without switching tabs.
+A Next.js slide framework for you and your coding agent. Your components run on
+the slide, so you can demo without switching tabs.
 
 A deck is a Next.js app, and a slide is a React component. A chart, a live demo,
 a form, or an awaited database query goes on a slide the same way it goes on a
@@ -31,6 +31,17 @@ slides are in `deck/slides.tsx`.
 [gallery](https://deckard.thebuilder.dk/themes) and `--empty` to skip the sample
 deck. The CLI installs into the deck, so run its other commands from there with
 `npx deckard <command>`, or through scripts such as `npm run deck:validate`.
+
+### With a coding agent
+
+Paste this into Claude Code, Cursor, or Codex:
+
+```text
+Run npx @thebuilder/deckard-cli init my-talk, read its AGENTS.md, then ask me about the talk.
+```
+
+`init` writes the `AGENTS.md` with the rules for a slide and the checks to run.
+The [agent guide](https://deckard.thebuilder.dk/guides/agents) has the rest.
 
 ## What a deck looks like
 
@@ -85,7 +96,7 @@ The docs site is [deckard.thebuilder.dk](https://deckard.thebuilder.dk), built f
 pnpm --filter docs dev
 ```
 
-Coding agents should start from `AGENTS.md` and
+Coding agents working on this repository should start from `AGENTS.md` and
 `.claude/skills/slide-authoring/SKILL.md`.
 
 ## Working on Deckard

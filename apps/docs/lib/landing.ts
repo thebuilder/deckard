@@ -112,15 +112,15 @@ export const codeDemoSteps = [
 /* The command under the hero, and the same start as a prompt for an agent. */
 export const installCode = {
   agent:
-    "Set up a new Deckard presentation in ./my-talk with npx @thebuilder/deckard-cli init",
+    "Run npx @thebuilder/deckard-cli init my-talk, read its AGENTS.md, then ask me about the talk.",
   terminal: "npx @thebuilder/deckard-cli init my-talk",
 } as const
 
-export const cliCode = `npx deckard check-overflow       # lists the slides that lose content
-npx deckard screenshots --sheet  # every slide in one image
-npx deckard export pdf           # one page per slide`
-
-export const skillCode = "npx skills add thebuilder/deckard"
+/* What the check prints for the deck in assets/contact-sheet.png when the text
+ * on one of its cards is too long. */
+export const agentCheck = `$ npx deckard check-overflow
+/slides/decision  [data-slide-card] runs 70px into the footer  (light and dark)
+1 of 8 slides lose content to the canvas edge, the chrome, or a box that hides it.`
 
 /* The patterns the landing page shows. The pattern guide shows all of them. */
 export const landingPatterns = [

@@ -3,6 +3,7 @@ import { Image } from "astro:assets"
 import { Code } from "astro:components"
 import data from "blume:data"
 import PageLayout from "blume/components/layout/PageLayout.astro"
+import contactSheetImage from "../assets/contact-sheet.png"
 import presenterImage from "../assets/presenter.png"
 import DocsMenu from "../components/DocsMenu.astro"
 import HeroBoot from "../components/HeroBoot.astro"
@@ -11,7 +12,7 @@ import LiveDeck from "../components/LiveDeck.astro"
 import SlidePatterns from "../components/SlidePatterns.astro"
 import ThemeOptions from "../components/ThemeOptions.astro"
 import { codeThemes } from "../lib/code-themes"
-import { canvas, cliCode, codeDemoSteps, demoCode, demoSteps, installCode, landingPatterns, skillCode } from "../lib/landing"
+import { agentCheck, canvas, codeDemoSteps, demoCode, demoSteps, installCode, landingPatterns } from "../lib/landing"
 import { playgroundUrl } from "../lib/playground"
 import { previewSrc } from "../lib/preview-src"
 import { themePreviewPath } from "../lib/slide-previews"
@@ -33,6 +34,9 @@ const walkthroughTheme = "meridian"
 
 const presenterAlt =
   "The presenter window: a timer and a clock, a preview of the next step, the deck listed by title with the current slide picked out, the slide itself, and the speaker notes under it."
+
+const contactSheetAlt =
+  "A contact sheet: every slide of an engineering review in one picture, each with its number, title, and address."
 
 // Shiki emits one <span class="line"> per line. Numbering them is what lets the
 // generated rules below color one slide object and gray the rest, with no script.
@@ -71,7 +75,7 @@ const pageRules = demoSteps
   ogImageSize={{ height: 630, width: 1200 }}
   page={{
     description:
-      "A slide framework for Next.js. Your components run on the slide, so you can demo without switching tabs. Themes, speaker notes, and PDF export included.",
+      "A Next.js slide framework for you and your coding agent. Your components run on the slide, so you can demo without switching tabs. Themes, speaker notes, and PDF export included.",
     title: "Deckard, React slides for Next.js",
   }}
   searchEnabled={config.search.enabled}
@@ -90,8 +94,8 @@ const pageRules = demoSteps
       <div class="hero-copy" data-hero-copy>
         <h1 class="hero-title">Put React on the big screen</h1>
         <p class="hero-lead">
-          A slide framework for Next.js. Your components run on the slide, so
-          you can demo without switching tabs.
+          A Next.js slide framework for you and your coding agent. Your
+          components run on the slide, so you can demo without switching tabs.
         </p>
 
         <div class="install">
@@ -176,8 +180,8 @@ const pageRules = demoSteps
               <a href="/quickstart">Read the quickstart</a>
             </p>
             <p class="install-note" data-install="agent">
-              Paste into Claude Code, Cursor, or Codex. <a href="#agents"
-                >Agent setup</a
+              Paste into Claude Code, Cursor, or Codex. <a href="/guides/agents"
+                >Read the agent guide</a
               >
             </p>
           </div>
@@ -203,6 +207,62 @@ const pageRules = demoSteps
 
     <section aria-label="Example deck" class="section stage">
       <LiveDeck theme={stageTheme} />
+    </section>
+
+    <section class="section" id="agents">
+      <div class="section-head">
+        <h2>Let your coding agent build the deck</h2>
+        <p>
+          A new deck comes with an <code>AGENTS.md</code>, which tells your
+          agent how to write a slide, use the theme, and check its work.
+        </p>
+      </div>
+
+      <div class="agent-checks">
+        <div class="agent-check">
+          <h3>It finds the slides that do not fit</h3>
+          <p>
+            The overflow check opens every slide and names the ones that lose
+            content.
+          </p>
+          <figure class="code-figure">
+            <Code
+              code={agentCheck}
+              defaultColor={false}
+              lang="shellsession"
+              themes={codeThemes}
+              wrap
+            />
+          </figure>
+        </div>
+
+        <div class="agent-check">
+          <h3>It can see the slides</h3>
+          <p>
+            <code>deckard screenshots --sheet</code> puts the whole deck in one
+            picture.
+          </p>
+          <figure class="shot">
+            <Image
+              alt={contactSheetAlt}
+              class="shot-image"
+              loading="lazy"
+              sizes="(min-width: 64rem) 40rem, 100vw"
+              src={contactSheetImage}
+              widths={[500, 750, 1000, 1500, contactSheetImage.width]}
+            />
+          </figure>
+        </div>
+      </div>
+
+      <p class="section-more">
+        <a href="/guides/agents">
+          Read the agent guide
+          <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </p>
     </section>
 
     <section class="section" id="themes">
@@ -393,47 +453,6 @@ const pageRules = demoSteps
         </figure>
       </div>
     </section>
-
-    <section class="section" id="export">
-      <div class="feature">
-        <div class="feature-copy">
-          <h2>Find clipped slides before you present</h2>
-          <p>
-            Content that does not fit the canvas is cut off.
-          </p>
-        </div>
-
-        <figure class="code-figure">
-          <Code
-            code={cliCode}
-            defaultColor={false}
-            lang="bash"
-            themes={codeThemes}
-          />
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" id="agents">
-      <div class="section-head">
-        <h2>Edit the deck with a coding agent</h2>
-        <p>
-          Add the skill to teach your agent the blocks, the canvas, and the
-          theme tokens. For the docs in one file, use{" "}
-          <a href="/llms-full.txt">/llms-full.txt</a>.
-        </p>
-      </div>
-
-      <figure class="code-figure code-figure-fit">
-        <Code
-          code={skillCode}
-          defaultColor={false}
-          lang="bash"
-          themes={codeThemes}
-        />
-      </figure>
-    </section>
-
   </div>
 
   <footer class="landing-footer" slot="footer">

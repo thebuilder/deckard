@@ -8,6 +8,8 @@ sidebar:
 
 `deckard init` writes a Next.js app with a sample deck in it, installs the dependencies, makes the first commit, and typechecks the result.
 
+To have a coding agent do this, start from the prompt in [Coding agents](/guides/agents).
+
 ## Scaffold a deck
 
 <Steps>
@@ -54,7 +56,7 @@ sidebar:
     - deck.ts (the defineDeck config)
     - slides.tsx (the slide array)
   - public/
-  - AGENTS.md (what a coding agent needs to know about the deck)
+  - AGENTS.md (the instructions a coding agent reads)
   - CLAUDE.md (points Claude Code at AGENTS.md)
   - next.config.ts
   - package.json

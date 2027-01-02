@@ -85,8 +85,9 @@ export async function composeContactSheet(
   try {
     const page = await browser.newPage({
       colorScheme: manifest.colorMode === "dark" ? "dark" : "light",
+      // A full page shot is never shorter than the viewport, and a few slides are.
       viewport: {
-        height: 1200,
+        height: 100,
         width: columns * thumbnailWidth + (columns - 1) * 24 + 64,
       },
     })
