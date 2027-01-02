@@ -100,6 +100,38 @@ describe("SlideCommandCenter", () => {
     await expect.element(list).not.toBeInTheDocument()
   })
 
+  it("finds the slide by number ahead of a title that starts with it", async () => {
+    await openList()
+    await userEvent.keyboard("5{Enter}")
+
+    await expect.poll(() => pushed).toEqual(["/slides/5"])
+  })
+
+  it("looks inside words when no word starts with what was typed", async () => {
+    await openList()
+    await userEvent.keyboard("gion{Enter}")
+
+    await expect.poll(() => pushed).toEqual(["/slides/2"])
+  })
+
+  it("closes on one Escape with something typed", async () => {
+    await openList()
+    await userEvent.keyboard("hir{Escape}")
+
+    await expect.element(list).not.toBeInTheDocument()
+  })
+
+  it("keeps the focus in the field when its icon is clicked", async () => {
+    await openList()
+    await page
+      .elementLocator(
+        document.querySelector("[data-deck-slide-list-search] svg") as Element
+      )
+      .click()
+
+    expect(document.activeElement?.matches("[role=combobox]")).toBe(true)
+  })
+
   it("closes on Escape and gives focus back to the button", async () => {
     const button = page.getByRole("button", { name: "Go to slide" })
 

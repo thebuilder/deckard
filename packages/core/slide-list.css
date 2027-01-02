@@ -1,8 +1,8 @@
 /*
  * The slide list that Cmd or Ctrl + K opens.
  *
- * Outside a layer: UI SDK resets the dialog in a layer of its own, which the
- * page declares after Tailwind's, so a layered rule here would lose to it.
+ * Outside a layer, so it wins over the reset UI SDK adds in a layer of its own
+ * wherever on the page that layer ends up.
  */
 [data-deck-slide-list-backdrop] {
   position: fixed;
@@ -65,7 +65,7 @@
   border-color: var(--ring);
 }
 
-/* 16px on a phone: iOS zooms the page into any field set smaller than that when
+/* 16px on a touchscreen: iOS zooms the page into any field set smaller than that when
  * it takes focus, and the deck stays zoomed after the dialog closes. */
 [data-deck-slide-list] input {
   flex: 1;
@@ -79,7 +79,7 @@
   border: 0;
 }
 
-@media (min-width: 48rem) {
+@media (pointer: fine) {
   [data-deck-slide-list] input {
     font-size: 0.875rem;
   }

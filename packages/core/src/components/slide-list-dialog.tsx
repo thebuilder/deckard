@@ -14,6 +14,8 @@ import {
   DialogTitle,
 } from "@ui-sdk/react/dialog"
 import { SearchIcon } from "lucide-react"
+import type { KeyboardEvent } from "react"
+import { useCallback, useMemo } from "react"
 import { slideCountLabel } from "../deck/slide-summary"
 import type { SlideSummary } from "../deck/types"
 
@@ -27,20 +29,63 @@ export interface SlideListDialogProps {
 }
 
 const separators = /[^\p{L}\p{N}]+/u
+const apostrophes = /['\u2019]/gu
+const digits = /^\d+$/u
 
-function wordsOf(text: string): string[] {
-  return text.toLowerCase().split(separators).filter(Boolean)
+function searchText(slide: SlideSummary) {
+  return `${slide.number} ${slide.title} ${slide.id}`
 }
 
-// Every word typed has to start a word of the slide. The list keeps deck order
-// and Enter takes the first match, so a looser search would put an early slide
-// with the same letters in it ahead of the one meant.
-function matchesSlide(slide: { label: string }, query: string): boolean {
-  const words = wordsOf(slide.label)
+function wordsOf(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(apostrophes, "")
+    .split(separators)
+    .filter(Boolean)
+}
 
-  return wordsOf(query).every((typed) =>
-    words.some((word) => word.startsWith(typed))
-  )
+// The list keeps deck order and Enter takes the first match, so the search is
+// strict first: a number in the deck finds that slide, and every word typed has
+// to start a word of the slide. Only when that finds nothing does it look inside
+// words, which is also how text written without spaces is found.
+function createSlideFilter(slides: SlideSummary[]) {
+  const texts = slides.map(searchText)
+
+  function startsWords(text: string, typed: string[]) {
+    const words = wordsOf(text)
+
+    return typed.every((part) => words.some((word) => word.startsWith(part)))
+  }
+
+  function matcherFor(query: string): (text: string) => boolean {
+    const trimmed = query.trim()
+
+    if (digits.test(trimmed) && Number(trimmed) <= slides.length) {
+      return (text) => text.startsWith(String(Number(trimmed)))
+    }
+
+    const typed = wordsOf(query)
+
+    if (texts.some((text) => startsWords(text, typed))) {
+      return (text) => startsWords(text, typed)
+    }
+
+    return (text) => {
+      const joined = wordsOf(text).join(" ")
+
+      return typed.every((part) => joined.includes(part))
+    }
+  }
+
+  let last: { matches: (text: string) => boolean; query: string } | undefined
+
+  return ({ label }: { label: string }, query: string) => {
+    if (last?.query !== query) {
+      last = { matches: matcherFor(query), query }
+    }
+
+    return last.matches(label)
+  }
 }
 
 /**
@@ -55,26 +100,41 @@ export default function SlideListDialog({
   onSelect,
   slides,
 }: SlideListDialogProps) {
+  const filter = useMemo(() => createSlideFilter(slides), [slides])
+
+  // One press closes the list, with or without something typed in it.
+  const closeOnEscape = useCallback(
+    (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.nativeEvent.isComposing) {
+        event.preventDefault()
+        onOpenChange(false)
+      }
+    },
+    [onOpenChange]
+  )
+
   // In the body, because a deck may hide the controls this opens from.
   return (
     <Dialog container={document.body} onOpenChange={onOpenChange} open={isOpen}>
       <DialogBackdrop data-deck-slide-list-backdrop="" />
-      <DialogContent data-deck-slide-list="">
+      <DialogContent data-deck-page="" data-deck-slide-list="">
         <DialogTitle className="sr-only">{deckTitle}</DialogTitle>
-        <Command filter={matchesSlide} onAction={onSelect}>
-          <div data-deck-slide-list-search="">
+        <Command filter={filter} onAction={onSelect}>
+          {/* biome-ignore lint/a11y/noLabelWithoutControl: CommandInput renders the input */}
+          <label data-deck-slide-list-search="">
             <SearchIcon aria-hidden="true" size={16} />
             <CommandInput
               aria-label="Go to slide"
+              onKeyDown={closeOnEscape}
               placeholder="Go to slide by number, title, or id..."
             />
-          </div>
+          </label>
           <CommandEmpty>No slides found.</CommandEmpty>
           <CommandList>
             {slides.map((slide) => (
               <CommandItem
                 key={slide.href}
-                label={`${slide.number} ${slide.title} ${slide.id}`}
+                label={searchText(slide)}
                 value={slide.href}
               >
                 <span data-deck-slide-list-number="">

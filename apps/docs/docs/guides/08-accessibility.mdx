@@ -25,7 +25,6 @@ No command checks these.
 - **No focus management on navigation.** Nothing calls `focus()` when the slide changes. The overview does focus the slide it was opened from.
 - **No skip link.**
 - **No accessible name on `<main>` or on the canvas.** The deck is named only by the brand text in the header.
-- **No contrast checking.** `deckard validate` checks which tokens a theme defines, not their values.
 
 ## Keyboard
 
@@ -100,11 +99,9 @@ It has no `<track>` support. A video carrying speech needs either a caption trac
 
 ## Colour and contrast
 
-Check contrast yourself after you eject a theme and edit `theme.css`. Body copy has to clear 4.5:1 against `--background` and against `--slide-surface`.
+`deckard validate` checks text against the theme's surfaces in each color mode, and fails below 4.5:1. It does not see text over an image or artwork, or a color set in a slide, so check those on the rendered slide.
 
 `--slide-surface` is translucent in some built-ins, so text on it sits over the background variant underneath. Sample the rendered pixels rather than the token.
-
-Check both colour modes. A dark override that changes `--foreground` and leaves `--slide-surface` alone passes validation and fails a reader.
 
 The token pairs to check when you change a colour:
 

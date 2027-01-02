@@ -68,6 +68,7 @@ export function SlideShellRuntime({
             history step on a touchscreen, so a swipe pages the deck once. */}
         <div
           className="group/shell bg-background text-foreground relative h-svh w-full overflow-hidden pointer-coarse:flex pointer-coarse:flex-col pointer-coarse:justify-center [:root:has(&)]:overscroll-x-none"
+          data-deck-page=""
           data-slide-chrome={isPreview || controlsHidden ? "hidden" : undefined}
         >
           <SlideViewParamsBoundary href={slide.href} />

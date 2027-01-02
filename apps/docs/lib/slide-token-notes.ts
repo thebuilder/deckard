@@ -40,7 +40,7 @@ export const slideTokenNotes: Record<string, TokenNote> = {
   },
   "slide-accent-soft": {
     group: "surfaces",
-    note: "The tint on a `CardGrid` accent card and a highlighted `DataTable` row",
+    note: "A pale tint of the accent, for a theme to paint with. The blocks use `--slide-accent-fill`",
   },
   "slide-body-size": {
     group: "type",

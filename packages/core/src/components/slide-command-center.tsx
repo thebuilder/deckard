@@ -30,8 +30,8 @@ export function SlideCommandCenter({
     useState<ComponentType<SlideListDialogProps> | null>(null)
 
   // Fetched once the slide is up, so the list opens without a wait and keeps
-  // opening when the network drops mid-talk. A failed load is tried again the
-  // next time someone opens the list.
+  // opening when the network drops mid-talk. A failed load closes the list, and
+  // opening it again tries once more.
   // biome-ignore lint/correctness/useExhaustiveDependencies: isOpen is what asks again
   useEffect(() => {
     let isMounted = true
@@ -43,7 +43,11 @@ export function SlideCommandCenter({
             setSlideListDialog(() => module.default)
           }
         },
-        () => undefined
+        () => {
+          if (isMounted) {
+            setIsOpen(false)
+          }
+        }
       )
     }
 
@@ -73,6 +77,32 @@ export function SlideCommandCenter({
     return () => window.removeEventListener("keydown", onKeyDown)
   }, [])
 
+  // Someone who opens the list starts typing at once. Until it is there to take
+  // the keys, a letter would reach the deck as a shortcut.
+  const isWaiting = isOpen && !SlideListDialog
+
+  useEffect(() => {
+    if (!isWaiting) {
+      return
+    }
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.metaKey || event.ctrlKey || event.altKey) {
+        return
+      }
+
+      event.preventDefault()
+      event.stopImmediatePropagation()
+
+      if (event.key === "Escape") {
+        setIsOpen(false)
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown, true)
+    return () => window.removeEventListener("keydown", onKeyDown, true)
+  }, [isWaiting])
+
   const openDialog = useCallback(() => {
     setIsOpen(true)
   }, [])
@@ -94,7 +124,7 @@ export function SlideCommandCenter({
     <>
       <Button
         aria-label="Go to slide"
-        className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground hover:bg-accent/70 dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
+        className="border-border/70 bg-background/80 deck-dark:bg-background/80 text-muted-foreground hover:bg-accent/70 deck-dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
         onClick={openDialog}
         size="icon-sm"
         title="Go to slide (Cmd K)"

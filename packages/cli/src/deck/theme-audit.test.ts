@@ -106,6 +106,24 @@ describe("auditTheme", () => {
     expect(problems(".test-theme h1 { color: var(--mine, red) }")).toEqual([])
   })
 
+  it("names a property CSS does not have on a value that reads a token", () => {
+    expect(
+      problems(".test-theme h1 { colour: var(--foreground) }")[0]
+    ).toContain("there is no property colour")
+  })
+
+  it.each([
+    "clip-path: circle(50%)",
+    "color: oklch(from red l c h / 50%)",
+    "padding: env(safe-area-inset-bottom)",
+    "padding: --spacing(4)",
+    "width: calc-size(auto, size)",
+    "appearance: base-select",
+    "-webkit-app-region: drag",
+  ])("takes %s", (declaration) => {
+    expect(problems(`.test-theme h1 { ${declaration} }`)).toEqual([])
+  })
+
   it("names a property or a value CSS does not have", () => {
     expect(
       problems(
@@ -277,7 +295,20 @@ describe("auditSources", () => {
     ).toEqual([
       "deck/slides.tsx:2 reads --slide-titel-size, which nothing defines, so the declaration is dropped. Did you mean --slide-title-size?",
     ])
-    expect(sources('"var(--slide-zebra)"').problems).toHaveLength(1)
+    expect(sources('"var(--slide-zebra)"')).toMatchObject({
+      notes: [expect.stringContaining("deck/slides.tsx:1 reads --slide-zebra")],
+      problems: [],
+    })
+  })
+
+  it.each([
+    'style={{ ["--slide-tilt" as string]: "3deg", rotate: "var(--slide-tilt)" }}',
+    'el.style.setProperty("--slide-tilt", "3deg"); "var(--slide-tilt)"',
+    '{ [`--slide-tilt`]: 1, rotate: "var(--slide-tilt)" }',
+    "// was: var(--slide-tilt)",
+    "/* rotate: var(--slide-titel-size) */",
+  ])("takes the token in %s as set, or as a comment", (source) => {
+    expect(sources(source)).toMatchObject({ notes: [], problems: [] })
   })
 
   it("leaves a property a library sets, and one with a fallback", () => {

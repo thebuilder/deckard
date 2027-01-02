@@ -2,7 +2,7 @@ import { act } from "react"
 import type { Root } from "react-dom/client"
 import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
-import { page } from "vitest/browser"
+import { page, userEvent } from "vitest/browser"
 import type { SlideSummary } from "../deck/types"
 import { pushed } from "./__fixtures__/next-navigation"
 import { DeckControls, resetDeckControlsMemory } from "./deck-controls"
@@ -482,6 +482,25 @@ describe("DeckControls", () => {
     expect(cluster().firstElementChild?.getAttribute("aria-label")).toBe(
       "Deck theme"
     )
+  })
+
+  it("hands keyboard focus on Next to the next slide's controls", async () => {
+    mountControls()
+    button("Previous slide").focus()
+    await userEvent.tab()
+    remountControls()
+
+    expect(document.activeElement).toBe(button("Next slide"))
+  })
+
+  it("lets go of a button that was clicked", async () => {
+    mountControls()
+    movePointerOntoControls()
+    await vi.waitUntil(isRevealed)
+    await userEvent.click(button("Next slide"))
+    remountControls()
+
+    expect(document.activeElement).toBe(document.body)
   })
 
   it("navigates from the revealed buttons", async () => {

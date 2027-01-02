@@ -65,7 +65,7 @@ function switchTheme(name: string): void {
 }
 
 export function runAdd(args: ParsedArgs): void {
-  const [kind, name] = args.positionals
+  const [kind, name, ...rest] = args.positionals
 
   if (!(kinds as readonly string[]).includes(kind)) {
     throw new Error(
@@ -74,6 +74,12 @@ export function runAdd(args: ParsedArgs): void {
   }
 
   if (kind === "blocks") {
+    if (name) {
+      throw new Error(
+        `deckard add blocks takes no name. Try: deckard add block ${name}`
+      )
+    }
+
     addBlocks(undefined, args)
     return
   }
@@ -81,6 +87,12 @@ export function runAdd(args: ParsedArgs): void {
   if (!name) {
     throw new Error(
       `deckard add ${kind} needs a name, such as ${kind === "theme" ? `${exampleTheme} or ${otherExampleTheme}` : "typography or metrics"}.`
+    )
+  }
+
+  if (rest.length > 0) {
+    throw new Error(
+      `deckard add ${kind} takes one name, and got ${[name, ...rest].join(", ")}.`
     )
   }
 

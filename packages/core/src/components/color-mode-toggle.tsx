@@ -37,14 +37,14 @@ export function SlideshowColorModeToggle() {
   return (
     <Button
       aria-label={getColorModeLabel(hasHydrated, isDark)}
-      className="border-border/70 bg-background/80 dark:bg-background/80 backdrop-blur-sm"
+      className="border-border/70 bg-background/80 deck-dark:bg-background/80 backdrop-blur-sm"
       onClick={toggleColorMode}
       size="icon-sm"
       type="button"
       variant="outline"
     >
-      <Sun className="hidden dark:block" />
-      <Moon className="dark:hidden" />
+      <Sun className="deck-dark:block hidden" />
+      <Moon className="deck-dark:hidden" />
     </Button>
   )
 }

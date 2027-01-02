@@ -85,7 +85,8 @@ The tokens a theme may set, and the `data-slide-*` parts it may style, are liste
 with a comment each in `node_modules/@thebuilder/deckard-core/styles.css`. The
 blocks have no classes: `blocks.css` next to it is their plain look, in
 `@layer base`. A theme's rules go in `@layer components`, which wins over that,
-and a class on one slide wins over both. Layout can change in a theme too:
+and a class on the element, in a block you edit or in your own markup, wins over
+both. Layout can change in a theme too:
 
 ```css
 @layer components {

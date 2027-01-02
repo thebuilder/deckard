@@ -94,7 +94,7 @@ Takes no flags. Loads `deck/deck.ts`, without building the app, and reports on:
   - a rule outside the theme's class
   - a `[data-slide-background]` rule for a role the theme does not animate, which never matches
   - a font or an image that is not at the path in `url()`
-- **styles**: the same questions asked of the deck's own `.css`, `.ts`, and `.tsx` files. It reports a `--slide-*` token nothing defines, a near miss for one that exists, and a declaration a browser drops, with the file and the line. A Tailwind class that reads a token, such as `text-(length:--slide-title-size)`, counts.
+- **styles**: the deck's own files in `app/`, `components/`, `deck/`, `hooks/`, `lib/`, `src/`, and `styles/`. It reports a `--slide-*` token nothing defines, or a near miss for one that exists, with the file and the line. In a `.css` file it also reports a declaration a browser drops, with the selector. A value it cannot judge, such as one built from `var()`, `env()`, or a Tailwind function, passes.
 
 Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read. A line that starts with `note:` does not fail the run: a share card color that no longer matches the stylesheet, a token nothing reads, or a part name in the deck that is a near miss for one a theme styles.
 
@@ -258,7 +258,7 @@ deckard add block metrics --overwrite
 | --- | --- | --- |
 | `--overwrite` | boolean | off |
 
-`add blocks` copies every [block file](/guides/blocks#the-files) and `index.ts` into `app/slides/blocks/`. `add block <name>` copies one, named without its extension, plus a block file it imports when the deck has none. The files come out of the CLI package, so they match its version and nothing is downloaded.
+`add blocks` copies every [block file](/guides/blocks#the-files) and `index.ts` into `app/slides/blocks/`. `add block <name>` copies one, named without its extension, plus a block file it imports when the deck has none. It does not write `index.ts`. The files come out of the CLI package, so they match its version and nothing is downloaded.
 
 Each file is listed as written, already up to date, or kept. A file that differs from the shipped one is kept, and `--overwrite` replaces it along with your edits. With a name, `--overwrite` replaces that file alone.
 

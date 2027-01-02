@@ -118,8 +118,9 @@ theme can treat the opener or the last slide differently.
 
 A block carries these attributes and no classes. Its plain look is in
 `packages/core/blocks.css`, in `@layer base`, and a theme restyles it from
-`@layer components`. A class a slide sets wins over both, so `className` is for
-one slide's exception. A new block's default styles go in `blocks.css`, or in the
+`@layer components`. A class on the element wins over both. Blocks take no
+`className`, so for one slide's exception write the markup in the slide or add a
+prop to the block. A new block's default styles go in `blocks.css`, or in the
 deck's own stylesheet under `@layer base` when the block stays in the deck.
 
 `pnpm deck:validate` fails on a part or a token nothing knows, a property or a

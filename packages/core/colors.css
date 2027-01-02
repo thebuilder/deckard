@@ -1,13 +1,17 @@
 /*
- * The page around the slide: the deck controls, the slide list, and the
- * presenter window. A theme sets the same names on the canvas for the slide.
+ * The colors around the slide: the deck controls, the slide list, the overview,
+ * and the presenter window. A theme sets the same names on the canvas for the
+ * slide.
  *
- * In the base layer, so an app that sets its own on :root keeps them.
+ * Every page the runtime draws carries data-deck-page and states them again, so
+ * an app that keeps its own --background on :root changes its own pages and not
+ * these. To change these, set them on [data-deck-page].
  */
-@custom-variant dark (&:is(.dark *));
+@custom-variant deck-dark (&:is(.dark *));
 
 @layer base {
-  :root {
+  :root,
+  [data-deck-page] {
     --background: oklch(1 0 0);
     --foreground: oklch(0.145 0 0);
     --card: oklch(1 0 0);
@@ -28,7 +32,8 @@
     --ring: oklch(0.708 0 0);
   }
 
-  .dark {
+  .dark,
+  .dark [data-deck-page] {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);

@@ -1,7 +1,11 @@
 @import "tailwindcss";
 @import "@thebuilder/deckard-core/styles.css";
 
-/* Deckard sets the page's colors. Set any of them here to change it. */
+/* Makes dark: follow the deck's own light and dark switch. */
+@custom-variant dark (&:is(.dark *));
+
+/* Deckard sets its own colors around the slide. To change one, set it on
+ * [data-deck-page], and on .dark [data-deck-page] for dark mode. */
 :root {
   --radius: 0.625rem;
 }

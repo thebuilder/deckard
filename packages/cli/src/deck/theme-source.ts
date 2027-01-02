@@ -102,9 +102,18 @@ export function readThemeStylesheet(themeId: string): ThemeStylesheet {
   }
 }
 
-const sourceDirectories = ["app", "components", "deck", "lib", "src"]
+const sourceDirectories = [
+  "app",
+  "components",
+  "deck",
+  "hooks",
+  "lib",
+  "src",
+  "styles",
+]
 const stylesheetImport = /^@import "(\.\/[^"]+)";/gmu
 const sourceFile = /\.(?:css|jsx?|mdx|tsx?)$/u
+const testFile = /\.(?:spec|test)\.[jt]sx?$/u
 
 /**
  * The tokens and parts of the runtime the deck installed: its stylesheet, and
@@ -148,6 +157,7 @@ export function readDeckSources(): SourceFile[] {
     .filter(
       (file) =>
         sourceFile.test(file) &&
+        !testFile.test(file) &&
         !file.startsWith(`${theme}${path.sep}`) &&
         !file.includes(`${path.sep}node_modules${path.sep}`)
     )

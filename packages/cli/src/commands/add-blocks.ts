@@ -34,6 +34,11 @@ interface BlockRequest {
   wanted?: string
 }
 
+// Git may check a file out with Windows line ends, which is not an edit.
+function isSame(current: string, shipped: string): boolean {
+  return current.replaceAll("\r\n", "\n") === shipped
+}
+
 function importsOf({ source }: BlockFile): string[] {
   return [...source.matchAll(blockImport)].map(([, name]) => name + extension)
 }
@@ -56,7 +61,7 @@ export function planBlocks({
     const current = read(file.name)
     const isAskedFor = !target || file === target
 
-    if (current === file.source) {
+    if (current !== null && isSame(current, file.source)) {
       plan.unchanged.push(file.name)
     } else if (current === null || (overwrite && isAskedFor)) {
       plan.written.push(file)
@@ -101,7 +106,9 @@ export function addBlocks(name: string | undefined, args: ParsedArgs): void {
 
   if (!fs.existsSync(projectPath("app"))) {
     throw new Error(
-      "No app directory here. Run this from the deck root, next to package.json."
+      fs.existsSync(projectPath("src/app"))
+        ? "The app directory is under src/. A deck needs app/ and deck/ next to package.json."
+        : "No app directory here. Run this from the deck root, next to package.json."
     )
   }
 
@@ -125,7 +132,7 @@ export function addBlocks(name: string | undefined, args: ParsedArgs): void {
 
   for (const file of plan.kept) {
     write(
-      `Kept ${blocksDirectory}/${file}, which differs from the shipped one. Pass --overwrite to replace it.`
+      `Kept ${blocksDirectory}/${file}, which differs from the shipped one. To replace it: deckard add block ${path.basename(file, extension)} --overwrite`
     )
   }
 }

@@ -1,7 +1,7 @@
 import path from "node:path"
 
 import type { SlideTheme } from "@thebuilder/deckard-core"
-import { lexer } from "css-tree"
+import { fork } from "css-tree"
 
 import type { LinearColor } from "./css-color.ts"
 import { channelDistance, contrast, over, parseColor } from "./css-color.ts"
@@ -35,6 +35,7 @@ type Tokens = Map<string, string>
 const partPattern = /data-(?:slide|stat)-[\w-]+/gu
 const selectorPartPattern = /\[\s*(data-(?:slide|stat)-[\w-]+)/gu
 const tokenPattern = /--[\w-]+/gu
+const registeredPropertyPattern = /@property\s+(--[\w-]+)/gu
 const relativeUrlPattern = /url\(\s*["']?(\.{1,2}\/[^"')]+)["']?\s*\)/gu
 const relativeImportPattern =
   /@import\s+(?:url\(\s*)?["']?(\.{1,2}\/[^"')]+\.css)/gu
@@ -85,22 +86,60 @@ function suggestion(name: string, known: Iterable<string>): string {
     }))
     .sort((left, right) => left.distance - right.distance)
 
-  return best && best.distance <= Math.max(2, name.length * 0.2)
+  return best && best.distance <= Math.max(2, name.length * 0.12)
     ? ` Did you mean ${best.candidate}?`
     : ""
 }
 
 const importantPattern = /\s*!\s*important$/iu
 
+const functionPattern = /([\w-]+)\(/gu
+const relativeColorPattern = /\(\s*from\s/u
+// CSS Modules: a property and two rules of its own, compiled away.
+const moduleSelector = /^:(?:export|import)\b/u
+
+// A value browsers take that css-tree does not know.
+const { lexer } = fork({ properties: { appearance: "| base-select" } })
+
+// Functions css-tree cannot judge: the ones that stand in for any value, and two
+// whose grammar it has wrong. One it has never heard of, such as Tailwind's
+// --spacing(), is left alone too.
+const opaqueFunctions = new Set([
+  "attr",
+  "calc-size",
+  "circle",
+  "env",
+  "if",
+  "var",
+])
+
+function isOpaque(value: string): boolean {
+  return (
+    relativeColorPattern.test(value) ||
+    matches(value, functionPattern).some(
+      (name) =>
+        opaqueFunctions.has(name) || !lexer.getType(`${name.toLowerCase()}()`)
+    )
+  )
+}
+
+function isKnownProperty(property: string): boolean {
+  return (
+    property.startsWith("-") ||
+    property === "composes" ||
+    lexer.getProperty(property) !== null
+  )
+}
+
 /**
  * Declarations a browser drops: a property that does not exist, or a value it
- * does not take. A value holding var() is only known once a slide computes it.
+ * does not take. A value this cannot judge is left alone.
  */
 function checkValues(rules: CssRule[], file: string): string[] {
   const problems: string[] = []
 
   for (const { body, selector } of rules) {
-    if (selector.startsWith("@")) {
+    if (selector.startsWith("@") || moduleSelector.test(selector)) {
       continue
     }
 
@@ -115,20 +154,24 @@ function checkValues(rules: CssRule[], file: string): string[] {
       if (
         colon < 1 ||
         declaration.startsWith("--") ||
-        declaration.startsWith("@") ||
-        value.includes("var(")
+        declaration.startsWith("@")
       ) {
         continue
       }
 
-      const { error } = lexer.matchProperty(property, value)
+      const isKnown = isKnownProperty(property)
+      const isTaken =
+        isOpaque(value) ||
+        property.startsWith("-") ||
+        property === "composes" ||
+        !lexer.matchProperty(property, value).error
 
-      if (error) {
+      if (!(isKnown && isTaken)) {
         problems.push(
           `${file} sets "${shorten(`${property}: ${value}`)}" on ${shorten(selector)}, and ${
-            error.name === "SyntaxReferenceError"
-              ? `there is no property ${property}`
-              : `${property} does not take that value`
+            isKnown
+              ? `${property} does not take that value`
+              : `there is no property ${property}`
           }, so the declaration is dropped.`
         )
       }
@@ -240,15 +283,16 @@ function readsOf(value: string): VarRead[] {
 
 function checkTokens(
   rules: CssRule[],
-  { contract, deckSources, themeCssPath }: ThemeAuditInput
+  { contract, css, deckSources, themeCssPath }: ThemeAuditInput
 ) {
   const outside = new Set([
     ...matches(contract, tokenPattern),
     ...matches(joined(deckSources), tokenPattern),
   ])
-  const defined = new Set(
-    rules.flatMap((rule) => [...customPropertiesOf(rule.body).keys()])
-  )
+  const defined = new Set([
+    ...rules.flatMap((rule) => [...customPropertiesOf(rule.body).keys()]),
+    ...matches(css, registeredPropertyPattern),
+  ])
   const reads = rules.flatMap((rule) => readsOf(rule.body))
   const readNames = new Set(reads.map((read) => read.name))
 
@@ -625,8 +669,25 @@ export function auditTheme(input: ThemeAuditInput): ThemeAudit {
 // spellings Tailwind takes, text-(length:--slide-title-size) and [--x] aside.
 const sourceReadPattern =
   /var\(\s*(--[\w-]+)\s*\)|-\((?:[\w-]+:)?(--[\w-]+)\)/gu
-// A declaration in CSS, a key in a style prop, or a Tailwind [--x:value].
-const sourceDeclarationPattern = /(--[\w-]+)["'\]]*\s*:/gu
+const declarationPattern = /(--[\w-]+)\s*:/gu
+const blockCommentPattern = /\/\*[\s\S]*?\*\//gu
+const lineCommentPattern = /(?<=^|\s)\/\/.*$/gmu
+const notNewline = /[^\n]/gu
+
+// Blanked rather than cut, so what is left stays on its line.
+function withoutComments({ path: file, source }: SourceFile): string {
+  const blank = (comment: string) => comment.replace(notNewline, " ")
+  const code = source.replace(blockCommentPattern, blank)
+
+  return file.endsWith(".css") ? code : code.replace(lineCommentPattern, blank)
+}
+
+// The tokens a deck gives a value to. Code has many ways to do that, a style
+// key, setProperty(), a font's variable, so any mention that does not read the
+// token counts.
+function tokensSetIn(source: string): string[] {
+  return matches(source.replace(sourceReadPattern, " "), tokenPattern)
+}
 
 interface SourceAudit extends ThemeAudit {
   /** How many different tokens the deck reads. */
@@ -637,25 +698,28 @@ function lineOf(source: string, index: number): number {
   return source.slice(0, index).split("\n").length
 }
 
-function readTokens({ source }: SourceFile) {
+function readTokens(file: SourceFile) {
+  const source = withoutComments(file)
+
   return [...source.matchAll(sourceReadPattern)].map((match) => ({
     line: lineOf(source, match.index),
     name: match[1] ?? match[2],
   }))
 }
 
-// Code may read a property that a library sets while it runs, so a token
-// outside the --slide- family is a problem only when it is a near miss for one
-// that exists.
+// A near miss for a token that exists is a mistake. Otherwise only a --slide-
+// token in a stylesheet is: code may read a property that a library sets while
+// it runs, or hold CSS that a slide shows.
 function checkReads(file: SourceFile, known: Set<string>): string[] {
   return readTokens(file)
     .filter(({ name }) => !(known.has(name) || tailwindTokenPattern.test(name)))
     .map((read) => ({ ...read, meant: suggestion(read.name, known) }))
     .filter(({ meant, name }) => meant || name.startsWith("--slide-"))
-    .map(
-      ({ line, meant, name }) =>
-        `${file.path}:${line} reads ${name}, which nothing defines, so the declaration is dropped.${meant}`
-    )
+    .map(({ line, meant, name }) => {
+      const message = `${file.path}:${line} reads ${name}, which nothing defines, so the declaration is dropped.${meant}`
+
+      return meant || file.path.endsWith(".css") ? message : `note: ${message}`
+    })
 }
 
 function partNotes(
@@ -686,24 +750,28 @@ export function auditSources({
   const own = joined(deckSources)
   const shared = `${contract}\n${css}`
   const tokens = new Set([
-    ...matches(shared, sourceDeclarationPattern),
-    ...matches(own, sourceDeclarationPattern),
+    ...matches(contract, declarationPattern),
+    ...tokensSetIn(css),
+    ...tokensSetIn(own),
   ])
   const parts = new Set(matches(shared, partPattern))
   const styled = new Set(matches(own, selectorPartPattern))
 
+  const reads = deckSources.flatMap((file) => checkReads(file, tokens))
+
   return {
-    notes: unique(
-      deckSources.flatMap((file) => partNotes(file, parts, styled))
-    ),
-    problems: unique(
-      deckSources.flatMap((file) => [
-        ...checkReads(file, tokens),
-        ...(file.path.endsWith(".css")
+    notes: unique([
+      ...reads.filter((message) => message.startsWith("note:")),
+      ...deckSources.flatMap((file) => partNotes(file, parts, styled)),
+    ]),
+    problems: unique([
+      ...reads.filter((message) => !message.startsWith("note:")),
+      ...deckSources.flatMap((file) =>
+        file.path.endsWith(".css")
           ? checkValues(readCssRules(file.source), file.path)
-          : []),
-      ])
-    ),
+          : []
+      ),
+    ]),
     tokens: new Set(
       deckSources.flatMap((file) => readTokens(file).map(({ name }) => name))
     ).size,

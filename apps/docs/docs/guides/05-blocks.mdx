@@ -28,9 +28,9 @@ Slide blocks are React components in your app, in `app/slides/blocks/`. Edit the
 deckard add blocks
 ```
 
-`deckard add block metrics` writes one file, and `typography.tsx` with it when that file imports it and the deck has none. Neither command replaces a file you have edited unless you pass `--overwrite`. The [CLI reference](/reference/cli#deckard-add-blocks) has the details.
+`deckard add block metrics` writes one file, and `typography.tsx` with it when that file imports it and the deck has none. It does not write `index.ts`, so in a deck without one, import from `@/app/slides/blocks/metrics`. Neither command replaces a file you have edited unless you pass `--overwrite`. The [CLI reference](/reference/cli#deckard-add-blocks) has the details.
 
-The blocks import each other through `@/`, the alias `create-next-app` sets up for the app root.
+The blocks import each other through `@/`, so `app/` has to sit next to `package.json`, not under `src/`, and `@/*` has to map to `./*` in `tsconfig.json`.
 
 ## Composing
 
@@ -131,8 +131,8 @@ Every block is imported from `@/app/slides/blocks`. An optional `title` falls ba
 | `CodeSplitSlide` | `children`, `notes: ReactNode[]` | |
 | `ContentSlideCard`, `OpenContentSlide` | `children` | `title`, `description` |
 | `FocusSlide` | `children` | `caption` |
-| `RevealList` | `items: { title, description, accent? }[]` | |
-| `BulletList` | `items: ReactNode[]` | |
+| `RevealList` | `items: { title, description, accent? }[]` | `effect` |
+| `BulletList` | `items: ReactNode[]` | `ordered`, default `false` |
 | `ContentsList` | `items: { title, folio? }[]` | |
 | `ColumnGrid` | `items: { title, text }[]` | |
 | `FeatureGrid` | `items: { title, description }[]` | |

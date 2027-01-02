@@ -660,7 +660,10 @@ export function PresenterConsole({
   }, [])
 
   return (
-    <main className="bg-background text-foreground flex min-h-svh flex-col lg:h-svh lg:overflow-hidden">
+    <main
+      className="bg-background text-foreground flex min-h-svh flex-col lg:h-svh lg:overflow-hidden"
+      data-deck-page=""
+    >
       <h1 className="sr-only">Presenter view</h1>
       <header className="border-border/60 flex flex-wrap items-center gap-x-6 gap-y-2 border-b px-5 py-3 sm:px-6">
         <div className="flex min-w-40 flex-1 items-center">

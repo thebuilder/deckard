@@ -64,7 +64,6 @@ function deckState(currentStep: number): PresenterSlideState {
   return {
     currentStep,
     preview: { id: "3", step: 0, title: "Slide 3" },
-    sentAt: Date.now(),
     slide: slides[1],
     slides,
   }

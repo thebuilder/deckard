@@ -57,11 +57,18 @@ let lastPointerPosition: { x: number; y: number } | null = null
 let activeUntil = 0
 let hasIntroduced = false
 
+// Which of Previous and Next the keyboard was on when a move took the cluster
+// away, so the next one can hand the focus back. Someone pressing Next with the
+// keyboard would otherwise start from the top of the page on every slide. A
+// click is left out: focus holds the cluster up, and it has to hide again.
+let focusedMove: string | null = null
+
 /** Forgets what the cluster remembers across navigations, as a page load does. */
 export function resetDeckControlsMemory() {
   lastPointerPosition = null
   activeUntil = 0
   hasIntroduced = false
+  focusedMove = null
 }
 
 function useMediaQuery(query: string, serverValue: boolean) {
@@ -108,7 +115,9 @@ function usePointerReveal(
   canIntroduce: boolean
 ) {
   const [isRevealed, setIsRevealed] = useState(
-    () => enabled && Date.now() < activeUntil
+    // The server never sets activeUntil, and Next refuses to prerender a
+    // component that reads the clock.
+    () => enabled && activeUntil > 0 && Date.now() < activeUntil
   )
 
   // A layout effect, so a mount that finds the pointer resting near the corner
@@ -215,6 +224,28 @@ function useFocusWithin(anchor: RefObject<HTMLElement | null>) {
   return hasFocus
 }
 
+function useKeepFocus(anchor: RefObject<HTMLElement | null>) {
+  useLayoutEffect(() => {
+    const node = anchor.current
+    const move = focusedMove
+    focusedMove = null
+
+    if (move && document.activeElement === document.body) {
+      node
+        ?.querySelector<HTMLElement>(`[data-deck-move="${move}"]`)
+        ?.focus({ preventScroll: true })
+    }
+
+    return () => {
+      const focused = node?.querySelector<HTMLElement>(
+        "[data-deck-move]:focus-visible"
+      )
+
+      focusedMove = focused?.dataset.deckMove ?? null
+    }
+  }, [anchor])
+}
+
 interface DeckControlsProps {
   /** A deck's own control, first in the cluster and revealed with it. */
   accessory?: ReactNode
@@ -254,6 +285,7 @@ export function DeckControls({
     params.isResolved
   )
   const isFocused = useFocusWithin(anchor)
+  useKeepFocus(anchor)
   const [isCommandOpen, setIsCommandOpen] = useState(false)
   const [isPinned, setIsPinned] = useState(false)
 
@@ -305,7 +337,7 @@ export function DeckControls({
         <Button
           aria-expanded={isRevealed}
           aria-label={isRevealed ? "Hide deck controls" : "Show deck controls"}
-          className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground pointer-events-auto backdrop-blur-sm pointer-coarse:hidden"
+          className="border-border/70 bg-background/80 deck-dark:bg-background/80 text-muted-foreground pointer-events-auto backdrop-blur-sm pointer-coarse:hidden"
           onClick={togglePinned}
           size="icon-sm"
           type="button"
@@ -342,10 +374,13 @@ export function DeckControls({
         {presenterHref ? <PresenterPopoutButton href={presenterHref} /> : null}
         {showColorModeToggle ? <SlideshowColorModeToggle /> : null}
 
+        {/* aria-disabled, so a button someone is on keeps the focus when the
+            deck reaches its end. */}
         <Button
+          aria-disabled={!hasPrevious}
           aria-label="Previous slide"
-          className="border-border/70 bg-background/80 dark:bg-background/80 text-muted-foreground hover:bg-accent/70 dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
-          disabled={!hasPrevious}
+          className="border-border/70 bg-background/80 deck-dark:bg-background/80 text-muted-foreground hover:bg-accent/70 deck-dark:hover:bg-accent/70 hover:text-foreground backdrop-blur-sm"
+          data-deck-move="previous"
           onClick={goPrevious}
           size="icon-sm"
           title="Previous slide"
@@ -356,9 +391,10 @@ export function DeckControls({
         </Button>
 
         <Button
+          aria-disabled={!hasNext}
           aria-label="Next slide"
           className="backdrop-blur-sm"
-          disabled={!hasNext}
+          data-deck-move="next"
           onClick={goNext}
           size="icon-sm"
           title="Next slide"

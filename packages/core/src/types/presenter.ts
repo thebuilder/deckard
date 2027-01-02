@@ -29,7 +29,6 @@ export interface PresenterSlideState {
   currentStep: number
   notes?: string
   preview: PresenterPreviewState | null
-  sentAt: number
   slide: SlideSummary
   slides: SlideSummary[]
 }

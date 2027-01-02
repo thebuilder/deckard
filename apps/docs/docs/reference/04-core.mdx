@@ -486,7 +486,7 @@ export default Image
 
 Every slide prerenders statically.
 
-`createDeckSitemap` takes its origin from `deckSiteUrl` when you pass no `siteUrl`: `NEXT_PUBLIC_SITE_URL`, then the address Vercel gives the deployment, then `http://localhost:3000`. `createSlideRoute`'s `generateMetadata` sets `metadataBase` from the same function, so the share card each slide links resolves to an absolute URL on the same origin. `deckard screenshots`, `check-overflow`, and `export pdf` read the slide list from that sitemap, so keep the route.
+`createDeckSitemap` takes its origin from `deckSiteUrl` when you pass no `siteUrl`: `NEXT_PUBLIC_SITE_URL`, then the address Vercel gives the deployment, then `http://localhost:3000`. `createSlideRoute`'s `generateMetadata` sets `metadataBase` from the same function, so the share card each slide links resolves to an absolute URL on the same origin.
 
 To write a slide route of your own, start from [`SlideShell`](#slideshell).
 

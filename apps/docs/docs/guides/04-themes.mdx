@@ -182,7 +182,7 @@ The blocks carry no classes. Three cascade layers decide what a part looks like,
 | --- | --- |
 | `base` | The plain look of every part, in `@thebuilder/deckard-core` |
 | `components` | The theme |
-| `utilities` | A class a slide sets, such as `className="items-center"` |
+| `utilities` | A class on an element, in a block you edited or in markup of your own |
 
 Put a theme's rules in `@layer components`, nested under its class. Layout can change there as well as color:
 
@@ -194,7 +194,7 @@ Put a theme's rules in `@layer components`, nested under its class. Layout can c
     --slide-radius: 0;
 
     /* The title in a column beside the body, on every OpenContentSlide. */
-    [data-slide-content] {
+    [data-slide-content=""] {
       display: grid;
       grid-template-columns: 26rem minmax(0, 1fr);
     }
@@ -205,6 +205,22 @@ Put a theme's rules in `@layer components`, nested under its class. Layout can c
 The first line states the order, so it holds whichever stylesheet loads first. CSS outside a layer wins over all three, including a class on a slide, so a theme keeps its rules in the layer.
 
 Put status tables and boot logs in a block, not in theme CSS.
+
+## Around the slide
+
+A theme colors the slide. The deck controls, the slide list, the overview, and the presenter window have a neutral palette of their own, so they stay readable over any theme. To change it, set the colors on `[data-deck-page]`:
+
+```css app/globals.css
+[data-deck-page] {
+  --primary: #0b5fff;
+}
+
+.dark [data-deck-page] {
+  --primary: #7aa7ff;
+}
+```
+
+The names are the ones in `node_modules/@thebuilder/deckard-core/colors.css`.
 
 ## Background variants
 

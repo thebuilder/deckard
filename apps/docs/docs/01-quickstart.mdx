@@ -138,7 +138,7 @@ npm run deck:validate
     pnpm add -D @thebuilder/deckard-cli playwright pdf-lib
     ```
 
-    `check-overflow`, `screenshots`, `contact-sheet`, and `export pdf` load `playwright` and `pdf-lib` from the deck. Leave them out if you will not run those.
+    `check-overflow`, `screenshots`, `contact-sheet`, and `export pdf` load `playwright` and `pdf-lib` from the deck. You can leave them out if you will not run those. `deckard doctor` then reports `tooling` as failed.
 
   </Step>
   <Step title="Import the stylesheet">
@@ -154,7 +154,7 @@ npm run deck:validate
     }
     ```
 
-    The second import carries the `--slide-*` tokens and the colors of the deck controls, and registers the runtime's classes with Tailwind. The colors are variables such as `--background` and `--primary`. An app that already sets them on `:root` keeps its own. The rule holds the deck still while the PDF export captures it.
+    The second import brings the `--slide-*` tokens, the block styles, and the colors around the slide. Keep the rest of your stylesheet: colors your app sets on `:root` stay on its own pages, and [change the deck's](/guides/themes#around-the-slide) separately. The last rule stops animations during a PDF export.
 
   </Step>
   <Step title="Add the slide blocks">
@@ -162,7 +162,7 @@ npm run deck:validate
     pnpm deckard add blocks
     ```
 
-    This writes the block source to `app/slides/blocks/`. The blocks import each other through `@/`, so that alias has to point at the app root in `tsconfig.json`.
+    This writes the block source to `app/slides/blocks/`. `app/` and `deck/` have to sit next to `package.json`, not under `src/`, and `@/*` has to map to `./*` in `tsconfig.json`, which is what `create-next-app` writes without `src/`.
 
   </Step>
   <Step title="Write the deck">
