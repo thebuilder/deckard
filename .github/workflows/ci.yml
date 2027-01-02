@@ -72,7 +72,6 @@ jobs:
           restore-keys: ${{ runner.os }}-turbo-build-
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
-      - run: pnpm registry:build
 
   decks:
     name: Deck gates
@@ -92,7 +91,7 @@ jobs:
       - run: pnpm deck:check-themes
 
   smokes:
-    name: Package and registry smokes
+    name: Package and block smokes
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

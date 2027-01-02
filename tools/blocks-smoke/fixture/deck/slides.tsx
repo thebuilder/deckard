@@ -17,10 +17,10 @@ const sampleImage = "/sample.svg"
 export const slides: SlideDefinition[] = [
   {
     body: (
-      <HeroSlide description="Every block on this deck arrived through shadcn add." />
+      <HeroSlide description="Every block on this deck came from deckard add blocks." />
     ),
     slug: "hero",
-    title: "Installed from the registry",
+    title: "Added by the CLI",
   },
   {
     body: (

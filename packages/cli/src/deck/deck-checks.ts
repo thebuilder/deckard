@@ -11,13 +11,6 @@ export interface Section {
   summary: string[]
 }
 
-export interface RegistryItem {
-  files?: { path?: string; target?: string }[]
-  name?: string
-}
-
-type ReadFile = (relativePath: string) => string | null
-
 // The variants the runtime hands every deck, then the roles, which every theme
 // renders: as a motion field when it paints one, as a built-in variant when it
 // does not. A theme may name more, in its motion map or in its stylesheet, so a
@@ -228,31 +221,5 @@ export function checkDeckStyles(
       `${context.deckSources?.length ?? 0} files in the deck read ${tokens} tokens`,
       ...notes,
     ],
-  }
-}
-
-export function checkRegistry(
-  items: RegistryItem[],
-  readFile: ReadFile
-): Section {
-  const problems: string[] = []
-  let fileCount = 0
-
-  for (const item of items) {
-    for (const file of item.files ?? []) {
-      fileCount += 1
-
-      if (!(file.path && readFile(file.path) !== null)) {
-        problems.push(
-          `registry.json item "${item.name}" points at "${file.path}", which is not a file in the repository. shadcn build reads that path.`
-        )
-      }
-    }
-  }
-
-  return {
-    name: "registry",
-    problems,
-    summary: [`${items.length} items, ${fileCount} files`],
   }
 }

@@ -20,7 +20,7 @@
   ],
   "ignorePatterns": [
     "tools/package-smoke/fixture/**",
-    "tools/registry-smoke/fixture/**",
+    "tools/blocks-smoke/fixture/**",
     "packages/cli/template/**",
     "packages/cli/template-src/**"
   ],

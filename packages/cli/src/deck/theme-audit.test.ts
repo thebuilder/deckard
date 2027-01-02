@@ -14,8 +14,14 @@ const packages = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../.."
 )
-const contract = ["core/styles.css", "core/blocks.css"]
-  .map((file) => fs.readFileSync(path.join(packages, file), "utf8"))
+const runtimeSheets = [
+  "styles.css",
+  "blocks.css",
+  "colors.css",
+  "slide-list.css",
+]
+const contract = runtimeSheets
+  .map((file) => fs.readFileSync(path.join(packages, "core", file), "utf8"))
   .join("\n")
 
 const theme: SlideTheme = {
@@ -235,20 +241,17 @@ describe("auditTheme", () => {
 })
 
 describe("the runtime's own stylesheets", () => {
-  it.each(["styles.css", "blocks.css"])(
-    "finds nothing wrong with %s",
-    (file) => {
-      const source = fs.readFileSync(path.join(packages, "core", file), "utf8")
+  it.each(runtimeSheets)("finds nothing wrong with %s", (file) => {
+    const source = fs.readFileSync(path.join(packages, "core", file), "utf8")
 
-      expect(
-        auditSources({
-          contract,
-          css: "",
-          deckSources: [{ path: file, source }],
-        })
-      ).toMatchObject({ notes: [], problems: [] })
-    }
-  )
+    expect(
+      auditSources({
+        contract,
+        css: "",
+        deckSources: [{ path: file, source }],
+      })
+    ).toMatchObject({ notes: [], problems: [] })
+  })
 })
 
 describe("auditSources", () => {

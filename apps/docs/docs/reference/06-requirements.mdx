@@ -20,7 +20,7 @@ A deck is a Next.js app with `@thebuilder/deckard-core` as a dependency. Everyth
 
 `deckard init` pins the versions the reference deck runs rather than the floors, so check the deck's `package.json` for what it installs.
 
-Tailwind is not a declared peer dependency of any Deckard package. The deck controls, the slide list, and the presenter window are styled with it, and the requirement arrives through the one stylesheet import. The blocks and the themes are plain CSS, so a slide can be written without a Tailwind class.
+Tailwind is not a declared peer dependency of any Deckard package. The deck controls and the presenter window are styled with it, and the requirement arrives through the one stylesheet import. The blocks and the themes are plain CSS, so a slide can be written without a Tailwind class.
 
 ```css app/globals.css
 @import "tailwindcss";

@@ -23,7 +23,7 @@ const helpFlags = ["--help", "-h"]
 const previewFlags = ["dark", "light", "skip-build"]
 
 const specs: Record<string, FlagSpec> = {
-  add: { booleans: ["yes"], strings: ["registry"] },
+  add: { booleans: ["overwrite"] },
   "check-overflow": {
     booleans: previewFlags,
     lists: ["slide"],
@@ -40,7 +40,6 @@ const specs: Record<string, FlagSpec> = {
       "cli-tarball",
       "core-tarball",
       "package-manager",
-      "registry",
       "theme",
       "themes-tarball",
     ],
@@ -50,7 +49,7 @@ const specs: Record<string, FlagSpec> = {
     lists: ["slide"],
     strings: ["columns", "max", "out", "port"],
   },
-  validate: { strings: ["registry"] },
+  validate: {},
 }
 
 // Flag descriptions start in this column and wrap under themselves, so a list
@@ -103,11 +102,9 @@ const help = `deckard ${version}
     --core-tarball <path>        install @thebuilder/deckard-core from a local tarball
     --cli-tarball <path>         install @thebuilder/deckard-cli from a local tarball
     --themes-tarball <path>      install @thebuilder/deckard-themes from a local tarball
-    --registry <url>             the @deckard registry for components.json
 
   deckard validate           load the deck, check its slides, and check its theme for
                              contrast, misspelled names, and missing fonts
-    --registry <path>            also check a shadcn registry.json
 
   deckard doctor             check node, the package, the stylesheet, the deck, and the routes
 
@@ -136,9 +133,9 @@ const help = `deckard ${version}
   deckard eject theme        copy the built-in the deck uses into deck/theme, yours to edit
     --as <name>                  give the copy its own name: the class, the id, and THEME.md
     --theme <name>               name it, when deck.ts does not import the theme directly
-  deckard add block <name>   install a block from the registry, into app/slides/blocks
-    --registry <url>             a registry URL carrying a {name} placeholder
-    --yes                        overwrite the files it installs without asking
+  deckard add blocks         copy every slide block into app/slides/blocks
+  deckard add block <name>   one file of them, such as metrics
+    --overwrite                  replace the files the deck has edited
 
 Every command except init runs against the deck in the current directory.
 `
@@ -172,7 +169,7 @@ async function dispatch(argv: string[]): Promise<void> {
 
   switch (name) {
     case "add":
-      return await runAdd(args)
+      return runAdd(args)
     case "check-overflow":
       return await runCheckOverflow(args)
     case "contact-sheet":
@@ -188,7 +185,7 @@ async function dispatch(argv: string[]): Promise<void> {
     case "screenshots":
       return await runScreenshots(args)
     default:
-      return await runValidate(args)
+      return await runValidate()
   }
 }
 

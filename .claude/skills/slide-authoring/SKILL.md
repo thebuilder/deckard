@@ -278,7 +278,7 @@ serving stale modules. Restart the dev server.
 Run these from the repository root.
 
 ```
-pnpm deck:validate        # deck resolves, theme is coherent, registry paths exist
+pnpm deck:validate        # deck resolves, theme is coherent
 pnpm deck:check-overflow  # every slide fits the canvas, nonzero exit on clipping
 pnpm deck:check-themes    # the same check in every built-in theme
 pnpm deck:screenshots     # out/screenshots/<id>.png, dark by default, --light for light
@@ -286,7 +286,7 @@ pnpm deck:contact-sheet   # out/contact-sheet.png, every slide in one grid
 ```
 
 Run `pnpm deck:validate` after any structural change: a new slug, a moved file, a
-theme edit, a registry path. It loads the real deck in about a second.
+theme edit. It loads the real deck in about a second.
 
 Run `pnpm deck:check-overflow` after changing slide content, and read the
 contact sheet before calling a deck done. Pass `--slide intro,numbers` to either

@@ -1,13 +1,13 @@
 # AGENTS Guidelines
 
 Deckard is a React presentation framework for fixed-canvas slides with reusable
-blocks, presenter tooling, and shadcn-native themes. It runs on Next.js and is a
+blocks, presenter tooling, and themes. It runs on Next.js and is a
 pnpm workspace driven by Turborepo.
 
 This file describes work inside this repository, where the deck is
 `apps/playground`. Someone building a real presentation does not clone this
 repo: they own a Next.js app with `@thebuilder/deckard-core` as a dependency and their
-theme and blocks installed from the registry. The same authoring rules apply
+blocks copied in by `deckard add blocks`. The same authoring rules apply
 there, against their own `deck/` directory.
 
 - `packages/core` is `@thebuilder/deckard-core`, the deck contract and the slideshow
@@ -17,7 +17,12 @@ there, against their own `deck/` directory.
   The plain look of every block part is `packages/core/blocks.css`, in
   `@layer base`, which `styles.css` imports. Blocks carry `data-slide-*`
   attributes and no classes, a theme restyles the parts from
-  `@layer components`, and a class on one slide wins over both.
+  `@layer components`, and a class on one slide wins over both. `colors.css`
+  beside it holds the page colors around the slide, and `slide-list.css` styles
+  the `Cmd/Ctrl + K` list. The list is the one control built on UI SDK. It loads
+  after the slide, in a chunk of its own, and `@ui-sdk/react` and `@ui-sdk/core`
+  are pinned to one exact version while they are in beta: move both together and
+  run the browser tests.
 - `apps/playground` is the deck: the reference presentation and the app every
   visual check runs against. It exercises every feature, so it is a test surface
   rather than a template. It imports its theme from `@thebuilder/deckard-themes`, so a
@@ -38,8 +43,6 @@ there, against their own `deck/` directory.
   `tsc --watch` as its child. One node process owns both halves so one signal
   ends both; a shell `a & b` leaves the asset watcher writing into a `dist`
   nothing is compiling.
-- `registry.json` at the root publishes the blocks through shadcn. Themes are
-  not in it.
 - `packages/cli` is `@thebuilder/deckard-cli`, the one public binary: `deckard init`,
   `validate`, `doctor`, `check-overflow`, `screenshots`, `contact-sheet`,
   `export pdf`, `add`, and `eject`. It compiles to `dist/` with `tsc` and treats
@@ -51,7 +54,8 @@ there, against their own `deck/` directory.
   playground and the root `package.json`. Edit `template-src` or the playground,
   never `template`.
 - `tools/package-smoke` packs the package and builds a scratch app against it.
-- `tools/registry-smoke` installs the registry into a scratch app and builds it.
+- `tools/blocks-smoke` runs `deckard add blocks` in a scratch app that sets no
+  colors of its own, edits a block, and builds it.
 - `tools/cli-smoke` installs the packed CLI outside the workspace and runs
   `deckard init` through it, once under pnpm and once under npm, then builds,
   validates, and screenshots what it generated. It also ejects the theme,
@@ -73,20 +77,19 @@ All of these run from the root.
 | `pnpm lint`                | ultracite fix, warnings are errors                                                             |
 | `pnpm analyze`             | fallow dead code, duplication, health                                                          |
 | `pnpm cli:build`           | builds `@thebuilder/deckard-core`, `@thebuilder/deckard-themes`, and `@thebuilder/deckard-cli` |
-| `pnpm deck:validate`       | deck resolves, theme and deck styles name real tokens and values, registry paths exist         |
+| `pnpm deck:validate`       | deck resolves, theme and deck styles name real tokens and values                               |
 | `pnpm deck:doctor`         | node, package resolution, stylesheet import, deck, routes                                      |
 | `pnpm deck:check-overflow` | fails listing slides that lose content to the canvas edge, the chrome, or a clipped box        |
 | `pnpm deck:check-themes`   | the same check for every built-in theme, on both of the playground's decks                     |
 | `pnpm deck:screenshots`    | one PNG per slide at canvas size, `--light` for light mode, `--sheet` for the grid too         |
 | `pnpm deck:contact-sheet`  | every screenshot in one grid image for review                                                  |
 | `pnpm export:pdf`          | one PDF page per slide at canvas size                                                          |
-| `pnpm registry:build`      | compiles `registry.json` into `apps/docs/public/r`                                             |
 | `pnpm smoke:package`       | packs `@thebuilder/deckard-core` and builds a scratch app against it                           |
-| `pnpm smoke:registry`      | installs the registry into a scratch app and builds it                                         |
+| `pnpm smoke:blocks`        | runs `deckard add blocks` in a scratch app and builds it                                       |
 | `pnpm smoke:cli`           | `deckard init` from the packed CLI on pnpm and npm, then build, validate, shoot it             |
 
 `deck:validate` takes about a second. Run it after any structural change: a new
-slug, a moved slide module, a theme edit, a registry path. Run
+slug, a moved slide module, a theme edit. Run
 `deck:check-overflow` after changing slide content, `deck:check-themes` after
 changing a theme or a block, and read a fresh `deck:contact-sheet` before calling
 a deck done.
@@ -186,7 +189,7 @@ is what generates it, so a change to that shape belongs in
 
 ## Writing
 
-These rules cover prose: docs pages, registry descriptions, `THEME.md`, README,
+These rules cover prose: docs pages, `THEME.md`, README,
 slide copy, and CLI output. They exist because a review found the same habits
 across all of them.
 
@@ -225,12 +228,12 @@ the deployed site because each was written from memory.
 
 **Do not type a number that already exists in code.** Counts and measurements
 drift the moment anything changes, and every one of them has: the deck slide
-count, the registry item count, the block family count, a theme's footer space,
+count, the block family count, a theme's footer space,
 the node floor, a token default. Each was correct when written.
 
-- Counts. Write "every built-in theme", not "six themes"; "the block families
-  the registry ships", not "five block families". A count earns its place only
-  when the number itself is the point, and then it comes from the source.
+- Counts. Write "every built-in theme", not "six themes"; "every block file",
+  not "seven block files". A count earns its place only when the number itself is
+  the point, and then it comes from the source.
 - Concrete values from a theme. A reader who needs phosphor's footer space reads
   `phosphor/theme.css`. Prose that repeats it is a second copy that nothing
   checks.

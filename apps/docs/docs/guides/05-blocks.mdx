@@ -1,52 +1,36 @@
 ---
-title: Blocks and the registry
-description: Slide blocks install into your app as source through a shadcn registry. What the items contain, how to install them, and the props each block takes.
+title: Slide blocks
+description: The layouts a slide is built from, copied into your app as source. What each file holds, how to add one, and the props each block takes.
 sidebar:
   icon: blocks
 ---
 
-Slide blocks install into your app as source files through shadcn, into `app/slides/blocks/`. Edit them to suit your theme.
+Slide blocks are React components in your app, in `app/slides/blocks/`. Edit them to suit your theme.
 
-## The items
+## The files
 
-| Item | Installs | Contains |
-| --- | --- | --- |
-| `block-typography` | `typography.tsx` | `SlideHeading`, `HiddenSlideTitle`. The blocks that show a title depend on it. |
-| `block-slide-layouts` | `templates.tsx` | `HeroSlide`, `HeroSplitSlide`, `HeroCenteredSlide`, `BreakerSlide`, `MinimalBreakerSlide`, `StatementSlide`, `CodeSplitSlide`, `ContentSlideCard`, `OpenContentSlide`, `FocusSlide`. |
-| `block-collections` | `collections.tsx` | `RevealList`, `BulletList`, `ContentsList`, `ColumnGrid`, `FeatureGrid`, `CardGrid`. |
-| `block-prose` | `prose.tsx` | `QuoteSlide`, `ProseSlide`. |
-| `block-tables` | `tables.tsx` | `DataTable`, `Timeline`, `LogList`. |
-| `block-media` | `media.tsx` | `ImageShowcaseSlide`, `MediaPair`, `MediaGallery`, `FullscreenMediaSlide`. |
-| `block-metrics` | `metrics.tsx` | `StatGrid`. |
-| `preset-blocks` | all of them | It also adds the stylesheet import. |
+| File | Contains |
+| --- | --- |
+| `typography.tsx` | `SlideHeading`, `HiddenSlideTitle`. The blocks that show a title depend on it. |
+| `templates.tsx` | `HeroSlide`, `HeroSplitSlide`, `HeroCenteredSlide`, `BreakerSlide`, `MinimalBreakerSlide`, `StatementSlide`, `CodeSplitSlide`, `ContentSlideCard`, `OpenContentSlide`, `FocusSlide`. |
+| `collections.tsx` | `RevealList`, `BulletList`, `ContentsList`, `ColumnGrid`, `FeatureGrid`, `CardGrid`. |
+| `prose.tsx` | `QuoteSlide`, `ProseSlide`. |
+| `tables.tsx` | `DataTable`, `Timeline`, `LogList`. |
+| `media.tsx` | `ImageShowcaseSlide`, `MediaPair`, `MediaGallery`, `FullscreenMediaSlide`. |
+| `metrics.tsx` | `StatGrid`. |
+| `index.ts` | Exports all of them, so a slide imports from `@/app/slides/blocks`. |
 
-A deck from `deckard init` has all of them. In an existing app, install `preset-blocks`: alongside the block files it adds `@import "@thebuilder/deckard-core/styles.css"` to your app stylesheet.
+## Adding them
 
-Themes are not in the registry. Import one from [`@thebuilder/deckard-themes`](/guides/themes).
-
-## Installing
+`deckard init` writes every file. In an app that already exists:
 
 ```bash
-deckard add block metrics
+deckard add blocks
 ```
 
-Or straight through shadcn:
+`deckard add block metrics` writes one file, and `typography.tsx` with it when that file imports it and the deck has none. Neither command replaces a file you have edited unless you pass `--overwrite`. The [CLI reference](/reference/cli#deckard-add-blocks) has the details.
 
-```bash
-pnpm dlx shadcn@latest add @deckard/preset-blocks
-```
-
-Both read the registry URL from `components.json`. `deckard init` writes the entry. In an existing app, add it yourself:
-
-```json components.json
-{
-  "registries": {
-    "@deckard": "https://deckard.thebuilder.dk/r/{name}.json"
-  }
-}
-```
-
-`deckard add block` also takes `--registry <url>` to install from another host, and `--yes` to overwrite your copy without asking. The [CLI reference](/reference/cli#deckard-add-block) covers both.
+The blocks import each other through `@/`, the alias `create-next-app` sets up for the app root.
 
 ## Composing
 

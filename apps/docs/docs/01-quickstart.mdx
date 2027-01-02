@@ -57,7 +57,6 @@ sidebar:
   - public/
   - AGENTS.md (what a coding agent needs to know about the deck)
   - CLAUDE.md (points Claude Code at AGENTS.md)
-  - components.json
   - next.config.ts
   - package.json
   - postcss.config.ts
@@ -85,7 +84,7 @@ npm run deck:validate
 
 ## The blocks
 
-`init` copies the slide blocks into `app/slides/blocks/`, where they are source you edit. `deckard add block` fetches one again from the registry. See [Blocks and the registry](/guides/blocks-and-the-registry).
+`init` copies the slide blocks into `app/slides/blocks/`, where they are source you edit. `deckard add block <name>` writes one again. See [Slide blocks](/guides/blocks).
 
 ## Get it ready to show
 
@@ -155,25 +154,15 @@ npm run deck:validate
     }
     ```
 
-    The second import carries the `--slide-*` tokens and registers the runtime's classes with Tailwind. The rule holds the deck still while the PDF export captures it.
+    The second import carries the `--slide-*` tokens and the colors of the deck controls, and registers the runtime's classes with Tailwind. The colors are variables such as `--background` and `--primary`. An app that already sets them on `:root` keeps its own. The rule holds the deck still while the PDF export captures it.
 
   </Step>
-  <Step title="Install the slide blocks">
-    Add the registry to `components.json`. An app without that file gets one from `pnpm dlx shadcn@latest init`, which also sets up the color tokens the blocks use.
-
-    ```json components.json
-    {
-      "registries": {
-        "@deckard": "https://deckard.thebuilder.dk/r/{name}.json"
-      }
-    }
-    ```
-
+  <Step title="Add the slide blocks">
     ```bash
-    pnpm dlx shadcn@latest add @deckard/preset-blocks
+    pnpm deckard add blocks
     ```
 
-    This writes the block source and its barrel to `app/slides/blocks/`.
+    This writes the block source to `app/slides/blocks/`. The blocks import each other through `@/`, so that alias has to point at the app root in `tsconfig.json`.
 
   </Step>
   <Step title="Write the deck">

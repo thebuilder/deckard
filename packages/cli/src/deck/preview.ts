@@ -116,7 +116,6 @@ const buildInputs = [
   path.join(projectRoot, "hooks"),
   path.join(projectRoot, "lib"),
   path.join(projectRoot, "public"),
-  path.join(projectRoot, "components.json"),
   path.join(projectRoot, "next.config.mjs"),
   path.join(projectRoot, "next.config.ts"),
   path.join(projectRoot, "package.json"),

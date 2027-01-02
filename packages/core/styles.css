@@ -1,4 +1,6 @@
+@import "./colors.css";
 @import "./blocks.css";
+@import "./slide-list.css";
 
 /*
  * Registered here rather than in the app: the path is relative to this file, so
@@ -417,7 +419,7 @@
  *   [data-slide-progress]          the progress bar, with the fraction on
  *                                  --slide-progress
  *
- * Painted by the blocks in the registry. A deck that installs its own blocks
+ * Painted by the slide blocks. A deck that installs its own blocks
  * keeps these names to keep the themes:
  *
  *   [data-slide-surface]           anything that paints its own frame, which is

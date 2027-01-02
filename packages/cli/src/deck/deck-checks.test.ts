@@ -8,7 +8,6 @@ import { describe, expect, it } from "vitest"
 
 import {
   builtInBackgrounds,
-  checkRegistry,
   checkSlides,
   checkTheme,
   themeBackgrounds,
@@ -187,40 +186,5 @@ describe("checkTheme", () => {
     )
 
     expect(section.problems[0]).toContain("has no dark block")
-  })
-})
-
-describe("checkRegistry", () => {
-  const files = new Map([
-    ["blocks/typography.tsx", "export function Eyebrow() {}"],
-    ["blocks/metrics.tsx", "export function StatGrid() {}"],
-  ])
-  const readFile = (relativePath: string) => files.get(relativePath) ?? null
-
-  it("reports a path that is not in the repository", () => {
-    const section = checkRegistry(
-      [{ files: [{ path: "blocks/missing.tsx" }], name: "block-missing" }],
-      readFile
-    )
-
-    expect(section.problems[0]).toContain("blocks/missing.tsx")
-  })
-
-  it("passes a registry whose files all resolve", () => {
-    const section = checkRegistry(
-      [
-        {
-          files: [
-            { path: "blocks/typography.tsx" },
-            { path: "blocks/metrics.tsx" },
-          ],
-          name: "block-typography",
-        },
-      ],
-      readFile
-    )
-
-    expect(section.problems).toEqual([])
-    expect(section.summary[0]).toBe("1 items, 2 files")
   })
 })

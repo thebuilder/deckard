@@ -15,7 +15,7 @@ const keepScratch = process.argv.includes("--keep")
 
 // Classes only the runtime writes. Tailwind can only reach them through the
 // @source the package stylesheet registers against its own compiled output.
-const runtimeUtilities = ["min-h-16", "backdrop-blur-sm", "data-slide-chrome"]
+const runtimeUtilities = ["backdrop-blur-sm", "data-slide-chrome"]
 
 // A face is named <family>[-<weight>][-italic]-<subset>.woff2 and its licence is
 // <family>.OFL.txt.

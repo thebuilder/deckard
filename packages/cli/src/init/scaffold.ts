@@ -12,7 +12,6 @@ interface ScaffoldOptions {
   coreDependency: string
   description: string
   name: string
-  registryUrl: string
   sample: boolean
   target: string
   theme: BuiltInTheme
@@ -25,7 +24,7 @@ interface Versions {
   devDependencies: Record<string, string>
 }
 
-function templatePath(...segments: string[]): string {
+export function templatePath(...segments: string[]): string {
   return path.join(templateRoot, ...segments)
 }
 
@@ -98,38 +97,6 @@ function packageJson(options: ScaffoldOptions): string {
   )}\n`
 }
 
-function componentsJson(options: ScaffoldOptions): string {
-  return `${JSON.stringify(
-    {
-      $schema: "https://ui.shadcn.com/schema.json",
-      style: "base-nova",
-      rsc: true,
-      tsx: true,
-      tailwind: {
-        config: "",
-        css: "app/globals.css",
-        baseColor: "neutral",
-        cssVariables: true,
-        prefix: "",
-      },
-      iconLibrary: "lucide",
-      rtl: false,
-      aliases: {
-        components: "@/components",
-        hooks: "@/hooks",
-        lib: "@/lib",
-        ui: "@/components/ui",
-        utils: "@/lib/utils",
-      },
-      registries: {
-        "@deckard": options.registryUrl,
-      },
-    },
-    null,
-    2
-  )}\n`
-}
-
 const gitignore = `node_modules/
 .next/
 out/
@@ -169,6 +136,5 @@ export function scaffold(options: ScaffoldOptions): void {
   )
 
   write(path.join(target, "package.json"), packageJson(options))
-  write(path.join(target, "components.json"), componentsJson(options))
   write(path.join(target, ".gitignore"), gitignore)
 }

@@ -103,11 +103,12 @@ export function readThemeStylesheet(themeId: string): ThemeStylesheet {
 }
 
 const sourceDirectories = ["app", "components", "deck", "lib", "src"]
+const stylesheetImport = /^@import "(\.\/[^"]+)";/gmu
 const sourceFile = /\.(?:css|jsx?|mdx|tsx?)$/u
 
 /**
  * The tokens and parts of the runtime the deck installed: its stylesheet, and
- * the block defaults that stylesheet imports.
+ * the ones beside it that it imports.
  */
 export function readThemeContract(): string | null {
   const file = resolveFromProject("@thebuilder/deckard-core/styles.css")
@@ -117,9 +118,11 @@ export function readThemeContract(): string | null {
     return css
   }
 
-  const blocks = readIfPresent(path.join(path.dirname(file), "blocks.css"))
+  const imported = [...css.matchAll(stylesheetImport)].map(
+    ([, name]) => readIfPresent(path.join(path.dirname(file), name)) ?? ""
+  )
 
-  return blocks ? `${css}\n${blocks}` : css
+  return [css, ...imported].join("\n")
 }
 
 export interface SourceFile {

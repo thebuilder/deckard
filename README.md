@@ -74,8 +74,7 @@ copies its source into `deck/theme/`.
 Built-in themes ship their fonts, subset and self-hosted, under the SIL Open
 Font License.
 
-Slide blocks install into the deck as source through the shadcn registry, so you
-can edit the layouts.
+Slide blocks are copied into the deck as source, so you can edit the layouts.
 
 ## Documentation
 
@@ -98,13 +97,13 @@ which is what `deckard doctor` checks. CI runs Node 24.
 | -------------------------------------------------- | ---------------------------------------------------------------------- |
 | `packages/core`, `packages/themes`, `packages/cli` | the published packages                                                 |
 | `apps/playground`                                  | the reference deck, which exercises every feature                      |
-| `apps/docs`                                        | the documentation site, which also serves the block registry           |
+| `apps/docs`                                        | the documentation site                                                 |
 | `tools/*`                                          | smoke tests that pack the packages and build scratch apps against them |
 
 ```bash
 pnpm install
 pnpm dev                 # the playground on :3000
-pnpm --filter docs dev   # docs and the registry on :3001
+pnpm --filter docs dev   # the docs on :3001
 ```
 
 Then the gates, all from the root:
@@ -114,7 +113,7 @@ pnpm lint
 pnpm typecheck
 pnpm test                # node and browser projects, on chromium, firefox, and webkit
 pnpm build
-pnpm validate            # the deck resolves, the theme is coherent, registry paths exist
+pnpm validate            # the deck resolves, the theme is coherent
 pnpm check-overflow      # fails naming any slide that loses content, in light or dark
 pnpm deck:check-themes   # the same, for every built-in theme
 pnpm release:pack        # build, pack, inspect, then scaffold a deck from the tarballs
@@ -125,9 +124,8 @@ per slide into `apps/playground/out/screenshots`, and all of them in one image t
 `apps/playground/out/contact-sheet.png`. `pnpm export:pdf` writes
 `apps/playground/out/slides.pdf`.
 
-`registry.json` publishes the slide blocks. `pnpm registry:build` compiles it
-into `apps/docs/public/r`, and the docs site serves each item at
-`/r/<name>.json`. Edit the blocks in `apps/playground/app/slides/blocks`.
+Edit the slide blocks in `apps/playground/app/slides/blocks`. Building the CLI
+copies them into the template that `deckard init` and `deckard add blocks` write.
 
 ## License
 

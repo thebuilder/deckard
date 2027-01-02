@@ -37,6 +37,8 @@ const packages: Package[] = [
       "dist/ui/index.js",
       "styles.css",
       "blocks.css",
+      "colors.css",
+      "slide-list.css",
       "README.md",
       "LICENSE",
     ],

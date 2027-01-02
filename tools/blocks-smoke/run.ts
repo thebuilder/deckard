@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import { spawn } from "node:child_process"
 import fs from "node:fs"
-import http from "node:http"
 import os from "node:os"
 import path from "node:path"
 import process from "node:process"
@@ -14,12 +13,9 @@ const keepScratch = process.argv.includes("--keep")
 const ownershipMark = "mt-[13px]"
 const ownershipRule = "13px"
 
-const blockFiles = [
-  "typography.tsx",
-  "templates.tsx",
-  "collections.tsx",
-  "media.tsx",
-]
+const blockFiles = fs.readdirSync(
+  path.join(repoRoot, "apps/playground/app/slides/blocks")
+)
 
 // The fixture deck imports this one from @thebuilder/deckard-themes. Nothing installs
 // it, so finding its class in the build proves the import is the whole path.
@@ -28,7 +24,7 @@ const themeSelector = ".ledger-theme"
 // Classes only the @thebuilder/deckard-core runtime writes. Tailwind reaches them through
 // the @source the package stylesheet registers against its own compiled output,
 // so finding them proves the single @import is the whole contract.
-const runtimeUtilities = ["min-h-16", "backdrop-blur-sm", "data-slide-chrome"]
+const runtimeUtilities = ["backdrop-blur-sm", "data-slide-chrome"]
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) {
@@ -85,43 +81,6 @@ async function pack(filter: string, destination: string, name: string) {
   )
 }
 
-function serveRegistry(directory: string) {
-  const server = http.createServer((request, response) => {
-    const name = path.basename(new URL(request.url ?? "/", "http://x").pathname)
-    const file = path.join(directory, name)
-
-    if (!(name.endsWith(".json") && fs.existsSync(file))) {
-      response.writeHead(404).end()
-      return
-    }
-
-    response.writeHead(200, { "content-type": "application/json" })
-    response.end(fs.readFileSync(file))
-  })
-
-  return new Promise<{ close: () => void; port: number }>((resolve) => {
-    server.listen(0, "127.0.0.1", () => {
-      const address = server.address()
-      assert(
-        address && typeof address === "object",
-        "registry server has no port"
-      )
-      resolve({ close: () => server.close(), port: address.port })
-    })
-  })
-}
-
-function pointAtRegistry(appDirectory: string, port: number) {
-  const file = path.join(appDirectory, "components.json")
-  const config = JSON.parse(fs.readFileSync(file, "utf8"))
-
-  config.registries = {
-    "@deckard": `http://127.0.0.1:${port}/{name}.json`,
-  }
-
-  fs.writeFileSync(file, `${JSON.stringify(config, null, 2)}\n`)
-}
-
 function readFile(appDirectory: string, relative: string) {
   return fs.readFileSync(path.join(appDirectory, relative), "utf8")
 }
@@ -137,27 +96,9 @@ function assertConsumerOwned(appDirectory: string) {
     fs.accessSync(file, fs.constants.W_OK)
   }
 
-  assert(
-    !fs.existsSync(path.join(appDirectory, "deck/theme")),
-    "the registry installed a deck/theme, which is no longer its job"
-  )
-
   fs.appendFileSync(
     path.join(appDirectory, "app/slides/blocks/typography.tsx"),
     `\nexport const ownershipToken = "${ownershipMark}"\n`
-  )
-}
-
-function assertStylesheetWiring(appDirectory: string) {
-  const css = readFile(appDirectory, "app/globals.css")
-
-  assert(
-    css.includes('@import "@thebuilder/deckard-core/styles.css"'),
-    "the preset did not add the @thebuilder/deckard-core stylesheet import"
-  )
-  assert(
-    !css.includes("@source"),
-    "the preset wrote a consumer @source, which the package now registers itself"
   )
 }
 
@@ -195,6 +136,11 @@ function assertBuiltStylesheet(appDirectory: string) {
   )
 
   assert(
+    css.includes("--card-foreground:"),
+    "the built stylesheet sets no page colors, so the package did not carry its own"
+  )
+
+  assert(
     css.includes(themeSelector),
     `the built stylesheet has no ${themeSelector}, so the built-in theme the deck imports never reached it`
   )
@@ -207,55 +153,36 @@ function assertBuiltStylesheet(appDirectory: string) {
   )
 }
 
-const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "deckard-registry-"))
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), "deckard-blocks-"))
 const smokeApp = path.join(scratch, "app")
-const registryDirectory = path.join(scratch, "r")
-const server = await serveRegistry(registryDirectory)
 
 try {
-  await run("shadcn", ["build", "--output", registryDirectory], repoRoot)
-  await run(
-    "pnpm",
-    [
-      "--filter",
-      "@thebuilder/deckard-core",
-      "--filter",
-      "@thebuilder/deckard-themes",
-      "run",
-      "build",
-    ],
-    repoRoot
-  )
+  await run("pnpm", ["cli:build"], repoRoot)
   await pack("@thebuilder/deckard-core", scratch, "deckard-core")
   await pack("@thebuilder/deckard-themes", scratch, "deckard-themes")
+  await pack("@thebuilder/deckard-cli", scratch, "deckard-cli")
   fs.cpSync(fixtureSource, smokeApp, { recursive: true })
-  pointAtRegistry(smokeApp, server.port)
 
   await run(
     "pnpm",
     ["install", "--prefer-offline", "--ignore-workspace"],
     smokeApp
   )
-  await run(
-    "pnpm",
-    ["dlx", "shadcn@latest", "add", "@deckard/preset-blocks", "-y"],
-    smokeApp
-  )
+  await run("pnpm", ["exec", "deckard", "add", "blocks"], smokeApp)
 
   assertConsumerOwned(smokeApp)
-  assertStylesheetWiring(smokeApp)
   assertPlainNextConfig(smokeApp)
 
+  // The edit above has to survive a second run.
+  await run("pnpm", ["exec", "deckard", "add", "blocks"], smokeApp)
   await run("pnpm", ["run", "typecheck"], smokeApp)
   await run("pnpm", ["run", "build"], smokeApp)
   assertBuiltStylesheet(smokeApp)
 
   process.stdout.write(
-    "\nthe Deckard registry installs and builds in a clean Next.js app\n"
+    "\ndeckard add blocks installs and builds in an existing Next.js app\n"
   )
 } finally {
-  server.close()
-
   if (keepScratch) {
     process.stdout.write(`scratch kept at ${scratch}\n`)
   } else {

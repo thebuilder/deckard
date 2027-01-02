@@ -2,21 +2,12 @@
 
 import { List } from "lucide-react"
 import { useRouter } from "next/navigation"
+import type { ComponentType } from "react"
 import { useCallback, useEffect, useState } from "react"
-import { slideCountLabel } from "../deck/slide-summary"
 import type { SlideSummary } from "../deck/types"
 import { Button } from "../ui/button"
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandShortcut,
-} from "../ui/command"
 
+import type { SlideListDialogProps } from "./slide-list-dialog"
 import { useSlideStepper } from "./slide-stepper"
 
 interface SlideCommandCenterProps {
@@ -24,36 +15,6 @@ interface SlideCommandCenterProps {
   deckTitle: string
   onOpenChange?: (isOpen: boolean) => void
   slides: SlideSummary[]
-}
-
-function SlideCommandOption({
-  slide,
-  isCurrent,
-  onSelect,
-}: {
-  slide: SlideSummary
-  isCurrent: boolean
-  onSelect: (href: string) => void
-}) {
-  const handleSelect = useCallback(() => {
-    onSelect(slide.href)
-  }, [onSelect, slide.href])
-
-  return (
-    <CommandItem
-      onSelect={handleSelect}
-      value={`${slide.number} ${slide.title} ${slide.id}`}
-    >
-      <span className="text-muted-foreground inline-flex min-w-10 tabular-nums">
-        {slideCountLabel(slide, 2)}
-      </span>
-      <span className="truncate">{slide.title}</span>
-      <span className="text-muted-foreground hidden truncate text-xs md:inline">
-        {slide.id}
-      </span>
-      {isCurrent ? <CommandShortcut>Current</CommandShortcut> : null}
-    </CommandItem>
-  )
 }
 
 export function SlideCommandCenter({
@@ -65,6 +26,31 @@ export function SlideCommandCenter({
   const router = useRouter()
   const stepper = useSlideStepper()
   const [isOpen, setIsOpen] = useState(false)
+  const [SlideListDialog, setSlideListDialog] =
+    useState<ComponentType<SlideListDialogProps> | null>(null)
+
+  // Fetched once the slide is up, so the list opens without a wait and keeps
+  // opening when the network drops mid-talk. A failed load is tried again the
+  // next time someone opens the list.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: isOpen is what asks again
+  useEffect(() => {
+    let isMounted = true
+
+    if (!SlideListDialog) {
+      import("./slide-list-dialog").then(
+        (module) => {
+          if (isMounted) {
+            setSlideListDialog(() => module.default)
+          }
+        },
+        () => undefined
+      )
+    }
+
+    return () => {
+      isMounted = false
+    }
+  }, [SlideListDialog, isOpen])
 
   useEffect(() => {
     onOpenChange?.(isOpen)
@@ -118,30 +104,16 @@ export function SlideCommandCenter({
         <List />
       </Button>
 
-      <CommandDialog
-        className="sm:max-w-lg"
-        description="Jump to any slide by number or title."
-        onOpenChange={setIsOpen}
-        open={isOpen}
-        title={deckTitle}
-      >
-        <Command label="Go to slide">
-          <CommandInput placeholder="Go to slide by number, title, or id..." />
-          <CommandList>
-            <CommandEmpty>No slides found.</CommandEmpty>
-            <CommandGroup heading="Slides">
-              {slides.map((slide) => (
-                <SlideCommandOption
-                  isCurrent={slide.number === currentNumber}
-                  key={slide.href}
-                  onSelect={goToSlide}
-                  slide={slide}
-                />
-              ))}
-            </CommandGroup>
-          </CommandList>
-        </Command>
-      </CommandDialog>
+      {SlideListDialog ? (
+        <SlideListDialog
+          currentNumber={currentNumber}
+          deckTitle={deckTitle}
+          isOpen={isOpen}
+          onOpenChange={setIsOpen}
+          onSelect={goToSlide}
+          slides={slides}
+        />
+      ) : null}
     </>
   )
 }
