@@ -1,0 +1,109 @@
+/*
+ * The browser defaults the rest of this CSS starts from, for the pages and the
+ * slides the runtime draws. An app that loads Tailwind already has the same
+ * ones, and one that does not needs no reset of its own.
+ *
+ * :where() keeps every rule at the lowest specificity, so any rule an app or a
+ * theme writes wins.
+ */
+@layer base {
+  :where(body:has([data-deck-page])) {
+    margin: 0;
+  }
+
+  /* On the root, so a font or a line height the app sets on body still
+   * reaches the page. */
+  :where(html:has([data-deck-page])) {
+    font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif);
+    line-height: 1.5;
+  }
+
+  :where([data-slide-canvas]) {
+    line-height: 1.5;
+  }
+
+  :where([data-deck-page], [data-slide-canvas]) {
+    text-size-adjust: 100%;
+    tab-size: 4;
+  }
+
+  /* A pseudo-element cannot go inside :where(). */
+  :where([data-deck-page], [data-slide-canvas]),
+  :where([data-deck-page], [data-slide-canvas]) :where(*),
+  :where(
+    [data-deck-page],
+    [data-deck-page] *,
+    [data-slide-canvas],
+    [data-slide-canvas] *
+  )::before,
+  :where(
+    [data-deck-page],
+    [data-deck-page] *,
+    [data-slide-canvas],
+    [data-slide-canvas] *
+  )::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+    border: 0 solid var(--border);
+  }
+
+  :where([data-deck-page], [data-slide-canvas]) :where(hr) {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+
+  :where([data-deck-page], [data-slide-canvas]) :where(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  :where([data-deck-page], [data-slide-canvas]) :where(a) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+
+  :where([data-deck-page], [data-slide-canvas]) :where(ol, ul, menu) {
+    list-style: none;
+  }
+
+  :where([data-deck-page], [data-slide-canvas])
+    :where(img, svg, video, canvas, audio, iframe, embed, object) {
+    display: block;
+    vertical-align: middle;
+  }
+
+  :where([data-deck-page], [data-slide-canvas]) :where(img, video) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where([data-deck-page], [data-slide-canvas])
+    :where(button, input, select, optgroup, textarea) {
+    font: inherit;
+    font-variation-settings: inherit;
+    font-feature-settings: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+    background-color: transparent;
+    border-radius: 0;
+    opacity: 1;
+  }
+
+  :where([data-deck-page], [data-slide-canvas]) :where(code, kbd, samp, pre) {
+    font-size: 1em;
+  }
+
+  :where([data-deck-page], [data-slide-canvas]) :where(table) {
+    text-indent: 0;
+    border-collapse: collapse;
+    border-color: inherit;
+  }
+
+  /* The display of a media element above would show a hidden one. */
+  :where([data-deck-page], [data-slide-canvas])
+    :where([hidden]:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}

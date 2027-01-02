@@ -11,9 +11,10 @@ pnpm add @thebuilder/deckard-core @thebuilder/deckard-themes
 Import the stylesheet once, in `app/globals.css`:
 
 ```css
-@import "tailwindcss";
 @import "@thebuilder/deckard-core/styles.css";
 ```
+
+`deckard init` also sets up Tailwind for the classes you write on your own slides. The package does not need it.
 
 ## A deck
 

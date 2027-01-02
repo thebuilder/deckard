@@ -4,7 +4,6 @@ import {
   pdfExportColorMode,
 } from "@thebuilder/deckard-core"
 import { ColorModeProvider } from "@thebuilder/deckard-core/components"
-import { cn } from "@thebuilder/deckard-core/utils"
 import type { Metadata } from "next"
 import { Geist, Geist_Mono } from "next/font/google"
 import { deck } from "@/deck/deck"
@@ -39,13 +38,14 @@ export default function RootLayout({
 
   return (
     <html
-      className={cn(
-        "antialiased",
-        fontMono.variable,
-        "font-sans",
+      className={[
+        "font-sans antialiased",
         geist.variable,
-        pdfColorMode
-      )}
+        fontMono.variable,
+        pdfColorMode,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       data-pdf-export={isPdfExport() ? "true" : undefined}
       lang="en"
       suppressHydrationWarning

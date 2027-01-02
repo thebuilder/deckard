@@ -129,7 +129,7 @@ Takes no flags. Checks the app around the deck:
 | `node` | Node meets the [version floor](/reference/requirements#versions). |
 | `core` | `@thebuilder/deckard-core/package.json` resolves from the project. |
 | `tooling` | `playwright` and `pdf-lib` resolve from the project. The capture commands load them from the deck. |
-| `styles` | `app/globals.css` contains `@import "@thebuilder/deckard-core/styles.css"`. |
+| `styles` | `app/globals.css` contains `@import "@thebuilder/deckard-core/styles.css"`, and no rule on `*` outside a cascade layer sets `margin` or `padding`. |
 | `routes` | Each route the deck configures has a file that re-exports its adapter: the slides, the presenter and the overview when the deck has them, the sitemap, and the home page when the slides are at `/slides`. |
 | `deck` | `deck/deck.ts` loads. |
 

@@ -1,6 +1,5 @@
 "use client"
 
-import { Button } from "@thebuilder/deckard-core/ui"
 import { useCallback, useState } from "react"
 
 export function Counter() {
@@ -10,8 +9,8 @@ export function Counter() {
   }, [])
 
   return (
-    <Button onClick={increment} type="button">
+    <button onClick={increment} type="button">
       Clicked {count} times
-    </Button>
+    </button>
   )
 }

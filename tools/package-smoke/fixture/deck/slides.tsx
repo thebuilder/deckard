@@ -26,7 +26,7 @@ async function AsyncSlide() {
   const rows = await Promise.resolve(["awaited on the server", "then rendered"])
 
   return (
-    <ul className="space-y-2 text-[length:var(--slide-body-size)]">
+    <ul style={{ fontSize: "var(--slide-body-size)" }}>
       {rows.map((row) => (
         <li key={row}>{row}</li>
       ))}
@@ -37,7 +37,7 @@ async function AsyncSlide() {
 export const slides: SlideDefinition[] = [
   {
     body: (
-      <h1 className="text-[length:var(--slide-title-size)]">
+      <h1 style={{ fontSize: "var(--slide-title-size)" }}>
         A plain Next.js app
       </h1>
     ),
@@ -51,7 +51,7 @@ export const slides: SlideDefinition[] = [
   ...discovered,
   {
     body: (
-      <div className="space-y-4">
+      <div>
         <SlideStep step={0}>First</SlideStep>
         <SlideStep step={1}>Second</SlideStep>
       </div>

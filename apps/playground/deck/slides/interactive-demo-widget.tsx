@@ -7,8 +7,8 @@ import type {
   SlideLayoutMode,
 } from "@thebuilder/deckard-core"
 
-import { Button } from "@thebuilder/deckard-core/ui"
 import { useCallback, useState } from "react"
+import { ChoiceButton } from "./choice-button"
 
 export interface ChromePreset {
   background: SlideBackgroundMode
@@ -34,15 +34,9 @@ function PresetButton({
   }, [onSelect, preset.id])
 
   return (
-    <Button
-      aria-pressed={isSelected}
-      className="h-14 px-6 text-[length:var(--slide-support-size)]"
-      onClick={handleClick}
-      type="button"
-      variant={isSelected ? "default" : "outline"}
-    >
+    <ChoiceButton isSelected={isSelected} onClick={handleClick}>
       {preset.label}
-    </Button>
+    </ChoiceButton>
   )
 }
 

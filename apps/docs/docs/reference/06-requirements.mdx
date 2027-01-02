@@ -1,6 +1,6 @@
 ---
 title: Requirements and compatibility
-description: The Node, Next, React, and Tailwind versions a deck needs, which package managers work, what a presented deck asks of the browser, and which commands need Chromium.
+description: The Node, Next, and React versions a deck needs, which package managers work, what a presented deck asks of the browser, and which commands need Chromium.
 sidebar:
   label: Requirements
   icon: circle-check-big
@@ -16,11 +16,13 @@ A deck is a Next.js app with `@thebuilder/deckard-core` as a dependency. Everyth
 | Next.js | 16 or newer | `peerDependencies` on `@thebuilder/deckard-core` |
 | React | 19 or newer | `peerDependencies` on `@thebuilder/deckard-core` |
 | React DOM | 19 or newer | `peerDependencies` on `@thebuilder/deckard-core` |
-| Tailwind CSS | 4 | `@thebuilder/deckard-core/styles.css` uses `@source`, which is v4 only |
+| Tailwind CSS | 4, optional | What `deckard init` sets up. See [Tailwind](#tailwind). |
 
 `deckard init` pins the versions the reference deck runs rather than the floors, so check the deck's `package.json` for what it installs.
 
-Tailwind is not a declared peer dependency of any Deckard package. The deck controls and the presenter window are styled with it, and the requirement arrives through the one stylesheet import. The blocks and the themes are plain CSS, so a slide can be written without a Tailwind class.
+### Tailwind
+
+The blocks, the themes, the deck controls, and the presenter window are plain CSS. Tailwind is for the classes you write on your own slides, and `deckard init` sets it up:
 
 ```css app/globals.css
 @import "tailwindcss";
@@ -28,6 +30,12 @@ Tailwind is not a declared peer dependency of any Deckard package. The deck cont
 ```
 
 Without the second line the deck renders unstyled. [`deckard doctor`](/reference/cli#deckard-doctor) checks for it by name.
+
+To leave Tailwind out of a generated deck:
+
+1. In `app/globals.css`, remove the `tailwindcss` import, the `@custom-variant` line, and the `@layer base` block, which uses `@apply`.
+2. Delete `postcss.config.ts`, and uninstall `tailwindcss` and `@tailwindcss/postcss`.
+3. Replace the Tailwind classes on your own slides and in `app/not-found.tsx`.
 
 ### Slide transitions
 

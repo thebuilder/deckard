@@ -1,0 +1,275 @@
+/*
+ * The page around a slide: the box the slide fits into, the deck controls, and
+ * the two notices the runtime can draw on a slide, for a slide that failed and,
+ * in development, for one that loses content to an edge.
+ */
+@layer base {
+  /* Chrome turns a sideways overscroll into a history step on a touchscreen, so
+   * a swipe would page the deck and the browser both. */
+  :root:has([data-deck-shell]) {
+    overscroll-behavior-x: none;
+  }
+
+  [data-deck-shell] {
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    overflow: hidden;
+    color: var(--foreground);
+    background-color: var(--background);
+  }
+
+  [data-slide-stage] {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The boxes between the frame and the slide's own markup. */
+  .slide-fill {
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-deck-controls] {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.75rem;
+    pointer-events: none;
+  }
+
+  [data-deck-controls-cluster] {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 150ms ease-out;
+  }
+
+  [data-deck-controls-revealed] [data-deck-controls-cluster] {
+    pointer-events: auto;
+    opacity: 1;
+  }
+
+  /* Shows and hides the controls on a machine with a touchscreen and a mouse. */
+  [data-deck-controls-handle] {
+    pointer-events: auto;
+  }
+
+  [data-deck-controls-handle] svg {
+    transition: rotate 150ms ease-out;
+  }
+
+  [data-deck-controls-revealed] [data-deck-controls-handle] svg {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-deck-controls-cluster],
+    [data-deck-controls-handle] svg {
+      transition: none;
+    }
+  }
+
+  @media (width >= 40rem) {
+    [data-deck-controls] {
+      padding: 1rem;
+    }
+  }
+
+  /* A touchscreen with no pointer to reveal the controls keeps them up, in a row
+   * under the slide. The stage takes the shape of the canvas and shrinks to
+   * leave them that row. Here rather than in the components, so it holds from
+   * the first paint. */
+  @media (pointer: coarse) {
+    [data-deck-shell] {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    [data-slide-stage] {
+      position: relative;
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: var(--deck-stage-ratio);
+    }
+
+    [data-deck-controls] {
+      position: static;
+      justify-content: flex-end;
+    }
+
+    [data-deck-controls-cluster] {
+      pointer-events: auto;
+      opacity: 1;
+    }
+  }
+
+  /* A presenter preview and a PDF page carry the deck without the controls. */
+  [data-slide-chrome="hidden"] [data-deck-controls] {
+    display: none;
+  }
+
+  @media print {
+    [data-deck-controls] {
+      display: none;
+    }
+  }
+
+  /*
+   * The buttons of the controls, the overview, and the presenter window. The
+   * value is how one looks: "primary", "outline", or "ghost".
+   */
+  [data-deck-button] {
+    display: inline-flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    height: 2rem;
+    padding-inline: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    user-select: none;
+    background-clip: padding-box;
+    border: 1px solid transparent;
+    border-radius: var(--radius, 0.5rem);
+    transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  [data-deck-button-icon] {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    border-radius: min(calc(var(--radius, 0.5rem) * 0.75), 12px);
+  }
+
+  [data-deck-button] svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+  }
+
+  [data-deck-button="primary"] {
+    color: var(--primary-foreground);
+    background-color: var(--primary);
+  }
+
+  [data-deck-button="outline"] {
+    background-color: var(--background);
+    border-color: var(--border);
+  }
+
+  /* The controls sit on the slide. */
+  [data-deck-controls] [data-deck-button] {
+    backdrop-filter: blur(8px);
+  }
+
+  [data-deck-controls] [data-deck-button="outline"] {
+    color: var(--muted-foreground);
+    background-color: color-mix(in oklab, var(--background) 80%, transparent);
+    border-color: color-mix(in oklab, var(--border) 70%, transparent);
+  }
+
+  @media (hover: hover) {
+    [data-deck-button]:not([data-deck-button="primary"]):hover {
+      color: var(--foreground);
+      background-color: var(--muted);
+    }
+
+    [data-deck-controls] [data-deck-button="outline"]:hover {
+      color: var(--foreground);
+      background-color: color-mix(in oklab, var(--accent) 70%, transparent);
+    }
+  }
+
+  /* The outline shows in a forced-colors mode, which drops the shadow. */
+  [data-deck-button]:focus-visible {
+    outline: 2px solid transparent;
+    border-color: var(--ring);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+
+  [data-deck-button]:active {
+    translate: 0 1px;
+  }
+
+  [data-deck-button]:is(:disabled, [aria-disabled="true"]) {
+    cursor: default;
+    opacity: 0.5;
+  }
+
+  [data-deck-button]:disabled {
+    pointer-events: none;
+  }
+
+  .dark [data-deck-color-mode="light"],
+  :root:not(.dark) [data-deck-color-mode="dark"] {
+    display: none;
+  }
+
+  /* A slide that threw. On the canvas, so it takes the slide's sizes. */
+  [data-slide-error] {
+    display: flex;
+    flex-direction: column;
+    gap: var(--slide-item-gap);
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+  }
+
+  [data-slide-error] h2 {
+    font-size: var(--slide-heading-size);
+    font-weight: 600;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  [data-slide-error] pre {
+    font-size: var(--slide-code-size);
+    line-height: 1.5;
+    color: var(--destructive);
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+  }
+
+  [data-slide-error] p {
+    font-size: var(--slide-body-size);
+    color: var(--muted-foreground);
+  }
+
+  [data-slide-overflow] {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    text-align: right;
+    pointer-events: none;
+    box-shadow: inset 0 0 0 2px oklch(0.769 0.188 70.08 / 60%);
+  }
+
+  [data-slide-overflow-list] {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+  }
+
+  [data-slide-overflow] p {
+    width: fit-content;
+    padding: 0.25rem 0.75rem;
+    margin-block-start: 0.25rem;
+    margin-inline-start: auto;
+    font-size: 11px;
+    font-weight: 500;
+    color: oklch(0.279 0.077 45.635);
+    background-color: oklch(0.769 0.188 70.08 / 90%);
+    border-radius: 999px;
+  }
+}

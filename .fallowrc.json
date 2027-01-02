@@ -3,11 +3,9 @@
   "entry": [
     "packages/core/src/index.ts",
     "packages/core/src/components/index.ts",
-    "packages/core/src/components/code-block.tsx",
+    "packages/core/src/components/slide/code-block.tsx",
     "packages/core/src/deck/discovery.ts",
     "packages/core/src/deck/slide-from-module.tsx",
-    "packages/core/src/lib/utils.ts",
-    "packages/core/src/ui/**",
     "packages/themes/src/index.ts",
     "apps/playground/app/slides/blocks/**",
     "packages/cli/src/index.ts",

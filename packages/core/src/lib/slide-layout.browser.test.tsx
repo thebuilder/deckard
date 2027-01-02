@@ -4,13 +4,13 @@ import type { Root } from "react-dom/client"
 import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
-import { SlideCanvas } from "../components/slide-canvas"
+import { SlideCanvas } from "../components/slide/slide-canvas"
 import {
   SlideCanvasFooter,
   SlideCanvasHeader,
-} from "../components/slide-chrome"
-import { SlideScrollArea } from "../components/slide-scroll-area"
-import { HeldSlideStep, SlideStep } from "../components/slide-stepper"
+} from "../components/slide/slide-chrome"
+import { SlideScrollArea } from "../components/slide/slide-scroll-area"
+import { HeldSlideStep, SlideStep } from "../components/slide/slide-stepper"
 import { resolveCanvas } from "../deck/canvas"
 import { resolveTheme } from "../deck/theme"
 import type { SlideLayoutMode } from "../types/slides"
@@ -18,7 +18,6 @@ import type { SlideLayoutFinding } from "./slide-layout"
 import { measureSlideLayout } from "./slide-layout"
 
 import "../../styles.css"
-import "../components/__fixtures__/canvas-layout.css"
 
 Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true })
 
@@ -65,6 +64,9 @@ function findings(check: SlideLayoutFinding["check"]) {
 }
 
 const flat: CSSProperties = { margin: 0 }
+
+// A box that clips, with nothing between its edge and its content.
+const bare: CSSProperties = { border: 0, overflow: "hidden", padding: 0 }
 
 // Tall enough to run out of the frame and into the footer below it.
 function TallList({ height }: { height: number }) {
@@ -182,7 +184,7 @@ describe("measureSlideLayout, clipping", () => {
 
   it("names a box that hides its own overflow, and by how much", () => {
     renderSlide(
-      <div data-slide-card="" style={{ height: 200, overflow: "hidden" }}>
+      <div data-slide-card="" style={{ ...bare, height: 200 }}>
         <div style={{ ...flat, flexShrink: 0, height: 260 }}>
           Too tall for the card
         </div>
@@ -199,7 +201,7 @@ describe("measureSlideLayout, clipping", () => {
 
   it("catches a box that hides its overflow sideways", () => {
     renderSlide(
-      <div data-slide-card="" style={{ overflow: "hidden", width: 200 }}>
+      <div data-slide-card="" style={{ ...bare, width: 200 }}>
         <div style={{ ...flat, width: 320 }}>Too wide</div>
       </div>
     )

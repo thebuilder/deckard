@@ -117,7 +117,7 @@ A slide with a role background also carries `data-slide-role` on the canvas, so 
 theme can treat the opener or the last slide differently.
 
 A block carries these attributes and no classes. Its plain look is in
-`packages/core/blocks.css`, in `@layer base`, and a theme restyles it from
+`packages/core/styles/blocks.css`, in `@layer base`, and a theme restyles it from
 `@layer components`. A class on the element wins over both. Blocks take no
 `className`, so for one slide's exception write the markup in the slide or add a
 prop to the block.
@@ -131,7 +131,7 @@ To add one to this repository:
 
 1. Write the component in `apps/playground/app/slides/blocks/`. A new file also
    needs an export in `packages/cli/template-src/app/slides/blocks/index.ts`.
-2. Put its default look in `packages/core/blocks.css`.
+2. Put its default look in `packages/core/styles/blocks.css`.
 3. Name its parts in the contract comment in `packages/core/styles.css` and in
    `apps/docs/docs/reference/05-tokens.mdx`, and its props in
    `apps/docs/docs/guides/05-blocks.mdx`.
@@ -230,7 +230,7 @@ font size where a token exists. Changing how a background variant looks is a
 `theme.css` edit, not a component edit.
 
 Outside the canvas, in the deck controls, slide list, overview, presenter console, and
-dialogs, keep the colors in `packages/core/colors.css`. An app changes them on
+dialogs, keep the colors in `packages/core/styles/colors.css`. An app changes them on
 `[data-deck-page]`, not on `:root`.
 
 The deck header and footer are inside the canvas and belong to the theme. Core

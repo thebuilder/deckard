@@ -19,6 +19,8 @@ const maxStepSeconds = 0.05
 
 const maxPixelRatio = 2
 
+const touchScreen = matchMedia("(pointer: coarse)")
+
 /* A paused scene is drawn this many times after something changed. */
 const settleFrames = 30
 
@@ -338,6 +340,28 @@ async function mount(hero: HTMLElement, mode: Mode, signal: AbortSignal) {
   }
 }
 
+let heldHero: HTMLElement | null = null
+let heldWidth = 0
+
+/* A phone browser inside another app resizes the page when its bars slide away,
+ * and the viewport units follow. The hero keeps the height it started with until
+ * the width changes, as it does when the phone turns. */
+function holdHeight() {
+  const hero = document.querySelector<HTMLElement>("[data-hero]")
+
+  if (hero === heldHero && innerWidth === heldWidth) {
+    return
+  }
+
+  heldHero = hero
+  heldWidth = innerWidth
+
+  if (hero && touchScreen.matches) {
+    hero.style.minHeight = ""
+    hero.style.minHeight = getComputedStyle(hero).minHeight
+  }
+}
+
 let running: AbortController | null = null
 let shownHero: HTMLElement | null = null
 let shownMode: Mode | null = null
@@ -404,11 +428,15 @@ function restart() {
 }
 
 export function installHero() {
+  holdHeight()
+  window.addEventListener("resize", holdHeight)
   start()
 
   // The client router fires this after every swap, and on the first load once
   // the whole page is there, which is too late to start.
   document.addEventListener("astro:page-load", () => {
+    holdHeight()
+
     if (document.querySelector("[data-hero]") !== shownHero) {
       start()
     }

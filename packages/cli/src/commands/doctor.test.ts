@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
 
-import { isSupportedNode, meetsMinimum, routeAdapters } from "./doctor.ts"
+import {
+  hasUnlayeredReset,
+  isSupportedNode,
+  meetsMinimum,
+  routeAdapters,
+} from "./doctor.ts"
 
 describe("meetsMinimum", () => {
   it("compares the whole version, not the major", () => {
@@ -23,6 +28,21 @@ describe("isSupportedNode", () => {
     ["24.0.0", true],
   ])("answers for node %s", (version, expected) => {
     expect(isSupportedNode(version)).toBe(expected)
+  })
+})
+
+describe("hasUnlayeredReset", () => {
+  const reset = "* { box-sizing: border-box; margin: 0; padding: 0; }"
+
+  it.each([
+    [reset, true],
+    ["*, *::before, *::after { padding: 0 }", true],
+    [`@layer base { ${reset} }`, false],
+    [`@layer a { b { c: d } } @layer base { ${reset} } ${reset}`, true],
+    [`/* ${reset} */ * { box-sizing: border-box }`, false],
+    [".page * { margin: 0 }", false],
+  ])("answers for %s", (css, expected) => {
+    expect(hasUnlayeredReset(css)).toBe(expected)
   })
 })
 

@@ -14,7 +14,12 @@ const packages = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   "../../.."
 )
-const runtimeSheets = ["styles.css", "blocks.css", "colors.css", "popups.css"]
+const runtimeSheets = [
+  "styles.css",
+  ...fs
+    .readdirSync(path.join(packages, "core/styles"))
+    .map((file) => `styles/${file}`),
+]
 const contract = runtimeSheets
   .map((file) => fs.readFileSync(path.join(packages, "core", file), "utf8"))
   .join("\n")
