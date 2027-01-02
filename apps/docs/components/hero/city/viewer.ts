@@ -36,7 +36,6 @@ interface ViewerOptions {
   isTouchScreen: boolean
   look: Look
   uniforms: Uniforms
-  view?: CityView
 }
 
 /* Seconds without a move after which the pointer no longer leads. */
@@ -60,8 +59,6 @@ interface Pose {
   z: number
 }
 
-export type CityView = Partial<Pose>
-
 function yawOf({ x, z }: Vector3) {
   return Math.atan2(x, -z)
 }
@@ -76,7 +73,6 @@ export function createViewer({
   isTouchScreen,
   look,
   uniforms,
-  view,
 }: ViewerOptions) {
   const camera = new PerspectiveCamera(50, 1, 1, 4200)
   const eye = uniforms.uEye.value
@@ -218,12 +214,9 @@ export function createViewer({
 
     const aspect = size.width / size.height
     const scrolled = isTouchScreen ? clamp(scrollY / size.height, 0, 1) : 0
-    const pose = {
-      ...(framing.isUpright
-        ? glide(framing, aspect, time, scrolled)
-        : hover(framing, time, scrolled)),
-      ...view,
-    }
+    const pose = framing.isUpright
+      ? glide(framing, aspect, time, scrolled)
+      : hover(framing, time, scrolled)
 
     eye.set(pose.x, pose.y, pose.z)
     lens.tan = pose.tan

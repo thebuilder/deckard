@@ -20,7 +20,7 @@ import { createSlides } from "./slides.ts"
 import { createTraffic } from "./traffic.ts"
 import { createTrash } from "./trash.ts"
 import { createUniforms } from "./uniforms.ts"
-import type { CityPointer, CityView } from "./viewer.ts"
+import type { CityPointer } from "./viewer.ts"
 import { createViewer } from "./viewer.ts"
 import { createWorld } from "./world.ts"
 
@@ -40,8 +40,6 @@ interface CityOptions {
   onStep?: (step: CityStep) => void
   /* The URLs of the slides, in place of the ones in hero-city.ts. */
   slides?: readonly string[]
-  /* Where a picture other than the page's own is taken from. */
-  view?: CityView
   /* Called when a paused scene has something new to show. */
   wake: () => void
 }
@@ -108,7 +106,6 @@ export async function createCity({
   mode,
   onStep,
   slides: sources = citySlides(mode),
-  view,
   wake,
 }: CityOptions): Promise<City> {
   const look = looks[mode]
@@ -171,7 +168,6 @@ export async function createCity({
     isTouchScreen,
     look,
     uniforms,
-    view,
   })
 
   uniforms.uSlides.value = keep(slides.texture)
