@@ -110,7 +110,6 @@ export function scaffold(options: ScaffoldOptions): void {
   const { target } = options
 
   copyTree(templatePath("app"), path.join(target, "app"))
-  copyTree(templatePath("lib"), path.join(target, "lib"))
   copyTree(templatePath("public"), path.join(target, "public"))
 
   for (const file of ["next.config.ts", "postcss.config.ts", "tsconfig.json"]) {
