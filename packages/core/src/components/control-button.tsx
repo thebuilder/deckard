@@ -63,7 +63,6 @@ export function ControlButton({
         loadedTooltip = module.default
 
         if (isMounted) {
-          hadFocus.current = document.activeElement === anchor.current
           setControlTooltip(() => module.default)
         }
       },
@@ -77,7 +76,16 @@ export function ControlButton({
     }
   }, [ControlTooltip])
 
-  // React replaces the button when the tooltip wraps it.
+  // React replaces the button when the tooltip wraps it, and detaches the old
+  // one while it is still in the document.
+  const attach = useCallback((node: HTMLButtonElement | null) => {
+    if (!node) {
+      hadFocus.current = document.activeElement === anchor.current
+    }
+
+    anchor.current = node
+  }, [])
+
   useLayoutEffect(() => {
     if (ControlTooltip && hadFocus.current) {
       hadFocus.current = false
@@ -125,7 +133,7 @@ export function ControlButton({
           "border-border/70 bg-background/80 text-muted-foreground hover:bg-accent/70 hover:text-foreground",
         className
       )}
-      ref={anchor}
+      ref={attach}
       size="icon-sm"
       variant={variant}
       {...props}

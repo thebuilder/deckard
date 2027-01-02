@@ -554,10 +554,11 @@ describe("DeckControls", () => {
   it("keeps the tooltip closed on the slide a press moved to", async () => {
     mountControls()
     await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
-    button("Next slide").focus()
+    button("Previous slide").focus()
+    await userEvent.tab()
     await userEvent.keyboard("{Enter}")
     remountControls()
-    await vi.waitUntil(() => document.activeElement === button("Next slide"))
+    expect(document.activeElement).toBe(button("Next slide"))
     await wait(700)
 
     expect(nextTooltip().query()).toBeNull()
@@ -580,12 +581,40 @@ describe("DeckControls", () => {
     await expect.element(nextTooltip()).toBeInTheDocument()
   })
 
-  it("keeps the focus on a button while its tooltip loads", async () => {
-    mountControls()
-    button("Next slide").focus()
-    await vi.waitUntil(() => button("Next slide").ariaKeyShortcuts)
+  describe("a button whose tooltip is still loading", () => {
+    // A copy of the module that has not loaded the tooltip yet.
+    async function mountFreshButton(copy: string) {
+      const fresh: typeof import("./control-button") = await import(
+        /* @vite-ignore */ `./control-button.tsx?${copy}`
+      )
 
-    expect(document.activeElement).toBe(button("Next slide"))
+      actNow(() => root.render(<fresh.ControlButton label="Fresh" />))
+
+      const node = container.querySelector("button")
+      node?.focus()
+
+      // The button asked first, so it hears first, and React has yet to render.
+      await import("./control-tooltip")
+
+      return node
+    }
+
+    it("keeps the focus", async () => {
+      const node = await mountFreshButton("kept")
+
+      expect(document.activeElement).toBe(node)
+      await vi.waitUntil(() => container.querySelector("button") !== node)
+      expect(document.activeElement).toBe(container.querySelector("button"))
+    })
+
+    it("does not take back a focus that moved on", async () => {
+      const node = await mountFreshButton("moved")
+
+      expect(document.activeElement).toBe(node)
+      node?.blur()
+      await vi.waitUntil(() => container.querySelector("button") !== node)
+      expect(document.activeElement).toBe(document.body)
+    })
   })
 
   it("navigates from the revealed buttons", async () => {
