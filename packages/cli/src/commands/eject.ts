@@ -130,42 +130,36 @@ function readAsset(name: string, asset: string): string {
   return fs.readFileSync(from, "utf8")
 }
 
-// A face is named <family>[-<weight>][-italic]-<subset>.woff2 and its licence is
-// <family>.OFL.txt, so the family is whatever stands before the subset once the
-// weight, when it is a three digit one, and the slope are taken off.
-const faceUrl = /url\("\.\.\/fonts\/([\w.-]+\.woff2)"\)/gu
-const faceVariant = /-(?:italic|\d{3})$/u
-
-function licenceFor(file: string): string {
-  const family = file.slice(0, file.indexOf("-latin"))
-
-  return `${family.replace(faceVariant, "")}.OFL.txt`
-}
+const fontImport = /@import "\.\.\/fonts\/([\w-]+)\.css"/gu
+const faceUrl = /url\("\.\/([\w.-]+\.woff2)"\)/gu
 
 interface FontPlan {
   css: string
   files: string[]
 }
 
-// The built-in themes share one fonts directory, so a stylesheet reaches its
-// faces at ../fonts. An ejected theme is a directory the deck owns and moves
-// around, so it takes a copy of only the faces it names, at ./fonts, and the
-// stylesheet is repointed to match. The licence travels with the binaries.
-export function planFonts(css: string): FontPlan {
-  const named = [...css.matchAll(faceUrl)].map((match) => match[1])
-
-  if (named.length === 0) {
-    return { css, files: [] }
-  }
+// The built-in themes share one fonts directory, with a stylesheet per family
+// beside its faces. An ejected theme is a directory the deck owns and moves
+// around, so it takes a copy of only the families it imports, at ./fonts, and
+// the imports are repointed to match. The licence travels with the binaries.
+export function planFonts(
+  css: string,
+  readFont: (file: string) => string
+): FontPlan {
+  const files = [...css.matchAll(fontImport)].flatMap(([, family]) => [
+    `${family}.css`,
+    `${family}.OFL.txt`,
+    ...[...readFont(`${family}.css`).matchAll(faceUrl)].map(([, face]) => face),
+  ])
 
   return {
-    css: css.replaceAll('url("../fonts/', 'url("./fonts/'),
-    files: [...new Set([...named, ...named.map(licenceFor)])].sort(),
+    css: css.replaceAll('@import "../fonts/', '@import "./fonts/'),
+    files: files.sort(),
   }
 }
 
 function copyFonts(css: string): FontPlan {
-  const plan = planFonts(css)
+  const plan = planFonts(css, (file) => readAsset("fonts", file))
 
   if (plan.files.length === 0) {
     return plan

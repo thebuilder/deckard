@@ -21,10 +21,7 @@ export function SlideCanvasHeader({
   const showTitle = Boolean(title) && title !== brand
 
   return (
-    <header
-      className="absolute inset-x-0 top-0 z-40 min-h-16"
-      data-slide-header=""
-    >
+    <header data-slide-header="">
       <Link data-slide-header-brand="" href={brandHref}>
         {brand}
       </Link>
@@ -50,10 +47,7 @@ export function SlideCanvasFooter({
   const progress = total > 0 ? number / total : 0
 
   return (
-    <footer
-      className="absolute inset-x-0 bottom-0 z-40 min-h-14"
-      data-slide-footer=""
-    >
+    <footer data-slide-footer="">
       {showProgress ? (
         <div
           aria-hidden="true"

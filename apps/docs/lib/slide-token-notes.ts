@@ -46,10 +46,6 @@ export const slideTokenNotes: Record<string, TokenNote> = {
     group: "type",
     note: "Bullet copy, the main text of a slide",
   },
-  "slide-chrome-border": {
-    group: "chrome",
-    note: "The rules above the footer and below the header",
-  },
   "slide-chrome-emphasis": { group: "chrome", note: "The brand" },
   "slide-chrome-foreground": {
     group: "chrome",

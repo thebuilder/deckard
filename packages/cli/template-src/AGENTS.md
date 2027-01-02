@@ -78,22 +78,28 @@ For a look of your own:
 3. Change `card.colors` in `deck/theme/index.ts` to match the new palette. The
    share image cannot read CSS.
 4. Run `deck:validate`. It reports text that is hard to read, a token or a part
-   name nothing knows, a rule outside the theme's class, and a missing font.
+   name nothing knows, a value a browser drops, a rule outside the theme's class,
+   and a missing font. It reads your slides too.
 
 The tokens a theme may set, and the `data-slide-*` parts it may style, are listed
-with a comment each in `node_modules/@thebuilder/deckard-core/styles.css`. A
-theme's CSS is unlayered, so it wins over the utility classes on a block. Layout
-can change there too:
+with a comment each in `node_modules/@thebuilder/deckard-core/styles.css`. The
+blocks have no classes: `blocks.css` next to it is their plain look, in
+`@layer base`. A theme's rules go in `@layer components`, which wins over that,
+and a class on one slide wins over both. Layout can change in a theme too:
 
 ```css
-/* The opener, centered. */
-.my-theme [data-slide-hero] {
-  align-items: center;
-  text-align: center;
-}
+@layer components {
+  .my-theme {
+    /* The opener, centered. */
+    [data-slide-hero] {
+      align-items: center;
+      text-align: center;
+    }
 
-/* The slide marked background: "hero", its background layer included. */
-.my-theme[data-slide-role="hero"] .slide-background {
-  background-color: var(--card);
+    /* The slide marked background: "hero", its background layer included. */
+    &[data-slide-role="hero"] .slide-background {
+      background-color: var(--card);
+    }
+  }
 }
 ```

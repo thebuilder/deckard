@@ -1,4 +1,4 @@
-import { cn } from "@thebuilder/deckard-core/utils"
+import type { CSSProperties } from "react"
 
 export interface TableColumn {
   label: string
@@ -11,17 +11,6 @@ export interface TableRow {
   highlight?: boolean
 }
 
-/* The outer cells lose their padding so the text lines up with the slide's
- * margin. A table with a highlighted row keeps it, since the fill needs an
- * inset. */
-function cellClassName(column: TableColumn | undefined, isInset: boolean) {
-  return cn(
-    "px-6 py-5 text-[length:var(--slide-support-size)]",
-    !isInset && "first:ps-0 last:pe-0",
-    column?.numeric ? "text-right" : "text-left"
-  )
-}
-
 /* A ruled table. How many rows fit depends on the theme's type scale, so run
  * deckard check-overflow after adding some. */
 export function DataTable({
@@ -31,23 +20,14 @@ export function DataTable({
   columns: readonly TableColumn[]
   rows: readonly TableRow[]
 }) {
-  const isInset = rows.some((row) => row.highlight)
-
   return (
-    <table
-      className="w-full border-collapse"
-      data-slide-surface=""
-      data-slide-table=""
-    >
+    <table data-slide-surface="" data-slide-table="">
       <thead data-slide-table-head="">
-        <tr className="border-b-2 border-[var(--slide-surface-border)]">
+        <tr>
           {columns.map((column) => (
             <th
-              className={cn(
-                cellClassName(column, isInset),
-                "text-muted-foreground font-medium"
-              )}
               data-slide-table-heading=""
+              data-slide-table-numeric={column.numeric ? "" : undefined}
               key={column.label}
               scope="col"
             >
@@ -59,11 +39,6 @@ export function DataTable({
       <tbody>
         {rows.map((row, rowIndex) => (
           <tr
-            className={
-              row.highlight
-                ? "border-b border-[var(--slide-surface-border)] bg-[var(--slide-accent-soft)] last:border-b-0"
-                : "border-b border-[var(--slide-surface-border)] last:border-b-0"
-            }
             data-slide-table-highlight={row.highlight ? "" : undefined}
             data-slide-table-row=""
             // biome-ignore lint/suspicious/noArrayIndexKey: a row is authored cells with no identity of its own, and the table never reorders
@@ -71,12 +46,10 @@ export function DataTable({
           >
             {row.cells.map((cell, cellIndex) => (
               <td
-                className={cn(
-                  cellClassName(columns[cellIndex], isInset),
-                  columns[cellIndex]?.numeric &&
-                    "font-[family-name:var(--slide-font-mono)] tabular-nums"
-                )}
                 data-slide-table-cell=""
+                data-slide-table-numeric={
+                  columns[cellIndex]?.numeric ? "" : undefined
+                }
                 // biome-ignore lint/suspicious/noArrayIndexKey: the cell's identity is its column, which is its position
                 key={cellIndex}
               >
@@ -102,47 +75,20 @@ export interface TimelineEntry {
 export function Timeline({ items }: { items: readonly TimelineEntry[] }) {
   return (
     <div
-      className="grid h-full content-center gap-[var(--slide-content-gap)]"
       data-slide-surface=""
       data-slide-timeline=""
-      style={{
-        gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))`,
-      }}
+      style={{ "--slide-columns": items.length } as CSSProperties}
     >
       {items.map((item) => (
-        <div
-          className="flex flex-col gap-5"
-          data-slide-timeline-item=""
-          key={item.label}
-        >
+        <div data-slide-timeline-item="" key={item.label}>
           <span
-            className={
-              item.done
-                ? "bg-primary block h-[6px]"
-                : "block h-[6px] bg-[var(--slide-surface-border)]"
-            }
             data-slide-timeline-done={item.done ? "" : undefined}
             data-slide-timeline-marker=""
           />
-          <h3
-            className="leading-[1.15] font-semibold tracking-tight text-balance text-[length:var(--slide-subheading-size)]"
-            data-slide-timeline-label=""
-          >
-            {item.label}
-          </h3>
-          <span
-            className="text-muted-foreground text-[length:var(--slide-support-size)]"
-            data-slide-timeline-date=""
-          >
-            {item.date}
-          </span>
+          <h3 data-slide-timeline-label="">{item.label}</h3>
+          <span data-slide-timeline-date="">{item.date}</span>
           {item.detail ? (
-            <p
-              className="text-muted-foreground leading-[1.45] text-pretty text-[length:var(--slide-support-size)]"
-              data-slide-timeline-detail=""
-            >
-              {item.detail}
-            </p>
+            <p data-slide-timeline-detail="">{item.detail}</p>
           ) : null}
         </div>
       ))}
@@ -159,48 +105,22 @@ export interface LogEntry {
   tone?: LogTone
 }
 
-const logToneClassName: Record<LogTone, string> = {
-  alert: "text-destructive",
-  note: "text-muted-foreground",
-  ok: "text-primary",
-}
-
 /* Timestamped rows with a status on the right: a build log, a rollout, an
  * incident read back in order. */
 export function LogList({ items }: { items: readonly LogEntry[] }) {
   return (
-    <ol
-      className="grid content-start border-t-2 border-[var(--slide-surface-border)] font-[family-name:var(--slide-font-mono)]"
-      data-slide-log=""
-      data-slide-surface=""
-    >
+    <ol data-slide-log="" data-slide-surface="">
       {items.map((item, index) => (
         <li
-          className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-baseline gap-8 border-b border-[var(--slide-surface-border)] py-5 last:border-b-0"
           data-slide-log-row=""
           data-slide-log-tone={item.tone ?? "note"}
           // biome-ignore lint/suspicious/noArrayIndexKey: a log repeats its messages, and the list never reorders
           key={index}
         >
-          <span
-            className="text-muted-foreground text-[length:var(--slide-support-size)] tabular-nums"
-            data-slide-log-time=""
-          >
-            {item.time}
-          </span>
-          <span
-            className="text-foreground text-pretty text-[length:var(--slide-support-size)]"
-            data-slide-log-message=""
-          >
-            {item.message}
-          </span>
+          <span data-slide-log-time="">{item.time}</span>
+          <span data-slide-log-message="">{item.message}</span>
           {item.status ? (
-            <span
-              className={`text-[length:var(--slide-support-size)] ${logToneClassName[item.tone ?? "note"]}`}
-              data-slide-log-status=""
-            >
-              {item.status}
-            </span>
+            <span data-slide-log-status="">{item.status}</span>
           ) : null}
         </li>
       ))}

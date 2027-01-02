@@ -1,1508 +1,1344 @@
 /* Phosphor theme. Every rule is scoped to .phosphor-theme, the class on the slide canvas. */
 
-/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
- * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
- * resolve from node_modules and from deck/theme after an eject. */
+@layer theme, base, components, utilities;
 
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: block;
-  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+@import "../fonts/jetbrains-mono.css";
+@import "../fonts/doto.css";
 
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: block;
-  src: url("../fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-/* The dot matrix, for display type and figures. Its full stop and comma are
+@layer components {
+  /* The dot matrix, for display type and figures. Its full stop and comma are
  * drawn as crosses, so those two come from JetBrains Mono. */
 
-@font-face {
-  font-family: "Doto";
-  font-style: normal;
-  font-weight: 900;
-  font-display: block;
-  src: url("../fonts/doto-900-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-002B, U+002D, U+002F-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
-    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
-    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+  .phosphor-theme {
+    --background: oklch(0.985 0.006 150);
+    --foreground: oklch(0.255 0.05 150);
+    --card: oklch(0.985 0.006 150);
+    --card-foreground: oklch(0.255 0.05 150);
+    --popover: oklch(0.985 0.006 150);
+    --popover-foreground: oklch(0.255 0.05 150);
+    --primary: oklch(0.42 0.115 150);
+    --primary-foreground: oklch(0.985 0.01 150);
+    --secondary: oklch(0.925 0.04 150);
+    --secondary-foreground: oklch(0.255 0.05 150);
+    --muted: oklch(0.925 0.04 150);
+    --muted-foreground: oklch(0.42 0.045 150);
+    --accent: oklch(0.925 0.04 150);
+    --accent-foreground: oklch(0.32 0.1 148);
+    --destructive: oklch(0.5 0.19 27);
+    --border: oklch(0.6 0.07 150);
+    --input: oklch(0.6 0.07 150);
+    --ring: oklch(0.42 0.115 150);
+    --radius: 0rem;
 
-@font-face {
-  font-family: "Doto";
-  font-style: normal;
-  font-weight: 900;
-  font-display: block;
-  src: url("../fonts/doto-900-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
+    --slide-font-display:
+      "Doto", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --slide-font-heading:
+      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Cascadia Mono",
+      Consolas, monospace;
+    --slide-font-body:
+      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Cascadia Mono",
+      Consolas, monospace;
+    --slide-font-mono:
+      "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Cascadia Mono",
+      Consolas, monospace;
 
-.phosphor-theme {
-  --background: oklch(0.985 0.006 150);
-  --foreground: oklch(0.255 0.05 150);
-  --card: oklch(0.985 0.006 150);
-  --card-foreground: oklch(0.255 0.05 150);
-  --popover: oklch(0.985 0.006 150);
-  --popover-foreground: oklch(0.255 0.05 150);
-  --primary: oklch(0.42 0.115 150);
-  --primary-foreground: oklch(0.985 0.01 150);
-  --secondary: oklch(0.925 0.04 150);
-  --secondary-foreground: oklch(0.255 0.05 150);
-  --muted: oklch(0.925 0.04 150);
-  --muted-foreground: oklch(0.42 0.045 150);
-  --accent: oklch(0.925 0.04 150);
-  --accent-foreground: oklch(0.32 0.1 148);
-  --destructive: oklch(0.5 0.19 27);
-  --border: oklch(0.6 0.07 150);
-  --input: oklch(0.6 0.07 150);
-  --ring: oklch(0.42 0.115 150);
-  --radius: 0rem;
+    --slide-padding-inline: 6rem;
+    --slide-padding-block: 4.5rem;
+    --slide-content-gap: 2.5rem;
+    --slide-item-gap: 1.5rem;
+    --slide-rail-size: 34rem;
 
-  --slide-font-display:
-    "Doto", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --slide-font-heading:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Cascadia Mono",
-    Consolas, monospace;
-  --slide-font-body:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Cascadia Mono",
-    Consolas, monospace;
-  --slide-font-mono:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, "Cascadia Mono",
-    Consolas, monospace;
+    --slide-title-size: 11rem;
+    --slide-subheading-size: 2.875rem;
+    --slide-lead-size: 2.375rem;
+    --slide-code-size: 1.875rem;
 
-  --slide-padding-inline: 6rem;
-  --slide-padding-block: 4.5rem;
-  --slide-content-gap: 2.5rem;
-  --slide-item-gap: 1.5rem;
-  --slide-rail-size: 34rem;
+    --slide-figure-size: 15rem;
+    --slide-figure-unit-size: 4rem;
+    --slide-meter-size: 1.5rem;
 
-  --slide-title-size: 11rem;
-  --slide-heading-size: 4.25rem;
-  --slide-subheading-size: 2.875rem;
-  --slide-lead-size: 2.375rem;
-  --slide-body-size: 2rem;
-  --slide-code-size: 1.875rem;
-  --slide-support-size: 1.75rem;
-  --slide-label-size: 1.5rem;
+    --slide-radius: 0rem;
+    --slide-radius-lg: 0rem;
+    --slide-surface: oklch(0.985 0.006 150);
+    --slide-surface-muted: oklch(0.985 0.006 150);
+    --slide-surface-border: oklch(0.6 0.07 150);
+    --slide-accent-soft: oklch(0.42 0.115 150);
+    --slide-rule: oklch(0.6 0.07 150);
 
-  --slide-figure-size: 15rem;
-  --slide-figure-unit-size: 4rem;
-  --slide-meter-size: 1.5rem;
-
-  --slide-radius: 0rem;
-  --slide-radius-lg: 0rem;
-  --slide-surface: oklch(0.985 0.006 150);
-  --slide-surface-muted: oklch(0.985 0.006 150);
-  --slide-surface-border: oklch(0.6 0.07 150);
-  --slide-surface-shadow: none;
-  --slide-accent-soft: oklch(0.42 0.115 150);
-  --slide-rule: oklch(0.6 0.07 150);
-
-  /* One character cell. The art, the meters, and the progress row are made of
+    /* One character cell. The art, the meters, and the progress row are made of
    * them. */
-  --slide-cell: 1.5rem;
-  --slide-halo: none;
+    --slide-cell: 1.5rem;
 
-  /* The paper in light mode: the printed bars, and the strips down both sides
+    /* The paper in light mode: the printed bars, and the strips down both sides
    * with the feed holes in them. Dark mode has neither. */
-  --slide-bar: oklch(0.935 0.035 150);
-  --slide-margin-strip: 3rem;
+    --slide-bar: oklch(0.935 0.035 150);
+    --slide-margin-strip: 3rem;
 
-  /* How far the title bar runs into the side margin. */
-  --slide-bleed-inline: 3rem;
-  --slide-art-strength: 88%;
+    /* How far the title bar runs into the side margin. */
+    --slide-bleed-inline: 3rem;
+    --slide-art-strength: 88%;
 
-  --slide-chrome-foreground: var(--muted-foreground);
-  --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: transparent;
-  --slide-chrome-size: 1.5rem;
-  --slide-chrome-tracking: 0;
-  --slide-chrome-gap: 2.5rem;
-  --slide-header-space: 6rem;
-  --slide-footer-space: 4.5rem;
-  color-scheme: light;
-}
+    --slide-chrome-foreground: var(--muted-foreground);
+    --slide-chrome-emphasis: var(--foreground);
+    --slide-chrome-tracking: 0;
+    --slide-chrome-gap: 2.5rem;
+    --slide-header-space: 6rem;
+    --slide-footer-space: 4.5rem;
+    --slide-art-color: light-dark(
+      oklch(from var(--slide-accent-fill) min(l, 0.82) c h),
+      oklch(from var(--slide-accent-fill) max(l, 0.72) c h)
+    );
+    --slide-page-bar: color-mix(
+      in oklab,
+      var(--slide-bar) 45%,
+      var(--background)
+    );
+    --slide-row-bar: light-dark(var(--slide-bar), transparent);
+    --slide-row-rule: light-dark(transparent, var(--slide-surface-border));
+    --slide-tube: var(--slide-accent-fill);
+    --slide-hole: color-mix(
+      in oklab,
+      var(--slide-accent-fill) 34%,
+      var(--background)
+    );
+    --slide-bleed-start: var(--slide-padding-block);
+    --slide-bleed-end: 0rem;
+    --slide-cells-range: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 45'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m67 16h2v1h-2zm1 1h2v1h-2zm-2 1h3v1h-3zm1 1h1v1h-1zm2 0h3v1h-3zm-2 1h1v1h-1zm2 0h1v1h-1zm-1 1h2v1h-2zm5 0h1v1h-1zm2 0h1v1h-1zm-11 1h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm-10 1h3v1h-3zm4 0h4v1h-4zm5 0h1v1h-1zm5 0h1v1h-1zm-23 1h2v1h-2zm8 0h3v1h-3zm4 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm-23 1h2v1h-2zm7 0h1v1h-1zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm-16 1h1v1h-1zm6 0h1v1h-1zm4 0h2v1h-2zm5 0h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm-29 1h1v1h-1zm6 0h3v1h-3zm8 0h2v1h-2zm3 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h3v1h-3zm-29 1h1v1h-1zm6 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm10 0h1v1h-1zm2 0h2v1h-2zm-30 1h1v1h-1zm7 0h2v1h-2zm6 0h7v1h-7zm8 0h1v1h-1zm8 0h2v1h-2zm-24 1h1v1h-1zm2 0h10v1h-10zm19 0h7v1h-7zm-19 1h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm10 0h2v1h-2zm3 0h2v1h-2zm-21 1h2v1h-2zm17 0h2v1h-2zm5 0h1v1h-1zm-26 1h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm8 0h1v1h-1zm6 0h2v1h-2zm3 0h2v1h-2zm3 0h1v1h-1zm-28 1h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm6 0h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-44 1h3v1h-3zm16 0h1v1h-1zm2 0h4v1h-4zm5 0h1v1h-1zm7 0h1v1h-1zm6 0h6v1h-6zm-70 1h2v1h-2zm14 0h2v1h-2zm5 0h3v1h-3zm6 0h2v1h-2zm8 0h3v1h-3zm8 0h1v1h-1zm6 0h3v1h-3zm4 0h2v1h-2zm5 0h2v1h-2zm11 0h3v1h-3zm4 0h3v1h-3zm6 0h1v1h-1zm-75 1h1v1h-1zm14 0h1v1h-1zm3 0h2v1h-2zm5 0h3v1h-3zm9 0h2v1h-2zm7 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h4v1h-4zm5 0h2v1h-2zm9 0h1v1h-1zm2 0h3v1h-3zm6 0h2v1h-2zm-71 1h2v1h-2zm8 0h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm10 0h1v1h-1zm12 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm10 0h1v1h-1zm2 0h2v1h-2zm6 0h1v1h-1zm-71 1h2v1h-2zm7 0h1v1h-1zm7 0h2v1h-2zm27 0h1v1h-1zm6 0h1v1h-1zm17 0h2v1h-2zm5 0h1v1h-1zm7 0h2v1h-2zm-78 1h1v1h-1zm2 0h1v1h-1zm4 0h3v1h-3zm8 0h2v1h-2zm14 0h1v1h-1zm13 0h3v1h-3zm21 0h8v1h-8zm9 0h1v1h-1zm7 0h1v1h-1zm-72 1h1v1h-1zm5 0h3v1h-3zm14 0h1v1h-1zm2 0h1v1h-1zm14 0h1v1h-1zm20 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm-55 1h2v1h-2zm14 0h3v1h-3zm17 0h2v1h-2zm3 0h1v1h-1zm8 0h3v1h-3zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm9 0h2v1h-2zm-69 1h2v1h-2zm15 0h2v1h-2zm5 0h1v1h-1zm12 0h3v1h-3zm22 0h2v1h-2zm3 0h3v1h-3zm12 0h1v1h-1zm-72 1h1v1h-1zm2 0h1v1h-1zm16 0h1v1h-1zm2 0h4v1h-4zm14 0h2v1h-2zm12 0h1v1h-1zm2 0h3v1h-3zm8 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm12 0h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m66 14h1v1h-1zm1 1h1v1h-1zm-1 2h1v1h-1zm-2 1h2v1h-2zm5 0h2v1h-2zm-6 1h4v1h-4zm5 0h1v1h-1zm-6 1h5v1h-5zm9 0h2v1h-2zm4 0h1v1h-1zm-14 1h1v1h-1zm4 0h2v1h-2zm5 0h3v1h-3zm-16 1h1v1h-1zm9 0h1v1h-1zm6 0h1v1h-1zm6 0h2v1h-2zm-13 1h1v1h-1zm4 0h1v1h-1zm9 0h2v1h-2zm-15 1h2v1h-2zm5 0h1v1h-1zm-6 1h2v1h-2zm3 0h3v1h-3zm12 0h1v1h-1zm2 0h2v1h-2zm-27 1h1v1h-1zm3 0h1v1h-1zm3 0h5v1h-5zm6 0h3v1h-3zm12 0h2v1h-2zm4 0h1v1h-1zm-23 1h1v1h-1zm4 0h2v1h-2zm3 0h2v1h-2zm15 0h1v1h-1zm-29 1h1v1h-1zm10 0h2v1h-2zm3 0h1v1h-1zm14 0h1v1h-1zm5 0h1v1h-1zm-33 1h1v1h-1zm7 0h1v1h-1zm3 0h4v1h-4zm17 0h2v1h-2zm5 0h2v1h-2zm-34 1h3v1h-3zm7 0h1v1h-1zm2 0h1v1h-1zm12 0h1v1h-1zm7 0h1v1h-1zm-29 1h3v1h-3zm6 0h5v1h-5zm12 0h1v1h-1zm10 0h4v1h-4zm-30 1h4v1h-4zm7 0h6v1h-6zm11 0h3v1h-3zm6 0h1v1h-1zm4 0h5v1h-5zm-35 1h1v1h-1zm6 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm7 0h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm7 0h1v1h-1zm-44 1h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm17 0h2v1h-2zm3 0h2v1h-2zm8 0h1v1h-1zm-44 1h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm3 0h1v1h-1zm12 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm9 0h2v1h-2zm-78 1h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm8 0h1v1h-1zm3 0h1v1h-1zm8 0h1v1h-1zm12 0h1v1h-1zm4 0h1v1h-1zm5 0h2v1h-2zm5 0h1v1h-1zm11 0h6v1h-6zm9 0h1v1h-1zm-70 1h2v1h-2zm4 0h1v1h-1zm6 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm11 0h1v1h-1zm3 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm7 0h1v1h-1zm-78 1h1v1h-1zm3 0h2v1h-2zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm3 0h2v1h-2zm7 0h2v1h-2zm5 0h4v1h-4zm11 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm5 0h4v1h-4zm9 0h2v1h-2zm-71 1h2v1h-2zm3 0h2v1h-2zm14 0h2v1h-2zm5 0h3v1h-3zm4 0h1v1h-1zm8 0h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm11 0h2v1h-2zm5 0h3v1h-3zm4 0h1v1h-1zm-71 1h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h2v1h-2zm3 0h2v1h-2zm12 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm11 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm18 0h1v1h-1zm-79 1h2v1h-2zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm15 0h1v1h-1zm2 0h1v1h-1zm13 0h2v1h-2zm3 0h5v1h-5zm10 0h4v1h-4zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h2v1h-2zm-78 1h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm19 0h2v1h-2zm3 0h3v1h-3zm8 0h3v1h-3zm5 0h1v1h-1zm15 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm-67 1h2v1h-2zm16 0h1v1h-1zm3 0h3v1h-3zm4 0h2v1h-2zm7 0h4v1h-4zm15 0h2v1h-2zm3 0h8v1h-8zm22 0h1v1h-1zm-72 1h1v1h-1zm2 0h1v1h-1zm15 0h1v1h-1zm3 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h6v1h-6zm16 0h1v1h-1zm3 0h1v1h-1zm4 0h2v1h-2zm19 0h2v1h-2z'/%3E%3Cpath fill='url(%23c)' d='M0 0m66 16h1v1h-1zm-1 1h1v1h-1zm-3 4h3v1h-3zm-2 1h3v1h-3zm14 0h1v1h-1zm-20 1h1v1h-1zm7 0h1v1h-1zm13 1h1v1h-1zm-26 1h1v1h-1zm5 0h1v1h-1zm3 0h1v1h-1zm17 0h1v1h-1zm5 0h1v1h-1zm-30 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm19 0h1v1h-1zm-25 1h2v1h-2zm3 0h4v1h-4zm10 0h1v1h-1zm11 0h4v1h-4zm-25 1h1v1h-1zm3 0h2v1h-2zm3 0h2v1h-2zm7 0h1v1h-1zm11 0h4v1h-4zm-25 1h1v1h-1zm6 0h2v1h-2zm20 0h2v1h-2zm-21 1h1v1h-1zm20 0h2v1h-2zm-28 1h1v1h-1zm18 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm-22 1h1v1h-1zm17 0h1v1h-1zm2 0h3v1h-3zm-33 1h1v1h-1zm9 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm20 0h1v1h-1zm-39 1h3v1h-3zm4 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm15 0h1v1h-1zm5 0h1v1h-1zm-38 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm2 0h6v1h-6zm20 0h1v1h-1zm5 0h1v1h-1zm-64 1h2v1h-2zm5 0h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm5 0h1v1h-1zm7 0h1v1h-1zm2 0h2v1h-2zm11 0h3v1h-3zm18 0h1v1h-1zm18 0h1v1h-1zm-79 1h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm6 0h1v1h-1zm7 0h2v1h-2zm8 0h2v1h-2zm4 0h2v1h-2zm17 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm7 0h1v1h-1zm7 0h1v1h-1zm-78 1h1v1h-1zm6 0h3v1h-3zm7 0h2v1h-2zm25 0h3v1h-3zm20 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm-63 1h1v1h-1zm4 0h3v1h-3zm8 0h3v1h-3zm7 0h1v1h-1zm7 0h3v1h-3zm6 0h1v1h-1zm5 0h3v1h-3zm9 0h1v1h-1zm7 0h1v1h-1zm4 0h6v1h-6zm20 0h1v1h-1zm-66 1h1v1h-1zm14 0h1v1h-1zm6 0h1v1h-1zm3 0h3v1h-3zm4 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm3 0h5v1h-5zm20 0h2v1h-2zm-74 1h1v1h-1zm6 0h1v1h-1zm20 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm19 0h1v1h-1zm3 0h1v1h-1zm16 0h3v1h-3zm-69 1h1v1h-1zm12 0h1v1h-1zm4 0h2v1h-2zm7 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm19 0h3v1h-3zm18 0h1v1h-1zm2 0h3v1h-3zm-70 1h2v1h-2zm16 0h2v1h-2zm11 0h2v1h-2zm3 0h2v1h-2zm15 0h2v1h-2zm4 0h1v1h-1zm19 0h1v1h-1zm2 0h2v1h-2zm-66 1h2v1h-2zm11 0h2v1h-2zm3 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm15 0h2v1h-2zm3 0h1v1h-1zm8 0h3v1h-3zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2z'/%3E%3Cpath fill='url(%23d)' d='M0 0m66 15h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-3 5h1v1h-1zm13 0h2v1h-2zm-20 1h1v1h-1zm6 0h1v1h-1zm14 0h1v1h-1zm-21 1h1v1h-1zm6 0h1v1h-1zm-7 3h1v1h-1zm-3 1h3v1h-3zm21 0h2v1h-2zm-22 1h3v1h-3zm17 0h1v1h-1zm5 0h1v1h-1zm-22 1h2v1h-2zm16 0h2v1h-2zm-17 1h1v1h-1zm16 0h2v1h-2zm-17 1h1v1h-1zm16 0h4v1h-4zm-21 1h1v1h-1zm20 0h4v1h-4zm-30 1h1v1h-1zm2 0h2v1h-2zm29 0h2v1h-2zm-51 1h2v1h-2zm14 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm9 0h1v1h-1zm20 0h1v1h-1zm16 0h2v1h-2zm-68 1h1v1h-1zm20 0h3v1h-3zm31 0h1v1h-1zm16 0h1v1h-1zm2 0h1v1h-1zm-50 1h3v1h-3zm10 0h1v1h-1zm37 0h1v1h-1zm2 0h2v1h-2zm-53 1h1v1h-1zm12 0h2v1h-2zm5 0h1v1h-1zm11 0h1v1h-1zm3 0h1v1h-1zm22 0h1v1h-1zm-56 1h4v1h-4zm17 0h1v1h-1zm13 0h1v1h-1zm24 0h2v1h-2zm-55 1h3v1h-3zm4 0h1v1h-1zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm21 0h2v1h-2zm16 0h2v1h-2zm-70 1h2v1h-2zm4 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm4 0h2v1h-2zm22 0h1v1h-1zm-71 1h3v1h-3zm14 0h3v1h-3zm4 0h2v1h-2zm15 0h1v1h-1zm15 0h1v1h-1zm22 0h2v1h-2zm3 0h1v1h-1zm-74 1h3v1h-3zm4 0h1v1h-1zm10 0h6v1h-6zm33 0h1v1h-1zm24 0h1v1h-1zm2 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m72 25h1v1h-1zm-26 6h1v1h-1zm22 0h1v1h-1zm-23 1h1v1h-1zm-1 1h1v1h-1zm-5 2h2v1h-2zm20 0h2v1h-2zm18 0h1v1h-1zm-39 1h2v1h-2zm21 0h1v1h-1zm-36 1h1v1h-1zm14 0h2v1h-2zm21 0h1v1h-1zm18 0h1v1h-1zm-55 1h3v1h-3zm14 0h2v1h-2zm16 0h1v1h-1zm6 0h1v1h-1zm18 0h1v1h-1zm-57 1h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm16 0h1v1h-1zm6 0h1v1h-1zm17 0h3v1h-3zm-69 1h1v1h-1zm12 0h4v1h-4zm16 0h2v1h-2zm16 0h2v1h-2zm3 0h1v1h-1zm21 0h2v1h-2zm-69 1h2v1h-2zm11 0h5v1h-5zm8 0h1v1h-1zm25 0h5v1h-5zm24 0h2v1h-2zm-70 1h2v1h-2zm12 0h4v1h-4zm32 0h1v1h-1zm2 0h3v1h-3zm23 0h2v1h-2zm-70 1h1v1h-1zm4 0h1v1h-1zm7 0h4v1h-4zm7 0h1v1h-1zm26 0h5v1h-5zm25 0h2v1h-2zm-66 1h1v1h-1zm8 0h3v1h-3zm32 0h4v1h-4zm25 0h2v1h-2z'/%3E%3C/svg%3E");
+    --slide-cells-ridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 18'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m61 5h1v1h-1zm0 2h3v1h-3zm0 1h1v1h-1zm2 0h1v1h-1zm-52 1h1v1h-1zm13 0h2v1h-2zm37 0h1v1h-1zm-36 1h1v1h-1zm19 0h1v1h-1zm17 0h5v1h-5zm-34 1h2v1h-2zm34 0h2v1h-2zm3 0h2v1h-2zm-64 1h1v1h-1zm12 0h2v1h-2zm12 0h2v1h-2zm3 0h2v1h-2zm19 0h2v1h-2zm14 0h2v1h-2zm3 0h2v1h-2zm12 0h2v1h-2zm-72 1h2v1h-2zm8 0h2v1h-2zm13 0h1v1h-1zm2 0h2v1h-2zm19 0h3v1h-3zm14 0h2v1h-2zm3 0h2v1h-2zm3 0h4v1h-4zm10 0h1v1h-1zm-71 1h1v1h-1zm7 0h2v1h-2zm11 0h2v1h-2zm3 0h2v1h-2zm3 0h1v1h-1zm17 0h2v1h-2zm13 0h6v1h-6zm7 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm-78 1h1v1h-1zm11 0h1v1h-1zm2 0h3v1h-3zm8 0h7v1h-7zm23 0h2v1h-2zm5 0h1v1h-1zm10 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm11 0h1v1h-1zm2 0h2v1h-2zm-66 1h1v1h-1zm2 0h2v1h-2zm7 0h3v1h-3zm4 0h2v1h-2zm9 0h2v1h-2zm9 0h1v1h-1zm2 0h4v1h-4zm10 0h3v1h-3zm5 0h3v1h-3zm4 0h1v1h-1zm2 0h3v1h-3zm10 0h1v1h-1zm2 0h1v1h-1zm-74 1h1v1h-1zm2 0h1v1h-1zm7 0h2v1h-2zm7 0h1v1h-1zm4 0h2v1h-2zm10 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm6 0h1v1h-1zm2 0h5v1h-5zm13 0h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m61 6h2v1h-2zm-37 2h2v1h-2zm36 0h1v1h-1zm-34 1h1v1h-1zm18 0h1v1h-1zm15 0h2v1h-2zm3 0h3v1h-3zm-51 1h1v1h-1zm11 0h2v1h-2zm4 0h2v1h-2zm19 0h1v1h-1zm13 0h3v1h-3zm-58 1h3v1h-3zm11 0h1v1h-1zm10 0h6v1h-6zm23 0h2v1h-2zm13 0h3v1h-3zm9 0h1v1h-1zm9 0h1v1h-1zm-73 1h2v1h-2zm9 0h1v1h-1zm9 0h3v1h-3zm9 0h1v1h-1zm15 0h2v1h-2zm10 0h3v1h-3zm4 0h2v1h-2zm7 0h3v1h-3zm-63 1h1v1h-1zm11 0h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1zm5 0h3v1h-3zm5 0h1v1h-1zm11 0h1v1h-1zm4 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm7 0h1v1h-1zm12 0h1v1h-1zm-76 1h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm5 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm16 0h1v1h-1zm4 0h3v1h-3zm7 0h1v1h-1zm3 0h1v1h-1zm11 0h2v1h-2zm4 0h1v1h-1zm2 0h4v1h-4zm-71 1h1v1h-1zm6 0h1v1h-1zm3 0h1v1h-1zm7 0h2v1h-2zm14 0h5v1h-5zm8 0h3v1h-3zm5 0h3v1h-3zm9 0h4v1h-4zm5 0h1v1h-1zm6 0h3v1h-3zm10 0h1v1h-1zm3 0h1v1h-1zm-75 1h3v1h-3zm6 0h1v1h-1zm5 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm12 0h2v1h-2zm5 0h2v1h-2zm3 0h1v1h-1zm31 0h1v1h-1zm-70 1h1v1h-1zm5 0h2v1h-2zm5 0h5v1h-5zm6 0h3v1h-3zm14 0h2v1h-2zm3 0h5v1h-5zm6 0h1v1h-1zm10 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm14 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1z'/%3E%3Cpath fill='url(%23c)' d='M0 0m60 6h1v1h-1zm-36 1h1v1h-1zm-24 1h1v1h-1zm59 0h1v1h-1zm-36 1h1v1h-1zm35 0h1v1h-1zm-58 1h2v1h-2zm10 0h1v1h-1zm11 0h1v1h-1zm35 0h2v1h-2zm-44 1h1v1h-1zm8 0h1v1h-1zm23 0h1v1h-1zm3 0h1v1h-1zm9 0h2v1h-2zm5 0h1v1h-1zm-59 1h1v1h-1zm18 0h1v1h-1zm4 0h1v1h-1zm17 0h4v1h-4zm17 0h1v1h-1zm17 0h1v1h-1zm-74 1h2v1h-2zm10 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm12 0h2v1h-2zm18 0h2v1h-2zm4 0h1v1h-1zm-69 1h2v1h-2zm9 0h1v1h-1zm2 0h1v1h-1zm14 0h3v1h-3zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm13 0h2v1h-2zm18 0h1v1h-1zm-68 1h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm6 0h3v1h-3zm38 0h1v1h-1zm16 0h5v1h-5zm-67 1h1v1h-1zm4 0h3v1h-3zm10 0h1v1h-1zm15 0h1v1h-1zm5 0h3v1h-3zm16 0h1v1h-1zm4 0h2v1h-2zm11 0h6v1h-6zm10 0h2v1h-2zm-72 1h3v1h-3zm25 0h2v1h-2zm5 0h1v1h-1zm6 0h1v1h-1zm10 0h1v1h-1zm4 0h3v1h-3zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1z'/%3E%3Cpath fill='url(%23d)' d='M0 0m59 7h2v1h-2zm-36 1h1v1h-1zm35 0h1v1h-1zm-58 1h2v1h-2zm21 0h2v1h-2zm36 0h1v1h-1zm-37 1h1v1h-1zm22 0h2v1h-2zm32 0h1v1h-1zm-65 1h1v1h-1zm10 0h1v1h-1zm22 0h2v1h-2zm-31 1h1v1h-1zm63 0h1v1h-1zm-64 1h1v1h-1zm23 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm19 0h1v1h-1zm-42 1h3v1h-3zm9 0h1v1h-1zm2 0h1v1h-1zm11 0h2v1h-2zm18 0h2v1h-2zm-66 1h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm2 0h1v1h-1zm7 0h3v1h-3zm13 0h1v1h-1zm2 0h1v1h-1zm16 0h1v1h-1zm-41 1h1v1h-1zm2 0h2v1h-2zm22 0h1v1h-1zm-23 1h2v1h-2zm22 0h1v1h-1zm17 0h1v1h-1zm2 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m43 9h1v1h-1zm-33 2h1v1h-1zm63 0h2v1h-2zm-64 1h1v1h-1zm23 0h1v1h-1zm21 0h1v1h-1zm19 0h1v1h-1zm-64 1h1v1h-1zm23 0h1v1h-1zm21 0h1v1h-1zm19 0h1v1h-1zm-64 1h1v1h-1zm22 0h1v1h-1zm22 0h1v1h-1zm-50 1h2v1h-2zm27 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm18 0h1v1h-1zm2 0h1v1h-1zm-52 1h3v1h-3zm27 0h1v1h-1zm2 0h1v1h-1zm19 0h4v1h-4zm-48 1h3v1h-3zm25 0h4v1h-4zm22 0h4v1h-4zm30 0h1v1h-1z'/%3E%3C/svg%3E");
+    --slide-cells-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 45'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m51 5h1v1h-1zm3 1h1v1h-1zm-1 1h1v1h-1zm-10 1h2v1h-2zm7 0h1v1h-1zm-3 1h1v1h-1zm8 0h1v1h-1zm-9 1h1v1h-1zm6 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-17 1h1v1h-1zm14 0h1v1h-1zm-40 1h1v1h-1zm17 0h1v1h-1zm12 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm4 0h1v1h-1zm-5 1h1v1h-1zm6 0h1v1h-1zm-49 1h1v1h-1zm13 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm-40 1h1v1h-1zm-4 1h1v1h-1zm3 0h1v1h-1zm46 0h1v1h-1zm3 1h1v1h-1zm6 0h1v1h-1zm-65 1h1v1h-1zm-10 2h1v1h-1zm2 0h1v1h-1zm-2 4h1v1h-1zm2 0h1v1h-1zm8 2h1v1h-1zm59 1h1v1h-1zm6 0h1v1h-1zm-58 1h1v1h-1zm3 0h1v1h-1zm46 0h1v1h-1zm-45 1h1v1h-1zm-5 1h1v1h-1zm13 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm-2 1h1v1h-1zm6 0h1v1h-1zm-50 1h1v1h-1zm17 0h1v1h-1zm12 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm4 0h1v1h-1zm-23 1h1v1h-1zm14 0h1v1h-1zm-13 1h1v1h-1zm6 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-15 1h1v1h-1zm8 0h1v1h-1zm-12 1h2v1h-2zm7 0h1v1h-1zm3 1h1v1h-1zm1 1h1v1h-1zm-3 1h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m54 5h1v1h-1zm-3 1h1v1h-1zm10 0h1v1h-1zm-17 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm2 0h2v1h-2zm8 0h1v1h-1zm-18 1h2v1h-2zm7 0h4v1h-4zm8 0h1v1h-1zm2 0h3v1h-3zm-17 1h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm-10 1h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-31 1h1v1h-1zm8 0h2v1h-2zm4 0h2v1h-2zm3 0h1v1h-1zm5 0h4v1h-4zm5 0h1v1h-1zm-43 1h1v1h-1zm7 0h1v1h-1zm10 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm8 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm-45 1h1v1h-1zm7 0h2v1h-2zm10 0h1v1h-1zm5 0h1v1h-1zm7 0h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm4 0h3v1h-3zm4 0h1v1h-1zm-55 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h3v1h-3zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm2 0h2v1h-2zm-55 1h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm6 0h1v1h-1zm-60 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm40 0h2v1h-2zm3 0h1v1h-1zm-69 1h1v1h-1zm2 0h3v1h-3zm17 0h1v1h-1zm45 0h2v1h-2zm3 0h3v1h-3zm-74 1h1v1h-1zm6 0h1v1h-1zm-5 1h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-4 4h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-5 1h1v1h-1zm6 0h1v1h-1zm1 1h1v1h-1zm2 0h3v1h-3zm17 0h1v1h-1zm45 0h2v1h-2zm3 0h3v1h-3zm-64 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm40 0h2v1h-2zm3 0h1v1h-1zm-62 1h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm6 0h1v1h-1zm-56 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h3v1h-3zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm2 0h2v1h-2zm-52 1h1v1h-1zm7 0h2v1h-2zm10 0h1v1h-1zm5 0h1v1h-1zm7 0h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm4 0h3v1h-3zm4 0h1v1h-1zm-52 1h1v1h-1zm7 0h1v1h-1zm10 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm8 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm-27 1h1v1h-1zm8 0h2v1h-2zm4 0h2v1h-2zm3 0h1v1h-1zm5 0h4v1h-4zm5 0h1v1h-1zm-19 1h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-25 1h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm-10 1h2v1h-2zm7 0h4v1h-4zm8 0h1v1h-1zm2 0h3v1h-3zm-9 1h1v1h-1zm2 0h2v1h-2zm8 0h1v1h-1zm-17 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm10 0h1v1h-1zm-7 1h1v1h-1z'/%3E%3Cpath fill='url(%23c)' d='M0 0m54 9h1v1h-1zm-3 1h1v1h-1zm10 0h1v1h-1zm-17 1h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm7 0h1v1h-1zm-18 1h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-18 1h1v1h-1zm3 0h2v1h-2zm4 0h4v1h-4zm5 0h1v1h-1zm3 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-31 1h1v1h-1zm6 0h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm3 0h4v1h-4zm5 0h1v1h-1zm-43 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm4 0h1v1h-1zm-49 1h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm4 0h3v1h-3zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-55 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h4v1h-4zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm-54 1h4v1h-4zm5 0h5v1h-5zm10 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm-70 1h3v1h-3zm4 0h3v1h-3zm18 0h1v1h-1zm42 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm-78 1h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm-14 1h1v1h-1zm0 2h1v1h-1zm1 1h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm-5 1h3v1h-3zm4 0h3v1h-3zm18 0h1v1h-1zm42 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm-64 1h4v1h-4zm5 0h5v1h-5zm10 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm-63 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h4v1h-4zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm-50 1h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm4 0h3v1h-3zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-52 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm4 0h1v1h-1zm-31 1h1v1h-1zm6 0h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm3 0h4v1h-4zm5 0h1v1h-1zm-19 1h1v1h-1zm3 0h2v1h-2zm4 0h4v1h-4zm5 0h1v1h-1zm3 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-25 1h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-17 1h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm10 0h1v1h-1zm-7 1h1v1h-1z'/%3E%3Cpath fill='url(%23d)' d='M0 0m44 13h1v1h-1zm10 0h1v1h-1zm-3 1h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm-18 1h2v1h-2zm3 0h1v1h-1zm4 0h5v1h-5zm8 0h1v1h-1zm2 0h3v1h-3zm-17 1h3v1h-3zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h3v1h-3zm6 0h3v1h-3zm-40 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm6 0h2v1h-2zm3 0h5v1h-5zm6 0h3v1h-3zm4 0h8v1h-8zm9 0h1v1h-1zm4 0h1v1h-1zm-49 1h1v1h-1zm6 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm3 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-59 1h1v1h-1zm4 0h4v1h-4zm5 0h5v1h-5zm6 0h4v1h-4zm5 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm8 0h1v1h-1zm4 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm7 0h1v1h-1zm2 0h1v1h-1zm-69 1h1v1h-1zm2 0h3v1h-3zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h8v1h-8zm-71 1h1v1h-1zm2 0h5v1h-5zm-2 2h1v1h-1zm2 0h5v1h-5zm6 1h1v1h-1zm2 0h3v1h-3zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h8v1h-8zm-60 1h1v1h-1zm4 0h4v1h-4zm5 0h5v1h-5zm6 0h4v1h-4zm5 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm8 0h1v1h-1zm4 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm7 0h1v1h-1zm2 0h1v1h-1zm-59 1h1v1h-1zm6 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm3 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-52 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm6 0h2v1h-2zm3 0h5v1h-5zm6 0h3v1h-3zm4 0h8v1h-8zm9 0h1v1h-1zm4 0h1v1h-1zm-25 1h3v1h-3zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h3v1h-3zm6 0h3v1h-3zm-16 1h2v1h-2zm3 0h1v1h-1zm4 0h5v1h-5zm8 0h1v1h-1zm2 0h3v1h-3zm-9 1h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm-17 1h1v1h-1zm10 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m44 17h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1zm-11 1h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-41 1h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm6 0h3v1h-3zm4 0h3v1h-3zm4 0h7v1h-7zm8 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm-51 1h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h7v1h-7zm8 0h7v1h-7zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-69 1h1v1h-1zm6 0h72v1h-72zm-8 1h80v1h-80zm2 1h1v1h-1zm6 0h72v1h-72zm9 1h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h7v1h-7zm8 0h7v1h-7zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-51 1h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm6 0h3v1h-3zm4 0h3v1h-3zm4 0h7v1h-7zm8 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm-25 1h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-17 1h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1z'/%3E%3C/svg%3E");
+    --slide-cells-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 1'%3E%3Cpath d='M.428 .428h.144v.144h-.144zM1.403 .403h.194v.194h-.194zM2.375 .375h.25v.25h-.25zM3.346 .346h.309v.309h-.309zM4.315 .315h.37v.37h-.37zM5.283 .283h.434v.434h-.434zM6.25 .25h.499v.499h-.499zM7.217 .217h.566v.566h-.566zM8.183 .183h.634v.634h-.634zM9.148 .148h.703v.703h-.703zM10.113 .113h.774v.774h-.774zM11.078 .078h.845v.845h-.845zM12.041 .041h.917v.917h-.917zM13.005 .005h.99v.99h-.99z'/%3E%3C/svg%3E");
+    --slide-cells-rise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 12'%3E%3Cpath d='M.426 .426h.149v.149h-.149zM.396 1.396h.209v.209h-.209zM.362 2.362h.275v.275h-.275zM.327 3.327h.345v.345h-.345zM.291 4.291h.419v.419h-.419zM.253 5.253h.495v.495h-.495zM.214 6.214h.573v.573h-.573zM.174 7.174h.652v.652h-.652zM.133 8.133h.734v.734h-.734zM.092 9.092h.816v.816h-.816zM.05 10.05h.9v.9h-.9zM.007 11.007h.986v.986h-.986z'/%3E%3C/svg%3E");
+    &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
+    &:where([data-slide-color-mode="dark"]) {
+      --background: oklch(0.15 0.016 155);
+      --foreground: oklch(0.915 0.075 150);
+      --card: oklch(0.15 0.016 155);
+      --card-foreground: oklch(0.915 0.075 150);
+      --popover: oklch(0.15 0.016 155);
+      --popover-foreground: oklch(0.915 0.075 150);
+      --primary: oklch(0.86 0.19 150);
+      --primary-foreground: oklch(0.15 0.02 150);
+      --secondary: oklch(0.25 0.035 155);
+      --secondary-foreground: oklch(0.915 0.075 150);
+      --muted: oklch(0.25 0.035 155);
+      --muted-foreground: oklch(0.75 0.075 150);
+      --accent: oklch(0.25 0.035 155);
+      --accent-foreground: oklch(0.915 0.075 150);
+      --destructive: oklch(0.7 0.19 25);
+      --border: oklch(0.5 0.09 150);
+      --input: oklch(0.5 0.09 150);
+      --ring: oklch(0.86 0.19 150);
 
-.phosphor-theme:where(.dark, .dark *):where(
-  :not([data-slide-color-mode="light"])
-),
-.phosphor-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.15 0.016 155);
-  --foreground: oklch(0.915 0.075 150);
-  --card: oklch(0.15 0.016 155);
-  --card-foreground: oklch(0.915 0.075 150);
-  --popover: oklch(0.15 0.016 155);
-  --popover-foreground: oklch(0.915 0.075 150);
-  --primary: oklch(0.86 0.19 150);
-  --primary-foreground: oklch(0.15 0.02 150);
-  --secondary: oklch(0.25 0.035 155);
-  --secondary-foreground: oklch(0.915 0.075 150);
-  --muted: oklch(0.25 0.035 155);
-  --muted-foreground: oklch(0.75 0.075 150);
-  --accent: oklch(0.25 0.035 155);
-  --accent-foreground: oklch(0.915 0.075 150);
-  --destructive: oklch(0.7 0.19 25);
-  --border: oklch(0.5 0.09 150);
-  --input: oklch(0.5 0.09 150);
-  --ring: oklch(0.86 0.19 150);
+      --slide-surface: oklch(0.15 0.016 155);
+      --slide-surface-muted: oklch(0.15 0.016 155);
+      --slide-surface-border: oklch(0.5 0.09 150);
+      --slide-accent-soft: oklch(0.86 0.19 150);
+      --slide-rule: oklch(0.5 0.09 150);
+      --slide-halo: 0 0 0.22em oklch(0.86 0.19 150 / 50%);
+      --slide-bar: transparent;
+      --slide-margin-strip: 0rem;
+      --slide-bleed-inline: 6rem;
+      --slide-art-strength: 100%;
+    }
 
-  --slide-surface: oklch(0.15 0.016 155);
-  --slide-surface-muted: oklch(0.15 0.016 155);
-  --slide-surface-border: oklch(0.5 0.09 150);
-  --slide-surface-shadow: none;
-  --slide-accent-soft: oklch(0.86 0.19 150);
-  --slide-rule: oklch(0.5 0.09 150);
-  --slide-halo: 0 0 0.22em oklch(0.86 0.19 150 / 50%);
-  --slide-bar: transparent;
-  --slide-margin-strip: 0rem;
-  --slide-bleed-inline: 6rem;
-  --slide-art-strength: 100%;
-  color-scheme: dark;
-}
+    /* A deck's own accent tints the whole display. */
 
-/* A deck's own accent tints the whole display. */
+    &[data-slide-accent="custom"] {
+      --background: light-dark(
+        oklch(from var(--primary) 0.985 min(c, 0.006) h),
+        oklch(from var(--primary) 0.15 min(c, 0.016) h)
+      );
+      --foreground: light-dark(
+        oklch(from var(--primary) 0.255 min(c, 0.05) h),
+        oklch(from var(--primary) 0.925 min(c, 0.06) h)
+      );
+      --card: var(--background);
+      --card-foreground: var(--foreground);
+      --muted: light-dark(
+        oklch(from var(--primary) 0.925 min(c, 0.04) h),
+        oklch(from var(--primary) 0.25 min(c, 0.035) h)
+      );
+      --muted-foreground: light-dark(
+        oklch(from var(--primary) 0.42 min(c, 0.05) h),
+        oklch(from var(--primary) 0.77 min(c, 0.07) h)
+      );
+      --border: light-dark(
+        oklch(from var(--primary) 0.6 min(c, 0.07) h),
+        oklch(from var(--primary) 0.5 min(c, 0.09) h)
+      );
+      --slide-surface: var(--background);
+      --slide-surface-muted: var(--background);
+      --slide-surface-border: var(--border);
+      --slide-accent-soft: var(--slide-accent-fill);
+      --slide-rule: var(--border);
+      --slide-bar: light-dark(
+        oklch(from var(--primary) 0.935 min(c, 0.035) h),
+        transparent
+      );
+    }
 
-.phosphor-theme[data-slide-accent="custom"] {
-  --background: light-dark(
-    oklch(from var(--primary) 0.985 min(c, 0.006) h),
-    oklch(from var(--primary) 0.15 min(c, 0.016) h)
-  );
-  --foreground: light-dark(
-    oklch(from var(--primary) 0.255 min(c, 0.05) h),
-    oklch(from var(--primary) 0.925 min(c, 0.06) h)
-  );
-  --card: var(--background);
-  --card-foreground: var(--foreground);
-  --muted: light-dark(
-    oklch(from var(--primary) 0.925 min(c, 0.04) h),
-    oklch(from var(--primary) 0.25 min(c, 0.035) h)
-  );
-  --muted-foreground: light-dark(
-    oklch(from var(--primary) 0.42 min(c, 0.05) h),
-    oklch(from var(--primary) 0.77 min(c, 0.07) h)
-  );
-  --border: light-dark(
-    oklch(from var(--primary) 0.6 min(c, 0.07) h),
-    oklch(from var(--primary) 0.5 min(c, 0.09) h)
-  );
-  --slide-surface: var(--background);
-  --slide-surface-muted: var(--background);
-  --slide-surface-border: var(--border);
-  --slide-accent-soft: var(--slide-accent-fill);
-  --slide-rule: var(--border);
-  --slide-bar: light-dark(
-    oklch(from var(--primary) 0.935 min(c, 0.035) h),
-    transparent
-  );
-}
-
-.phosphor-theme[data-slide-accent="custom"]:where(.dark, .dark *):where(
-  :not([data-slide-color-mode="light"])
-),
-.phosphor-theme[data-slide-accent="custom"]:where(
-  [data-slide-color-mode="dark"]
-) {
-  --slide-halo: 0 0 0.22em oklch(from var(--primary) l c h / 50%);
-}
-
-.phosphor-theme {
-  /* What the screen draws in the accent: the art, the cursor, and the cells. A
+    &[data-slide-accent="custom"]:where(.dark, .dark *):where(
+      :not([data-slide-color-mode="light"])
+    ),
+    &[data-slide-accent="custom"]:where([data-slide-color-mode="dark"]) {
+      --slide-halo: 0 0 0.22em oklch(from var(--primary) l c h / 50%);
+    }
+    /* What the screen draws in the accent: the art, the cursor, and the cells. A
    * dark accent is lifted, because a tube glows. */
-  --slide-art-color: light-dark(
-    oklch(from var(--slide-accent-fill) min(l, 0.82) c h),
-    oklch(from var(--slide-accent-fill) max(l, 0.72) c h)
-  );
 
-  /* The printed bars. Behind running text they fade, and a block with rows
+    /* The printed bars. Behind running text they fade, and a block with rows
    * prints them as its rows. */
-  --slide-page-bar: color-mix(
-    in oklab,
-    var(--slide-bar) 45%,
-    var(--background)
-  );
-  --slide-row-bar: light-dark(var(--slide-bar), transparent);
-  --slide-row-rule: light-dark(transparent, var(--slide-surface-border));
-  --slide-tube: var(--slide-accent-fill);
-  --slide-hole: color-mix(
-    in oklab,
-    var(--slide-accent-fill) 34%,
-    var(--background)
-  );
-  --slide-bleed-start: var(--slide-padding-block);
-  --slide-bleed-end: 0rem;
 
-  font-family: var(--slide-font-body);
-}
+    &:has([data-slide-header]) {
+      --slide-bleed-start: var(--slide-header-space);
+    }
 
-.phosphor-theme[data-slide-art="off"] {
-  --slide-margin-strip: 0rem;
-  --slide-bleed-inline: 6rem;
-}
+    &:has([data-slide-footer]) {
+      --slide-bleed-end: var(--slide-footer-space);
+    }
 
-.phosphor-theme:has([data-slide-header]) {
-  --slide-bleed-start: var(--slide-header-space);
-}
+    /* Type. */
 
-.phosphor-theme:has([data-slide-footer]) {
-  --slide-bleed-end: var(--slide-footer-space);
-}
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
 
-/* Type. */
+    :is(
+      [data-slide-hero] [data-slide-title],
+      [data-slide-breaker] [data-slide-title],
+      [data-slide-statement-text],
+      [data-stat-value],
+      [data-slide-contents-folio]
+    ) {
+      font-family: var(--slide-font-display);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: 0;
+      text-shadow: var(--slide-halo);
+    }
 
-.phosphor-theme :is(h1, h2, h3, h4, h5, h6) {
-  font-family: var(--slide-font-heading);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-}
-
-.phosphor-theme :is(code, kbd, pre, samp) {
-  font-family: var(--slide-font-mono);
-  text-transform: none;
-}
-
-.phosphor-theme
-  :is(
-    [data-slide-hero] [data-slide-title],
-    [data-slide-breaker] [data-slide-title],
-    [data-slide-statement-text],
-    [data-stat-value],
-    [data-slide-contents-folio]
-  ) {
-  font-family: var(--slide-font-display);
-  font-weight: 900;
-  line-height: 0.98;
-  letter-spacing: 0;
-  text-shadow: var(--slide-halo);
-}
-
-/* The screen. Light mode is a printout: bars four cells tall, and a strip with
+    /* The screen. Light mode is a printout: bars four cells tall, and a strip with
  * feed holes down each side. Dark mode is a tube that falls off toward its
  * corners. */
 
-.phosphor-theme .slide-background {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: var(--background);
-  background-image:
-    radial-gradient(
-      circle at 1.875rem 3rem,
-      var(--slide-hole) 0.7rem,
-      transparent 0.75rem
-    ),
-    radial-gradient(
-      circle at calc(100% - 1.5rem) 3rem,
-      var(--slide-hole) 0.7rem,
-      transparent 0.75rem
-    ),
-    linear-gradient(
-      to right,
-      var(--background) var(--slide-margin-strip),
-      transparent 0 calc(100% - var(--slide-margin-strip)),
-      var(--background) 0
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      var(--slide-page-bar) 0 6rem,
-      transparent 6rem 12rem
-    );
-  background-size:
-    100% 6rem,
-    100% 6rem,
-    auto,
-    auto;
-}
+    .slide-background {
+      background-color: var(--background);
+      background-image:
+        radial-gradient(
+          circle at 1.875rem 3rem,
+          var(--slide-hole) 0.7rem,
+          transparent 0.75rem
+        ),
+        radial-gradient(
+          circle at calc(100% - 1.5rem) 3rem,
+          var(--slide-hole) 0.7rem,
+          transparent 0.75rem
+        ),
+        linear-gradient(
+          to right,
+          var(--background) var(--slide-margin-strip),
+          transparent 0 calc(100% - var(--slide-margin-strip)),
+          var(--background) 0
+        ),
+        repeating-linear-gradient(
+          to bottom,
+          var(--slide-page-bar) 0 6rem,
+          transparent 6rem 12rem
+        );
+      background-size:
+        100% 6rem,
+        100% 6rem,
+        auto,
+        auto;
+    }
 
-.phosphor-theme:where(.dark, .dark *):where(
-    :not([data-slide-color-mode="light"])
-  )
-  .slide-background,
-.phosphor-theme:where([data-slide-color-mode="dark"]) .slide-background {
-  background-image: radial-gradient(
-    ellipse 78% 82% at 50% 46%,
-    color-mix(in oklab, var(--slide-tube) 9%, transparent),
-    transparent
-  );
-  background-size: auto;
-}
+    &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"]))
+      .slide-background,
+    &:where([data-slide-color-mode="dark"]) .slide-background {
+      background-image: radial-gradient(
+        ellipse 78% 82% at 50% 46%,
+        color-mix(in oklab, var(--slide-tube) 9%, transparent),
+        transparent
+      );
+      background-size: auto;
+    }
 
-.phosphor-theme .slide-background[data-slide-background="grid"] {
-  background-image: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--primary) 45%, transparent) 0.125rem,
-    transparent 0.1875rem
-  );
-  background-size: var(--slide-cell) var(--slide-cell);
-}
+    .slide-background[data-slide-background="grid"] {
+      background-image: radial-gradient(
+        circle,
+        color-mix(in oklab, var(--primary) 45%, transparent) 0.125rem,
+        transparent 0.1875rem
+      );
+      background-size: var(--slide-cell) var(--slide-cell);
+    }
 
-.phosphor-theme:is([data-slide-role], :has([data-slide-hero])) {
-  --slide-page-bar: var(--slide-bar);
-}
+    &:is([data-slide-role], :has([data-slide-hero])) {
+      --slide-page-bar: var(--slide-bar);
+    }
 
-.phosphor-theme:has(
-  [data-slide-table],
-  [data-slide-log],
-  [data-slide-contents],
-  [data-slide-content-body] > [data-slide-list]
-) {
-  --slide-page-bar: transparent;
-}
+    &:has(
+      [data-slide-table],
+      [data-slide-log],
+      [data-slide-contents],
+      [data-slide-content-body] > [data-slide-list]
+    ) {
+      --slide-page-bar: transparent;
+    }
 
-/* Quiet keeps one low row of cells along the foot. */
+    /* Quiet keeps one low row of cells along the foot. */
 
-.phosphor-theme[data-slide-art="quiet"]:is(
-    [data-slide-role],
-    :has([data-slide-hero])
-  )
-  .slide-background::before {
-  position: absolute;
-  inset: auto var(--slide-margin-strip) var(--slide-bleed-end);
-  height: 7.5rem;
-  content: "";
-  background-color: color-mix(
-    in oklab,
-    var(--slide-art-color) var(--slide-art-strength),
-    transparent
-  );
-  mask: var(--slide-cells-rise) 0 100% / 0.625rem 7.5rem repeat-x;
-}
+    &[data-slide-art="quiet"]:is([data-slide-role], :has([data-slide-hero]))
+      .slide-background::before {
+      position: absolute;
+      inset: auto var(--slide-margin-strip) var(--slide-bleed-end);
+      height: 7.5rem;
+      content: "";
+      background-color: color-mix(
+        in oklab,
+        var(--slide-art-color) var(--slide-art-strength),
+        transparent
+      );
+      mask: var(--slide-cells-rise) 0 100% / 0.625rem 7.5rem repeat-x;
+    }
 
-.phosphor-theme[data-slide-art="quiet"]:has([data-slide-hero-meta])
-  .slide-background.slide-background::before {
-  inset-block-end: calc(var(--slide-bleed-end) + 4.5rem);
-}
+    &[data-slide-art="quiet"]:has([data-slide-hero-meta])
+      .slide-background.slide-background::before {
+      inset-block-end: calc(var(--slide-bleed-end) + 4.5rem);
+    }
 
-.phosphor-theme[data-slide-art="off"] .slide-background.slide-background {
-  background-image: none;
-}
+    &[data-slide-art="off"] .slide-background.slide-background {
+      background-image: none;
+    }
 
-/* The accent field is the whole screen in reverse video. The frame's ink is
+    /* The accent field is the whole screen in reverse video. The frame's ink is
  * remapped one level down, because remapping --primary on the element that
  * reads it for the field would paint the field in its own ink. */
 
-.phosphor-theme[data-slide-background="accent"] {
-  --background: var(--slide-accent-fill);
-  --foreground: var(--slide-accent-ink);
-  --slide-halo: none;
-  --slide-art-color: var(--slide-accent-ink);
-  --slide-tube: var(--slide-accent-ink);
-  --slide-bar: color-mix(in oklab, var(--slide-accent-ink) 9%, transparent);
-  --slide-page-bar: var(--slide-bar);
-  --slide-hole: color-mix(
-    in oklab,
-    var(--slide-accent-ink) 55%,
-    var(--slide-accent-fill)
-  );
-}
+    &[data-slide-background="accent"] {
+      --slide-art-color: var(--slide-accent-ink);
+      --slide-tube: var(--slide-accent-ink);
+      --slide-bar: color-mix(in oklab, var(--slide-accent-ink) 9%, transparent);
+      --slide-page-bar: var(--slide-bar);
+      --slide-hole: color-mix(
+        in oklab,
+        var(--slide-accent-ink) 55%,
+        var(--slide-accent-fill)
+      );
+    }
 
-.phosphor-theme[data-slide-background="accent"]
-  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --primary: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-  --border: color-mix(in oklab, var(--slide-accent-ink) 55%, transparent);
-  --slide-surface: transparent;
-  --slide-surface-muted: transparent;
-  --slide-surface-border: var(--border);
-  --slide-chrome-foreground: var(--slide-accent-ink);
-  --slide-chrome-emphasis: var(--slide-accent-ink);
-}
+    &[data-slide-background="accent"]
+      :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
+      --border: color-mix(in oklab, var(--slide-accent-ink) 55%, transparent);
+      --slide-surface-muted: transparent;
+      --slide-surface-border: var(--border);
+    }
 
-/* The display layouts. */
+    /* The display layouts. */
 
-.phosphor-theme
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
-  position: absolute;
-  inset: 0;
-  justify-content: flex-start;
-  padding-block: calc(var(--slide-bleed-start) + 2.5rem) var(--slide-bleed-end);
-  padding-inline: var(--slide-padding-inline);
-}
+    [data-slide-hero],
+    [data-slide-breaker],
+    [data-slide-statement] {
+      position: absolute;
+      inset: 0;
+      justify-content: flex-start;
+      padding-block: calc(var(--slide-bleed-start) + 2.5rem)
+        var(--slide-bleed-end);
+      padding-inline: var(--slide-padding-inline);
+    }
 
-.phosphor-theme [data-slide-hero-copy] {
-  margin-block: 0;
-}
+    [data-slide-hero-copy] {
+      flex: none;
+    }
 
-.phosphor-theme
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title] {
-  max-width: none;
-}
+    [data-slide-hero] [data-slide-title],
+    [data-slide-breaker] [data-slide-title] {
+      max-width: none;
+    }
 
-/* The art: a field of cells, dense where the light falls and sparse in the shade.
+    /* The art: a field of cells, dense where the light falls and sparse in the shade.
  * It takes the height the words leave, so a headline of any length stands clear
  * of it, and both offsets land on whole cells. */
 
-.phosphor-theme
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement])::after {
-  flex: 1;
-  align-self: stretch;
-  min-height: 0;
-  margin-block-start: 1.5rem;
-  margin-inline: calc(var(--slide-margin-strip) - var(--slide-padding-inline));
-  content: "";
-  background-color: color-mix(
-    in oklab,
-    var(--slide-art-color) var(--slide-art-strength),
-    transparent
-  );
-  mask:
-    var(--slide-cells-range) 50%
-    calc(100% + round(up, -19.5rem - 100%, var(--slide-cell))) / 120rem 67.5rem
-    no-repeat;
-}
+    [data-slide-hero]::after,
+    [data-slide-breaker]::after,
+    [data-slide-statement]::after {
+      flex: 1;
+      align-self: stretch;
+      min-height: 0;
+      margin-inline: calc(
+        var(--slide-margin-strip) -
+        var(--slide-padding-inline)
+      );
+      content: "";
+      background-color: color-mix(
+        in oklab,
+        var(--slide-art-color) var(--slide-art-strength),
+        transparent
+      );
+      mask:
+        var(--slide-cells-range) 50%
+        calc(100% + round(up, -19.5rem - 100%, var(--slide-cell))) / 120rem
+        67.5rem no-repeat;
+    }
 
-/* The lead is narrow, so the peak comes up beside it. */
+    /* The lead is narrow, so the peak comes up beside it. */
 
-.phosphor-theme
-  [data-slide-hero]:has([data-slide-lead]):not(
-    :has(> [data-slide-rail])
-  )::after {
-  margin-block-start: -6rem;
-}
+    [data-slide-hero]:has([data-slide-lead]):not(
+      :has(> [data-slide-rail])
+    )::after {
+      margin-block-start: -6rem;
+    }
 
-/* A section break runs a chain of them from edge to edge, and so does a slide
+    /* A section break runs a chain of them from edge to edge, and so does a slide
  * with a rail over its right side. */
 
-.phosphor-theme
-  :is([data-slide-breaker], [data-slide-hero]:has(> [data-slide-rail]))::after {
-  margin-block-start: 1.5rem;
-  mask-image: var(--slide-cells-ridge);
-  mask-position: 50%
-    calc(100% + round(up, max(0rem, -6rem - 100%), var(--slide-cell)));
-  mask-size: 120rem 27rem;
-}
+    :is(
+      [data-slide-breaker],
+      [data-slide-hero]:has(> [data-slide-rail])
+    )::after {
+      margin-block-start: 1.5rem;
+      mask-image: var(--slide-cells-ridge);
+      mask-position: 50%
+        calc(100% + round(up, max(0rem, -6rem - 100%), var(--slide-cell)));
+      mask-size: 120rem 27rem;
+    }
 
-/* A statement carries the trace of a voice. */
+    /* A statement carries the trace of a voice. */
 
-.phosphor-theme [data-slide-statement]::after {
-  flex: 0 1 22.5rem;
-  margin-block-start: auto;
-  mask-image: var(--slide-cells-wave);
-  mask-position: 50% 50%;
-}
+    [data-slide-statement]::after {
+      flex: 0 1 22.5rem;
+      margin-block-start: auto;
+      mask-image: var(--slide-cells-wave);
+      mask-position: 50% 50%;
+    }
 
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement])::after {
-  display: none;
-}
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      :is(
+        [data-slide-hero],
+        [data-slide-breaker],
+        [data-slide-statement]
+      )::after {
+      display: none;
+    }
 
-.phosphor-theme [data-slide-hero]:has(> [data-slide-rail]) {
-  grid-template-rows: auto minmax(0, 1fr);
-}
+    [data-slide-hero]:has(> [data-slide-rail]) {
+      grid-template-rows: auto minmax(0, 1fr);
+    }
 
-.phosphor-theme [data-slide-hero]:has(> [data-slide-rail])::after {
-  grid-row: 2;
-  grid-column: 1 / -1;
-}
+    [data-slide-hero]:has(> [data-slide-rail])::after {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
 
-.phosphor-theme [data-slide-hero]:has([data-slide-hero-meta]) {
-  padding-block-end: calc(var(--slide-bleed-end) + 4.5rem);
-}
+    [data-slide-hero]:has([data-slide-hero-meta]) {
+      padding-block-end: calc(var(--slide-bleed-end) + 4.5rem);
+    }
 
-.phosphor-theme [data-slide-hero] [data-slide-rail] {
-  z-index: 1;
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  padding: 2rem 1.5rem;
-  background-color: var(--background);
-  border: 0.1875rem solid var(--slide-surface-border);
-}
+    [data-slide-hero] [data-slide-rail] {
+      z-index: 1;
+      grid-row: 1 / span 2;
+      grid-column: 2;
+      padding: 2rem 1.5rem;
+      background-color: var(--background);
+      border: 0.1875rem solid var(--slide-surface-border);
+    }
 
-/* The cursor waits after the last word. */
+    /* The cursor waits after the last word. */
 
-.phosphor-theme
-  :is([data-slide-hero], [data-slide-breaker])
-  [data-slide-title]::after {
-  display: inline-block;
-  width: 0.5em;
-  height: 0.7em;
-  margin-inline-start: 0.14em;
-  content: "";
-  background-color: var(--slide-art-color);
-}
+    [data-slide-hero] [data-slide-title]::after,
+    [data-slide-breaker] [data-slide-title]::after {
+      display: inline-block;
+      width: 0.5em;
+      height: 0.7em;
+      margin-inline-start: 0.14em;
+      content: "";
+      background-color: var(--slide-art-color);
+    }
 
-.phosphor-theme :is([data-slide-hero], [data-slide-breaker]) [data-slide-lead] {
-  max-width: 62rem;
-  font-weight: 500;
-  color: var(--foreground);
-}
+    [data-slide-hero] [data-slide-lead],
+    [data-slide-breaker] [data-slide-lead] {
+      max-width: 62rem;
+      font-weight: 500;
+      color: var(--foreground);
+    }
 
-.phosphor-theme [data-slide-breaker] [data-slide-title] {
-  font-size: 9.5rem;
-  line-height: 0.95;
-}
+    [data-slide-breaker] [data-slide-title] {
+      font-size: 9.5rem;
+      line-height: 0.95;
+    }
 
-.phosphor-theme [data-slide-breaker] {
-  align-items: flex-start;
-  text-align: start;
-}
+    [data-slide-breaker] {
+      align-items: flex-start;
+      text-align: start;
+    }
 
-.phosphor-theme [data-slide-hero-copy] + [data-slide-hero-meta] {
-  position: absolute;
-  inset-block-end: var(--slide-bleed-end);
-  inset-inline: var(--slide-margin-strip);
-  align-items: center;
-  height: 4.5rem;
-  padding: 0 calc(var(--slide-padding-inline) - var(--slide-margin-strip));
-  margin: 0;
-  color: var(--foreground);
-  background-color: var(--background);
-}
+    [data-slide-hero-copy] + [data-slide-hero-meta] {
+      position: absolute;
+      inset-block-end: var(--slide-bleed-end);
+      inset-inline: var(--slide-margin-strip);
+      align-items: center;
+      height: 4.5rem;
+      padding: 0 calc(var(--slide-padding-inline) - var(--slide-margin-strip));
+      margin: 0;
+      color: var(--foreground);
+      background-color: var(--background);
+    }
 
-/* With the art off, the type drops to the foot of the screen and the credits
+    /* With the art off, the type drops to the foot of the screen and the credits
  * turn into the status line. */
 
-.phosphor-theme[data-slide-art="off"]
-  :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
-  justify-content: flex-end;
-  padding-block-end: calc(var(--slide-bleed-end) + 3rem);
-}
+    &[data-slide-art="off"]
+      :is([data-slide-hero], [data-slide-breaker], [data-slide-statement]) {
+      justify-content: flex-end;
+      padding-block-end: calc(var(--slide-bleed-end) + 3rem);
+    }
 
-.phosphor-theme[data-slide-art="off"]
-  [data-slide-hero]:has([data-slide-hero-meta]) {
-  padding-block-end: calc(var(--slide-bleed-end) + 9rem);
-}
+    &[data-slide-art="off"] [data-slide-hero]:has([data-slide-hero-meta]) {
+      padding-block-end: calc(var(--slide-bleed-end) + 9rem);
+    }
 
-.phosphor-theme[data-slide-art="off"]
-  [data-slide-hero-copy]
-  + [data-slide-hero-meta] {
-  font-weight: 700;
-  color: var(--background);
-  background-color: var(--slide-accent-fill);
-}
+    &[data-slide-art="off"] [data-slide-hero-copy] + [data-slide-hero-meta] {
+      font-weight: 700;
+      color: var(--background);
+      background-color: var(--slide-accent-fill);
+    }
 
-.phosphor-theme [data-slide-statement-text] {
-  max-width: none;
-  font-size: 7rem;
-  line-height: 1.02;
-}
+    [data-slide-statement-text] {
+      max-width: none;
+      font-size: 7rem;
+    }
 
-/* Content slides. The title is a bar in reverse video across the screen, and its
+    /* Content slides. The title is a bar in reverse video across the screen, and its
  * far end breaks up into cells. */
 
-.phosphor-theme [data-slide-content] {
-  gap: 2rem;
-  padding-block: 0;
-}
+    [data-slide-content] {
+      gap: 2rem;
+      padding-block: 0;
+    }
 
-.phosphor-theme
-  :is([data-slide-content] [data-slide-intro], [data-slide-prose])
-  [data-slide-title] {
-  position: relative;
-  max-width: none;
-  padding: 0.75rem 24rem 0.75rem var(--slide-bleed-inline);
-  margin-inline: calc(var(--slide-bleed-inline) * -1);
-  line-height: 4.5rem;
-  color: var(--slide-accent-ink);
-  background:
-    linear-gradient(var(--slide-accent-fill) 0 0) 0 0 / calc(100% - 20.95rem)
-    100% no-repeat;
-}
+    :is([data-slide-content] [data-slide-intro], [data-slide-prose])
+      [data-slide-title] {
+      position: relative;
+      max-width: none;
+      padding: 0.75rem 24rem 0.75rem var(--slide-bleed-inline);
+      margin-inline: calc(var(--slide-bleed-inline) * -1);
+      line-height: 4.5rem;
+      color: var(--slide-accent-ink);
+      background:
+        linear-gradient(var(--slide-accent-fill) 0 0) 0 0 /
+        calc(100% - 20.95rem) 100% no-repeat;
+    }
 
-.phosphor-theme
-  :is([data-slide-content] [data-slide-intro], [data-slide-prose])
-  [data-slide-title]::after {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-end: 0;
-  width: 21rem;
-  content: "";
-  background-color: var(--slide-accent-fill);
-  mask: var(--slide-cells-side) 100% 0 / 21rem var(--slide-cell) repeat-y;
-  scale: -1 1;
-}
+    :is([data-slide-content] [data-slide-intro], [data-slide-prose])
+      [data-slide-title]::after {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: 0;
+      width: 21rem;
+      content: "";
+      background-color: var(--slide-accent-fill);
+      mask: var(--slide-cells-side) 100% 0 / 21rem var(--slide-cell) repeat-y;
+      scale: -1 1;
+    }
 
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  :is([data-slide-content] [data-slide-intro], [data-slide-prose])
-  [data-slide-title] {
-  padding-inline-end: var(--slide-bleed-inline);
-  background-size: 100% 100%;
-}
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      :is([data-slide-content] [data-slide-intro], [data-slide-prose])
+      [data-slide-title] {
+      padding-inline-end: var(--slide-bleed-inline);
+      background-size: 100% 100%;
+    }
 
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  :is([data-slide-content] [data-slide-intro], [data-slide-prose])
-  [data-slide-title]::after {
-  display: none;
-}
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      :is([data-slide-content] [data-slide-intro], [data-slide-prose])
+      [data-slide-title]::after {
+      display: none;
+    }
 
-/* Panes. A figure, a card, and a column are each a window with its name in the
+    /* Panes. A figure, a card, and a column are each a window with its name in the
  * strip along the top. */
 
-.phosphor-theme :is([data-stat-item], [data-slide-card], [data-slide-column]) {
-  position: relative;
-  flex-direction: column;
-  gap: 0;
-  justify-content: flex-start;
-  padding: 0;
-  border: 0.1875rem solid var(--slide-surface-border);
-}
+    [data-stat-item],
+    [data-slide-card],
+    [data-slide-column] {
+      position: relative;
+      flex-direction: column;
+      gap: 0;
+      justify-content: flex-start;
+      padding: 0;
+      border: 0.1875rem solid var(--slide-surface-border);
+    }
 
-.phosphor-theme
-  :is([data-stat-caption], [data-slide-card-title], [data-slide-column-title]) {
-  max-width: none;
-  padding: 0.75rem 1.5rem;
-  margin: 0;
-  color: var(--foreground);
-  background-color: var(--muted);
-}
+    [data-stat-caption],
+    [data-slide-card-title],
+    [data-slide-column-title] {
+      max-width: none;
+      padding: 0.75rem 1.5rem;
+      margin: 0;
+      color: var(--foreground);
+      background-color: var(--muted);
+    }
 
-.phosphor-theme [data-stat-caption] {
-  font-weight: 600;
-}
+    [data-stat-caption] {
+      font-weight: 600;
+    }
 
-.phosphor-theme :is([data-stat-item]:first-child, [data-slide-card-accent]) {
-  --foreground: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
-  --muted: transparent;
-  --slide-halo: none;
-  --slide-pane-cells: var(--slide-accent-ink);
+    :is([data-stat-item]:first-child, [data-slide-card-accent]) {
+      --foreground: var(--slide-accent-ink);
+      --muted-foreground: var(--slide-accent-ink);
+      --muted: transparent;
+      --slide-halo: none;
+      --slide-pane-cells: var(--slide-accent-ink);
 
-  color: var(--foreground);
-  background-color: var(--slide-accent-fill);
-  border-color: var(--slide-accent-fill);
-}
+      color: var(--foreground);
+      background-color: var(--slide-accent-fill);
+      border-color: var(--slide-accent-fill);
+    }
 
-/* Figures. The first takes the width of the screen and the rest share the row
+    /* Figures. The first takes the width of the screen and the rest share the row
  * under it. Two take a row each. */
 
-.phosphor-theme [data-stat-grid] {
-  grid-template-rows: minmax(0, 5fr) minmax(0, 3fr);
-  gap: var(--slide-cell);
-  align-content: stretch;
-}
+    [data-stat-grid] {
+      grid-template-rows: minmax(0, 5fr) minmax(0, 3fr);
+      gap: var(--slide-cell);
+      align-content: stretch;
+    }
 
-.phosphor-theme [data-stat-grid]:has(> :nth-child(2):last-child) {
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  grid-template-columns: minmax(0, 1fr) !important;
-}
+    [data-stat-grid]:has(> :nth-child(2):last-child) {
+      grid-template-rows: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
 
-.phosphor-theme [data-stat-grid]:has(> :nth-child(3):last-child) {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
+    [data-stat-grid]:has(> :nth-child(3):last-child) {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
 
-.phosphor-theme [data-stat-grid]:has(> :nth-child(4)) {
-  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-}
+    [data-stat-grid]:has(> :nth-child(4)) {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
 
-.phosphor-theme [data-stat-item]:first-child {
-  grid-column: 1 / -1;
-}
+    [data-stat-item]:first-child {
+      grid-column: 1 / -1;
+    }
 
-.phosphor-theme [data-slide-content-body] {
-  container-type: size;
-}
+    [data-slide-content-body] {
+      container-type: size;
+    }
 
-.phosphor-theme [data-stat-value] {
-  flex: 1;
-  align-content: center;
-  padding-inline: 1.5rem;
-  font-size: var(--slide-figure-fit, var(--slide-figure-size));
-  line-height: 0.9;
-}
+    [data-stat-value] {
+      flex: 1;
+      align-content: center;
+      padding-inline: 1.5rem;
+      font-size: var(--slide-figure-fit, var(--slide-figure-size));
+    }
 
-.phosphor-theme [data-slide-content-body] [data-stat-value] {
-  --slide-figure-fit: min(
-    var(--slide-figure-size),
-    max(5rem, 37.5cqh - 5.5rem)
-  );
-}
+    [data-slide-content-body] [data-stat-value] {
+      --slide-figure-fit: min(
+        var(--slide-figure-size),
+        max(5rem, 37.5cqh - 5.5rem)
+      );
+    }
 
-.phosphor-theme
-  [data-stat-grid]:has(> :nth-child(4))
-  > :not(:first-child)
-  [data-stat-value] {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    0.66,
-    max(5rem, 37.5cqh - 6rem)
-  );
-}
+    [data-stat-grid]:has(> :nth-child(4))
+      > :not(:first-child)
+      [data-stat-value] {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        0.66,
+        max(5rem, 37.5cqh - 6rem)
+      );
+    }
 
-.phosphor-theme
-  [data-slide-content-body]
-  [data-stat-item]:first-child
-  > [data-stat-value] {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    1.6,
-    max(5rem, 62.5cqh - 6.5rem)
-  );
-}
+    [data-slide-content-body] [data-stat-item]:first-child > [data-stat-value] {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        1.6,
+        max(5rem, 62.5cqh - 6.5rem)
+      );
+    }
 
-.phosphor-theme
-  [data-slide-content-body]
-  [data-stat-grid]:has(> :nth-child(2):last-child)
-  > *
-  > [data-stat-value] {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    1.5,
-    max(5rem, 50cqh - 6.5rem)
-  );
-}
+    [data-slide-content-body]
+      [data-stat-grid]:has(> :nth-child(2):last-child)
+      > *
+      > [data-stat-value] {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        1.5,
+        max(5rem, 50cqh - 6.5rem)
+      );
+    }
 
-/* A unit that does not fit beside its figure goes under it. */
+    /* A unit that does not fit beside its figure goes under it. */
 
-.phosphor-theme [data-stat-value]:has(> [data-stat-unit]) {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: calc(var(--slide-figure-unit-size) * 0.2);
-  align-content: center;
-  align-items: baseline;
-}
+    [data-stat-value]:has(> [data-stat-unit]) {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: calc(var(--slide-figure-unit-size) * 0.2);
+      align-items: baseline;
+    }
 
-.phosphor-theme [data-stat-value] > [data-stat-unit] {
-  margin: 0;
-}
+    [data-stat-value] > [data-stat-unit] {
+      margin: 0;
+    }
 
-.phosphor-theme [data-stat-value] > [data-stat-unit] ~ [data-stat-meter] {
-  flex-basis: 100%;
-}
+    [data-stat-value] > [data-stat-unit] ~ [data-stat-meter] {
+      flex-basis: 100%;
+    }
 
-.phosphor-theme
-  [data-stat-grid]:has(> :nth-child(3))
-  > :not(:first-child)
-  [data-stat-value]:has(> [data-stat-unit]) {
-  --slide-figure-unit-size: 3rem;
-}
+    [data-stat-grid]:has(> :nth-child(3))
+      > :not(:first-child)
+      [data-stat-value]:has(> [data-stat-unit]) {
+      --slide-figure-unit-size: 3rem;
+    }
 
-.phosphor-theme
-  [data-slide-content-body]
-  [data-stat-grid]:has(> :nth-child(3):last-child)
-  > :not(:first-child)
-  [data-stat-value]:has(> [data-stat-unit]) {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    0.74,
-    max(5rem, 37.5cqh - 5.5rem)
-  );
-}
+    [data-slide-content-body]
+      [data-stat-grid]:has(> :nth-child(3):last-child)
+      > :not(:first-child)
+      [data-stat-value]:has(> [data-stat-unit]) {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        0.74,
+        max(5rem, 37.5cqh - 5.5rem)
+      );
+    }
 
-.phosphor-theme
-  [data-slide-content-body]
-  [data-stat-grid]:has(> :nth-child(4))
-  > :not(:first-child)
-  [data-stat-value]:has(> [data-stat-unit]) {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    0.56,
-    max(5rem, 37.5cqh - 9rem)
-  );
-}
+    [data-slide-content-body]
+      [data-stat-grid]:has(> :nth-child(4))
+      > :not(:first-child)
+      [data-stat-value]:has(> [data-stat-unit]) {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        0.56,
+        max(5rem, 37.5cqh - 9rem)
+      );
+    }
 
-/* A meter fills cell by cell, and the cell that is not full is left out. */
+    /* A meter fills cell by cell, and the cell that is not full is left out. */
 
-.phosphor-theme [data-stat-meter] {
-  width: round(down, 100%, var(--slide-cell));
-  margin-block-start: 1.5rem;
-  background:
-    radial-gradient(
-      circle at center,
-      currentcolor 0.1875rem,
-      transparent 0.2rem
-    )
-    0 0 / var(--slide-cell) var(--slide-cell);
-  border: 0;
-}
+    [data-stat-meter] {
+      width: round(down, 100%, var(--slide-cell));
+      background:
+        radial-gradient(
+          circle at center,
+          currentcolor 0.1875rem,
+          transparent 0.2rem
+        )
+        0 0 / var(--slide-cell) var(--slide-cell);
+      border: 0;
+    }
 
-.phosphor-theme [data-stat-meter] > span {
-  min-width: var(--slide-cell);
-  background:
-    conic-gradient(
-      from 270deg at calc(100% - 0.25rem) calc(100% - 0.25rem),
-      currentcolor 90deg,
-      transparent 0
-    )
-    0 0 / var(--slide-cell) var(--slide-cell);
-  mask:
-    linear-gradient(#000 0 0) 0 0 / round(down, 100%, var(--slide-cell)) 100%
-    no-repeat;
-}
+    [data-stat-meter] > span {
+      min-width: var(--slide-cell);
+      background:
+        conic-gradient(
+          from 270deg at calc(100% - 0.25rem) calc(100% - 0.25rem),
+          currentcolor 90deg,
+          transparent 0
+        )
+        0 0 / var(--slide-cell) var(--slide-cell);
+      mask:
+        linear-gradient(#000 0 0) 0 0 / round(down, 100%, var(--slide-cell))
+        100% no-repeat;
+    }
 
-/* The first figure's meter is the floor of its panel. */
+    /* The first figure's meter is the floor of its panel. */
 
-.phosphor-theme
-  [data-stat-item]:first-child
-  > [data-stat-value]:has([data-stat-meter]) {
-  --slide-figure-fit: min(
-    var(--slide-figure-size) *
-    1.6,
-    max(5rem, 62.5cqh - 12.5rem)
-  );
-  padding-block-end: 7.5rem;
-}
+    [data-stat-item]:first-child > [data-stat-value]:has([data-stat-meter]) {
+      --slide-figure-fit: min(
+        var(--slide-figure-size) *
+        1.6,
+        max(5rem, 62.5cqh - 12.5rem)
+      );
+      padding-block-end: 7.5rem;
+    }
 
-.phosphor-theme [data-stat-item]:first-child [data-stat-meter] {
-  position: absolute;
-  inset-block-end: 1.5rem;
-  inset-inline-start: 1.5rem;
-  width: round(down, calc(100% - 3rem), var(--slide-cell));
-  height: 6rem;
-}
+    [data-stat-item]:first-child [data-stat-meter] {
+      position: absolute;
+      inset-block-end: 1.5rem;
+      inset-inline-start: 1.5rem;
+      width: round(down, calc(100% - 3rem), var(--slide-cell));
+      height: 6rem;
+    }
 
-/* Cells rise from the floor of a pane, in whole rows and columns. */
+    /* Cells rise from the floor of a pane, in whole rows and columns. */
 
-.phosphor-theme :is([data-slide-card], [data-slide-column])::after {
-  pointer-events: none;
-  content: "";
-  background-color: var(--slide-pane-cells, var(--slide-surface-border));
-}
+    [data-slide-card]::after,
+    [data-slide-column]::after {
+      pointer-events: none;
+      content: "";
+      background-color: var(--slide-pane-cells, var(--slide-surface-border));
+    }
 
-.phosphor-theme :is([data-slide-card], [data-slide-column])::after {
-  flex: 1;
-  min-height: 0;
-  max-height: 18rem;
-  margin-block-start: auto;
-  mask:
-    var(--slide-cells-rise) 0 100% / var(--slide-cell) 18rem round no-repeat,
-    linear-gradient(#000 0 0) 0 100% / 100% round(down, 100%, var(--slide-cell))
-    no-repeat;
-  mask-composite: intersect;
-}
+    [data-slide-card]::after,
+    [data-slide-column]::after {
+      flex: 1;
+      min-height: 0;
+      max-height: 18rem;
+      margin-block-start: auto;
+      mask:
+        var(--slide-cells-rise) 0 100% / var(--slide-cell) 18rem round no-repeat,
+        linear-gradient(#000 0 0) 0 100% / 100%
+        round(down, 100%, var(--slide-cell)) no-repeat;
+      mask-composite: intersect;
+    }
 
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  :is([data-slide-card], [data-slide-column])::after {
-  display: none;
-}
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      :is([data-slide-card], [data-slide-column])::after {
+      display: none;
+    }
 
-/* Cards and columns. */
+    /* Cards and columns. */
 
-.phosphor-theme [data-slide-grid] {
-  grid-auto-rows: minmax(0, 1fr);
-  gap: var(--slide-cell);
-  height: 100%;
-}
+    [data-slide-grid] {
+      grid-auto-rows: minmax(0, 1fr);
+      height: 100%;
+    }
 
-.phosphor-theme
-  :is(
-    [data-slide-grid]:not([style*="repeat(2"]) > :nth-child(3n + 2):last-child,
-    [data-slide-grid][style*="repeat(2"] > :nth-child(odd):last-child
-  ) {
-  grid-column: span 2;
-}
+    :is(
+      [data-slide-grid]:not([data-slide-grid-columns="2"])
+        > :nth-child(3n + 2):last-child,
+      [data-slide-grid-columns="2"] > :nth-child(odd):last-child
+    ) {
+      grid-column: span 2;
+    }
 
-.phosphor-theme
-  [data-slide-grid]:not([style*="repeat(2"])
-  > :nth-child(3n + 1):last-child {
-  grid-column: span 3;
-}
+    [data-slide-grid]:not([data-slide-grid-columns="2"])
+      > :nth-child(3n + 1):last-child {
+      grid-column: span 3;
+    }
 
-.phosphor-theme [data-slide-columns] {
-  gap: var(--slide-cell);
-  align-content: stretch;
-  align-items: stretch;
-}
+    [data-slide-columns] {
+      gap: var(--slide-cell);
+      align-content: stretch;
+      align-items: stretch;
+    }
 
-.phosphor-theme :is([data-slide-card-body], [data-slide-column-text]) {
-  padding: 1.5rem;
-  color: var(--foreground);
-}
+    [data-slide-card-body],
+    [data-slide-column-text] {
+      padding: 1.5rem;
+      color: var(--foreground);
+    }
 
-.phosphor-theme
-  :is(
-    [data-slide-columns] [data-slide-column-text],
-    [data-slide-grid]:not(:has(> :nth-child(4))) [data-slide-card-body]
-  ) {
-  font-size: 2.25rem;
-}
+    :is(
+      [data-slide-columns] [data-slide-column-text],
+      [data-slide-grid]:not(:has(> :nth-child(4))) [data-slide-card-body]
+    ) {
+      font-size: 2.25rem;
+    }
 
-/* A timeline is a column of cells for each milestone: solid once it has landed,
+    /* A timeline is a column of cells for each milestone: solid once it has landed,
  * and a grid of points until then. */
 
-.phosphor-theme [data-slide-timeline] {
-  grid-template-rows: auto auto auto minmax(0, 1fr);
-  row-gap: 0;
-  column-gap: var(--slide-cell);
-  align-content: stretch;
-}
+    [data-slide-timeline] {
+      grid-template-rows: auto auto auto minmax(0, 1fr);
+      row-gap: 0;
+      column-gap: var(--slide-cell);
+      align-content: stretch;
+    }
 
-.phosphor-theme [data-slide-timeline-item] {
-  display: grid;
-  grid-template-rows: subgrid;
-  grid-row: span 4;
-  row-gap: 1rem;
-  align-items: start;
-}
+    [data-slide-timeline-item] {
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 4;
+      row-gap: 1rem;
+      align-items: start;
+    }
 
-.phosphor-theme [data-slide-timeline-date] {
-  grid-row: 1;
-  font-weight: 700;
-  color: var(--foreground);
-}
+    [data-slide-timeline-date] {
+      grid-row: 1;
+      font-weight: 700;
+      color: var(--foreground);
+    }
 
-.phosphor-theme [data-slide-timeline-label] {
-  grid-row: 2;
-  font-size: 3.5rem;
-  font-weight: 800;
-}
+    [data-slide-timeline-label] {
+      grid-row: 2;
+      font-size: 3.5rem;
+    }
 
-.phosphor-theme
-  [data-slide-timeline]:has(> :nth-child(5))
-  [data-slide-timeline-label] {
-  font-size: 2.5rem;
-}
+    [data-slide-timeline]:has(> :nth-child(5)) [data-slide-timeline-label] {
+      font-size: 2.5rem;
+    }
 
-.phosphor-theme [data-slide-timeline-marker] {
-  grid-row: 4;
-  align-self: stretch;
-  width: round(down, 100%, var(--slide-cell));
-  height: auto;
-  margin-block-start: 0.5rem;
-  background: none;
-  background-color: var(--slide-surface-border);
-  mask:
-    radial-gradient(circle at center, #000 0.1875rem, transparent 0.2rem) 0 100%
-    / var(--slide-cell) var(--slide-cell),
-    linear-gradient(#000 0 0) 0 100% / 100% round(down, 100%, var(--slide-cell))
-    no-repeat;
-  mask-composite: intersect;
-}
+    [data-slide-timeline-marker] {
+      grid-row: 4;
+      align-self: stretch;
+      width: round(down, 100%, var(--slide-cell));
+      height: auto;
+      margin-block-start: 0.5rem;
+      mask:
+        radial-gradient(circle at center, #000 0.1875rem, transparent 0.2rem) 0
+        100% / var(--slide-cell) var(--slide-cell),
+        linear-gradient(#000 0 0) 0 100% / 100%
+        round(down, 100%, var(--slide-cell)) no-repeat;
+      mask-composite: intersect;
+    }
 
-.phosphor-theme [data-slide-timeline-marker][data-slide-timeline-done] {
-  background-color: var(--slide-art-color);
-  mask-image:
-    conic-gradient(
-      from 270deg at calc(100% - 0.25rem) calc(100% - 0.25rem),
-      #000 90deg,
-      transparent 0
-    ),
-    linear-gradient(#000 0 0);
-}
+    [data-slide-timeline-marker][data-slide-timeline-done] {
+      background-color: var(--slide-art-color);
+      mask-image:
+        conic-gradient(
+          from 270deg at calc(100% - 0.25rem) calc(100% - 0.25rem),
+          #000 90deg,
+          transparent 0
+        ),
+        linear-gradient(#000 0 0);
+    }
 
-/* Contents, with a row of points between a name and its number. */
+    /* Contents, with a row of points between a name and its number. */
 
-.phosphor-theme [data-slide-contents] {
-  grid-auto-rows: minmax(0, 1fr);
-  height: 100%;
-  border: 0;
-}
+    [data-slide-contents] {
+      grid-auto-rows: minmax(0, 1fr);
+      height: 100%;
+      border: 0;
+    }
 
-.phosphor-theme [data-slide-contents-item] {
-  align-items: center;
-  padding: 0 1.5rem;
-  border: 0;
-}
+    [data-slide-contents-item] {
+      align-items: center;
+      padding: 0 1.5rem;
+      border: 0;
+    }
 
-/* A printed bar behind every other row. */
+    /* A printed bar behind every other row. */
 
-.phosphor-theme
-  :is(
-    [data-slide-contents-item],
-    [data-slide-log-row],
-    [data-slide-content-body] > [data-slide-list] > [data-slide-list-item]
-  ):nth-child(odd),
-.phosphor-theme [data-slide-table-row]:nth-child(even) {
-  background-color: var(--slide-row-bar);
-}
+    :is(
+      [data-slide-contents-item],
+      [data-slide-log-row],
+      [data-slide-content-body] > [data-slide-list] > [data-slide-list-item]
+    ):nth-child(odd),
+    [data-slide-table-row]:nth-child(even) {
+      background-color: var(--slide-row-bar);
+    }
 
-.phosphor-theme [data-slide-table-row] {
-  border-color: var(--slide-row-rule);
-}
+    [data-slide-table-row] {
+      border-color: var(--slide-row-rule);
+    }
 
-.phosphor-theme [data-slide-contents-title] {
-  display: flex;
-  gap: 2rem;
-  align-items: center;
-  font-size: 3rem;
-  font-weight: 600;
-}
+    [data-slide-contents-title] {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      font-size: 3rem;
+      font-weight: 600;
+    }
 
-.phosphor-theme [data-slide-contents-title]::after {
-  flex: 1;
-  height: 0.375rem;
-  content: "";
-  background:
-    linear-gradient(
-      to right,
-      var(--slide-surface-border) 0.375rem,
-      transparent 0
-    )
-    0 0 / var(--slide-cell) 100%;
-}
+    [data-slide-contents-title]::after {
+      flex: 1;
+      height: 0.375rem;
+      content: "";
+      background:
+        linear-gradient(
+          to right,
+          var(--slide-surface-border) 0.375rem,
+          transparent 0
+        )
+        0 0 / var(--slide-cell) 100%;
+    }
 
-.phosphor-theme [data-slide-contents-folio] {
-  min-width: 2ch;
-  font-size: 7rem;
-  color: var(--primary);
-}
+    [data-slide-contents-folio] {
+      min-width: 2ch;
+      font-size: 7rem;
+    }
 
-/* Lists. The rows share the height of the screen. */
+    /* Lists. The rows share the height of the screen. */
 
-.phosphor-theme
-  :is([data-slide-content-body], [data-slide-step])
-  > [data-slide-list] {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
+    [data-slide-content-body] > [data-slide-list],
+    [data-slide-step] > [data-slide-list] {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
 
-.phosphor-theme
-  :is([data-slide-content-body], [data-slide-step])
-  > [data-slide-list]
-  > [data-slide-list-item] {
-  flex: 1;
-  align-items: center;
-  max-height: 14rem;
-  padding-inline: 1.5rem;
-}
+    [data-slide-content-body] > [data-slide-list] > [data-slide-list-item],
+    [data-slide-step] > [data-slide-list] > [data-slide-list-item] {
+      flex: 1;
+      align-items: center;
+      max-height: 14rem;
+      padding-inline: 1.5rem;
+    }
 
-.phosphor-theme [data-slide-list-item] {
-  border-color: var(--slide-row-rule);
-  border-block-end-width: 0.1875rem;
-}
+    [data-slide-list-item] {
+      border-color: var(--slide-row-rule);
+      border-block-end-width: 0.1875rem;
+    }
 
-.phosphor-theme [data-slide-list-text] {
-  max-width: none;
-  font-size: 2.5rem;
-}
+    [data-slide-list-text] {
+      max-width: none;
+      font-size: 2.5rem;
+    }
 
-.phosphor-theme
-  [data-slide-list]:not([data-slide-list-ordered])
-  [data-slide-list-marker]::before {
-  width: 1.125rem;
-  height: 2rem;
-  margin-block-start: 0.5rem;
-  background-color: var(--primary);
-  border-radius: 0;
-}
+    [data-slide-list="unordered"] [data-slide-list-marker]::before {
+      width: 1.125rem;
+      height: 2rem;
+      margin-block-start: 0.5rem;
+      background-color: var(--primary);
+      border-radius: 0;
+    }
 
-.phosphor-theme [data-slide-reveal] {
-  gap: var(--slide-cell);
-}
+    [data-slide-reveal] {
+      gap: var(--slide-cell);
+    }
 
-.phosphor-theme [data-slide-reveal-item] {
-  border-width: 0.1875rem;
-}
+    [data-slide-reveal-item] {
+      border-width: 0.1875rem;
+    }
 
-.phosphor-theme [data-slide-reveal-item-accent] {
-  --foreground: var(--slide-accent-ink);
-  --muted-foreground: var(--slide-accent-ink);
+    [data-slide-panel] {
+      flex: 1;
+      align-content: start;
+      padding: 2.5rem;
+      font-size: 2.75rem;
+      background: none;
+      border-width: 0.1875rem;
+    }
 
-  color: var(--foreground);
-}
+    [data-slide-panel]:has(> p:only-child) {
+      padding: 3rem;
+      font-size: 4rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
 
-.phosphor-theme [data-slide-panel] {
-  flex: 1;
-  align-content: start;
-  padding: 2.5rem;
-  font-size: 2.75rem;
-  background: none;
-  border-width: 0.1875rem;
-}
+    /* Tables and logs. */
 
-.phosphor-theme [data-slide-panel]:has(> p:only-child) {
-  padding: 3rem;
-  font-size: 4rem;
-  font-weight: 500;
-  line-height: 1.35;
-}
+    [data-slide-table] {
+      height: 100%;
+    }
 
-/* Tables and logs. */
+    [data-slide-table-head] tr {
+      border: 0;
+    }
 
-.phosphor-theme [data-slide-table] {
-  height: 100%;
-}
+    [data-slide-table-heading] {
+      height: 4rem;
+      padding-block: 0;
+      font-weight: 700;
+      color: var(--foreground);
+      background-color: var(--muted);
+    }
 
-.phosphor-theme [data-slide-table-head] tr {
-  border: 0;
-}
+    [data-slide-table-cell] {
+      font-size: 2.125rem;
+    }
 
-.phosphor-theme [data-slide-table-heading] {
-  height: 4rem;
-  padding-block: 0;
-  padding-inline: 1.5rem;
-  font-weight: 700;
-  color: var(--foreground);
-  background-color: var(--muted);
-}
+    [data-slide-table-heading]:is(:first-child, :last-child),
+    [data-slide-table-cell]:is(:first-child, :last-child) {
+      padding-inline: 1.5rem;
+    }
 
-.phosphor-theme [data-slide-table-cell] {
-  padding-inline: 1.5rem;
-  font-size: 2.125rem;
-}
+    [data-slide-table-highlight] {
+      font-weight: 700;
+    }
 
-.phosphor-theme
-  :is([data-slide-table-heading], [data-slide-table-cell]):is(
-    :first-child,
-    :last-child
-  ) {
-  padding-inline: 1.5rem;
-}
-
-.phosphor-theme [data-slide-table-highlight] {
-  font-weight: 700;
-  color: var(--slide-accent-ink);
-}
-
-/* One fill behind the row, because a fill per cell leaves a hairline between
+    /* One fill behind the row, because a fill per cell leaves a hairline between
  * columns on a scaled canvas. */
 
-.phosphor-theme [data-slide-table-row][data-slide-table-highlight] {
-  position: relative;
-  z-index: 0;
-  background-color: transparent;
-}
+    [data-slide-log] {
+      grid-auto-rows: minmax(0, 1fr);
+      align-self: stretch;
+      border: 0;
+    }
 
-.phosphor-theme
-  [data-slide-table-highlight]
-  > [data-slide-table-cell]:first-child::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  background-color: var(--slide-accent-fill);
-}
+    [data-slide-log-row] {
+      align-items: center;
+      padding-inline: 1.5rem;
+      border-color: var(--slide-row-rule);
+    }
 
-.phosphor-theme [data-slide-log] {
-  grid-auto-rows: minmax(0, 1fr);
-  align-self: stretch;
-  border: 0;
-}
+    [data-slide-log-row] > * {
+      font-size: 2.125rem;
+    }
 
-.phosphor-theme [data-slide-log-row] {
-  align-items: center;
-  padding-inline: 1.5rem;
-  border-color: var(--slide-row-rule);
-}
+    [data-slide-log-status] {
+      font-weight: 800;
+    }
 
-.phosphor-theme [data-slide-log-row] > * {
-  font-size: 2.125rem;
-}
+    [data-slide-log-row][data-slide-log-tone="alert"] * {
+      color: var(--destructive);
+    }
 
-.phosphor-theme [data-slide-log-status] {
-  font-weight: 800;
-}
+    /* A quotation speaks over the trace. */
 
-.phosphor-theme [data-slide-log-row][data-slide-log-tone="alert"] * {
-  color: var(--destructive);
-}
+    [data-slide-quote] {
+      gap: 2.5rem;
+      justify-content: flex-start;
+      padding-block-start: 2.5rem;
+    }
 
-/* A quotation speaks over the trace. */
+    [data-slide-quote-text] {
+      max-width: none;
+      font-size: 5rem;
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.04em;
+    }
 
-.phosphor-theme [data-slide-quote] {
-  gap: 2.5rem;
-  justify-content: flex-start;
-  padding-block-start: 2.5rem;
-}
+    /* The same trace runs under a quotation, in whatever height the words leave. */
 
-.phosphor-theme [data-slide-quote-text] {
-  max-width: none;
-  font-size: 5rem;
-  font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.04em;
-}
+    [data-slide-quote]::after {
+      flex: 0 1 22.5rem;
+      min-height: 0;
+      margin-block-start: auto;
+      margin-inline: calc(
+        var(--slide-margin-strip) -
+        var(--slide-padding-inline)
+      );
+      content: "";
+      background-color: color-mix(
+        in oklab,
+        var(--slide-art-color) var(--slide-art-strength),
+        transparent
+      );
+      mask: var(--slide-cells-wave) 50% 50% / 100% auto no-repeat;
+    }
 
-/* The same trace runs under a quotation, in whatever height the words leave. */
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      [data-slide-quote]::after {
+      display: none;
+    }
 
-.phosphor-theme [data-slide-quote]::after {
-  flex: 0 1 22.5rem;
-  min-height: 0;
-  margin-block-start: auto;
-  margin-inline: calc(var(--slide-margin-strip) - var(--slide-padding-inline));
-  content: "";
-  background-color: color-mix(
-    in oklab,
-    var(--slide-art-color) var(--slide-art-strength),
-    transparent
-  );
-  mask: var(--slide-cells-wave) 50% 50% / 100% auto no-repeat;
-}
+    &:is([data-slide-art="quiet"], [data-slide-art="off"]) [data-slide-quote] {
+      justify-content: center;
+    }
 
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  [data-slide-quote]::after {
-  display: none;
-}
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      [data-slide-quote-text] {
+      font-size: 5.75rem;
+    }
 
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  [data-slide-quote] {
-  justify-content: center;
-}
+    [data-slide-quote-text]::before {
+      content: "\201C";
+    }
 
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  [data-slide-quote-text] {
-  font-size: 5.75rem;
-}
+    [data-slide-quote-text]::after {
+      content: "\201D";
+    }
 
-.phosphor-theme [data-slide-quote-text]::before {
-  content: "\201C";
-}
+    [data-slide-quote-attribution] {
+      padding: 0;
+      border: 0;
+    }
 
-.phosphor-theme [data-slide-quote-text]::after {
-  content: "\201D";
-}
+    [data-slide-quote-attribution] > div {
+      display: flex;
+      gap: 2.5rem;
+      align-items: baseline;
+    }
 
-.phosphor-theme [data-slide-quote-attribution] {
-  padding: 0;
-  border: 0;
-}
+    [data-slide-quote-name] {
+      padding: 0.5rem 1.25rem;
+      font-weight: 800;
+      color: var(--slide-accent-ink);
+      background-color: var(--slide-accent-fill);
+    }
 
-.phosphor-theme [data-slide-quote-attribution] > div {
-  display: flex;
-  gap: 2.5rem;
-  align-items: baseline;
-}
+    [data-slide-quote-source] {
+      margin: 0;
+      color: var(--foreground);
+    }
 
-.phosphor-theme [data-slide-quote-name] {
-  padding: 0.5rem 1.25rem;
-  font-weight: 800;
-  color: var(--slide-accent-ink);
-  background-color: var(--slide-accent-fill);
-}
+    /* Header and footer. Progress is a row of cells. */
 
-.phosphor-theme [data-slide-quote-source] {
-  margin: 0;
-  color: var(--foreground);
-}
+    [data-slide-header] {
+      border: 0;
+    }
 
-/* Header and footer. Progress is a row of cells. */
+    [data-slide-header-brand] {
+      font-weight: 800;
+    }
 
-.phosphor-theme [data-slide-header] {
-  border: 0;
-}
+    [data-slide-footer] {
+      height: var(--slide-footer-space);
+      padding-block: 0;
+      color: var(--foreground);
+      border: 0;
+    }
 
-.phosphor-theme [data-slide-header-brand] {
-  font-weight: 800;
-}
+    [data-slide-progress] {
+      inset: 1.5rem var(--slide-padding-inline) auto 18rem;
+      height: var(--slide-cell);
+      background:
+        linear-gradient(to right, var(--border) 0.375rem, transparent 0)
+        0.5625rem 50% / var(--slide-cell) 0.375rem repeat-x;
+    }
 
-.phosphor-theme [data-slide-footer] {
-  height: var(--slide-footer-space);
-  padding-block: 0;
-  color: var(--foreground);
-  border: 0;
-}
+    [data-slide-progress]::after {
+      width: round(
+        up,
+        calc(var(--slide-progress, 0) * 100%),
+        var(--slide-cell)
+      );
+      background: repeating-linear-gradient(
+        to right,
+        var(--slide-art-color) 0 1.25rem,
+        var(--background) 0 var(--slide-cell)
+      );
+    }
 
-.phosphor-theme [data-slide-progress] {
-  inset: 1.5rem var(--slide-padding-inline) auto 18rem;
-  height: var(--slide-cell);
-  background:
-    linear-gradient(to right, var(--border) 0.375rem, transparent 0) 0.5625rem
-    50% / var(--slide-cell) 0.375rem repeat-x;
-}
+    /* Prose. */
 
-.phosphor-theme [data-slide-progress]::after {
-  width: round(up, calc(var(--slide-progress, 0) * 100%), var(--slide-cell));
-  background: repeating-linear-gradient(
-    to right,
-    var(--slide-art-color) 0 1.25rem,
-    var(--background) 0 var(--slide-cell)
-  );
-}
+    [data-slide-prose] {
+      justify-content: flex-start;
+      padding-block: 0;
+    }
 
-/* Prose. */
+    [data-slide-prose-paragraph] {
+      font-size: 2.375rem;
+    }
 
-.phosphor-theme [data-slide-prose] {
-  gap: 2.5rem;
-  justify-content: flex-start;
-  padding-block: 0;
-}
+    /* Media and code. */
 
-.phosphor-theme [data-slide-prose-paragraph] {
-  font-size: 2.375rem;
-}
+    [data-slide-split] {
+      --slide-code-size: 2.25rem;
+    }
 
-/* Media and code. */
+    [data-slide-split] {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 3rem;
+    }
 
-.phosphor-theme [data-slide-split] {
-  --slide-code-size: 2.25rem;
+    [data-slide-split-main] {
+      align-self: stretch;
+    }
 
-  padding-block: 1.5rem;
-}
+    [data-slide-split-main] > * {
+      height: 100%;
+    }
 
-.phosphor-theme [data-slide-split] > * {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  gap: 3rem;
-}
+    [data-slide-split-aside] {
+      gap: 0;
+      align-content: stretch;
+    }
 
-.phosphor-theme [data-slide-split-main] {
-  align-self: stretch;
-}
+    [data-slide-note] {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-block: 1.5rem;
+      border-block-start-width: 0.1875rem;
+    }
 
-.phosphor-theme [data-slide-split-main] > * {
-  height: 100%;
-}
+    [data-slide-note]::before {
+      width: 1.5rem;
+      height: 2.25rem;
+      margin-block-start: 0.5rem;
+      content: "";
+      background-color: var(--slide-art-color);
+    }
 
-.phosphor-theme [data-slide-split-aside] {
-  gap: 0;
-  align-content: stretch;
-}
+    [data-slide-note-text] {
+      font-size: 2.5rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
 
-.phosphor-theme [data-slide-note] {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.5rem;
-  padding-block: 1.5rem;
-  border-color: var(--slide-surface-border);
-  border-block-start-width: 0.1875rem;
-}
+    [data-slide-media-frame],
+    [data-slide-code-surface] {
+      border-width: 0.1875rem;
+    }
 
-.phosphor-theme [data-slide-note]::before {
-  width: 1.5rem;
-  height: 2.25rem;
-  margin-block-start: 0.5rem;
-  content: "";
-  background-color: var(--slide-art-color);
-}
+    /* Words over a picture take the title bar. */
 
-.phosphor-theme [data-slide-note-text] {
-  font-size: 2.5rem;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--foreground);
-}
+    [data-slide-media-overlay] {
+      padding: 0 0 4.5rem;
+      background: none;
+    }
 
-.phosphor-theme
-  :is([data-slide-media-frame], [data-slide-surface]:has(.shiki)) {
-  border-width: 0.1875rem;
-}
+    [data-slide-media-overlay] > div {
+      --foreground: var(--slide-accent-ink);
+      --slide-media-foreground: var(--slide-accent-ink);
 
-/* Words over a picture take the title bar. */
+      position: relative;
+      width: fit-content;
+      max-width: calc(100% - 21rem);
+      padding: 1.5rem 3rem 1.5rem var(--slide-padding-inline);
+      color: var(--foreground);
+      background-color: var(--slide-accent-fill);
+    }
 
-.phosphor-theme [data-slide-media-overlay] {
-  padding: 0 0 4.5rem;
-  background: none;
-}
+    [data-slide-media-overlay] > div::after {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(100% - 0.0625rem);
+      width: 21rem;
+      content: "";
+      background-color: var(--slide-accent-fill);
+      mask: var(--slide-cells-side) 100% 0 / 21rem var(--slide-cell) repeat-y;
+      scale: -1 1;
+    }
 
-.phosphor-theme [data-slide-media-overlay] > div {
-  --foreground: var(--slide-accent-ink);
-  --slide-media-foreground: var(--slide-accent-ink);
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      [data-slide-media-overlay]
+      > div::after {
+      display: none;
+    }
 
-  position: relative;
-  width: fit-content;
-  max-width: calc(100% - 21rem);
-  padding: 1.5rem 3rem 1.5rem var(--slide-padding-inline);
-  color: var(--foreground);
-  background-color: var(--slide-accent-fill);
-}
-
-.phosphor-theme [data-slide-media-overlay] > div::after {
-  position: absolute;
-  inset-block: 0;
-  inset-inline-start: calc(100% - 0.0625rem);
-  width: 21rem;
-  content: "";
-  background-color: var(--slide-accent-fill);
-  mask: var(--slide-cells-side) 100% 0 / 21rem var(--slide-cell) repeat-y;
-  scale: -1 1;
-}
-
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  [data-slide-media-overlay]
-  > div::after {
-  display: none;
-}
-
-/* Code runs on a tube in both modes. The layer on top puts every syntax color in
+    /* Code runs on a tube in both modes. The layer on top puts every syntax color in
  * the one color the tube has, and keeps how light each is. */
 
-.phosphor-theme [data-slide-surface]:has(.shiki) {
-  --foreground: oklch(from var(--primary) 0.93 min(c, 0.06) h);
+    [data-slide-code] {
+      --foreground: oklch(from var(--primary) 0.93 min(c, 0.06) h);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 0.1875rem 0.1875rem;
+      color: var(--foreground);
+      color-scheme: dark;
+      isolation: isolate;
+    }
+    [data-slide-code-surface] {
+      background-color: oklch(from var(--primary) 0.17 min(c, 0.03) h);
+      background-image: radial-gradient(
+        ellipse 80% 80% at 50% 40%,
+        oklch(from var(--primary) 0.86 c h / 10%),
+        transparent
+      );
+      border-color: var(--slide-accent-fill);
+      border-block-start-width: 1.5rem;
+    }
 
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  color-scheme: dark;
-  background-color: oklch(from var(--primary) 0.17 min(c, 0.03) h);
-  background-image: radial-gradient(
-    ellipse 80% 80% at 50% 40%,
-    oklch(from var(--primary) 0.86 c h / 10%),
-    transparent
-  );
-  border-color: var(--slide-accent-fill);
-  border-block-start-width: 1.5rem;
-  isolation: isolate;
-}
+    [data-slide-code]::before {
+      position: absolute;
+      inset: 1.5rem 0.1875rem 0.1875rem;
+      z-index: 1;
+      pointer-events: none;
+      content: "";
+      background-color: oklch(
+        from var(--primary) 0.8 min(calc(c * 1.5), 0.19) h
+      );
+      mix-blend-mode: color;
+    }
 
-.phosphor-theme [data-slide-surface]:has(.shiki)::before {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  content: "";
-  background-color: oklch(from var(--primary) 0.8 min(calc(c * 1.5), 0.19) h);
-  mix-blend-mode: color;
-}
+    [data-slide-split-main] [data-slide-code]::after {
+      flex: 0 1 15rem;
+      min-height: 0;
+      margin-block-start: auto;
+      content: "";
+      background-color: oklch(from var(--primary) 0.55 min(c, 0.12) h);
+      mask:
+        var(--slide-cells-rise) 0 100% / var(--slide-cell) 18rem round no-repeat,
+        linear-gradient(#000 0 0) 0 100% / 100%
+        round(down, 100%, var(--slide-cell)) no-repeat;
+      mask-composite: intersect;
+    }
 
-.phosphor-theme
-  [data-slide-split-main]
-  [data-slide-surface]:has(.shiki)::after {
-  flex: 0 1 15rem;
-  min-height: 0;
-  margin-block-start: auto;
-  content: "";
-  background-color: oklch(from var(--primary) 0.55 min(c, 0.12) h);
-  mask:
-    var(--slide-cells-rise) 0 100% / var(--slide-cell) 18rem round no-repeat,
-    linear-gradient(#000 0 0) 0 100% / 100% round(down, 100%, var(--slide-cell))
-    no-repeat;
-  mask-composite: intersect;
-}
+    &:is([data-slide-art="quiet"], [data-slide-art="off"])
+      [data-slide-split-main]
+      [data-slide-code]::after {
+      display: none;
+    }
 
-.phosphor-theme:is([data-slide-art="quiet"], [data-slide-art="off"])
-  [data-slide-split-main]
-  [data-slide-surface]:has(.shiki)::after {
-  display: none;
-}
+    /* A picture is shown whole. Beside copy the frame takes its shape. */
 
-/* A picture is shown whole. Beside copy the frame takes its shape. */
+    [data-slide-media]:not(:has(> [data-slide-media-item])) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
 
-.phosphor-theme [data-slide-media]:not(:has(> [data-slide-media-item])) {
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-}
-
-.phosphor-theme [data-slide-media] > figure {
-  justify-content: center;
-  padding-block: 0;
-}
-
-.phosphor-theme [data-slide-media-frame] > img {
-  object-fit: contain;
-}
-
-.phosphor-theme figure:not([data-slide-media-item]) > [data-slide-media-frame] {
-  display: flex;
-  flex: 0 1 auto;
-  flex-direction: column;
-}
-
-.phosphor-theme
-  figure:not([data-slide-media-item])
-  > [data-slide-media-frame]
-  > img {
-  position: static !important;
-  flex: 0 1 auto;
-  block-size: auto !important;
-  min-block-size: 0;
-}
-
-/* The pictures, as masks. Three are a grid of cells in five sizes: a mountain,
+    /* The pictures, as masks. Three are a grid of cells in five sizes: a mountain,
  * a chain of them, and the trace of a voice. The other two are one strip of cells that grow along
  * it, for an edge that dissolves. */
-
-.phosphor-theme {
-  --slide-cells-range: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 45'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m67 16h2v1h-2zm1 1h2v1h-2zm-2 1h3v1h-3zm1 1h1v1h-1zm2 0h3v1h-3zm-2 1h1v1h-1zm2 0h1v1h-1zm-1 1h2v1h-2zm5 0h1v1h-1zm2 0h1v1h-1zm-11 1h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm-10 1h3v1h-3zm4 0h4v1h-4zm5 0h1v1h-1zm5 0h1v1h-1zm-23 1h2v1h-2zm8 0h3v1h-3zm4 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm-23 1h2v1h-2zm7 0h1v1h-1zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm-16 1h1v1h-1zm6 0h1v1h-1zm4 0h2v1h-2zm5 0h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm-29 1h1v1h-1zm6 0h3v1h-3zm8 0h2v1h-2zm3 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h3v1h-3zm-29 1h1v1h-1zm6 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm10 0h1v1h-1zm2 0h2v1h-2zm-30 1h1v1h-1zm7 0h2v1h-2zm6 0h7v1h-7zm8 0h1v1h-1zm8 0h2v1h-2zm-24 1h1v1h-1zm2 0h10v1h-10zm19 0h7v1h-7zm-19 1h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm10 0h2v1h-2zm3 0h2v1h-2zm-21 1h2v1h-2zm17 0h2v1h-2zm5 0h1v1h-1zm-26 1h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm8 0h1v1h-1zm6 0h2v1h-2zm3 0h2v1h-2zm3 0h1v1h-1zm-28 1h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm6 0h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-44 1h3v1h-3zm16 0h1v1h-1zm2 0h4v1h-4zm5 0h1v1h-1zm7 0h1v1h-1zm6 0h6v1h-6zm-70 1h2v1h-2zm14 0h2v1h-2zm5 0h3v1h-3zm6 0h2v1h-2zm8 0h3v1h-3zm8 0h1v1h-1zm6 0h3v1h-3zm4 0h2v1h-2zm5 0h2v1h-2zm11 0h3v1h-3zm4 0h3v1h-3zm6 0h1v1h-1zm-75 1h1v1h-1zm14 0h1v1h-1zm3 0h2v1h-2zm5 0h3v1h-3zm9 0h2v1h-2zm7 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h4v1h-4zm5 0h2v1h-2zm9 0h1v1h-1zm2 0h3v1h-3zm6 0h2v1h-2zm-71 1h2v1h-2zm8 0h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm10 0h1v1h-1zm12 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm10 0h1v1h-1zm2 0h2v1h-2zm6 0h1v1h-1zm-71 1h2v1h-2zm7 0h1v1h-1zm7 0h2v1h-2zm27 0h1v1h-1zm6 0h1v1h-1zm17 0h2v1h-2zm5 0h1v1h-1zm7 0h2v1h-2zm-78 1h1v1h-1zm2 0h1v1h-1zm4 0h3v1h-3zm8 0h2v1h-2zm14 0h1v1h-1zm13 0h3v1h-3zm21 0h8v1h-8zm9 0h1v1h-1zm7 0h1v1h-1zm-72 1h1v1h-1zm5 0h3v1h-3zm14 0h1v1h-1zm2 0h1v1h-1zm14 0h1v1h-1zm20 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm-55 1h2v1h-2zm14 0h3v1h-3zm17 0h2v1h-2zm3 0h1v1h-1zm8 0h3v1h-3zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm9 0h2v1h-2zm-69 1h2v1h-2zm15 0h2v1h-2zm5 0h1v1h-1zm12 0h3v1h-3zm22 0h2v1h-2zm3 0h3v1h-3zm12 0h1v1h-1zm-72 1h1v1h-1zm2 0h1v1h-1zm16 0h1v1h-1zm2 0h4v1h-4zm14 0h2v1h-2zm12 0h1v1h-1zm2 0h3v1h-3zm8 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm12 0h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m66 14h1v1h-1zm1 1h1v1h-1zm-1 2h1v1h-1zm-2 1h2v1h-2zm5 0h2v1h-2zm-6 1h4v1h-4zm5 0h1v1h-1zm-6 1h5v1h-5zm9 0h2v1h-2zm4 0h1v1h-1zm-14 1h1v1h-1zm4 0h2v1h-2zm5 0h3v1h-3zm-16 1h1v1h-1zm9 0h1v1h-1zm6 0h1v1h-1zm6 0h2v1h-2zm-13 1h1v1h-1zm4 0h1v1h-1zm9 0h2v1h-2zm-15 1h2v1h-2zm5 0h1v1h-1zm-6 1h2v1h-2zm3 0h3v1h-3zm12 0h1v1h-1zm2 0h2v1h-2zm-27 1h1v1h-1zm3 0h1v1h-1zm3 0h5v1h-5zm6 0h3v1h-3zm12 0h2v1h-2zm4 0h1v1h-1zm-23 1h1v1h-1zm4 0h2v1h-2zm3 0h2v1h-2zm15 0h1v1h-1zm-29 1h1v1h-1zm10 0h2v1h-2zm3 0h1v1h-1zm14 0h1v1h-1zm5 0h1v1h-1zm-33 1h1v1h-1zm7 0h1v1h-1zm3 0h4v1h-4zm17 0h2v1h-2zm5 0h2v1h-2zm-34 1h3v1h-3zm7 0h1v1h-1zm2 0h1v1h-1zm12 0h1v1h-1zm7 0h1v1h-1zm-29 1h3v1h-3zm6 0h5v1h-5zm12 0h1v1h-1zm10 0h4v1h-4zm-30 1h4v1h-4zm7 0h6v1h-6zm11 0h3v1h-3zm6 0h1v1h-1zm4 0h5v1h-5zm-35 1h1v1h-1zm6 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm7 0h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm7 0h1v1h-1zm-44 1h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm17 0h2v1h-2zm3 0h2v1h-2zm8 0h1v1h-1zm-44 1h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm3 0h1v1h-1zm12 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm9 0h2v1h-2zm-78 1h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm8 0h1v1h-1zm3 0h1v1h-1zm8 0h1v1h-1zm12 0h1v1h-1zm4 0h1v1h-1zm5 0h2v1h-2zm5 0h1v1h-1zm11 0h6v1h-6zm9 0h1v1h-1zm-70 1h2v1h-2zm4 0h1v1h-1zm6 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm11 0h1v1h-1zm3 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm7 0h1v1h-1zm-78 1h1v1h-1zm3 0h2v1h-2zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm3 0h2v1h-2zm7 0h2v1h-2zm5 0h4v1h-4zm11 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm5 0h4v1h-4zm9 0h2v1h-2zm-71 1h2v1h-2zm3 0h2v1h-2zm14 0h2v1h-2zm5 0h3v1h-3zm4 0h1v1h-1zm8 0h2v1h-2zm3 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm11 0h2v1h-2zm5 0h3v1h-3zm4 0h1v1h-1zm-71 1h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h2v1h-2zm3 0h2v1h-2zm12 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm11 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm18 0h1v1h-1zm-79 1h2v1h-2zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm15 0h1v1h-1zm2 0h1v1h-1zm13 0h2v1h-2zm3 0h5v1h-5zm10 0h4v1h-4zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h2v1h-2zm-78 1h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm19 0h2v1h-2zm3 0h3v1h-3zm8 0h3v1h-3zm5 0h1v1h-1zm15 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm-67 1h2v1h-2zm16 0h1v1h-1zm3 0h3v1h-3zm4 0h2v1h-2zm7 0h4v1h-4zm15 0h2v1h-2zm3 0h8v1h-8zm22 0h1v1h-1zm-72 1h1v1h-1zm2 0h1v1h-1zm15 0h1v1h-1zm3 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h6v1h-6zm16 0h1v1h-1zm3 0h1v1h-1zm4 0h2v1h-2zm19 0h2v1h-2z'/%3E%3Cpath fill='url(%23c)' d='M0 0m66 16h1v1h-1zm-1 1h1v1h-1zm-3 4h3v1h-3zm-2 1h3v1h-3zm14 0h1v1h-1zm-20 1h1v1h-1zm7 0h1v1h-1zm13 1h1v1h-1zm-26 1h1v1h-1zm5 0h1v1h-1zm3 0h1v1h-1zm17 0h1v1h-1zm5 0h1v1h-1zm-30 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm19 0h1v1h-1zm-25 1h2v1h-2zm3 0h4v1h-4zm10 0h1v1h-1zm11 0h4v1h-4zm-25 1h1v1h-1zm3 0h2v1h-2zm3 0h2v1h-2zm7 0h1v1h-1zm11 0h4v1h-4zm-25 1h1v1h-1zm6 0h2v1h-2zm20 0h2v1h-2zm-21 1h1v1h-1zm20 0h2v1h-2zm-28 1h1v1h-1zm18 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm-22 1h1v1h-1zm17 0h1v1h-1zm2 0h3v1h-3zm-33 1h1v1h-1zm9 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm20 0h1v1h-1zm-39 1h3v1h-3zm4 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm15 0h1v1h-1zm5 0h1v1h-1zm-38 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm2 0h6v1h-6zm20 0h1v1h-1zm5 0h1v1h-1zm-64 1h2v1h-2zm5 0h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm5 0h1v1h-1zm7 0h1v1h-1zm2 0h2v1h-2zm11 0h3v1h-3zm18 0h1v1h-1zm18 0h1v1h-1zm-79 1h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm6 0h1v1h-1zm7 0h2v1h-2zm8 0h2v1h-2zm4 0h2v1h-2zm17 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm7 0h1v1h-1zm7 0h1v1h-1zm-78 1h1v1h-1zm6 0h3v1h-3zm7 0h2v1h-2zm25 0h3v1h-3zm20 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm-63 1h1v1h-1zm4 0h3v1h-3zm8 0h3v1h-3zm7 0h1v1h-1zm7 0h3v1h-3zm6 0h1v1h-1zm5 0h3v1h-3zm9 0h1v1h-1zm7 0h1v1h-1zm4 0h6v1h-6zm20 0h1v1h-1zm-66 1h1v1h-1zm14 0h1v1h-1zm6 0h1v1h-1zm3 0h3v1h-3zm4 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm3 0h5v1h-5zm20 0h2v1h-2zm-74 1h1v1h-1zm6 0h1v1h-1zm20 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm19 0h1v1h-1zm3 0h1v1h-1zm16 0h3v1h-3zm-69 1h1v1h-1zm12 0h1v1h-1zm4 0h2v1h-2zm7 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm19 0h3v1h-3zm18 0h1v1h-1zm2 0h3v1h-3zm-70 1h2v1h-2zm16 0h2v1h-2zm11 0h2v1h-2zm3 0h2v1h-2zm15 0h2v1h-2zm4 0h1v1h-1zm19 0h1v1h-1zm2 0h2v1h-2zm-66 1h2v1h-2zm11 0h2v1h-2zm3 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm15 0h2v1h-2zm3 0h1v1h-1zm8 0h3v1h-3zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2z'/%3E%3Cpath fill='url(%23d)' d='M0 0m66 15h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1zm-3 5h1v1h-1zm13 0h2v1h-2zm-20 1h1v1h-1zm6 0h1v1h-1zm14 0h1v1h-1zm-21 1h1v1h-1zm6 0h1v1h-1zm-7 3h1v1h-1zm-3 1h3v1h-3zm21 0h2v1h-2zm-22 1h3v1h-3zm17 0h1v1h-1zm5 0h1v1h-1zm-22 1h2v1h-2zm16 0h2v1h-2zm-17 1h1v1h-1zm16 0h2v1h-2zm-17 1h1v1h-1zm16 0h4v1h-4zm-21 1h1v1h-1zm20 0h4v1h-4zm-30 1h1v1h-1zm2 0h2v1h-2zm29 0h2v1h-2zm-51 1h2v1h-2zm14 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm9 0h1v1h-1zm20 0h1v1h-1zm16 0h2v1h-2zm-68 1h1v1h-1zm20 0h3v1h-3zm31 0h1v1h-1zm16 0h1v1h-1zm2 0h1v1h-1zm-50 1h3v1h-3zm10 0h1v1h-1zm37 0h1v1h-1zm2 0h2v1h-2zm-53 1h1v1h-1zm12 0h2v1h-2zm5 0h1v1h-1zm11 0h1v1h-1zm3 0h1v1h-1zm22 0h1v1h-1zm-56 1h4v1h-4zm17 0h1v1h-1zm13 0h1v1h-1zm24 0h2v1h-2zm-55 1h3v1h-3zm4 0h1v1h-1zm7 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm21 0h2v1h-2zm16 0h2v1h-2zm-70 1h2v1h-2zm4 0h1v1h-1zm5 0h1v1h-1zm5 0h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm4 0h2v1h-2zm22 0h1v1h-1zm-71 1h3v1h-3zm14 0h3v1h-3zm4 0h2v1h-2zm15 0h1v1h-1zm15 0h1v1h-1zm22 0h2v1h-2zm3 0h1v1h-1zm-74 1h3v1h-3zm4 0h1v1h-1zm10 0h6v1h-6zm33 0h1v1h-1zm24 0h1v1h-1zm2 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m72 25h1v1h-1zm-26 6h1v1h-1zm22 0h1v1h-1zm-23 1h1v1h-1zm-1 1h1v1h-1zm-5 2h2v1h-2zm20 0h2v1h-2zm18 0h1v1h-1zm-39 1h2v1h-2zm21 0h1v1h-1zm-36 1h1v1h-1zm14 0h2v1h-2zm21 0h1v1h-1zm18 0h1v1h-1zm-55 1h3v1h-3zm14 0h2v1h-2zm16 0h1v1h-1zm6 0h1v1h-1zm18 0h1v1h-1zm-57 1h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm16 0h1v1h-1zm6 0h1v1h-1zm17 0h3v1h-3zm-69 1h1v1h-1zm12 0h4v1h-4zm16 0h2v1h-2zm16 0h2v1h-2zm3 0h1v1h-1zm21 0h2v1h-2zm-69 1h2v1h-2zm11 0h5v1h-5zm8 0h1v1h-1zm25 0h5v1h-5zm24 0h2v1h-2zm-70 1h2v1h-2zm12 0h4v1h-4zm32 0h1v1h-1zm2 0h3v1h-3zm23 0h2v1h-2zm-70 1h1v1h-1zm4 0h1v1h-1zm7 0h4v1h-4zm7 0h1v1h-1zm26 0h5v1h-5zm25 0h2v1h-2zm-66 1h1v1h-1zm8 0h3v1h-3zm32 0h4v1h-4zm25 0h2v1h-2z'/%3E%3C/svg%3E");
-  --slide-cells-ridge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 18'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m61 5h1v1h-1zm0 2h3v1h-3zm0 1h1v1h-1zm2 0h1v1h-1zm-52 1h1v1h-1zm13 0h2v1h-2zm37 0h1v1h-1zm-36 1h1v1h-1zm19 0h1v1h-1zm17 0h5v1h-5zm-34 1h2v1h-2zm34 0h2v1h-2zm3 0h2v1h-2zm-64 1h1v1h-1zm12 0h2v1h-2zm12 0h2v1h-2zm3 0h2v1h-2zm19 0h2v1h-2zm14 0h2v1h-2zm3 0h2v1h-2zm12 0h2v1h-2zm-72 1h2v1h-2zm8 0h2v1h-2zm13 0h1v1h-1zm2 0h2v1h-2zm19 0h3v1h-3zm14 0h2v1h-2zm3 0h2v1h-2zm3 0h4v1h-4zm10 0h1v1h-1zm-71 1h1v1h-1zm7 0h2v1h-2zm11 0h2v1h-2zm3 0h2v1h-2zm3 0h1v1h-1zm17 0h2v1h-2zm13 0h6v1h-6zm7 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm-78 1h1v1h-1zm11 0h1v1h-1zm2 0h3v1h-3zm8 0h7v1h-7zm23 0h2v1h-2zm5 0h1v1h-1zm10 0h1v1h-1zm2 0h2v1h-2zm3 0h2v1h-2zm11 0h1v1h-1zm2 0h2v1h-2zm-66 1h1v1h-1zm2 0h2v1h-2zm7 0h3v1h-3zm4 0h2v1h-2zm9 0h2v1h-2zm9 0h1v1h-1zm2 0h4v1h-4zm10 0h3v1h-3zm5 0h3v1h-3zm4 0h1v1h-1zm2 0h3v1h-3zm10 0h1v1h-1zm2 0h1v1h-1zm-74 1h1v1h-1zm2 0h1v1h-1zm7 0h2v1h-2zm7 0h1v1h-1zm4 0h2v1h-2zm10 0h1v1h-1zm11 0h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm6 0h1v1h-1zm2 0h5v1h-5zm13 0h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m61 6h2v1h-2zm-37 2h2v1h-2zm36 0h1v1h-1zm-34 1h1v1h-1zm18 0h1v1h-1zm15 0h2v1h-2zm3 0h3v1h-3zm-51 1h1v1h-1zm11 0h2v1h-2zm4 0h2v1h-2zm19 0h1v1h-1zm13 0h3v1h-3zm-58 1h3v1h-3zm11 0h1v1h-1zm10 0h6v1h-6zm23 0h2v1h-2zm13 0h3v1h-3zm9 0h1v1h-1zm9 0h1v1h-1zm-73 1h2v1h-2zm9 0h1v1h-1zm9 0h3v1h-3zm9 0h1v1h-1zm15 0h2v1h-2zm10 0h3v1h-3zm4 0h2v1h-2zm7 0h3v1h-3zm-63 1h1v1h-1zm11 0h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1zm5 0h3v1h-3zm5 0h1v1h-1zm11 0h1v1h-1zm4 0h1v1h-1zm6 0h1v1h-1zm3 0h2v1h-2zm7 0h1v1h-1zm12 0h1v1h-1zm-76 1h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm5 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1zm16 0h1v1h-1zm4 0h3v1h-3zm7 0h1v1h-1zm3 0h1v1h-1zm11 0h2v1h-2zm4 0h1v1h-1zm2 0h4v1h-4zm-71 1h1v1h-1zm6 0h1v1h-1zm3 0h1v1h-1zm7 0h2v1h-2zm14 0h5v1h-5zm8 0h3v1h-3zm5 0h3v1h-3zm9 0h4v1h-4zm5 0h1v1h-1zm6 0h3v1h-3zm10 0h1v1h-1zm3 0h1v1h-1zm-75 1h3v1h-3zm6 0h1v1h-1zm5 0h2v1h-2zm3 0h2v1h-2zm5 0h1v1h-1zm12 0h2v1h-2zm5 0h2v1h-2zm3 0h1v1h-1zm31 0h1v1h-1zm-70 1h1v1h-1zm5 0h2v1h-2zm5 0h5v1h-5zm6 0h3v1h-3zm14 0h2v1h-2zm3 0h5v1h-5zm6 0h1v1h-1zm10 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm14 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1z'/%3E%3Cpath fill='url(%23c)' d='M0 0m60 6h1v1h-1zm-36 1h1v1h-1zm-24 1h1v1h-1zm59 0h1v1h-1zm-36 1h1v1h-1zm35 0h1v1h-1zm-58 1h2v1h-2zm10 0h1v1h-1zm11 0h1v1h-1zm35 0h2v1h-2zm-44 1h1v1h-1zm8 0h1v1h-1zm23 0h1v1h-1zm3 0h1v1h-1zm9 0h2v1h-2zm5 0h1v1h-1zm-59 1h1v1h-1zm18 0h1v1h-1zm4 0h1v1h-1zm17 0h4v1h-4zm17 0h1v1h-1zm17 0h1v1h-1zm-74 1h2v1h-2zm10 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm14 0h1v1h-1zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm12 0h2v1h-2zm18 0h2v1h-2zm4 0h1v1h-1zm-69 1h2v1h-2zm9 0h1v1h-1zm2 0h1v1h-1zm14 0h3v1h-3zm5 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm13 0h2v1h-2zm18 0h1v1h-1zm-68 1h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm6 0h3v1h-3zm38 0h1v1h-1zm16 0h5v1h-5zm-67 1h1v1h-1zm4 0h3v1h-3zm10 0h1v1h-1zm15 0h1v1h-1zm5 0h3v1h-3zm16 0h1v1h-1zm4 0h2v1h-2zm11 0h6v1h-6zm10 0h2v1h-2zm-72 1h3v1h-3zm25 0h2v1h-2zm5 0h1v1h-1zm6 0h1v1h-1zm10 0h1v1h-1zm4 0h3v1h-3zm11 0h1v1h-1zm2 0h1v1h-1zm2 0h2v1h-2zm7 0h1v1h-1z'/%3E%3Cpath fill='url(%23d)' d='M0 0m59 7h2v1h-2zm-36 1h1v1h-1zm35 0h1v1h-1zm-58 1h2v1h-2zm21 0h2v1h-2zm36 0h1v1h-1zm-37 1h1v1h-1zm22 0h2v1h-2zm32 0h1v1h-1zm-65 1h1v1h-1zm10 0h1v1h-1zm22 0h2v1h-2zm-31 1h1v1h-1zm63 0h1v1h-1zm-64 1h1v1h-1zm23 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm11 0h1v1h-1zm19 0h1v1h-1zm-42 1h3v1h-3zm9 0h1v1h-1zm2 0h1v1h-1zm11 0h2v1h-2zm18 0h2v1h-2zm-66 1h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm2 0h1v1h-1zm7 0h3v1h-3zm13 0h1v1h-1zm2 0h1v1h-1zm16 0h1v1h-1zm-41 1h1v1h-1zm2 0h2v1h-2zm22 0h1v1h-1zm-23 1h2v1h-2zm22 0h1v1h-1zm17 0h1v1h-1zm2 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m43 9h1v1h-1zm-33 2h1v1h-1zm63 0h2v1h-2zm-64 1h1v1h-1zm23 0h1v1h-1zm21 0h1v1h-1zm19 0h1v1h-1zm-64 1h1v1h-1zm23 0h1v1h-1zm21 0h1v1h-1zm19 0h1v1h-1zm-64 1h1v1h-1zm22 0h1v1h-1zm22 0h1v1h-1zm-50 1h2v1h-2zm27 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm18 0h1v1h-1zm2 0h1v1h-1zm-52 1h3v1h-3zm27 0h1v1h-1zm2 0h1v1h-1zm19 0h4v1h-4zm-48 1h3v1h-3zm25 0h4v1h-4zm22 0h4v1h-4zm30 0h1v1h-1z'/%3E%3C/svg%3E");
-  --slide-cells-wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 45'%3E%3Cpattern id='a' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.396 .396h.208v.208h-.208z'/%3E%3C/pattern%3E%3Cpattern id='b' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.312 .312h.375v.375h-.375z'/%3E%3C/pattern%3E%3Cpattern id='c' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.229 .229h.542v.542h-.542z'/%3E%3C/pattern%3E%3Cpattern id='d' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.125 .125h.75v.75h-.75z'/%3E%3C/pattern%3E%3Cpattern id='e' width='1' height='1' patternUnits='userSpaceOnUse'%3E%3Cpath d='M.042 .042h.917v.917h-.917z'/%3E%3C/pattern%3E%3Cpath fill='url(%23a)' d='M0 0m51 5h1v1h-1zm3 1h1v1h-1zm-1 1h1v1h-1zm-10 1h2v1h-2zm7 0h1v1h-1zm-3 1h1v1h-1zm8 0h1v1h-1zm-9 1h1v1h-1zm6 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-17 1h1v1h-1zm14 0h1v1h-1zm-40 1h1v1h-1zm17 0h1v1h-1zm12 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm4 0h1v1h-1zm-5 1h1v1h-1zm6 0h1v1h-1zm-49 1h1v1h-1zm13 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm-40 1h1v1h-1zm-4 1h1v1h-1zm3 0h1v1h-1zm46 0h1v1h-1zm3 1h1v1h-1zm6 0h1v1h-1zm-65 1h1v1h-1zm-10 2h1v1h-1zm2 0h1v1h-1zm-2 4h1v1h-1zm2 0h1v1h-1zm8 2h1v1h-1zm59 1h1v1h-1zm6 0h1v1h-1zm-58 1h1v1h-1zm3 0h1v1h-1zm46 0h1v1h-1zm-45 1h1v1h-1zm-5 1h1v1h-1zm13 0h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm23 0h1v1h-1zm-2 1h1v1h-1zm6 0h1v1h-1zm-50 1h1v1h-1zm17 0h1v1h-1zm12 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm4 0h1v1h-1zm-23 1h1v1h-1zm14 0h1v1h-1zm-13 1h1v1h-1zm6 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-15 1h1v1h-1zm8 0h1v1h-1zm-12 1h2v1h-2zm7 0h1v1h-1zm3 1h1v1h-1zm1 1h1v1h-1zm-3 1h1v1h-1z'/%3E%3Cpath fill='url(%23b)' d='M0 0m54 5h1v1h-1zm-3 1h1v1h-1zm10 0h1v1h-1zm-17 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm2 0h2v1h-2zm8 0h1v1h-1zm-18 1h2v1h-2zm7 0h4v1h-4zm8 0h1v1h-1zm2 0h3v1h-3zm-17 1h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm-10 1h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-31 1h1v1h-1zm8 0h2v1h-2zm4 0h2v1h-2zm3 0h1v1h-1zm5 0h4v1h-4zm5 0h1v1h-1zm-43 1h1v1h-1zm7 0h1v1h-1zm10 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm8 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm-45 1h1v1h-1zm7 0h2v1h-2zm10 0h1v1h-1zm5 0h1v1h-1zm7 0h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm4 0h3v1h-3zm4 0h1v1h-1zm-55 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h3v1h-3zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm2 0h2v1h-2zm-55 1h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm6 0h1v1h-1zm-60 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm40 0h2v1h-2zm3 0h1v1h-1zm-69 1h1v1h-1zm2 0h3v1h-3zm17 0h1v1h-1zm45 0h2v1h-2zm3 0h3v1h-3zm-74 1h1v1h-1zm6 0h1v1h-1zm-5 1h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-4 4h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-5 1h1v1h-1zm6 0h1v1h-1zm1 1h1v1h-1zm2 0h3v1h-3zm17 0h1v1h-1zm45 0h2v1h-2zm3 0h3v1h-3zm-64 1h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm3 0h2v1h-2zm4 0h1v1h-1zm40 0h2v1h-2zm3 0h1v1h-1zm-62 1h3v1h-3zm6 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm6 0h1v1h-1zm-56 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h3v1h-3zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm2 0h2v1h-2zm-52 1h1v1h-1zm7 0h2v1h-2zm10 0h1v1h-1zm5 0h1v1h-1zm7 0h1v1h-1zm8 0h1v1h-1zm7 0h2v1h-2zm4 0h3v1h-3zm4 0h1v1h-1zm-52 1h1v1h-1zm7 0h1v1h-1zm10 0h2v1h-2zm5 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm8 0h2v1h-2zm3 0h1v1h-1zm5 0h1v1h-1zm-27 1h1v1h-1zm8 0h2v1h-2zm4 0h2v1h-2zm3 0h1v1h-1zm5 0h4v1h-4zm5 0h1v1h-1zm-19 1h1v1h-1zm3 0h2v1h-2zm6 0h2v1h-2zm3 0h1v1h-1zm3 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-25 1h2v1h-2zm4 0h1v1h-1zm3 0h1v1h-1zm3 0h3v1h-3zm-10 1h2v1h-2zm7 0h4v1h-4zm8 0h1v1h-1zm2 0h3v1h-3zm-9 1h1v1h-1zm2 0h2v1h-2zm8 0h1v1h-1zm-17 1h1v1h-1zm7 0h1v1h-1zm3 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm10 0h1v1h-1zm-7 1h1v1h-1z'/%3E%3Cpath fill='url(%23c)' d='M0 0m54 9h1v1h-1zm-3 1h1v1h-1zm10 0h1v1h-1zm-17 1h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm7 0h1v1h-1zm-18 1h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-18 1h1v1h-1zm3 0h2v1h-2zm4 0h4v1h-4zm5 0h1v1h-1zm3 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-31 1h1v1h-1zm6 0h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm3 0h4v1h-4zm5 0h1v1h-1zm-43 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm4 0h1v1h-1zm-49 1h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm4 0h3v1h-3zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-55 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h4v1h-4zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm-54 1h4v1h-4zm5 0h5v1h-5zm10 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm-70 1h3v1h-3zm4 0h3v1h-3zm18 0h1v1h-1zm42 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm-78 1h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm-14 1h1v1h-1zm0 2h1v1h-1zm1 1h2v1h-2zm7 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm-5 1h3v1h-3zm4 0h3v1h-3zm18 0h1v1h-1zm42 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm-64 1h4v1h-4zm5 0h5v1h-5zm10 0h3v1h-3zm4 0h2v1h-2zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm24 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm3 0h1v1h-1zm4 0h1v1h-1zm-63 1h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm5 0h4v1h-4zm25 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm-50 1h2v1h-2zm7 0h2v1h-2zm3 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm5 0h1v1h-1zm2 0h2v1h-2zm4 0h1v1h-1zm4 0h3v1h-3zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-52 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm5 0h2v1h-2zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h3v1h-3zm4 0h1v1h-1zm5 0h1v1h-1zm4 0h1v1h-1zm-31 1h1v1h-1zm6 0h5v1h-5zm6 0h2v1h-2zm3 0h1v1h-1zm2 0h2v1h-2zm3 0h4v1h-4zm5 0h1v1h-1zm-19 1h1v1h-1zm3 0h2v1h-2zm4 0h4v1h-4zm5 0h1v1h-1zm3 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-25 1h2v1h-2zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm8 0h1v1h-1zm-17 1h1v1h-1zm6 0h2v1h-2zm4 0h1v1h-1zm7 0h1v1h-1zm-10 1h1v1h-1zm10 0h1v1h-1zm-7 1h1v1h-1z'/%3E%3Cpath fill='url(%23d)' d='M0 0m44 13h1v1h-1zm10 0h1v1h-1zm-3 1h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm-18 1h2v1h-2zm3 0h1v1h-1zm4 0h5v1h-5zm8 0h1v1h-1zm2 0h3v1h-3zm-17 1h3v1h-3zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h3v1h-3zm6 0h3v1h-3zm-40 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm6 0h2v1h-2zm3 0h5v1h-5zm6 0h3v1h-3zm4 0h8v1h-8zm9 0h1v1h-1zm4 0h1v1h-1zm-49 1h1v1h-1zm6 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm3 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-59 1h1v1h-1zm4 0h4v1h-4zm5 0h5v1h-5zm6 0h4v1h-4zm5 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm8 0h1v1h-1zm4 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm7 0h1v1h-1zm2 0h1v1h-1zm-69 1h1v1h-1zm2 0h3v1h-3zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h8v1h-8zm-71 1h1v1h-1zm2 0h5v1h-5zm-2 2h1v1h-1zm2 0h5v1h-5zm6 1h1v1h-1zm2 0h3v1h-3zm4 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h8v1h-8zm-60 1h1v1h-1zm4 0h4v1h-4zm5 0h5v1h-5zm6 0h4v1h-4zm5 0h2v1h-2zm3 0h1v1h-1zm2 0h5v1h-5zm8 0h1v1h-1zm4 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm2 0h3v1h-3zm4 0h4v1h-4zm7 0h1v1h-1zm2 0h1v1h-1zm-59 1h1v1h-1zm6 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h1v1h-1zm2 0h1v1h-1zm3 0h3v1h-3zm4 0h3v1h-3zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h4v1h-4zm5 0h3v1h-3zm4 0h1v1h-1zm-52 1h2v1h-2zm7 0h1v1h-1zm8 0h1v1h-1zm2 0h2v1h-2zm6 0h2v1h-2zm3 0h5v1h-5zm6 0h3v1h-3zm4 0h8v1h-8zm9 0h1v1h-1zm4 0h1v1h-1zm-25 1h3v1h-3zm4 0h1v1h-1zm3 0h2v1h-2zm3 0h3v1h-3zm6 0h3v1h-3zm-16 1h2v1h-2zm3 0h1v1h-1zm4 0h5v1h-5zm8 0h1v1h-1zm2 0h3v1h-3zm-9 1h1v1h-1zm2 0h1v1h-1zm8 0h1v1h-1zm-17 1h1v1h-1zm10 0h1v1h-1z'/%3E%3Cpath fill='url(%23e)' d='M0 0m44 17h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1zm-11 1h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-41 1h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm6 0h3v1h-3zm4 0h3v1h-3zm4 0h7v1h-7zm8 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm-51 1h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h7v1h-7zm8 0h7v1h-7zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-69 1h1v1h-1zm6 0h72v1h-72zm-8 1h80v1h-80zm2 1h1v1h-1zm6 0h72v1h-72zm9 1h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h5v1h-5zm6 0h7v1h-7zm8 0h7v1h-7zm8 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm-51 1h1v1h-1zm6 0h1v1h-1zm8 0h1v1h-1zm2 0h1v1h-1zm6 0h3v1h-3zm4 0h3v1h-3zm4 0h7v1h-7zm8 0h1v1h-1zm2 0h3v1h-3zm4 0h1v1h-1zm4 0h1v1h-1zm-25 1h1v1h-1zm4 0h1v1h-1zm4 0h1v1h-1zm2 0h1v1h-1zm2 0h1v1h-1zm6 0h1v1h-1zm-17 1h1v1h-1zm6 0h1v1h-1zm4 0h1v1h-1z'/%3E%3C/svg%3E");
-  --slide-cells-side: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 1'%3E%3Cpath d='M.428 .428h.144v.144h-.144zM1.403 .403h.194v.194h-.194zM2.375 .375h.25v.25h-.25zM3.346 .346h.309v.309h-.309zM4.315 .315h.37v.37h-.37zM5.283 .283h.434v.434h-.434zM6.25 .25h.499v.499h-.499zM7.217 .217h.566v.566h-.566zM8.183 .183h.634v.634h-.634zM9.148 .148h.703v.703h-.703zM10.113 .113h.774v.774h-.774zM11.078 .078h.845v.845h-.845zM12.041 .041h.917v.917h-.917zM13.005 .005h.99v.99h-.99z'/%3E%3C/svg%3E");
-  --slide-cells-rise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 12'%3E%3Cpath d='M.426 .426h.149v.149h-.149zM.396 1.396h.209v.209h-.209zM.362 2.362h.275v.275h-.275zM.327 3.327h.345v.345h-.345zM.291 4.291h.419v.419h-.419zM.253 5.253h.495v.495h-.495zM.214 6.214h.573v.573h-.573zM.174 7.174h.652v.652h-.652zM.133 8.133h.734v.734h-.734zM.092 9.092h.816v.816h-.816zM.05 10.05h.9v.9h-.9zM.007 11.007h.986v.986h-.986z'/%3E%3C/svg%3E");
+  }
 }

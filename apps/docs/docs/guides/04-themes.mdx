@@ -14,7 +14,7 @@ A theme is a directory:
 | `theme.css` | Every token and every selector, scoped to the theme class. |
 | `index.ts` | One `SlideTheme` object. |
 | `THEME.md` | What the theme is for, its fonts and backgrounds, and what each token controls. |
-| `fonts/` | The faces `theme.css` loads, with their licences. An ejected theme gets a copy of the ones it uses. |
+| `fonts/` | One stylesheet per typeface, its files, and its licence. `theme.css` imports the ones it uses, and an ejected theme gets a copy of those. |
 
 ## The built-ins
 
@@ -161,7 +161,7 @@ Each built-in's card takes `--background`, `--foreground`, `--muted-foreground`,
 
 ## The token contract
 
-`@thebuilder/deckard-core/styles.css` declares every `--slide-*` token with a neutral default, in the `base` layer. A theme redefines them on the canvas and wins, because it ships unlayered CSS. The runtime depends on the tokens, never on a preset, so a deck with no theme still renders in neutral sizes with no decoration.
+`@thebuilder/deckard-core/styles.css` declares every `--slide-*` token with a neutral default, in the `base` layer. A theme redefines them on the canvas from the `components` layer, which wins over `base`. The runtime depends on the tokens, never on a preset, so a deck with no theme still renders in neutral sizes with no decoration.
 
 The [token reference](/reference/tokens) lists all of them. A theme sets:
 
@@ -176,15 +176,33 @@ The [token reference](/reference/tokens) lists all of them. A theme sets:
 
 Themes style blocks through data attributes, such as `data-slide-title`, `data-slide-list-marker`, and `data-stat-meter`. The [structural attributes](/reference/tokens#structural-attributes) table lists them. They can add decorative `::before` and `::after` content too: ledger hangs a rule where a list marker goes.
 
-A theme's stylesheet is unlayered, so its rules win over the utility classes on a block. Layout can change from `theme.css` as well as color:
+The blocks carry no classes. Three cascade layers decide what a part looks like, and each one wins over the layer above it:
+
+| Layer | What is in it |
+| --- | --- |
+| `base` | The plain look of every part, in `@thebuilder/deckard-core` |
+| `components` | The theme |
+| `utilities` | A class a slide sets, such as `className="items-center"` |
+
+Put a theme's rules in `@layer components`, nested under its class. Layout can change there as well as color:
 
 ```css deck/theme/theme.css
-/* The title in a column beside the body, on every OpenContentSlide. */
-.acme-theme [data-slide-content] {
-  display: grid;
-  grid-template-columns: 26rem minmax(0, 1fr);
+@layer theme, base, components, utilities;
+
+@layer components {
+  .acme-theme {
+    --slide-radius: 0;
+
+    /* The title in a column beside the body, on every OpenContentSlide. */
+    [data-slide-content] {
+      display: grid;
+      grid-template-columns: 26rem minmax(0, 1fr);
+    }
+  }
 }
 ```
+
+The first line states the order, so it holds whichever stylesheet loads first. CSS outside a layer wins over all three, including a class on a slide, so a theme keeps its rules in the layer.
 
 Put status tables and boot logs in a block, not in theme CSS.
 
@@ -258,8 +276,8 @@ Then:
     deckard validate
     ```
 
-    It reports text that is hard to read, a misspelled token or part, a rule
-    outside the theme class, and a missing font. The [CLI
+    It reports text that is hard to read, a misspelled token or part, a value a
+    browser drops, a rule outside the theme class, and a missing font. The [CLI
     reference](/reference/cli#deckard-validate) lists every check.
 
   </Step>

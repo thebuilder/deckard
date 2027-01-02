@@ -1,6 +1,7 @@
 import { SlideMediaVideo } from "@thebuilder/deckard-core/components"
 import type { ImageProps } from "next/image"
 import Image from "next/image"
+import type { CSSProperties } from "react"
 import { HiddenSlideTitle } from "@/app/slides/blocks/typography"
 
 export interface ImageShowcaseConfig {
@@ -106,13 +107,6 @@ function eagerLoading(priority: boolean | undefined) {
   return priority ? undefined : ("eager" as const)
 }
 
-const overlayClassNames: Record<FullscreenMediaOverlay, string> = {
-  medium: "bg-[image:var(--slide-media-overlay-medium)]",
-  none: "",
-  strong: "bg-[image:var(--slide-media-overlay-strong)]",
-  subtle: "bg-[image:var(--slide-media-overlay-subtle)]",
-}
-
 export function FullscreenMediaSlide({
   media,
   variant = "background",
@@ -130,21 +124,13 @@ export function FullscreenMediaSlide({
       : undefined
   const resolvedPlaceholder = resolvePlaceholder(media, resolvedBlurDataURL)
 
-  const containerClassName =
-    variant === "background"
-      ? "relative h-full w-full overflow-hidden"
-      : "relative h-full w-full overflow-hidden rounded-[var(--slide-radius-lg)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface-muted)]"
-  const overlayClassName = overlayClassNames[overlay]
-
   return (
-    <section className={containerClassName}>
+    <section data-slide-media-full={variant}>
       {media.kind === "image" ? (
         <Image
           alt={media.alt ?? ""}
           blurDataURL={resolvedBlurDataURL}
-          className={
-            media.fit === "contain" ? "object-contain" : "object-cover"
-          }
+          data-slide-media-fit={media.fit}
           fill
           loading={eagerLoading(media.priority)}
           placeholder={resolvedPlaceholder}
@@ -156,12 +142,8 @@ export function FullscreenMediaSlide({
       ) : (
         <SlideMediaVideo
           autoplay={media.autoplay}
-          className={
-            media.fit === "contain"
-              ? "h-full w-full object-contain"
-              : "h-full w-full object-cover"
-          }
           controls={media.controls}
+          data-slide-media-fit={media.fit}
           loop={media.loop}
           muted={media.muted}
           playsInline
@@ -171,11 +153,8 @@ export function FullscreenMediaSlide({
       )}
 
       {children ? (
-        <div
-          className={`pointer-events-none absolute inset-x-0 bottom-0 z-10 px-[var(--slide-padding-inline)] pt-[var(--slide-padding-block)] pb-[calc(var(--slide-padding-block)+var(--slide-chrome-bottom,0px))] ${overlayClassName}`}
-          data-slide-media-overlay=""
-        >
-          <div className="pointer-events-auto">{children}</div>
+        <div data-slide-media-overlay={overlay}>
+          <div>{children}</div>
         </div>
       ) : null}
     </section>
@@ -191,23 +170,12 @@ function MediaFigure({ panel }: { panel: MediaPanel }) {
       : panel.placeholder
 
   return (
-    <figure
-      className="flex min-h-0 flex-col justify-center gap-5"
-      data-slide-media-item=""
-    >
-      {/* The frame keeps its own shape and shrinks into the cell rather than
-          filling it. A row of three filling a 1080 canvas would hand each
-          picture a portrait box, which is not a shape a screenshot fits. */}
-      <div
-        className="relative aspect-[16/10] max-h-full w-full overflow-hidden rounded-[var(--slide-radius)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface-muted)]"
-        data-slide-media-frame=""
-      >
+    <figure data-slide-media-item="">
+      <div data-slide-media-frame="">
         <Image
           alt={panel.alt ?? ""}
           blurDataURL={resolvedBlurDataURL}
-          className={
-            panel.fit === "contain" ? "object-contain" : "object-cover"
-          }
+          data-slide-media-fit={panel.fit}
           fill
           loading={eagerLoading(panel.priority)}
           placeholder={resolvedPlaceholder}
@@ -218,21 +186,9 @@ function MediaFigure({ panel }: { panel: MediaPanel }) {
         />
       </div>
       {panel.caption ? (
-        <figcaption
-          className="text-muted-foreground leading-[1.4] text-pretty text-[length:var(--slide-support-size)]"
-          data-slide-media-caption=""
-        >
-          {panel.caption}
-        </figcaption>
+        <figcaption data-slide-media-caption="">{panel.caption}</figcaption>
       ) : null}
-      {panel.credit ? (
-        <p
-          className="text-muted-foreground text-[length:var(--slide-label-size)]"
-          data-slide-media-credit=""
-        >
-          {panel.credit}
-        </p>
-      ) : null}
+      {panel.credit ? <p data-slide-media-credit="">{panel.credit}</p> : null}
     </figure>
   )
 }
@@ -246,9 +202,9 @@ export function MediaPair({
 }) {
   return (
     <section
-      className="grid h-full grid-cols-2 gap-[var(--slide-content-gap)] pt-[calc(var(--slide-item-gap)+var(--slide-chrome-top,0px))] pb-[calc(var(--slide-item-gap)+var(--slide-chrome-bottom,0px))]"
-      data-slide-media=""
+      data-slide-media="grid"
       data-slide-surface=""
+      style={{ "--slide-columns": 2 } as CSSProperties}
     >
       <HiddenSlideTitle />
       {items.map((panel, index) => (
@@ -272,10 +228,9 @@ export function MediaGallery({
 }) {
   return (
     <section
-      className="grid h-full auto-rows-fr gap-[var(--slide-content-gap)] pt-[calc(var(--slide-item-gap)+var(--slide-chrome-top,0px))] pb-[calc(var(--slide-item-gap)+var(--slide-chrome-bottom,0px))]"
-      data-slide-media=""
+      data-slide-media="grid"
       data-slide-surface=""
-      style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}
+      style={{ "--slide-columns": columns } as CSSProperties}
     >
       <HiddenSlideTitle />
       {items.map((panel, index) => (
@@ -301,7 +256,7 @@ export function ImageShowcaseSlide({
   const {
     src,
     alt,
-    fit = "cover",
+    fit,
     placeholder,
     blurDataURL,
     sizes,
@@ -315,21 +270,15 @@ export function ImageShowcaseSlide({
     placeholder === "blur" && !resolvedBlurDataURL ? undefined : placeholder
 
   return (
-    <section
-      className="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] items-center gap-24 py-[var(--slide-item-gap)]"
-      data-slide-media=""
-    >
-      <div className="flex min-w-0 flex-col gap-6">{children}</div>
+    <section data-slide-media="showcase">
+      <div data-slide-media-copy="">{children}</div>
 
-      <figure className="flex min-h-0 flex-col gap-6 self-stretch py-[var(--slide-content-gap)]">
-        <div
-          className="relative min-h-0 flex-1 overflow-hidden rounded-[var(--slide-radius-lg)] border border-[var(--slide-surface-border)] bg-[var(--slide-surface-muted)]"
-          data-slide-media-frame=""
-        >
+      <figure data-slide-media-figure="">
+        <div data-slide-media-frame="">
           <Image
             alt={alt ?? ""}
             blurDataURL={resolvedBlurDataURL}
-            className={fit === "contain" ? "object-contain" : "object-cover"}
+            data-slide-media-fit={fit}
             fill
             loading={eagerLoading(priority)}
             placeholder={resolvedPlaceholder}
@@ -342,21 +291,9 @@ export function ImageShowcaseSlide({
           />
         </div>
         {caption ? (
-          <figcaption
-            className="text-muted-foreground leading-[1.5] text-pretty text-[length:var(--slide-support-size)]"
-            data-slide-media-caption=""
-          >
-            {caption}
-          </figcaption>
+          <figcaption data-slide-media-caption="">{caption}</figcaption>
         ) : null}
-        {credit ? (
-          <p
-            className="text-muted-foreground text-[length:var(--slide-label-size)]"
-            data-slide-media-credit=""
-          >
-            {credit}
-          </p>
-        ) : null}
+        {credit ? <p data-slide-media-credit="">{credit}</p> : null}
       </figure>
     </section>
   )

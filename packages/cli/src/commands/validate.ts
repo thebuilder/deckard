@@ -9,6 +9,7 @@ import type {
   ThemeContext,
 } from "../deck/deck-checks.ts"
 import {
+  checkDeckStyles,
   checkRegistry,
   checkSlides,
   checkTheme,
@@ -18,6 +19,7 @@ import { loadDeck } from "../deck/deck-module.ts"
 import type { ThemeStylesheet } from "../deck/theme-source.ts"
 import {
   readDeckSources,
+  readIfPresent,
   readThemeContract,
   readThemeStylesheet,
 } from "../deck/theme-source.ts"
@@ -62,9 +64,12 @@ function themeContext({
     ? undefined
     : {
         contract,
-        deckSource: readDeckSources(),
+        deckSources: readDeckSources(),
         hasFile: directory
           ? (file) => fs.existsSync(path.join(directory, file))
+          : undefined,
+        readImport: directory
+          ? (file) => readIfPresent(path.join(directory, file))
           : undefined,
       }
 }
@@ -73,6 +78,7 @@ async function deckSections(): Promise<Section[]> {
   try {
     const deck = await loadDeck()
     const stylesheet = readThemeStylesheet(deck.theme.id)
+    const context = themeContext(stylesheet)
 
     return [
       checkSlides(
@@ -80,7 +86,8 @@ async function deckSections(): Promise<Section[]> {
         hasSlideModule,
         themeBackgrounds(deck.theme, stylesheet)
       ),
-      checkTheme(deck.theme, stylesheet, themeContext(stylesheet)),
+      checkTheme(deck.theme, stylesheet, context),
+      ...(context ? [checkDeckStyles(context, stylesheet)] : []),
     ]
   } catch (error) {
     return [

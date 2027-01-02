@@ -9,7 +9,7 @@ import { useSlideTitle } from "@thebuilder/deckard-core/components"
 export function HiddenSlideTitle() {
   const title = useSlideTitle()
 
-  return title ? <h1 className="sr-only">{title}</h1> : null
+  return title ? <h1 data-slide-hidden-title="">{title}</h1> : null
 }
 
 /* The measures are canvas pixels, so a title breaks on the same line whatever
@@ -22,23 +22,9 @@ export function SlideHeading({
   description?: React.ReactNode
 }) {
   return (
-    <div className="space-y-5">
-      {title ? (
-        <h1
-          className="max-w-[1500px] leading-[1.06] font-semibold tracking-tight text-balance text-[length:var(--slide-heading-size)]"
-          data-slide-title=""
-        >
-          {title}
-        </h1>
-      ) : null}
-      {description ? (
-        <p
-          className="text-muted-foreground max-w-[1100px] leading-[1.35] text-pretty text-[length:var(--slide-lead-size)]"
-          data-slide-lead=""
-        >
-          {description}
-        </p>
-      ) : null}
+    <div data-slide-heading="">
+      {title ? <h1 data-slide-title="">{title}</h1> : null}
+      {description ? <p data-slide-lead="">{description}</p> : null}
     </div>
   )
 }

@@ -114,11 +114,17 @@ included. The full list is the block part contract at the bottom of
 `@thebuilder/deckard-core/styles.css`. A new block adds its parts to that list.
 
 A slide with a role background also carries `data-slide-role` on the canvas, so a
-theme can treat the opener or the last slide differently. Theme CSS is unlayered
-and wins over a block's utility classes, so it can change layout too.
+theme can treat the opener or the last slide differently.
 
-`pnpm deck:validate` fails on a part or a token nothing knows, a rule outside the
-theme's class, a missing font, and text under 4.5:1.
+A block carries these attributes and no classes. Its plain look is in
+`packages/core/blocks.css`, in `@layer base`, and a theme restyles it from
+`@layer components`. A class a slide sets wins over both, so `className` is for
+one slide's exception. A new block's default styles go in `blocks.css`, or in the
+deck's own stylesheet under `@layer base` when the block stays in the deck.
+
+`pnpm deck:validate` fails on a part or a token nothing knows, a property or a
+value a browser drops, a rule outside the theme's class, a missing font, and text
+under 4.5:1. It reads the theme and the deck's own slides and stylesheets.
 
 Put real content, such as a status table or a boot log, in a block rather than in
 theme CSS.

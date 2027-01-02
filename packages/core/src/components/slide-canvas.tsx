@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from "react"
 import { accentTokens } from "../deck/customize-theme"
 import { forcedColorMode, resolveBackground } from "../deck/theme"
 import type { DeckCanvasConfig, SlideTheme } from "../deck/types"
-import { cn } from "../lib/utils"
 import type {
   SlideBackgroundMode,
   SlideLayoutMode,
@@ -17,7 +16,6 @@ interface SlideCanvasProps {
   children: ReactNode
   chromeInset?: { bottom: string; top: string }
   footer?: ReactNode
-  frameClassName?: string
   header?: ReactNode
   layout?: SlideLayoutMode
   motion?: SlideMotionMode
@@ -32,7 +30,6 @@ export function SlideCanvas({
   children,
   chromeInset = noChromeInset,
   footer,
-  frameClassName,
   header,
   layout = "default",
   motion = "auto",
@@ -51,10 +48,7 @@ export function SlideCanvas({
 
   return (
     <div
-      className={cn(
-        "bg-background text-foreground relative overflow-hidden",
-        theme.className
-      )}
+      className={theme.className}
       data-canvas-height={canvas.height}
       data-canvas-width={canvas.width}
       data-slide-accent={theme.accent ? "custom" : undefined}
@@ -73,15 +67,7 @@ export function SlideCanvas({
         variant={resolved.variant}
       />
       {header}
-      <main
-        className={cn(
-          "absolute inset-0 z-10 flex items-stretch",
-          frameClassName
-        )}
-        data-slide-frame=""
-      >
-        {children}
-      </main>
+      <main data-slide-frame="">{children}</main>
       {footer}
       {process.env.NODE_ENV === "production" ? null : <SlideOverflowGuard />}
     </div>

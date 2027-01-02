@@ -6,7 +6,7 @@ sidebar:
   icon: swatch-book
 ---
 
-`@thebuilder/deckard-core/styles.css` declares every `--slide-*` token with a neutral default, inside `@layer base`. A theme overrides them on the canvas with unlayered CSS. A deck with no theme renders with the defaults.
+`@thebuilder/deckard-core/styles.css` declares every `--slide-*` token with a neutral default, inside `@layer base`. A theme overrides them on the canvas from `@layer components`. A deck with no theme renders with the defaults.
 
 ```css app/globals.css
 @import "tailwindcss";
@@ -113,7 +113,7 @@ className="pb-[calc(3rem+var(--slide-chrome-bottom,0px))]"
 
 ## Structural attributes
 
-The runtime and the blocks render these, and the theme styles them.
+The runtime and the blocks render these. `styles.css` gives each part a plain look and the theme restyles it.
 
 | Attribute | On |
 | --- | --- |
@@ -134,31 +134,38 @@ The runtime and the blocks render these, and the theme styles them.
 | `data-slide-panel` | The `ContentSlideCard` panel |
 | `data-slide-intro` | The heading block above a body |
 | `data-slide-title`, `data-slide-lead` | A slide's own headline and the sentence under it |
-| `data-slide-caption` | The line under a `FocusSlide` body |
-| `data-slide-content`, `data-slide-content-body` | The layout with an intro above a body, and the body |
-| `data-slide-hero`, `data-slide-hero-copy`, `data-slide-hero-meta` | The opener, its headline and lead, and its credit row |
-| `data-slide-rail`, `-term`, `-detail` | The side column on `HeroSplitSlide` and `ProseSlide` |
-| `data-slide-breaker` | The section divider |
+| `data-slide-heading` | A `SlideHeading`, which a slide places itself |
+| `data-slide-hidden-title` | A title that is read out and not shown |
+| `data-slide-focus`, `-body`, `data-slide-caption` | The `FocusSlide` layout, its block, and the line under it |
+| `data-slide-content`, `data-slide-content-body` | The layout with an intro above a body, valued `panel` around a `ContentSlideCard`, and the body |
+| `data-slide-hero`, `data-slide-hero-copy`, `data-slide-hero-meta` | The opener, valued `split` or `centered` for those two layouts, its headline and lead, and its credit row |
+| `data-slide-rail`, `-row`, `-term`, `-detail` | The side column on `HeroSplitSlide` and `ProseSlide` |
+| `data-slide-breaker` | The section divider, valued `centered` when it is |
 | `data-slide-statement`, `-text`, `-source` | The one-sentence layout, its sentence, its attribution |
 | `data-slide-split`, `-main`, `-aside` | A `CodeSplitSlide` and its two sides |
 | `data-slide-note`, `-text` | One note in that rail |
-| `data-slide-prose`, `-body`, `-paragraph` | The running copy layout and its copy |
+| `data-slide-prose`, `-columns`, `-body`, `-paragraph` | The running copy layout and its copy |
 | `data-slide-quote`, `-text`, `-attribution`, `-portrait`, `-name`, `-source` | A pull quote, down to the portrait |
-| `data-slide-list`, `-item`, `-marker`, `-text` | A `BulletList` and its three parts |
+| `data-slide-list`, `-item`, `-marker`, `-text` | A `BulletList`, valued `ordered` or `unordered`, and its three parts |
 | `data-slide-step` | A `SlideStep`, valued `hidden` or `visible` |
 | `data-slide-step-effect` | The same element, valued with its effect |
 | `data-slide-reveal`, `-item`, `-item-accent`, `-title`, `-description` | A stepped `RevealList` and its parts |
 | `data-slide-contents`, `-item`, `-title`, `-folio` | A `ContentsList` row by row |
 | `data-slide-columns`, `data-slide-column`, `-title`, `-text` | A `ColumnGrid` and one column of it |
-| `data-slide-grid`, `data-slide-card`, `-accent`, `-title`, `-body` | A `FeatureGrid` or `CardGrid` and its cards |
-| `data-slide-media`, `-item`, `-frame`, `-overlay`, `-caption`, `-credit` | A media layout and its parts |
-| `data-slide-table`, `-head`, `-heading`, `-row`, `-highlight`, `-cell` | A `DataTable` |
+| `data-slide-grid`, `data-slide-card`, `-accent`, `-title`, `-body` | A `FeatureGrid` or `CardGrid`, valued `row` or `rows`, and its cards |
+| `data-slide-grid-columns` | How many columns that grid has |
+| `data-slide-media`, `-copy`, `-figure`, `-item`, `-frame`, `-caption`, `-credit` | A media layout, valued `grid` or `showcase`, and its parts |
+| `data-slide-media-full` | A media layout that fills the slide, valued `framed` or `background` |
+| `data-slide-media-fit` | `contain` or `cover`, on an image whose slide sets `fit` |
+| `data-slide-media-overlay` | The scrim under copy on media, valued with its strength |
+| `data-slide-table`, `-head`, `-heading`, `-row`, `-highlight`, `-cell`, `-numeric` | A `DataTable`; `-numeric` is on the headings and cells of a column of numbers |
 | `data-slide-timeline`, `-item`, `-marker`, `-done`, `-date`, `-label`, `-detail` | A `Timeline` and one milestone |
 | `data-slide-log`, `-row`, `-tone`, `-time`, `-message`, `-status` | A `LogList`; `-tone` is valued `ok`, `note`, or `alert` |
+| `data-slide-code`, `-surface`, `-text` | A `CodeBlock`, the box it is in, and the code |
 | `data-stat-grid`, `-item`, `-value`, `-unit`, `-meter`, `-caption` | A `StatGrid`, down to the proportion bar |
 
 A theme can add decorative `::before` and `::after` content to a part: ledger hangs a rule where a list marker goes. Put real content, such as a status table, in a block.
 
-When you edit a block, change its markup and class names as you like and keep the attributes.
+When you edit a block, change its markup as you like and keep the attributes.
 
 Code blocks are scoped too: `[data-slide-canvas] .shiki` has its shiki-painted background forced transparent, so a deck never restyles code the surrounding app renders.

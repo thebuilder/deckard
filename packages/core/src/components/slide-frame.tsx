@@ -1,6 +1,5 @@
 import type { ReactNode } from "react"
 import type { DeckPresentation, SlideSummary } from "../deck/types"
-import { cn } from "../lib/utils"
 import type {
   SlideBackgroundMode,
   SlideFooterMode,
@@ -36,40 +35,7 @@ function resolveChrome({
   }
 }
 
-// Canvas coordinates, not browser viewport coordinates. Every value below is a slice of the 1080px-tall canvas.
-// How much the chrome takes is the theme's call, through --slide-header-space and --slide-footer-space.
-// The frame is the whole canvas inside the margins: no measure cap and no centring, so a slide starts at
-// the left margin and runs to the right one. Content that wants to be centred centres itself in its block.
-const canvasFrames = {
-  default: {
-    base: "w-full px-[var(--slide-padding-inline)] text-left",
-    footer: {
-      off: "pb-[var(--slide-padding-block)]",
-      on: "pb-[var(--slide-footer-space)]",
-    },
-    header: {
-      off: "pt-[var(--slide-padding-block)]",
-      on: "pt-[var(--slide-header-space)]",
-    },
-  },
-  fullscreen: {
-    base: "p-0",
-    footer: { off: "", on: "" },
-    header: { off: "", on: "" },
-  },
-}
-
 const noChromeSpace = "0px"
-
-function frameClassName({ isFullscreen, showFooter, showHeader }: ChromeState) {
-  const frame = canvasFrames[isFullscreen ? "fullscreen" : "default"]
-
-  return cn(
-    frame.base,
-    frame.header[showHeader ? "on" : "off"],
-    frame.footer[showFooter ? "on" : "off"]
-  )
-}
 
 // The fullscreen frame reserves nothing, so slide content that has to clear the chrome reads these instead.
 function chromeInset({ isFullscreen, showFooter, showHeader }: ChromeState) {
@@ -124,7 +90,6 @@ export function SlideFrame({
           />
         ) : null
       }
-      frameClassName={frameClassName(chrome)}
       header={
         chrome.showHeader ? (
           <SlideCanvasHeader

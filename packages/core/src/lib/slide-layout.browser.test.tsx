@@ -183,7 +183,9 @@ describe("measureSlideLayout, clipping", () => {
   it("names a box that hides its own overflow, and by how much", () => {
     renderSlide(
       <div data-slide-card="" style={{ height: 200, overflow: "hidden" }}>
-        <div style={{ ...flat, height: 260 }}>Too tall for the card</div>
+        <div style={{ ...flat, flexShrink: 0, height: 260 }}>
+          Too tall for the card
+        </div>
       </div>
     )
 

@@ -33,9 +33,8 @@ interface FontFamily {
 // than it earns. Roboto Serif is the one exception: its latin file is a single
 // instance, the narrowest width at the largest optical size.
 //
-// One directory for seven families, because two themes share JetBrains Mono and
-// two share IBM Plex Mono, and a deck should download one copy either way. Only
-// the faces a theme's stylesheet names are ever fetched by a browser.
+// One directory for every family, because themes share them. <slug>.css beside
+// the files holds the @font-face rules, and a theme imports the ones it sets.
 //
 // Re-run this after bumping a version, then commit the woff2 files. Nothing
 // calls a font host at render time.

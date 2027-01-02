@@ -1,7 +1,7 @@
 import type { Deck, ResolvedSlide, SlideTheme } from "@thebuilder/deckard-core"
 
 import type { ThemeAuditInput } from "./theme-audit.ts"
-import { auditTheme } from "./theme-audit.ts"
+import { auditSources, auditTheme } from "./theme-audit.ts"
 import { inspectThemeCss } from "./theme-css.ts"
 import type { ThemeStylesheet } from "./theme-source.ts"
 
@@ -107,9 +107,14 @@ function checkBackground(
 function checkColorModes(
   theme: SlideTheme,
   report: ReturnType<typeof inspectThemeCss>,
-  themeCssPath: string
+  themeCssPath: string,
+  contract = ""
 ) {
   const problems: string[] = []
+  // A token the runtime gives a default has a light value already.
+  const darkOnly = report.darkOnlyTokens.filter(
+    (token) => !contract.includes(`${token}:`)
+  )
   const supportsDark = theme.colorModes.includes("dark")
 
   if (supportsDark && !report.hasDarkBlock) {
@@ -124,9 +129,9 @@ function checkColorModes(
     )
   }
 
-  if (report.darkOnlyTokens.length > 0) {
+  if (darkOnly.length > 0) {
     problems.push(
-      `${themeCssPath} defines ${report.darkOnlyTokens.join(", ")} only in the dark block. Light mode renders without ${report.darkOnlyTokens.length === 1 ? "it" : "them"}.`
+      `${themeCssPath} defines ${darkOnly.join(", ")} only in the dark block. Light mode renders without ${darkOnly.length === 1 ? "it" : "them"}.`
     )
   }
 
@@ -148,7 +153,7 @@ export function themeBackgrounds(
 /** What the stylesheet is held against. Without it only its modes are checked. */
 export type ThemeContext = Pick<
   ThemeAuditInput,
-  "contract" | "deckSource" | "hasFile"
+  "contract" | "deckSources" | "hasFile" | "readImport"
 >
 
 export function checkTheme(
@@ -199,10 +204,30 @@ export function checkTheme(
   return {
     name: "theme",
     problems: [
-      ...checkColorModes(theme, report, themeCssPath),
+      ...checkColorModes(theme, report, themeCssPath, context?.contract),
       ...audit.problems,
     ],
     summary: [...summary, ...audit.notes],
+  }
+}
+
+/** The tokens and parts the deck's own slides, blocks, and styles name. */
+export function checkDeckStyles(
+  context: ThemeContext,
+  { css }: ThemeStylesheet
+): Section {
+  const { notes, problems, tokens } = auditSources({
+    ...context,
+    css: css ?? "",
+  })
+
+  return {
+    name: "styles",
+    problems,
+    summary: [
+      `${context.deckSources?.length ?? 0} files in the deck read ${tokens} tokens`,
+      ...notes,
+    ],
   }
 }
 

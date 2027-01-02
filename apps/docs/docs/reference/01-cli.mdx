@@ -96,12 +96,14 @@ Loads `deck/deck.ts`, without building the app, and reports on:
   - a pair of colors that is hard to read, such as `--muted-foreground` on `--card`, in each mode and on the `"accent"` background
   - a `data-slide-*` or `data-stat-*` part that neither the runtime nor a block in the deck renders
   - a `var()` that nothing defines, and a `--slide-*` token that looks like a misspelling
+  - a property CSS does not have, or a value the property does not take
   - a rule outside the theme's class
   - a `[data-slide-background]` rule for a role the theme does not animate, which never matches
   - a font or an image that is not at the path in `url()`
+- **styles**: the same questions asked of the deck's own `.css`, `.ts`, and `.tsx` files. It reports a `--slide-*` token nothing defines, a near miss for one that exists, and a declaration a browser drops, with the file and the line. A Tailwind class that reads a token, such as `text-(length:--slide-title-size)`, counts.
 - **registry**, only with `--registry`: every `items[].files[].path` exists, resolved against that file's own directory.
 
-Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read. A line that starts with `note:` does not fail the run: a share card color that no longer matches the stylesheet, or a token nothing reads.
+Exits 1 on any problem. Otherwise it prints the slide counts, the canvas, and the stylesheet it read. A line that starts with `note:` does not fail the run: a share card color that no longer matches the stylesheet, a token nothing reads, or a part name in the deck that is a near miss for one a theme styles.
 
 The contrast check needs 4.5:1 for text and 3:1 for the accent where it colors a list number. It reads `oklch()`, `oklab()`, `rgb()`, hex, and `color-mix()` in `oklab`, and skips a pair written any other way.
 

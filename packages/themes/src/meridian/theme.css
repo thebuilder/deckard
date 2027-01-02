@@ -1,346 +1,215 @@
 /* Meridian theme. Every rule is scoped to .meridian-theme, the class on the slide canvas. */
 
-/* Self-hosted fonts, SIL Open Font License 1.1. ../fonts holds the files and one
- * <family>.OFL.txt per family. The urls are relative to this stylesheet, so they
- * resolve from node_modules and from deck/theme after an eject. */
+@layer theme, base, components, utilities;
 
-@font-face {
-  font-family: "Schibsted Grotesk";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: block;
-  src: url("../fonts/schibsted-grotesk-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
+@import "../fonts/schibsted-grotesk.css";
+@import "../fonts/jetbrains-mono.css";
 
-@font-face {
-  font-family: "Schibsted Grotesk";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: block;
-  src: url("../fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: block;
-  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
-  unicode-range:
-    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
-    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
-    U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: block;
-  src: url("../fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
-  unicode-range:
-    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
-    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
-    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-.meridian-theme {
-  --background: oklch(0.988 0.002 250);
-  --foreground: oklch(0.205 0.012 250);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.205 0.012 250);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.205 0.012 250);
-  --primary: oklch(0.505 0.145 258);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.962 0.004 250);
-  --secondary-foreground: oklch(0.205 0.012 250);
-  --muted: oklch(0.962 0.004 250);
-  --muted-foreground: oklch(0.505 0.012 250);
-  --accent: color-mix(in oklab, var(--primary) 10%, var(--background));
-  --accent-foreground: color-mix(
-    in oklab,
-    var(--primary) 60%,
-    var(--foreground)
-  );
-  --destructive: oklch(0.55 0.2 27);
-  --border: oklch(0.885 0.005 250);
-  --input: oklch(0.885 0.005 250);
-  --ring: var(--primary);
-  --radius: 0.625rem;
-
-  --slide-font-heading:
-    "Schibsted Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
-    "Helvetica Neue", sans-serif;
-  --slide-font-body:
-    "Schibsted Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
-    "Helvetica Neue", sans-serif;
-  --slide-font-mono:
-    "JetBrains Mono", var(--font-mono, ui-monospace), ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
-
-  --slide-padding-inline: 7.5rem;
-  --slide-padding-block: 6.25rem;
-  --slide-content-gap: 3rem;
-  --slide-item-gap: 1.625rem;
-  --slide-rail-size: 26.5rem;
-
-  --slide-title-size: 7rem;
-  --slide-heading-size: 4.25rem;
-  --slide-subheading-size: 2.625rem;
-  --slide-lead-size: 2.625rem;
-  --slide-body-size: 2rem;
-  --slide-code-size: 2rem;
-  --slide-support-size: 1.75rem;
-  --slide-label-size: 1.5rem;
-
-  --slide-figure-size: 10rem;
-  --slide-figure-unit-size: 3.5rem;
-
-  --slide-radius: 0.625rem;
-  --slide-radius-lg: 0.875rem;
-  --slide-surface: oklch(0.962 0.004 250 / 88%);
-  --slide-surface-muted: oklch(1 0 0 / 94%);
-  --slide-surface-border: oklch(0.885 0.005 250);
-  --slide-surface-shadow: none;
-
-  --slide-accent-soft: var(--accent);
-  --slide-grid-color: oklch(0.5 0.012 250 / 8%);
-  --slide-hatch: repeating-linear-gradient(
-    135deg,
-    var(--slide-grid-color) 0 22px,
-    transparent 22px 44px
-  );
-  --slide-rule: oklch(0.885 0.005 250);
-  --slide-grid-size: 3.5rem;
-
-  --slide-chrome-foreground: var(--muted-foreground);
-  --slide-chrome-emphasis: var(--foreground);
-  --slide-chrome-border: transparent;
-  --slide-chrome-size: 1.375rem;
-  --slide-chrome-tracking: 0;
-  --slide-progress-track: transparent;
-  --slide-progress-fill: var(--border);
-  color-scheme: light;
-}
-
-.meridian-theme:where(.dark, .dark *):where(
-  :not([data-slide-color-mode="light"])
-),
-.meridian-theme:where([data-slide-color-mode="dark"]) {
-  --background: oklch(0.185 0.008 250);
-  --foreground: oklch(0.965 0.003 250);
-  --card: oklch(0.225 0.01 250);
-  --card-foreground: oklch(0.965 0.003 250);
-  --popover: oklch(0.225 0.01 250);
-  --popover-foreground: oklch(0.965 0.003 250);
-  --primary: oklch(0.735 0.135 258);
-  --primary-foreground: oklch(0.18 0.02 258);
-  --secondary: oklch(0.28 0.012 250);
-  --secondary-foreground: oklch(0.965 0.003 250);
-  --muted: oklch(0.28 0.012 250);
-  --muted-foreground: oklch(0.715 0.01 250);
-  --accent: color-mix(in oklab, var(--primary) 20%, var(--background));
-  --accent-foreground: color-mix(
-    in oklab,
-    var(--primary) 30%,
-    var(--foreground)
-  );
-  --destructive: oklch(0.7 0.19 22);
-  --border: oklch(0.325 0.012 250);
-  --input: oklch(0.325 0.012 250);
-  --ring: var(--primary);
-
-  --slide-surface: oklch(0.225 0.01 250 / 88%);
-  --slide-surface-muted: oklch(0.28 0.012 250 / 62%);
-  --slide-surface-border: oklch(0.325 0.012 250);
-  --slide-surface-shadow: none;
-  --slide-accent-soft: var(--accent);
-  --slide-grid-color: oklch(0.85 0.01 250 / 9%);
-  --slide-rule: oklch(0.325 0.012 250);
-  color-scheme: dark;
-}
-
-.meridian-theme {
-  font-family: var(--slide-font-body);
-}
-
-.meridian-theme :is(h1, h2) {
-  font-family: var(--slide-font-heading);
-  letter-spacing: -0.03em;
-}
-
-.meridian-theme :is(h3, h4, h5, h6) {
-  font-family: var(--slide-font-heading);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.meridian-theme :is(code, kbd, pre, samp) {
-  font-family: var(--slide-font-mono);
-  letter-spacing: 0;
-}
-
-/* Background variants. */
-
-.meridian-theme .slide-background {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-color: var(--background);
-}
-
-.meridian-theme .slide-background[data-slide-background="grid"] {
-  background-image:
-    linear-gradient(
-      to right,
-      var(--slide-grid-color) var(--slide-hairline, 1px),
-      transparent 0
-    ),
-    linear-gradient(
-      to bottom,
-      var(--slide-grid-color) var(--slide-hairline, 1px),
-      transparent 0
+@layer components {
+  .meridian-theme {
+    --background: oklch(0.988 0.002 250);
+    --foreground: oklch(0.205 0.012 250);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.205 0.012 250);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.205 0.012 250);
+    --primary: oklch(0.505 0.145 258);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.962 0.004 250);
+    --secondary-foreground: oklch(0.205 0.012 250);
+    --muted: oklch(0.962 0.004 250);
+    --muted-foreground: oklch(0.505 0.012 250);
+    --accent: color-mix(in oklab, var(--primary) 10%, var(--background));
+    --accent-foreground: color-mix(
+      in oklab,
+      var(--primary) 60%,
+      var(--foreground)
     );
-  background-size: var(--slide-grid-size) var(--slide-grid-size);
-}
+    --destructive: oklch(0.55 0.2 27);
+    --border: oklch(0.885 0.005 250);
+    --input: oklch(0.885 0.005 250);
+    --ring: var(--primary);
+    --radius: 0.625rem;
 
-.meridian-theme .slide-background[data-slide-background="spotlight"] {
-  background-color: var(--muted);
-}
+    --slide-font-heading:
+      "Schibsted Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
+      "Helvetica Neue", sans-serif;
+    --slide-font-body:
+      "Schibsted Grotesk", ui-sans-serif, system-ui, "Segoe UI", Roboto,
+      "Helvetica Neue", sans-serif;
+    --slide-font-mono:
+      "JetBrains Mono", var(--font-mono, ui-monospace), ui-monospace,
+      SFMono-Regular, Menlo, Consolas, monospace;
 
-/* Block parts. */
+    --slide-padding-inline: 7.5rem;
+    --slide-padding-block: 6.25rem;
+    --slide-content-gap: 3rem;
+    --slide-rail-size: 26.5rem;
 
-.meridian-theme [data-stat-meter] {
-  border-radius: 999px;
-}
+    --slide-title-size: 7rem;
+    --slide-code-size: 2rem;
 
-.meridian-theme :is([data-slide-quote-portrait], [data-slide-timeline-marker]) {
-  border-radius: 999px;
-}
+    --slide-figure-size: 10rem;
 
-.meridian-theme [data-slide-quote-text] {
-  letter-spacing: -0.025em;
-}
+    --slide-radius: 0.625rem;
+    --slide-radius-lg: 0.875rem;
+    --slide-surface: oklch(0.962 0.004 250 / 88%);
+    --slide-surface-muted: oklch(1 0 0 / 94%);
+    --slide-surface-border: oklch(0.885 0.005 250);
 
-/* Layout. The title stands at the top of the frame and the content on its bottom
+    --slide-accent-soft: var(--accent);
+    --slide-grid-color: oklch(0.5 0.012 250 / 8%);
+    --slide-hatch: repeating-linear-gradient(
+      135deg,
+      var(--slide-grid-color) 0 22px,
+      transparent 22px 44px
+    );
+    --slide-rule: oklch(0.885 0.005 250);
+    --slide-grid-size: 3.5rem;
+
+    --slide-chrome-foreground: var(--muted-foreground);
+    --slide-chrome-emphasis: var(--foreground);
+    --slide-chrome-size: 1.375rem;
+    --slide-chrome-tracking: 0;
+    --slide-progress-fill: var(--border);
+    &:where(.dark, .dark *):where(:not([data-slide-color-mode="light"])),
+    &:where([data-slide-color-mode="dark"]) {
+      --background: oklch(0.185 0.008 250);
+      --foreground: oklch(0.965 0.003 250);
+      --card: oklch(0.225 0.01 250);
+      --card-foreground: oklch(0.965 0.003 250);
+      --popover: oklch(0.225 0.01 250);
+      --popover-foreground: oklch(0.965 0.003 250);
+      --primary: oklch(0.735 0.135 258);
+      --primary-foreground: oklch(0.18 0.02 258);
+      --secondary: oklch(0.28 0.012 250);
+      --secondary-foreground: oklch(0.965 0.003 250);
+      --muted: oklch(0.28 0.012 250);
+      --muted-foreground: oklch(0.715 0.01 250);
+      --accent: color-mix(in oklab, var(--primary) 20%, var(--background));
+      --accent-foreground: color-mix(
+        in oklab,
+        var(--primary) 30%,
+        var(--foreground)
+      );
+      --destructive: oklch(0.7 0.19 22);
+      --border: oklch(0.325 0.012 250);
+      --input: oklch(0.325 0.012 250);
+
+      --slide-surface: oklch(0.225 0.01 250 / 88%);
+      --slide-surface-muted: oklch(0.28 0.012 250 / 62%);
+      --slide-surface-border: oklch(0.325 0.012 250);
+      --slide-grid-color: oklch(0.85 0.01 250 / 9%);
+      --slide-rule: oklch(0.325 0.012 250);
+    }
+
+    h1,
+    h2 {
+      letter-spacing: -0.03em;
+    }
+
+    h3,
+    h4,
+    h5,
+    h6 {
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    /* Background variants. */
+
+    .slide-background {
+      background-color: var(--background);
+    }
+
+    .slide-background[data-slide-background="spotlight"] {
+      background-color: var(--muted);
+    }
+
+    /* Block parts. */
+
+    [data-stat-meter] {
+      border-radius: 999px;
+    }
+
+    [data-slide-quote-portrait],
+    [data-slide-timeline-marker] {
+      border-radius: 999px;
+    }
+
+    [data-slide-quote-text] {
+      letter-spacing: -0.025em;
+    }
+
+    /* Layout. The title stands at the top of the frame and the content on its bottom
  * margin, so the space between them is the slide's own. */
 
-.meridian-theme [data-slide-hero-copy] {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: space-between;
-  margin-block-start: 0;
-}
+    [data-slide-hero-copy] {
+      justify-content: space-between;
+    }
 
-.meridian-theme
-  :is(
-    [data-slide-breaker]:has([data-slide-lead]),
-    [data-slide-statement],
-    [data-slide-quote],
-    [data-slide-prose],
-    [data-slide-content]
-  ) {
-  justify-content: space-between;
-}
+    :is(
+      [data-slide-breaker]:has([data-slide-lead]),
+      [data-slide-statement],
+      [data-slide-quote],
+      [data-slide-prose],
+      [data-slide-content]
+    ) {
+      justify-content: space-between;
+    }
 
-.meridian-theme [data-slide-content-body] {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: minmax(0, 1fr);
-  align-items: end;
-}
+    [data-slide-content-body] {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr);
+      align-items: end;
+    }
 
-.meridian-theme
-  :is([data-stat-grid], [data-slide-columns], [data-slide-timeline]) {
-  align-content: end;
-}
+    [data-stat-grid],
+    [data-slide-columns],
+    [data-slide-timeline] {
+      align-content: end;
+    }
 
-/* One row of cards. More rows share the height of the slide already. */
+    /* One row of cards. More rows share the height of the slide already. */
 
-.meridian-theme
-  [data-slide-content-body]
-  > [data-slide-grid]:not(:has(> :nth-child(4)))
-  > [data-slide-card] {
-  justify-content: space-between;
-  min-block-size: 24rem;
-}
+    [data-slide-content-body]
+      > [data-slide-grid]:not(:has(> :nth-child(4)))
+      > [data-slide-card] {
+      justify-content: space-between;
+      min-block-size: 24rem;
+    }
 
-/* The accent variant. The field is read on the canvas and the ink is remapped
- * one level down, because remapping --primary on the element that reads it for
- * the field would paint the field in its own ink. */
+    /* A singled-out item is tinted rather than filled, so its text stays as it is. */
 
-.meridian-theme[data-slide-background="accent"] {
-  --background: var(--primary);
-  --foreground: var(--primary-foreground);
-  --slide-halo: none;
-  --slide-scanline: none;
-  --slide-hatch: none;
-}
+    [data-slide-card-accent],
+    [data-slide-reveal-item-accent],
+    [data-slide-table-highlight] {
+      --foreground: inherit;
+      --muted-foreground: inherit;
+    }
 
-.meridian-theme[data-slide-background="accent"]
-  :is([data-slide-frame], [data-slide-header], [data-slide-footer]) {
-  --primary: var(--primary-foreground);
-  --muted-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 90%,
-    transparent
-  );
-  --slide-surface: transparent;
-  --slide-surface-muted: color-mix(
-    in oklab,
-    var(--primary-foreground) 12%,
-    transparent
-  );
-  --slide-surface-border: color-mix(
-    in oklab,
-    var(--primary-foreground) 38%,
-    transparent
-  );
-  --slide-chrome-foreground: color-mix(
-    in oklab,
-    var(--primary-foreground) 90%,
-    transparent
-  );
-  --slide-chrome-emphasis: var(--primary-foreground);
-  --slide-chrome-border: color-mix(
-    in oklab,
-    var(--primary-foreground) 32%,
-    transparent
-  );
-  --slide-progress-fill: var(--primary-foreground);
-}
+    [data-slide-card-accent],
+    [data-slide-reveal-item-accent],
+    [data-slide-table-highlight] > :first-child::before {
+      background-color: var(--slide-accent-soft);
+      border-color: var(--primary);
+    }
 
-/* Deck chrome. */
+    /* Deck chrome. */
 
-.meridian-theme :is([data-slide-header], [data-slide-footer]) {
-  border-color: transparent;
-}
+    [data-slide-header-brand] {
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
 
-.meridian-theme [data-slide-header-brand] {
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
+    [data-slide-header-title]::before {
+      margin-inline-end: var(--slide-chrome-gap);
+      content: "·";
+    }
 
-.meridian-theme [data-slide-header-title]::before {
-  margin-inline-end: var(--slide-chrome-gap);
-  content: "·";
-}
-
-.meridian-theme [data-slide-counter] {
-  font-variant-numeric: tabular-nums;
-}
-
-.meridian-theme [data-slide-progress] {
-  inset-block: auto 0;
-  height: 1px;
+    [data-slide-progress] {
+      height: 1px;
+    }
+  }
 }

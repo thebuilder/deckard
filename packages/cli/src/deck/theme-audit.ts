@@ -1,24 +1,30 @@
+import path from "node:path"
+
 import type { SlideTheme } from "@thebuilder/deckard-core"
+import { lexer } from "css-tree"
 
 import type { LinearColor } from "./css-color.ts"
 import { channelDistance, contrast, over, parseColor } from "./css-color.ts"
 import type { CssRule } from "./css-rules.ts"
 import { customPropertiesOf, readCssRules, splitTopLevel } from "./css-rules.ts"
 import { mentionsClass } from "./theme-css.ts"
+import type { SourceFile } from "./theme-source.ts"
 
 export interface ThemeAuditInput {
-  /** The stylesheet of the `@thebuilder/deckard-core` the deck installed. */
+  /** The stylesheets of the `@thebuilder/deckard-core` the deck installed. */
   contract: string
   css: string
   /** The deck's own components and styles, for the parts and tokens it adds. */
-  deckSource?: string
+  deckSources?: SourceFile[]
   /** Whether a path the stylesheet names in url() is a file. */
   hasFile?: (relativePath: string) => boolean
+  /** A stylesheet this one imports, such as a typeface. */
+  readImport?: (relativePath: string) => string | null
   theme: SlideTheme
   themeCssPath: string
 }
 
-export interface ThemeAudit {
+interface ThemeAudit {
   /** Worth a look, and not a reason to fail. */
   notes: string[]
   problems: string[]
@@ -30,6 +36,8 @@ const partPattern = /data-(?:slide|stat)-[\w-]+/gu
 const selectorPartPattern = /\[\s*(data-(?:slide|stat)-[\w-]+)/gu
 const tokenPattern = /--[\w-]+/gu
 const relativeUrlPattern = /url\(\s*["']?(\.{1,2}\/[^"')]+)["']?\s*\)/gu
+const relativeImportPattern =
+  /@import\s+(?:url\(\s*)?["']?(\.{1,2}\/[^"')]+\.css)/gu
 const roleSelectorPattern =
   /\[\s*data-slide-background\s*=\s*["']?(hero|breaker|statement|closing)["']?\s*\]/gu
 const darkPattern = /\bdark\b/u
@@ -82,6 +90,58 @@ function suggestion(name: string, known: Iterable<string>): string {
     : ""
 }
 
+const importantPattern = /\s*!\s*important$/iu
+
+/**
+ * Declarations a browser drops: a property that does not exist, or a value it
+ * does not take. A value holding var() is only known once a slide computes it.
+ */
+function checkValues(rules: CssRule[], file: string): string[] {
+  const problems: string[] = []
+
+  for (const { body, selector } of rules) {
+    if (selector.startsWith("@")) {
+      continue
+    }
+
+    for (const declaration of splitTopLevel(body, ";")) {
+      const colon = declaration.indexOf(":")
+      const property = declaration.slice(0, colon).trim()
+      const value = declaration
+        .slice(colon + 1)
+        .trim()
+        .replace(importantPattern, "")
+
+      if (
+        colon < 1 ||
+        declaration.startsWith("--") ||
+        declaration.startsWith("@") ||
+        value.includes("var(")
+      ) {
+        continue
+      }
+
+      const { error } = lexer.matchProperty(property, value)
+
+      if (error) {
+        problems.push(
+          `${file} sets "${shorten(`${property}: ${value}`)}" on ${shorten(selector)}, and ${
+            error.name === "SyntaxReferenceError"
+              ? `there is no property ${property}`
+              : `${property} does not take that value`
+          }, so the declaration is dropped.`
+        )
+      }
+    }
+  }
+
+  return unique(problems)
+}
+
+function joined(sources: SourceFile[] = []): string {
+  return sources.map(({ source }) => source).join("\n")
+}
+
 function shorten(selector: string): string {
   return selector.length > 80 ? `${selector.slice(0, 77)}...` : selector
 }
@@ -103,11 +163,11 @@ function checkScope(
 
 function checkParts(
   rules: CssRule[],
-  { contract, deckSource = "", themeCssPath }: ThemeAuditInput
+  { contract, deckSources, themeCssPath }: ThemeAuditInput
 ) {
   const known = new Set([
     ...matches(contract, partPattern),
-    ...matches(deckSource, partPattern),
+    ...matches(joined(deckSources), partPattern),
   ])
   const used = rules.flatMap((rule) =>
     matches(rule.selector, selectorPartPattern)
@@ -180,11 +240,11 @@ function readsOf(value: string): VarRead[] {
 
 function checkTokens(
   rules: CssRule[],
-  { contract, deckSource = "", themeCssPath }: ThemeAuditInput
+  { contract, deckSources, themeCssPath }: ThemeAuditInput
 ) {
   const outside = new Set([
     ...matches(contract, tokenPattern),
-    ...matches(deckSource, tokenPattern),
+    ...matches(joined(deckSources), tokenPattern),
   ])
   const defined = new Set(
     rules.flatMap((rule) => [...customPropertiesOf(rule.body).keys()])
@@ -237,12 +297,30 @@ function checkTokens(
   }
 }
 
-function checkFiles({ css, hasFile, themeCssPath }: ThemeAuditInput) {
+function checkFiles({
+  css,
+  hasFile,
+  readImport,
+  themeCssPath,
+}: ThemeAuditInput) {
   if (!hasFile) {
     return []
   }
 
-  return unique(matches(css, relativeUrlPattern))
+  const imports = unique(matches(css, relativeImportPattern))
+  const files = [
+    ...imports,
+    ...matches(css, relativeUrlPattern),
+    ...imports.flatMap((file) =>
+      matches(readImport?.(file) ?? "", relativeUrlPattern).map((url) => {
+        const resolved = path.posix.join(path.posix.dirname(file), url)
+
+        return resolved.startsWith(".") ? resolved : `./${resolved}`
+      })
+    ),
+  ]
+
+  return unique(files)
     .filter((file) => !hasFile(file))
     .map(
       (file) =>
@@ -348,7 +426,9 @@ function readPalettes(
       ...canvas,
       ...collect(
         contractRules,
-        (selector) => selector === `[data-slide-canvas]${accentSelector}`
+        (selector) =>
+          selector.includes("[data-slide-canvas]") &&
+          selector.endsWith(accentSelector)
       ),
       ...collect(
         rules,
@@ -385,7 +465,6 @@ const surfaces = [
   "--card",
   "--slide-surface",
   "--slide-surface-muted",
-  "--slide-accent-soft",
 ]
 
 interface Pair {
@@ -396,17 +475,11 @@ interface Pair {
   part?: RegExp
 }
 
-const accentParts = /\[data-slide-(?:card|reveal-item)-accent\]/u
 const markerPart = /\[data-slide-list-marker\]/u
 
 const sheetPairs: Pair[] = [
   ...["--foreground", "--muted-foreground"].flatMap((ink) =>
-    surfaces.map((on) => ({
-      ink,
-      least: textRatio,
-      on,
-      part: on === "--slide-accent-soft" ? accentParts : undefined,
-    }))
+    surfaces.map((on) => ({ ink, least: textRatio, on }))
   ),
   { ink: "--primary-foreground", least: textRatio, on: "--primary" },
   // List numbers and an "ok" status are set in the accent, at a large size.
@@ -541,8 +614,98 @@ export function auditTheme(input: ThemeAuditInput): ThemeAudit {
       ...checkParts(rules, input),
       ...checkRoles(rules, input),
       ...tokens.problems,
+      ...checkValues(rules, input.themeCssPath),
       ...checkFiles(input),
       ...checkContrast(rules, input),
     ],
+  }
+}
+
+// How a slide reads a token: var() in CSS or in a style prop, and the two
+// spellings Tailwind takes, text-(length:--slide-title-size) and [--x] aside.
+const sourceReadPattern =
+  /var\(\s*(--[\w-]+)\s*\)|-\((?:[\w-]+:)?(--[\w-]+)\)/gu
+// A declaration in CSS, a key in a style prop, or a Tailwind [--x:value].
+const sourceDeclarationPattern = /(--[\w-]+)["'\]]*\s*:/gu
+
+interface SourceAudit extends ThemeAudit {
+  /** How many different tokens the deck reads. */
+  tokens: number
+}
+
+function lineOf(source: string, index: number): number {
+  return source.slice(0, index).split("\n").length
+}
+
+function readTokens({ source }: SourceFile) {
+  return [...source.matchAll(sourceReadPattern)].map((match) => ({
+    line: lineOf(source, match.index),
+    name: match[1] ?? match[2],
+  }))
+}
+
+// Code may read a property that a library sets while it runs, so a token
+// outside the --slide- family is a problem only when it is a near miss for one
+// that exists.
+function checkReads(file: SourceFile, known: Set<string>): string[] {
+  return readTokens(file)
+    .filter(({ name }) => !(known.has(name) || tailwindTokenPattern.test(name)))
+    .map((read) => ({ ...read, meant: suggestion(read.name, known) }))
+    .filter(({ meant, name }) => meant || name.startsWith("--slide-"))
+    .map(
+      ({ line, meant, name }) =>
+        `${file.path}:${line} reads ${name}, which nothing defines, so the declaration is dropped.${meant}`
+    )
+}
+
+function partNotes(
+  { path: file, source }: SourceFile,
+  known: Set<string>,
+  styled: Set<string>
+): string[] {
+  return [...source.matchAll(partPattern)]
+    .filter(([part]) => !(known.has(part) || styled.has(part)))
+    .map((match) => ({
+      line: lineOf(source, match.index),
+      meant: suggestion(match[0], known),
+      part: match[0],
+    }))
+    .filter(({ meant }) => meant)
+    .map(
+      ({ line, meant, part }) =>
+        `note: ${file}:${line} names ${part}, which no stylesheet selects.${meant}`
+    )
+}
+
+/** The same questions asked of the deck's own slides, blocks, and styles. */
+export function auditSources({
+  contract,
+  css,
+  deckSources = [],
+}: Pick<ThemeAuditInput, "contract" | "css" | "deckSources">): SourceAudit {
+  const own = joined(deckSources)
+  const shared = `${contract}\n${css}`
+  const tokens = new Set([
+    ...matches(shared, sourceDeclarationPattern),
+    ...matches(own, sourceDeclarationPattern),
+  ])
+  const parts = new Set(matches(shared, partPattern))
+  const styled = new Set(matches(own, selectorPartPattern))
+
+  return {
+    notes: unique(
+      deckSources.flatMap((file) => partNotes(file, parts, styled))
+    ),
+    problems: unique(
+      deckSources.flatMap((file) => [
+        ...checkReads(file, tokens),
+        ...(file.path.endsWith(".css")
+          ? checkValues(readCssRules(file.source), file.path)
+          : []),
+      ])
+    ),
+    tokens: new Set(
+      deckSources.flatMap((file) => readTokens(file).map(({ name }) => name))
+    ).size,
   }
 }

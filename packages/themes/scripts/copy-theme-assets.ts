@@ -15,10 +15,9 @@ const themesTarget = path.join(packageRoot, "dist")
 // and the document the eject command copies have to be carried over by hand.
 const assets = ["theme.css", "THEME.md"]
 
-// A theme that self-hosts a typeface reaches its woff2 files at ../fonts,
-// relative to theme.css. One directory rather than one per theme, because two
-// themes share JetBrains Mono and two share IBM Plex Mono. The licences sit in
-// there with the binaries and travel wherever they go.
+// A theme that self-hosts a typeface imports its stylesheet from ../fonts. One
+// directory rather than one per theme, because themes share typefaces. The
+// licences sit in there with the binaries and travel wherever they go.
 const fontsDirectory = "fonts"
 
 // An editor writing a file lands as more than one event, and the copy is every
@@ -103,7 +102,9 @@ export function watchThemeAssets(onCopy: (copied: number) => void): void {
   let timer: NodeJS.Timeout | undefined
 
   function handleChange(_event: string, filename: string | null) {
-    if (!(filename && assets.includes(path.basename(filename)))) {
+    const file = filename ? path.basename(filename) : ""
+
+    if (!(assets.includes(file) || file.endsWith(".css"))) {
       return
     }
 
@@ -111,8 +112,8 @@ export function watchThemeAssets(onCopy: (copied: number) => void): void {
     timer = setTimeout(() => onCopy(copyThemeAssets()), settleMs)
   }
 
-  for (const theme of themeNames()) {
-    fs.watch(path.join(themesSource, theme), handleChange)
+  for (const directory of [...themeNames(), fontsDirectory]) {
+    fs.watch(path.join(themesSource, directory), handleChange)
   }
 }
 

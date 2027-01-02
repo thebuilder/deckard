@@ -14,6 +14,10 @@ there, against their own `deck/` directory.
   runtime. It compiles to `dist/` with `tsc`, and apps consume the build. Turbo
   builds it before an app builds, and `pnpm dev` runs its `tsc --watch`
   alongside the app.
+  The plain look of every block part is `packages/core/blocks.css`, in
+  `@layer base`, which `styles.css` imports. Blocks carry `data-slide-*`
+  attributes and no classes, a theme restyles the parts from
+  `@layer components`, and a class on one slide wins over both.
 - `apps/playground` is the deck: the reference presentation and the app every
   visual check runs against. It exercises every feature, so it is a test surface
   rather than a template. It imports its theme from `@thebuilder/deckard-themes`, so a
@@ -27,10 +31,10 @@ there, against their own `deck/` directory.
   `scripts/theme-palette.ts` is also what the docs theme gallery reads, by
   relative path. That reach across packages is for build tooling only, so the
   file keeps no relative imports of its own; runtime code still goes through
-  the package exports. It
-  compiles to `dist/` with `tsc` and `scripts/copy-theme-assets.ts` carries the
+  the package exports. Each typeface is one `fonts/<name>.css` beside its files,
+  which a theme imports. The package compiles to `dist/` with `tsc` and `scripts/copy-theme-assets.ts` carries the
   stylesheets and the documents across. `pnpm dev` runs `scripts/dev.ts`, which
-  copies once, watches `src/*/theme.css` and `src/*/THEME.md`, and spawns
+  copies once, watches the stylesheets and the documents, and spawns
   `tsc --watch` as its child. One node process owns both halves so one signal
   ends both; a shell `a & b` leaves the asset watcher writing into a `dist`
   nothing is compiling.
@@ -69,7 +73,7 @@ All of these run from the root.
 | `pnpm lint`                | ultracite fix, warnings are errors                                                             |
 | `pnpm analyze`             | fallow dead code, duplication, health                                                          |
 | `pnpm cli:build`           | builds `@thebuilder/deckard-core`, `@thebuilder/deckard-themes`, and `@thebuilder/deckard-cli` |
-| `pnpm deck:validate`       | deck resolves, theme is coherent, registry paths exist                                         |
+| `pnpm deck:validate`       | deck resolves, theme and deck styles name real tokens and values, registry paths exist         |
 | `pnpm deck:doctor`         | node, package resolution, stylesheet import, deck, routes                                      |
 | `pnpm deck:check-overflow` | fails listing slides that lose content to the canvas edge, the chrome, or a clipped box        |
 | `pnpm deck:check-themes`   | the same check for every built-in theme, on both of the playground's decks                     |

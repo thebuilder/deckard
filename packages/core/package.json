@@ -64,6 +64,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "blocks.css",
     "dist",
     "styles.css"
   ],
