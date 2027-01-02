@@ -116,6 +116,15 @@ function cluster() {
   return node
 }
 
+// Where the fade ends. A busy machine draws too few frames to wait for it.
+function settledOpacity() {
+  for (const fade of cluster().getAnimations()) {
+    fade.finish()
+  }
+
+  return getComputedStyle(cluster()).opacity
+}
+
 function isRevealed() {
   return controls().hasAttribute("data-deck-controls-revealed")
 }
@@ -278,7 +287,7 @@ describe("DeckControls", () => {
 
     await vi.waitUntil(isRevealed)
 
-    await expect.poll(() => getComputedStyle(cluster()).opacity).toBe("1")
+    expect(settledOpacity()).toBe("1")
     expect(getComputedStyle(cluster()).pointerEvents).toBe("auto")
   })
 
@@ -291,7 +300,7 @@ describe("DeckControls", () => {
     button("Next slide").blur()
     await vi.waitUntil(() => !isRevealed())
 
-    await expect.poll(() => getComputedStyle(cluster()).opacity).toBe("0")
+    expect(settledOpacity()).toBe("0")
   })
 
   it("reveals the cluster when the pointer moves anywhere and hides it once the pointer rests", async () => {
